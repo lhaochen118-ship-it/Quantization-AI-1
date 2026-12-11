@@ -1,0 +1,68 @@
+{
+  "track": "CDQ",
+  "job_id": "CN",
+  "candidate_version": "CDQ plan handoff_v3.1/01_CDQ/plan.md sha256:f17b311ce63ff6e6028a1c89fec06ba3f565cebd8086cfa0bbb0ac21613eefa8",
+  "status": "PASS",
+  "threshold_version": "CN-v1",
+  "input_hashes": {
+    "handoff_v3.1/01_CDQ/plan.md": "sha256:f17b311ce63ff6e6028a1c89fec06ba3f565cebd8086cfa0bbb0ac21613eefa8",
+    "handoff_v3.1/gate_evidence_schema.json": "sha256:0c09da9c8ac6bc0f0d2122028071fcbfe8cfd923439c0702eb1892361758602c",
+    "tracks/cdq/state/novelty/CN_AUDIT.md": "sha256:01b4b1f0aec1f46fbdf4a1134bbe17f398c1a1b999cc80e6b7223d981c9c7ebe",
+    "https://github.com/Ism-ail11/Counterfactual-Faithful-Quantization": "git:8aef347b21787792c21bf53b81b9ff4e46cae920",
+    "https://arxiv.org/abs/2605.17160": "n/a",
+    "https://arxiv.org/abs/2509.15206": "n/a",
+    "https://arxiv.org/abs/2605.08894": "n/a",
+    "https://proceedings.mlr.press/v80/srinivas18a.html": "n/a",
+    "https://proceedings.mlr.press/v243/wu24a/wu24a.pdf": "n/a",
+    "https://aclanthology.org/2024.acl-long.612/": "n/a",
+    "https://arxiv.org/abs/1904.05068": "n/a",
+    "https://mlanthology.org/cvpr/2024/shang2024cvpr-enhancing": "n/a",
+    "https://arxiv.org/abs/2510.21631": "n/a",
+    "https://arxiv.org/abs/2610.12837": "n/a",
+    "https://arxiv.org/abs/2112.02505": "n/a",
+    "https://arxiv.org/abs/2402.13497": "n/a",
+    "https://arxiv.org/abs/1809.10610": "n/a",
+    "https://arxiv.org/abs/2511.07842": "n/a",
+    "https://proceedings.mlr.press/v306/lee26bi.html": "n/a",
+    "https://arxiv.org/abs/2607.14630": "n/a",
+    "https://arxiv.org/abs/2505.22988": "n/a",
+    "https://arxiv.org/abs/2505.07004": "n/a",
+    "https://aclanthology.org/2026.findings-emnlp.670/": "n/a",
+    "https://arxiv.org/abs/2610.29378": "n/a",
+    "https://arxiv.org/abs/2406.17542": "n/a",
+    "https://arxiv.org/abs/2611.27155": "n/a",
+    "https://arxiv.org/abs/2611.22186": "n/a",
+    "https://arxiv.org/abs/2512.13725": "n/a",
+    "https://arxiv.org/abs/2609.11716": "n/a",
+    "https://arxiv.org/abs/2609.31009": "n/a"
+  },
+  "run_manifest_refs": [
+    "tracks/cdq/state/novelty/CN_AUDIT.md"
+  ],
+  "metric_summary": {
+    "queries_run_approx": 35,
+    "works_screened_approx": 45,
+    "works_in_matrix": 23,
+    "method_or_fulltext_read": 12,
+    "official_code_inspected": 1,
+    "equivalent_methods_found": 0,
+    "near_equivalent_claim_limiting": ["CFQ arXiv 2605.17160", "Fair-GPTQ arXiv 2509.15206", "FINE/LGP arXiv 2605.08894", "CDQuant arXiv 2406.17542 (solver)", "Vulnerability Window arXiv 2611.27155 + matched perturbations arXiv 2611.22186 (phenomenon/diagnostics)"],
+    "subclaims_not_novel": ["C1 paired inputs inside a quantization objective (Fair-GPTQ, CR-QAT, CFQ)", "coordinate-descent code solver (CDQuant)", "margin-based flip sufficient condition (CFQ, Vulnerability Window)", "counterfactual-sensitivity bit allocation / path C (CFQ)"],
+    "subclaims_without_prior_cooccurrence": "C2 signed teacher-relative difference target + C3 designed relevant/nuisance counterfactual edits + C4 end-to-end LLM decision-margin level with anchor + C5 same-format discrete code optimization",
+    "required_controls_count": 11
+  },
+  "confidence_intervals": {
+    "note": "not applicable: qualitative literature/code audit; no sampled metric"
+  },
+  "decision_reason": "No equivalent method found: no screened work optimizes quantized LLM weights/codes with a signed teacher-relative finite-difference loss on decision margins across designed counterfactual (relevant + nuisance) input pairs combined with a pointwise anchor. Claim-limiting near-equivalents: CFQ (counterfactual-faithful QAT/PTQ for tabular classifiers; pointwise validity at counterfactual points, CF-augmented calibration, CF-sensitivity bit allocation; verified in code @8aef347 that no f(x)/f(x') coupling term exists), Fair-GPTQ (paired-input difference term in GPTQ but driving the quantized response to the pair difference to zero; its preservation variant equals GPTQ with H + alpha*dX*dX^T, so the layer-wise form of CDQ is not novel), FINE/LGP (teacher-matched input-gradient preservation in LLM PTQ = infinitesimal analogue). PASS is scoped to the joint claim in plan s07 and is a preliminary, non-certifying novelty view: search was web-based (~35 queries), several pointwise competitors were abstract-only, only CFQ code was inspected. Novelty claim is conditional on the 11 controls in CN_AUDIT.md s7 (notably diagonal-matched cross-term ablation, differential-Hessian GPTQ, shuffled/dense-pair, directional-JVP/LGP, QDPO/margin-only, invariance-target nuisance arm) separating CDQ in E06/E13/E14; re-run search before CFREEZE and submission.",
+  "reviewer": "cn-audit-agent",
+  "timestamp_utc": "2026-12-11T17:04:08Z",
+  "trigger": {
+    "type": "root_node",
+    "node_type": "Type-1",
+    "gate": "Full-text/code novelty audit; no unresolved equivalent method",
+    "scope": "literature+code audit only; empirical separation remains in E06/E13/E14",
+    "recheck_required_before": ["CFREEZE", "paper submission"]
+  },
+  "code_commit": "n/a"
+}

@@ -171,7 +171,13 @@
    "status": "PENDING"
   },
   "CN": {
-   "status": "READY_REVIEW"
+   "evidence_ref": "tracks/cdq/state/evidence/CN.json",
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "preliminary scoped joint claim (plan s07): signed teacher-relative finite-difference margin loss over designed counterfactual pairs + pointwise anchor; layer-wise Hessian+pair-difference form NOT novel (Fair-GPTQ); controls: Fair-GPTQ-style H+a*dXdX^T, CFQ-style CF-augmented calibration, FINE/LGP gradient matching; re-audit before CFREEZE",
+    "utc": "2026-12-11T17:04:25Z"
+   },
+   "status": "PASS"
   },
   "E01": {
    "status": "PENDING"

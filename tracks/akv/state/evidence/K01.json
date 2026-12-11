@@ -1,0 +1,27 @@
+{
+ "track": "AKV",
+ "job_id": "akv-k01",
+ "node": "K01",
+ "candidate_version": "akv-v1-causal-conditional-vcode",
+ "status": "PASS",
+ "threshold_version": "akv-prereg-v1",
+ "prereg_found": true,
+ "thresholds": {
+  "all_checks": true
+ },
+ "input_hashes": {
+  "akv-k01/tests.json": "f3c54253b43b80e5e6a7ee1b05778f16d69da6ace39026094d6b4638f5feb6cd",
+  "akv-k01/toy_results.json": "cb18f57ca0b3a405f037e76b17ea699dc50d3ae0f6cabc418e01e0bf00b7f96e"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/akv/results/akv-k01/out/meta.json"
+ ],
+ "metric_summary": {
+  "n_checks": 22,
+  "failed": []
+ },
+ "confidence_intervals": {},
+ "decision_reason": "all A01 checks pass",
+ "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
+ "timestamp_utc": "2026-12-11T17:20:22Z"
+}

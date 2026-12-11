@@ -337,8 +337,18 @@ def pack_torch(codes, bits):
     return by[:nbytes]
 
 
+def quantize_experts(ctx, *a, **kw):
+    """Deterministic kernels only while building codes (checksum reproducibility); default kernels elsewhere."""
+    prev = torch.are_deterministic_algorithms_enabled()
+    torch.use_deterministic_algorithms(True, warn_only=True)
+    try:
+        return _quantize_experts(ctx, *a, **kw)
+    finally:
+        torch.use_deterministic_algorithms(prev)
+
+
 @torch.no_grad()
-def quantize_experts(ctx, cal_ids, method="gptq", bits=3, group=128, bs=8, hess_budget_gb=20.0, log=print):
+def _quantize_experts(ctx, cal_ids, method="gptq", bits=3, group=128, bs=8, hess_budget_gb=20.0, log=print):
     """Quantize every routed expert (RTN or GPTQ with FP-input Hessians from calibration docs only).
     Shared experts / attention / router / embeddings stay native precision. Returns report dict."""
     import hashlib

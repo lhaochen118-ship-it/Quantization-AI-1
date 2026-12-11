@@ -26,10 +26,6 @@ def main(argv):
     t0 = time.time()
     import torch
     torch.manual_seed(int(cfg.get("seed", 17)))
-    try:
-        torch.use_deterministic_algorithms(True, warn_only=True)
-    except Exception:  # noqa: BLE001
-        pass
     if base == "R01":
         from req.synth import run_r01
         res, rows = run_r01(cfg["out"], smoke=bool(cfg.get("smoke")))

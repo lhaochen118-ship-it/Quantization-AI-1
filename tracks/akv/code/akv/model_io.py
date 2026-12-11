@@ -10,19 +10,26 @@ import time
 import torch
 
 from .attn import mixed_attention, group_q
-from .quant import Codec, pack_codes, unpack_codes, encode, decode
+from .quant import Codec, pack_codes, unpack_codes, encode, decode, tg_view
+from .stream import simulate, seal_block, probe_positions
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def _f(x):
+    return x if x.dtype == torch.float64 else x.float()
+
+
 class _Ctl:
     def __init__(self):
+        self.last_encode_s = 0.0
         self.reset("ref")
 
     def reset(self, mode, codec=None):
         self.mode, self.codec = mode, codec
         self.traces, self.caches = {}, {}
         self.calls = 0
+        self.encode_s = 0.0
 
 
 CTL = _Ctl()
@@ -39,6 +46,13 @@ def _akv_attention(module, query, key, value, attention_mask=None, scaling=None,
         if CTL.mode == "trace":
             CTL.traces[li] = (q.detach(), k.detach(), v.detach())
         out = mixed_attention(qg, k, v, scale=scaling)
+    elif CTL.mode == "sim" and getattr(CTL.codec, "arm", "rtn") != "rtn":
+        c = CTL.codec
+        t0 = time.time()
+        sim = simulate(_f(qg)[None], _f(k)[None], _f(v)[None], c, c.arm, m=c.m, lam=c.lam, sweeps=c.sweeps,
+                       isolated=c.isolated, policy=c.probe_policy)
+        CTL.encode_s += time.time() - t0
+        out = mixed_attention(qg, k, v, kq=sim["Kw"][0], vq=sim["Vw"][0], seal=sim["seal"], scale=scaling)
     elif CTL.mode == "sim":
         kq, vq = quantize_seq(CTL.codec, k.float(), v.float())
         out = mixed_attention(qg, k, v, kq=kq, vq=vq, seal=CTL.codec.seal_time(k.shape[-2], k.device), scale=scaling)
@@ -101,10 +115,6 @@ def quantize_seq(codec, k, v):
     return torch.cat([kd, k[..., nf:, :]], -2), torch.cat([vd, v[..., nf:, :]], -2)
 
 
-def _f(x):
-    return x if x.dtype == torch.float64 else x.float()
-
-
 class StreamCache:
     """Incremental per-layer cache. Persistent state: packed codes + fp16 scale/zero per sealed block, bf16 FP
     residual. A dequantized mirror of sealed blocks (derived from the packed codes and checked bit-exact against
@@ -115,7 +125,8 @@ class StreamCache:
         self.c = codec
         self.n_tok = 0  # tokens seen
         self.n_sealed = 0  # tokens in sealed blocks (prefix)
-        self.fp_k = self.fp_v = None
+        self.fp_k = self.fp_v = self.fp_q = self.q_pos = None
+        self.seal_s = 0.0
         self.mir_k = self.mir_v = None
         self.packed = []  # per block dict of tensors (persistent payload)
         self.parity_max = 0.0
@@ -126,12 +137,28 @@ class StreamCache:
             nb += sum(t.numel() * t.element_size() for t in blk.values())
         if self.fp_k is not None:
             nb += self.fp_k.numel() * 2 + self.fp_v.numel() * 2  # stored bf16
+        if self.fp_q is not None:
+            nb += self.fp_q.numel() * 2  # AKV probe state: retained probe queries only (bf16), charged
         return nb
 
     def fp_tokens(self):
         return 0 if self.fp_k is None else self.fp_k.shape[-2]
 
     def step(self, qg, k, v, scale):
+        """Process n new tokens. AKV arms: split the chunk at seal events so every block is encoded right after query
+        e_b+R (probes = already-observed queries only) and before any later query reads it (exact causal order)."""
+        c = self.c
+        if getattr(c, "arm", "rtn") != "rtn":
+            outs, i, n = [], 0, k.shape[-2]
+            while i < n:
+                nxt = self.n_sealed + c.B - 1 + c.R  # next seal time
+                j = min(n, i + max(1, nxt - self.n_tok + 1))  # stop right after query nxt
+                outs.append(self._step(qg[..., i:j, :], k[..., i:j, :], v[..., i:j, :], scale))
+                i = j
+            return torch.cat(outs, -2)
+        return self._step(qg, k, v, scale)
+
+    def _step(self, qg, k, v, scale):
         c = self.c
         n = k.shape[-2]
         dev = k.device
@@ -159,9 +186,24 @@ class StreamCache:
             out = mixed_attention(qg, kf, vf, kq=kq, vq=vq, q_pos=q_pos, seal=seal, scale=scale)
         self.n_tok = S
         self.fp_k, self.fp_v = fk, fv
+        if getattr(c, "arm", "rtn") != "rtn":
+            pos = torch.arange(p0, S, device=dev)
+            keep = self._keep(pos)
+            qn, pn = qg[..., keep, :], pos[keep]
+            self.fp_q = qn if self.fp_q is None else torch.cat([self.fp_q, qn], -2)
+            self.q_pos = pn if self.q_pos is None else torch.cat([self.q_pos, pn])
         if c.mode != "fp":
             self._seal(S - 1)
         return out
+
+    def _keep(self, pos):
+        """Which new query positions can ever be a probe (stride lattice when R//m divides B; else keep all)."""
+        c = self.c
+        if c.probe_policy == "stride":
+            sd = max(1, c.R // c.m)
+            if c.B % sd == 0:
+                return ((pos - (c.B - 1)) % sd == 0) & (pos >= c.B)
+        return torch.ones_like(pos, dtype=torch.bool)
 
     def _seal(self, t_last):
         c = self.c
@@ -170,10 +212,24 @@ class StreamCache:
             e = st + c.B - 1
             if e + c.R > t_last or self.fp_tokens() < c.B:
                 break
+            ts = time.time()
             kb = _f(self.fp_k[..., : c.B, :])
             vb = _f(self.fp_v[..., : c.B, :])
             kc, ks, kz = c.quant_k(kb)
             vc, vs, vz = c.quant_v(vb)
+            if getattr(c, "arm", "rtn") != "rtn":
+                s_b = e + c.R
+                pos = probe_positions(c.probe_policy, st, st + c.B, s_b, s_b + 2, c.m, kb.device)
+                n_ctx = s_b + 1 - st
+                Kc = torch.cat([self.mir_k, _f(self.fp_k[..., :n_ctx, :])], -2) if self.n_sealed else _f(self.fp_k[..., :n_ctx, :])
+                Vc = torch.cat([self.mir_v, _f(self.fp_v[..., :n_ctx, :])], -2) if self.n_sealed else _f(self.fp_v[..., :n_ctx, :])
+                idx = torch.searchsorted(self.q_pos, pos)
+                assert bool((self.q_pos[idx] == pos).all()), "probe query not retained"
+                Qp = _f(self.fp_q[..., idx, :])
+                assert int(pos.max()) <= s_b <= t_last, "probe after seal"
+                res = seal_block(Qp[None], pos, Kc[None], Vc[None], st, st + c.B, c, c.arm, lam=c.lam, sweeps=c.sweeps,
+                                 isolated=c.isolated)
+                vc = torch.clamp(torch.round((tg_view(res["v"][0], c.group) - vz) / vs), 0, 2 ** c.bits - 1)
             blk = {"k": pack_codes(kc, c.bits), "ks": ks.half(), "kz": kz.half(),
                    "v": pack_codes(vc, c.bits), "vs": vs.half(), "vz": vz.half()}
             mk = c.deq_k(kc, ks, kz)
@@ -187,6 +243,12 @@ class StreamCache:
             self.mir_k = mk if self.mir_k is None else torch.cat([self.mir_k, mk], -2)
             self.mir_v = mv if self.mir_v is None else torch.cat([self.mir_v, mv], -2)
             self.fp_k, self.fp_v = self.fp_k[..., c.B:, :], self.fp_v[..., c.B:, :]  # drop original sealed block
+            if self.fp_q is not None:  # queries at positions <= e_b are never probes again
+                kp = self.q_pos > e
+                self.fp_q, self.q_pos = self.fp_q[..., kp, :], self.q_pos[kp]
+            if torch.cuda.is_available() and kb.is_cuda:
+                torch.cuda.synchronize()
+            self.seal_s += time.time() - ts
             self.n_sealed += c.B
 
 
@@ -282,7 +344,9 @@ def run_tf(model, ids, mode, codec=None, chunk=None):
         h = forward_hidden(model, ids)
     nll, am = logits_stats(model, h, ids_t[1:])
     caches = CTL.caches
+    enc = CTL.encode_s
     CTL.reset("ref")
+    CTL.last_encode_s = enc
     return nll, am, caches
 
 

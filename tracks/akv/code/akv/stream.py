@@ -38,7 +38,17 @@ def seal_vector(T, blocks, device):
     return sv
 
 
+def stride_of(B, R, m):
+    return max(1, R // m)
+
+
 def probe_positions(policy, st, en, s, T, m, device):
+    """'stride' (incremental codec, K07+): positions e_b + k*(R//m), k=1..m (all <= seal). With R//m dividing B
+    every pending block shares the same probe lattice, so the probe state is ~m queries, not the whole window."""
+    if policy == "stride":
+        st_ = stride_of(en - st, s - (en - 1), m)
+        p = (en - 1) + st_ * torch.arange(1, m + 1, device=device)
+        return p[p <= s]
     if policy in ("causal", "random"):
         lo, hi = en, s
     elif policy == "oracle":

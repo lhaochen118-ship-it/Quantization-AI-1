@@ -8,5 +8,32 @@
   "status": "DONE",
   "track": "AKV",
   "tries": 1
+ },
+ "akv-k02-m0": {
+  "alias": "k06",
+  "code_sha": "07748071d287-99c7a92b9a56",
+  "est_h": 0.6,
+  "finished_at": 1797009857.259561,
+  "kaggle_state": "ERROR",
+  "kind": "gpu",
+  "misses": {},
+  "node": "K02",
+  "owner": "k06",
+  "pushed_at": 1797009933.6672823,
+  "shape": "rtx",
+  "slug": "akv-k02-m0",
+  "status": "QUEUED",
+  "track": "AKV",
+  "tries": 3
+ },
+ "cdq-e01": {
+  "code_sha": "a939d80ecb5b-99c7a92b9a56",
+  "finished_at": 1797010069.786997,
+  "kind": "local",
+  "node": "E01",
+  "started_at": 1797010036.4951108,
+  "status": "DONE",
+  "track": "CDQ",
+  "tries": 1
  }
 }

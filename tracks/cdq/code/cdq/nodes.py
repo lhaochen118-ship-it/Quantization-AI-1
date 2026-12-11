@@ -10,12 +10,17 @@ from .solver import Lam, run_solver
 
 # ------------------------------------------------------------------------------------------------ arm registry
 # edges: true|shuffled|random|dense ; diff: delta|diag ; nuis0: nuisance/paraphrase target 0 instead of teacher Dt
-ARM_DEFAULT = dict(solver="code", lamD=0.0, lamM=0.0, edges="true", diff="delta", nuis0=False, init="gptq")
+ARM_DEFAULT = dict(solver="code", lamA=0.25, lamD=0.0, lamM=0.0, edges="true", diff="delta", nuis0=False, init="gptq",
+                   edge_types=None)
 
 
-def arm_spec(a, sel_lambda):
+def arm_spec(a, sel_lambda, sel_solver=None):
     d = dict(ARM_DEFAULT)
     d.update(a)
+    if d["solver"] == "sel":
+        if sel_solver is None:
+            lmio.fail("missing selection E07.solver")
+        d["solver"] = sel_solver
     if d["lamD"] == "sel":
         if sel_lambda is None:
             lmio.fail("missing selection E05.lambda_D")
@@ -190,7 +195,7 @@ def run_e03(cfg, out):
 # ------------------------------------------------------------------------------------------------ E05/E06/E07
 def run_solver_node(cfg, out):
     t = Timer()
-    arms = [arm_spec(a, cfg.get("lambda_D")) for a in cfg["arms"]]
+    arms = [arm_spec(a, cfg.get("lambda_D"), cfg.get("solver")) for a in cfg["arms"]]
     need_rand = any(a["edges"] == "random" for a in arms)
     c = pipeline.prepare(cfg, out, t, splits=("fit", "dev", "mech"), random_edit_nodes=need_rand)
     S = dict(c.S)
@@ -199,6 +204,11 @@ def run_solver_node(cfg, out):
     P = c.P["fit"]
     grad, acc, tg, ta = pipeline.fit_pools(c)
     inits = {}
+    ext = None
+    if cfg.get("external_eval"):
+        from . import tasks
+        with t("external_load"):
+            ext = tasks.load(c)  # tokenized once per shard; shared by all arms
 
     def get_init(kind):
         if kind in inits:
@@ -226,11 +236,11 @@ def run_solver_node(cfg, out):
         qm, snap = get_init(a["init"])
         qm.restore(snap)
         init_sha = qm.codes_sha()
-        lam = Lam(D=a["lamD"], M=a["lamM"])
+        lam = Lam(A=a["lamA"], D=a["lamD"], M=a["lamM"])
         info = {"init_codes_sha": init_sha}
         if a["solver"] != "none":
-            gm = pipeline.build_mbs(c, P, a["edges"], grad, tg, nuis_zero=a["nuis0"])
-            am = pipeline.build_mbs(c, P, a["edges"], acc, ta, nuis_zero=a["nuis0"])
+            gm = pipeline.build_mbs(c, P, a["edges"], grad, tg, nuis_zero=a["nuis0"], edge_types=a["edge_types"])
+            am = pipeline.build_mbs(c, P, a["edges"], acc, ta, nuis_zero=a["nuis0"], edge_types=a["edge_types"])
             obj = pipeline.make_objective(c, P, lam, c.text_fit, c.tc_fit, a["diff"])
             trace = os.path.join(out, f"trace_{name}.jsonl")
 
@@ -253,8 +263,102 @@ def run_solver_node(cfg, out):
         rec_arm = {"arm": name, "spec": a, "info": info, "dev": rec.get("dev"), "mech": rec.get("mech"),
                    "text_dev": rec["text_dev"], "ppl_rel_increase": rec["ppl_rel_increase"], "dev_objective": rec.get("dev_objective"),
                    "dev_objective_terms": rec.get("dev_objective_terms")}
+        if cfg.get("external_eval"):  # E09: WikiText-2 validation PPL + small dev tasks (never final test)
+            from . import tasks
+            with t(f"external_{name}"):
+                rec_arm["external"] = tasks.evaluate(c, name, ext)
         append_jsonl(os.path.join(out, "arms.jsonl"), rec_arm)
         lmio.progress("arms", ai + 1, len(arms))
+    return t.t
+
+
+# ------------------------------------------------------------------------------------------------------- E04
+def matched_rms_code_null(qm_ref, fp, bits, gs, seed):
+    """In-format random null: RTN codes of the FP weights plus random legal +-1 code moves on a random fraction f of
+    weights per tensor, f chosen so E[err^2] matches the reference (GPTQ) tensor's weight-error mean square
+    (moving a weight by one step adds ~s^2 to its squared error). Achieved RMS ratio is reported."""
+    gen = torch.Generator(device="cpu").manual_seed(seed)
+    out, ratios = {}, []
+    maxq = (1 << bits) - 1
+    for n, qr in qm_ref.t.items():
+        W = fp[f"{n}.weight"].float()
+        Wr = quant.dequant(qr.q, qr.s, qr.z, gs, torch.float32)
+        target = (Wr - W).pow(2).mean()
+        rt = quant.rtn_tensor(W, bits, gs)
+        se = rt.s.repeat_interleave(gs, 1)
+        base = (quant.dequant(rt.q, rt.s, rt.z, gs, torch.float32) - W).pow(2).mean()
+        f = float(((target - base) / se.pow(2).mean()).clamp(0, 1))
+        u = torch.rand(W.shape, generator=gen).to(W.device)
+        sgn = torch.where(torch.rand(W.shape, generator=gen).to(W.device) < .5, -1, 1)
+        q = rt.q.to(torch.int16)
+        sgn = torch.where(q + sgn > maxq, -1, torch.where(q + sgn < 0, 1, sgn))
+        q = torch.where(u < f, q + sgn, q).clamp(0, maxq).to(torch.uint8)
+        qt = quant.QTensor(q, rt.s, rt.z, bits, gs)
+        ach = (quant.dequant(q, rt.s, rt.z, gs, torch.float32) - W).pow(2).mean()
+        ratios.append(float((ach / target.clamp(min=1e-30)).sqrt()))
+        out[n] = qt
+    return out, ratios
+
+
+def run_e04(cfg, out):
+    import pandas as pd
+    t = Timer()
+    c = pipeline.prepare(cfg, out, t, splits=("dev", "mech"), topk_splits=())
+    S = c.S
+    b = int(cfg.get("bits", 3))
+    fp = quant.save_fp_state(c.model)
+    with t("quant_gptq"):
+        qm = quant.quantize("gptq", c.model, c.text_fit, b, S["gs"], bs=S["calib_bs"], progress=pipeline.progress_fn("quant_gptq"))
+    snap = qm.snapshot()
+    probe = os.path.join(out, "block_probe.csv")
+    rows = []
+
+    def record(tag, extra):
+        rec = pipeline.eval_arm(c, tag)
+        for sp in ("dev", "mech"):
+            d = rec[sp]
+            rows.append(dict(intervention=tag, split=sp, DNR=d["DNR_primary"], R_cov=d["R_cov_primary"],
+                             retention=d["pair_sign_retention"], dir_retention=d["contrast_dir_retention"],
+                             margin_rmse=d["margin_rmse"], n_primary=d["n_primary"], text_kl=rec["text_dev"]["kl"], **extra))
+        pd.DataFrame(rows).to_csv(probe, index=False)  # rewritten after every intervention (partial results survive)
+        return rec
+
+    record(f"gptq_w{b}", {"kind": "reference"})
+    # pair-shuffled null on the GPTQ margins (pure re-pairing within family x edit_type; no new forward)
+    for sp in ("dev", "mech"):
+        df = pd.read_parquet(os.path.join(out, f"edges_gptq_w{b}_{sp}.parquet"))
+        rng = np.random.default_rng(int(cfg.get("seed", 17)))
+        sh = df.copy()
+        for _, idx in sh.groupby(["family", "edit_type"]).groups.items():
+            idx = np.array(list(idx))
+            perm = rng.permutation(idx)
+            sh.loc[idx, ["mt_plus", "mq_plus", "label_plus"]] = df.loc[perm, ["mt_plus", "mq_plus", "label_plus"]].values
+        sh = metrics.add_derived(sh.drop(columns=[x for x in sh.columns if x not in
+                                                  ("edge_id", "world_id", "family", "edit_type", "split", "template_id",
+                                                   "label_minus", "label_plus", "mt_minus", "mt_plus", "mq_minus", "mq_plus")]))
+        # eligibility is recomputed on the shuffled pairs (teacher-only), so the subset is placebo-consistent
+        sm = metrics.summarize(sh)
+        sh.to_parquet(os.path.join(out, f"edges_gptq_w{b}_pairshuf_{sp}.parquet"), index=False)
+        rows.append(dict(intervention=f"gptq_w{b}_pairshuf", split=sp, DNR=sm["DNR_primary"], R_cov=sm["R_cov_primary"],
+                         retention=sm["pair_sign_retention"], dir_retention=sm["contrast_dir_retention"],
+                         margin_rmse=sm["margin_rmse"], n_primary=sm["n_primary"], kind="pair_shuffled_null"))
+    # matched-RMS in-format random code nulls (2 draws)
+    for r in range(int(cfg.get("n_null", 2))):
+        nul, ratios = matched_rms_code_null(qm, fp, b, S["gs"], 1000 * int(cfg.get("seed", 17)) + r)
+        for n, qt in nul.items():
+            qm.set(n, qt)
+        record(f"null{r}_w{b}", {"kind": "matched_rms_code_null", "rms_ratio_median": float(np.median(ratios)),
+                                 "rms_ratio_min": float(np.min(ratios)), "rms_ratio_max": float(np.max(ratios))})
+        qm.restore(snap)
+    # block restoration: FP weights for the 7 linears of one block, all other blocks GPTQ
+    L = len(c.model.model.layers)
+    for li in sorted({0, L // 3, (2 * L) // 3, L - 1}):
+        for n in quant.LINEARS:
+            name = f"model.layers.{li}.{n}"
+            quant.get_mod(c.model, name).weight.data.copy_(fp[f"{name}.weight"])
+        record(f"restore_L{li}_w{b}", {"kind": "block_restoration", "layer": li})
+        qm.restore(snap)
+    write_json(os.path.join(out, "e04_summary.json"), {"legal": qm.legal(), "codes_sha": qm.codes_sha(), "n_rows": len(rows)})
     return t.t
 
 
@@ -277,5 +381,6 @@ def node_batches(c, P, worlds_, kind):
     return out
 
 
-RUNNERS = {"E01": run_e01, "E02": run_e02, "E03_Q": run_e03, "E03_L": run_e03, "E05": run_solver_node,
-           "E06": run_solver_node, "E07": run_solver_node}
+RUNNERS = {"E01": run_e01, "E02": run_e02, "E03_Q": run_e03, "E03_L": run_e03, "E04_Q": run_e04, "E04_L": run_e04}
+for _n in ("E05", "E06", "E07", "E08_Q", "E08_L", "E09_Q", "E09_L", "E12_Q", "E12_L", "E14_Q", "E14_L", "E15_Q", "E15_L"):
+    RUNNERS[_n] = run_solver_node

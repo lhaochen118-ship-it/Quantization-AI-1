@@ -2,9 +2,15 @@
  "AKV": {
   "K01": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/akv/state/evidence/K01.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-11T17:20:22Z"
+   },
+   "status": "PASS"
   },
   "K02": {
+   "active": true,
    "status": "PENDING"
   },
   "K03_L": {
@@ -181,6 +187,7 @@
    "status": "PASS"
   },
   "E01": {
+   "active": true,
    "status": "PENDING"
   },
   "E02": {

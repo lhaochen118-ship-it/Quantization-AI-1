@@ -1,0 +1,187 @@
+{
+ "common_mode": {
+  "point_mse": 0.6552882025100458,
+  "diff_mse": 0.0,
+  "pair_sign_retention": 0.6139,
+  "contrast_direction_retention": 1.0
+ },
+ "opposite_mode": {
+  "point_mse": 0.6552882025100458,
+  "diff_mse": 2.6211528100401833,
+  "pair_sign_retention": 0.8029,
+  "contrast_direction_retention": 0.8029
+ },
+ "lattice": {
+  "seeds": 20,
+  "candidate_codes": 1024,
+  "mean": {
+   "point_baseline": 0.31926141958231463,
+   "point_cdq": 0.3180454462773801,
+   "diff_baseline": 0.1415008921534903,
+   "diff_cdq": 0.13650347826680212,
+   "different_codes": 0.05
+  },
+  "per_seed": [
+   {
+    "seed": 0,
+    "point_baseline": 0.11192947065278211,
+    "point_cdq": 0.11192947065278211,
+    "diff_baseline": 0.19955365862802005,
+    "diff_cdq": 0.19955365862802005,
+    "different_codes": false
+   },
+   {
+    "seed": 1,
+    "point_baseline": 0.4360247683594892,
+    "point_cdq": 0.4360247683594892,
+    "diff_baseline": 0.031200131577932683,
+    "diff_cdq": 0.031200131577932683,
+    "different_codes": false
+   },
+   {
+    "seed": 2,
+    "point_baseline": 0.26292403984727486,
+    "point_cdq": 0.26292403984727486,
+    "diff_baseline": 0.1274712386209106,
+    "diff_cdq": 0.1274712386209106,
+    "different_codes": false
+   },
+   {
+    "seed": 3,
+    "point_baseline": 0.34714889410504085,
+    "point_cdq": 0.34714889410504085,
+    "diff_baseline": 0.1515907169309309,
+    "diff_cdq": 0.1515907169309309,
+    "different_codes": false
+   },
+   {
+    "seed": 4,
+    "point_baseline": 0.27002453558348244,
+    "point_cdq": 0.27002453558348244,
+    "diff_baseline": 0.09268753485940437,
+    "diff_cdq": 0.09268753485940437,
+    "different_codes": false
+   },
+   {
+    "seed": 5,
+    "point_baseline": 0.589288561895153,
+    "point_cdq": 0.589288561895153,
+    "diff_baseline": 0.06088566274964454,
+    "diff_cdq": 0.06088566274964454,
+    "different_codes": false
+   },
+   {
+    "seed": 6,
+    "point_baseline": 0.1603087700270564,
+    "point_cdq": 0.1603087700270564,
+    "diff_baseline": 0.018329815803490523,
+    "diff_cdq": 0.018329815803490523,
+    "different_codes": false
+   },
+   {
+    "seed": 7,
+    "point_baseline": 0.25723776923408914,
+    "point_cdq": 0.25723776923408914,
+    "diff_baseline": 0.11578984988753713,
+    "diff_cdq": 0.11578984988753713,
+    "different_codes": false
+   },
+   {
+    "seed": 8,
+    "point_baseline": 0.07767716893589299,
+    "point_cdq": 0.07767716893589299,
+    "diff_baseline": 0.2778808981274033,
+    "diff_cdq": 0.2778808981274033,
+    "different_codes": false
+   },
+   {
+    "seed": 9,
+    "point_baseline": 0.2521275382139195,
+    "point_cdq": 0.2521275382139195,
+    "diff_baseline": 0.1290170776698906,
+    "diff_cdq": 0.1290170776698906,
+    "different_codes": false
+   },
+   {
+    "seed": 10,
+    "point_baseline": 0.5304866919329126,
+    "point_cdq": 0.5304866919329126,
+    "diff_baseline": 0.41733880501021864,
+    "diff_cdq": 0.41733880501021864,
+    "different_codes": false
+   },
+   {
+    "seed": 11,
+    "point_baseline": 0.5239404989070946,
+    "point_cdq": 0.49962103280840353,
+    "diff_baseline": 0.3055376868248355,
+    "diff_cdq": 0.20558940909107176,
+    "different_codes": true
+   },
+   {
+    "seed": 12,
+    "point_baseline": 0.3458589453112578,
+    "point_cdq": 0.3458589453112578,
+    "diff_baseline": 0.22082124434003372,
+    "diff_cdq": 0.22082124434003372,
+    "different_codes": false
+   },
+   {
+    "seed": 13,
+    "point_baseline": 0.5527475632912165,
+    "point_cdq": 0.5527475632912165,
+    "diff_baseline": 0.10626793965129544,
+    "diff_cdq": 0.10626793965129544,
+    "different_codes": false
+   },
+   {
+    "seed": 14,
+    "point_baseline": 0.3139251409514063,
+    "point_cdq": 0.3139251409514063,
+    "diff_baseline": 0.1917592173999132,
+    "diff_cdq": 0.1917592173999132,
+    "different_codes": false
+   },
+   {
+    "seed": 15,
+    "point_baseline": 0.22710609786288036,
+    "point_cdq": 0.22710609786288036,
+    "diff_baseline": 0.10364738917543799,
+    "diff_cdq": 0.10364738917543799,
+    "different_codes": false
+   },
+   {
+    "seed": 16,
+    "point_baseline": 0.2525857536427037,
+    "point_cdq": 0.2525857536427037,
+    "diff_baseline": 0.02229462843958436,
+    "diff_cdq": 0.02229462843958436,
+    "different_codes": false
+   },
+   {
+    "seed": 17,
+    "point_baseline": 0.6021993414750445,
+    "point_cdq": 0.6021993414750445,
+    "diff_baseline": 0.14242613653073538,
+    "diff_cdq": 0.14242613653073538,
+    "different_codes": false
+   },
+   {
+    "seed": 18,
+    "point_baseline": 0.11230250299059451,
+    "point_cdq": 0.11230250299059451,
+    "diff_baseline": 0.07680219953691873,
+    "diff_cdq": 0.07680219953691873,
+    "different_codes": false
+   },
+   {
+    "seed": 19,
+    "point_baseline": 0.1593843384270009,
+    "point_cdq": 0.1593843384270009,
+    "diff_baseline": 0.03871601130566785,
+    "diff_cdq": 0.03871601130566785,
+    "different_codes": false
+   }
+  ]
+ }
+}

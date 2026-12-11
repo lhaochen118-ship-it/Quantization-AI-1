@@ -39,9 +39,23 @@ def _job(jid, node, kind, cfg, assets, est_h, needs=None):
     return j
 
 
+FAM = {"Q": (M1, A_QWEN, 1.0), "L": (M3, A_LLAMA, 1.8)}  # model, assets, runtime multiplier vs M1 (planning)
+# E14 factorial / edge-type ablations at the selected lamD and solver (dev only)
+E14_ARMS = {"pw": {"name": "pointwise", "lamD": 0.0}, "comb": {"name": "combined", "lamD": "sel"},
+            "a0": {"name": "anchor0", "lamA": 0.0, "lamD": "sel"}, "m01": {"name": "margin01", "lamD": "sel", "lamM": 0.1},
+            "pwm01": {"name": "pointwise_margin01", "lamD": 0.0, "lamM": 0.1},
+            "rel": {"name": "relevant_only", "lamD": "sel", "edge_types": ["relevant"]},
+            "nui": {"name": "nuisance_only", "lamD": "sel", "edge_types": ["nuisance", "paraphrase"]}}
+
+
+def _pair_arms(tag):
+    return [{"name": f"pointwise_{tag}", "solver": "sel", "lamD": 0.0}, {"name": f"cdq_{tag}", "solver": "sel", "lamD": "sel"}]
+
+
 def jobs(sel=None):
     sel = sel or {}
     lam = sel.get("E05.lambda_D")
+    solver = sel.get("E07.solver")
     J = [_job("cdq-e01", "E01", "local", {}, [], 0.02),
          _job("cdq-e02-m0", "E02", "gpu", {"model": M0, "seed": SEED}, A_QWEN, 0.6)]
     for b in (2, 3, 4):  # E03_Q: one shard per bit-width; RTN/GPTQ/AWQ share one model load + teacher cache
@@ -55,6 +69,40 @@ def jobs(sel=None):
     for k, arms in E07_ARMS.items():
         J.append(_job(f"cdq-e07-{k}", "E07", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": arms, "lambda_D": lam},
                       A_QWEN, 3.0, needs=["E05.lambda_D"]))
+    # ---------------------------------------------------------------- Phase 2: Wave-1 remainder
+    for b in (2, 3, 4):
+        J.append(_job(f"cdq-e03l-w{b}", "E03_L", "gpu", {"model": M3, "seed": SEED, "bits": [b], "methods": ["rtn", "gptq", "awq"]},
+                      A_LLAMA, 2.0))
+    for f, (m, a, x) in FAM.items():
+        J.append(_job(f"cdq-e04{f.lower()}", f"E04_{f}", "gpu", {"model": m, "seed": SEED, "bits": 3}, a, round(1.2 * x, 1)))
+    need2 = ["E05.lambda_D", "E07.solver"]
+    for f, (m, a, x) in FAM.items():
+        for sd in (17, 29, 43):
+            if f == "Q" and sd == 17 and solver in (None, "code"):
+                continue  # seed-17 Qwen code-solver pair = valid prior E05 runs (cdq-e05-pw + selected cdq-e05-ld*), reused
+            J.append(_job(f"cdq-e08{f.lower()}-s{sd}", f"E08_{f}", "gpu",
+                          {"model": m, "seed": sd, "bits": 3, "arms": _pair_arms(f"s{sd}"), "lambda_D": lam, "solver": solver},
+                          a, round(2.0 * x, 1), needs=need2))
+        J.append(_job(f"cdq-e09{f.lower()}", f"E09_{f}", "gpu",
+                      {"model": m, "seed": SEED, "bits": 3, "lambda_D": lam, "solver": solver, "external_eval": True,
+                       "arms": [{"name": "gptq_init", "solver": "none", "lamD": "sel"},
+                                {"name": "pointwise", "solver": "sel", "lamD": 0.0},
+                                {"name": "finalist", "solver": "sel", "lamD": "sel"}]},
+                      a, round(3.0 * x, 1), needs=need2))
+    # ---------------------------------------------------------------- Wave-2 prep (small-model nodes; scale models E10/E11 need assets)
+    for f, (m, a, x) in FAM.items():
+        for b in (2, 4):
+            J.append(_job(f"cdq-e12{f.lower()}-w{b}", f"E12_{f}", "gpu",
+                          {"model": m, "seed": SEED, "bits": b, "arms": _pair_arms(f"w{b}"), "lambda_D": lam, "solver": solver},
+                          a, round(2.0 * x, 1), needs=need2))
+        for k, arm in E14_ARMS.items():
+            J.append(_job(f"cdq-e14{f.lower()}-{k}", f"E14_{f}", "gpu",
+                          {"model": m, "seed": SEED, "bits": 3, "arms": [dict(arm, solver="sel")], "lambda_D": lam, "solver": solver},
+                          a, round(1.5 * x, 1), needs=need2))
+        for n in (256, 512, 1024, 2048):
+            J.append(_job(f"cdq-e15{f.lower()}-n{n}", f"E15_{f}", "gpu",
+                          {"model": m, "seed": SEED, "bits": 3, "sizes": {"fit": n}, "arms": _pair_arms(f"n{n}"),
+                           "lambda_D": lam, "solver": solver}, a, round(1.5 * x, 1), needs=need2))
     for j in J:
         assert re.fullmatch(r"cdq-[a-z0-9-]{1,36}", j["id"]), j["id"]
         assert j["est_h"] < 11

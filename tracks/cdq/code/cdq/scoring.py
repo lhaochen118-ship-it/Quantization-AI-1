@@ -20,7 +20,8 @@ def user_text(n):
 def prompt_text(tok, n):
     msgs = [{"role": "user", "content": user_text(n)}]
     if getattr(tok, "chat_template", None):
-        return tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False) + ANSWER_PREFIX
+        # fixed date_string: Llama-3.x templates otherwise embed today's date (prompts would drift across days/shards)
+        return tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False, date_string="26 Jul 2024") + ANSWER_PREFIX
     return user_text(n) + "\n" + ANSWER_PREFIX
 
 

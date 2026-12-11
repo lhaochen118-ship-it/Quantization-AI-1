@@ -20,6 +20,10 @@ TH = {
     "A04": {"bits": 2, "ridge_gain": 0.10, "ridge_lam": 1e-2, "discrete_gain": 0.05},
     "A05": {"bits": 2, "gain": 0.10, "controls": ["separate", "origkey", "static_calib"]},
     "A06": {"bits": 2, "gain": 0.05, "p95_rise": 0.10, "controls": ["separate", "origkey"]},
+    "A07": {"baseline": "kivi", "candidate": "coupled", "ppl_rise": 0.02, "generic_drop_pp": 1.0, "retrieval_gain_pp": 2.0,
+            "parity_rel_ppl": 0.005, "parity_top1": 0.99, "leak_bytes": 2 ** 20},
+    "A09": {"latency_penalty": 0.10, "baseline": "kivi", "candidate": "coupled"},
+    "A10": {"seeds": [17, 29, 43], "controls": ["separate", "origkey", "static_calib"]},
 }
 REVIEW_NODES = {"K08", "KG_Q", "KG_L", "KG_ALL"}
 FAMILY_GATES = {"KG_Q": ["K05_Q", "K06_Q", "K07_Q", "K09R_Q", "K08"], "KG_L": ["K05_L", "K06_L", "K07_L", "K09R_L", "K08"],
@@ -248,6 +252,11 @@ def g_review(node, root):
             summ[dep] = {"status": e.get("status"), "reason": e.get("decision_reason", "")[:400]}
         else:
             summ[dep] = {"status": "MISSING"}
+    if node == "KG_ALL":
+        summ["pooled_primary"] = pooled_family(root)
+        both = [summ.get(k, {}).get("status") for k in ("KG_Q", "KG_L")]
+        summ["note"] = ("A10 global: both families same direction and positive pooled primary CI; novelty pass. "
+                        f"family gate statuses {both}")
     if node == "K08":
         p = os.path.join(ev_dir, "K08.json")
         if os.path.exists(p):
@@ -256,8 +265,135 @@ def g_review(node, root):
     return "NEEDS_REVIEW", summ, {}, "gate node: orchestrating agent must review evidence summary", {}
 
 
+def g_k07(dirs):
+    import math
+    th = TH["A07"]
+    rs = rows(dirs, "k07_T*.jsonl")
+    par = rows(dirs, "k07_parity_T*.jsonl")
+    base, cand = th["baseline"], th["candidate"]
+    ms, ci, checks = {}, {}, {}
+    Ts = sorted({x["T"] for x in rs if x["kind"] == "ppl"})
+    for T in Ts:
+        pr = [x for x in rs if x["kind"] == "ppl" and x["T"] == T]
+        ppl = {}
+        for a in sorted({x["arm"] for x in pr}):
+            xs = [x for x in pr if x["arm"] == a]
+            ppl[a] = math.exp(sum(x["nll"] * x["n_tok"] for x in xs) / sum(x["n_tok"] for x in xs))
+        ms[f"ppl_T{T}"] = ppl
+        rise = ppl[cand] / ppl[base] - 1
+        ms[f"ppl_rise_T{T}"] = rise
+        checks[f"ppl_T{T}"] = rise <= th["ppl_rise"]
+    for T in sorted({x["T"] for x in rs if x["kind"] in ("ppl", "c4")}):
+        mac = {}
+        for a in (base, cand, "separate", "fp"):
+            per = [sum(x["top1"] for x in rs if x["kind"] == k and x["arm"] == a and x["T"] == T) /
+                   max(1, sum(1 for x in rs if x["kind"] == k and x["arm"] == a and x["T"] == T)) for k in ("ppl", "c4")
+                   if any(x["kind"] == k and x["T"] == T for x in rs)]
+            mac[a] = 100 * sum(per) / max(1, len(per))
+        ms[f"generic_top1_macro_T{T}"] = mac
+        checks[f"generic_T{T}"] = mac[base] - mac[cand] <= th["generic_drop_pp"]
+    ret = [x for x in rs if x["kind"] == "ret"]
+    acc = lambda a: {x["doc"]: x["correct"] for x in ret if x["arm"] == a}
+    b, c = acc(base), acc(cand)
+    docs = sorted(set(b) & set(c))
+    d = mean_ci([100 * (c[k] - b[k]) for k in docs])
+    ci["retrieval_gain_pp_vs_" + base] = d
+    sp = acc("separate")
+    if sp:
+        ci["retrieval_gain_pp_vs_separate"] = mean_ci([100 * (c[k] - sp[k]) for k in docs if k in sp])
+    ms["retrieval_acc"] = {a: 100 * sum(acc(a).values()) / max(1, len(acc(a))) for a in sorted({x["arm"] for x in ret})}
+    checks["retrieval"] = d.get("mean", -1e9) >= th["retrieval_gain_pp"]
+    checks["parity"] = bool(par) and all(abs(x["rel_dppl"]) <= th["parity_rel_ppl"] and x["top1_agree"] >= th["parity_top1"]
+                                          and x["parity_max"] == 0 and x["resid_max"] <= x["resid_limit"]
+                                          and x["bytes"] == x["formula_bytes"] and x["leak_bytes"] <= th["leak_bytes"] for x in par)
+    ms["eff_bits"] = {x["arm"]: x["eff_bits"] for x in par}
+    ms["checks"] = checks
+    ok = all(checks.values())
+    why = "A07 " + ("all checks pass" if ok else f"failed: {[k for k, v in checks.items() if not v]}") + \
+        f"; retrieval {d.get('mean', float('nan')):+.2f}pp vs {base}"
+    return ("PASS" if ok else "FAIL"), ms, ci, why, {}
+
+
+def g_k09r(dirs):
+    th = TH["A10"]
+    rs = [x for x in rows(dirs, "k09r_s*.jsonl") if x["part"] == "trace"]
+    ret = [x for x in rows(dirs, "k09r_s*.jsonl") if x["part"] == "ret"]
+    ms, ci = {"seeds_present": sorted({x["seed"] for x in rs})}, {}
+    per_ok = []
+    pooled_b, pooled_c, strata = [], [], []
+    for sd in th["seeds"]:
+        sub = [x for x in rs if x["seed"] == sd]
+        if not sub:
+            per_ok.append(False)
+            continue
+        ctrl, means = strongest(sub, th["controls"])
+        g = paired(sub, ctrl, "coupled")
+        ci[f"seed{sd}_coupled_vs_{ctrl}"] = g
+        per_ok.append(g.get("gain", -1) > 0 and g.get("lo", -1) > 0)
+        bb, cc = by_arm(sub, ctrl), by_arm(sub, "coupled")
+        for k in sorted(set(bb) & set(cc)):
+            pooled_b.append(bb[k]); pooled_c.append(cc[k]); strata.append(sd)
+        r = [x for x in ret if x["seed"] == sd]
+        ms[f"seed{sd}_retrieval_acc"] = {a: 100 * sum(x["correct"] for x in r if x["arm"] == a) /
+                                         max(1, sum(1 for x in r if x["arm"] == a)) for a in sorted({x["arm"] for x in r})}
+    pool = rel_gain(pooled_b, pooled_c, strata=strata) if pooled_b else {}
+    ci["pooled_coupled_vs_strongest"] = pool
+    leaks = sum(x.get("future_probe_blocks", 0) for x in rs)
+    ok = all(per_ok) and pool.get("lo", -1) > 0 and leaks == 0
+    why = f"per-seed positive CI: {per_ok}; pooled gain {pool.get('gain', float('nan')):.4f} CI lo {pool.get('lo', float('nan')):.4f}"
+    return ("PASS" if ok else "FAIL"), ms, ci, why, {}
+
+
+def g_k09t(dirs):
+    th = TH["A09"]
+    rs = rows(dirs, "k09t.jsonl")
+    ms = {}
+    pens = []
+    for T in sorted({x["T"] for x in rs}):
+        agg = {}
+        for a in sorted({x["arm"] for x in rs}):
+            xs = [x for x in rs if x["T"] == T and x["arm"] == a]
+            agg[a] = {k: sum(x[k] for x in xs) / len(xs) for k in ("prefill_s", "seal_prefill_s", "decode_p50_s",
+                                                                    "decode_p95_s", "decode_mean_s", "seal_decode_s",
+                                                                    "persistent_bytes", "fp16_cache_bytes")}
+        ms[f"T{T}"] = agg
+        p = agg[th["candidate"]]["decode_mean_s"] / agg[th["baseline"]]["decode_mean_s"] - 1
+        ms[f"T{T}_decode_penalty"] = p
+        ms[f"T{T}_prefill_penalty"] = agg[th["candidate"]]["prefill_s"] / agg[th["baseline"]]["prefill_s"] - 1
+        ms[f"T{T}_bytes_vs_fp16"] = agg[th["candidate"]]["persistent_bytes"] / agg[th["candidate"]]["fp16_cache_bytes"]
+        pens.append(p)
+    measured = bool(rs)
+    if not measured:
+        return "BLOCKED", ms, {}, "no runtime rows", {}
+    if max(pens) <= th["latency_penalty"]:
+        return "PASS", ms, {}, f"steady-state decode penalty {max(pens):+.3f} <= {th['latency_penalty']}", {}
+    return "NEEDS_REVIEW", ms, {}, (f"measured; decode penalty {max(pens):+.3f} > {th['latency_penalty']} (reference "
+                                    "pytorch backend) -> Pareto justification requires review"), {}
+
+
+def pooled_family(root):
+    """KG_ALL: pooled primary contrast (causal coupled vs per-family strongest control, K06 mech docs) across Q and L."""
+    out, b, c, st = {}, [], [], []
+    for fam in ("K06_Q", "K06_L"):
+        sh = shards(fam, root)
+        rs = [x for x in rows([d for d, _ in sh], "k06_mech_b*.jsonl") if x["bits"] == TH["A06"]["bits"]]
+        if not rs:
+            out[fam] = "missing"
+            continue
+        ctrl, _ = strongest(rs, TH["A06"]["controls"])
+        g = paired(rs, ctrl, "coupled")
+        out[fam] = {"control": ctrl, "gain": g.get("gain"), "lo": g.get("lo"), "hi": g.get("hi")}
+        bb, cc = by_arm(rs, ctrl), by_arm(rs, "coupled")
+        for k in sorted(set(bb) & set(cc)):
+            b.append(bb[k]); c.append(cc[k]); st.append(fam)
+    if b:
+        out["pooled"] = rel_gain(b, c, strata=st)
+    return out
+
+
 GATES = {"K01": g_k01, "K02": g_k02, "K03_Q": g_k03, "K03_L": g_k03, "K04_Q": g_k04, "K04_L": g_k04,
-         "K05_Q": g_k05, "K05_L": g_k05, "K06_Q": g_k06, "K06_L": g_k06}
+         "K05_Q": g_k05, "K05_L": g_k05, "K06_Q": g_k06, "K06_L": g_k06, "K07_Q": g_k07, "K07_L": g_k07,
+         "K09R_Q": g_k09r, "K09R_L": g_k09r, "K09T_Q": g_k09t, "K09T_L": g_k09t}
 NODE = ""
 
 
@@ -285,7 +421,8 @@ def main(node, root):
     prereg_ok = os.path.exists(prereg) and THRESHOLD_VERSION in open(prereg).read()
     ev = {"track": "AKV", "job_id": ",".join(sorted(m.get("job_id") or "" for _, m in sh)) or node, "node": node,
           "candidate_version": "akv-v1-causal-conditional-vcode", "status": status, "threshold_version": THRESHOLD_VERSION,
-          "prereg_found": prereg_ok, "thresholds": TH.get({"K01": "A01", "K02": "A02", "K03": "A03", "K04": "A04", "K05": "A05", "K06": "A06"}.get(node[:3], ""), {}),
+          "prereg_found": prereg_ok, "thresholds": TH.get({"K01": "A01", "K02": "A02", "K03": "A03", "K04": "A04", "K05": "A05", "K06": "A06", "K07": "A07",
+                                 "K09R": "A10", "K09T": "A09"}.get(node.split("_")[0], ""), {}),
           "input_hashes": hashes, "run_manifest_refs": refs, "metric_summary": ms, "confidence_intervals": ci,
           "decision_reason": why, "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
           "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

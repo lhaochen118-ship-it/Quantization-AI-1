@@ -1,0 +1,355 @@
+{
+ "checks": [
+  {
+   "check": "prop1_cov_decomposition E[d^2]=E[e+^2]+E[e-^2]-2E[e+e-]",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "prop1_var_decomposition",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "prop2_anchor_contrast (e+^2+e-^2)/2=a^2+d^2/4",
+   "max_err": 1.7763568394002505e-15,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "prop2_max_identity max|e|=|a|+|d|/2",
+   "max_err": 2.220446049250313e-16,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "prop2_sufficient_sign_condition (violations)",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "prop3_margin_bound (P(S)-bound, must be <=0)",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "graph_quadratic ||Lam^1/2 B e||^2 = e^T L e",
+   "max_err": 3.552713678800501e-15,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "graph_PSD min eigenvalue >= -1e-10",
+   "max_err": 0.0,
+   "tol": 1e-10,
+   "pass": true
+  },
+  {
+   "check": "graph_nullspace dim == #components (2)",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "graph_component_constant_in_nullspace 0",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "graph_component_constant_in_nullspace 6",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "graph_lambda2_bound (violation)",
+   "max_err": 0.0,
+   "tol": 1e-09,
+   "pass": true
+  },
+  {
+   "check": "anchor_H=gamma*I+L positive definite (min eig > 0)",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "diff_curvature J^T L J = (BJ)^T Lam (BJ)",
+   "max_err": 3.552713678800501e-15,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "finite_difference_gradient objective (rel err)",
+   "max_err": 1.7977271437359446e-10,
+   "tol": 1e-06,
+   "pass": true
+  },
+  {
+   "check": "score_gradient d(logpA-logpB)/dz = e_A - e_B",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "logit_offset_invariance of margin",
+   "max_err": 1.7541523789077473e-14,
+   "tol": 1e-10,
+   "pass": true
+  },
+  {
+   "check": "margin = z_A - z_B for single-token labels",
+   "max_err": 4.440892098500626e-16,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "pack_roundtrip_2bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_bytes_2bit exact",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_tensor_roundtrip_2bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "tensor_bytes_formula_2bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "code_legality_rejects_out_of_range_2bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_roundtrip_3bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_bytes_3bit exact",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_tensor_roundtrip_3bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "tensor_bytes_formula_3bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "code_legality_rejects_out_of_range_3bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_roundtrip_4bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_bytes_4bit exact",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_tensor_roundtrip_4bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "tensor_bytes_formula_4bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "code_legality_rejects_out_of_range_4bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_roundtrip_8bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_bytes_8bit exact",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "pack_tensor_roundtrip_8bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "tensor_bytes_formula_8bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "code_legality_rejects_out_of_range_8bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "bits_per_weight b3 gs128 (3 + 19/128)",
+   "max_err": 0.0,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "rtn_codes_legal_2bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "rtn_error_within_half_step_2bit (excess/step)",
+   "max_err": 9.078595758182928e-05,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "check": "rtn_codes_legal_3bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "rtn_error_within_half_step_3bit (excess/step)",
+   "max_err": 0.00021183390344958752,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "check": "rtn_codes_legal_4bit",
+   "max_err": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "rtn_error_within_half_step_4bit (excess/step)",
+   "max_err": 0.0,
+   "tol": 0.01,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_common_mode_point_mse",
+   "max_err": 2.0251004584359578e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_common_mode_diff_mse",
+   "max_err": 0.0,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_common_mode_pair_sign_retention",
+   "max_err": 0.0,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_common_mode_contrast_direction_retention",
+   "max_err": 0.0,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_opposite_mode_point_mse",
+   "max_err": 2.0251004584359578e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_opposite_mode_diff_mse",
+   "max_err": 1.8995981676539486e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_opposite_mode_pair_sign_retention",
+   "max_err": 0.0,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_opposite_mode_contrast_direction_retention",
+   "max_err": 0.0,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_lattice_point_baseline",
+   "max_err": 4.195823146146971e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_lattice_point_cdq",
+   "max_err": 4.4627738005065254e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_lattice_diff_baseline",
+   "max_err": 1.0784650969486442e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_lattice_diff_cdq",
+   "max_err": 4.782668021063863e-07,
+   "tol": 5e-06,
+   "pass": true
+  },
+  {
+   "check": "toy_repro_lattice_different_codes",
+   "max_err": 0.0,
+   "tol": 5e-06,
+   "pass": true
+  }
+ ],
+ "all_pass": true,
+ "n_checks": 58,
+ "note": "Synthetic CPU arithmetic; not LLM evidence."
+}

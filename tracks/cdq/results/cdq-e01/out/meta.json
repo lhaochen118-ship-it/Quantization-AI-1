@@ -1,0 +1,33 @@
+{
+ "status": "DONE",
+ "node": "E01",
+ "job_id": "cdq-e01",
+ "cfg": {
+  "node": "E01",
+  "job_id": "cdq-e01",
+  "out": "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e01/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "checks": 30.473,
+  "total_s": 30.5
+ },
+ "wall_s": 32.7,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "e01_checks.json": "47fc41cb5e2b3bb0dcf65c0a74d25b2431382b1e7b418dc97ddb30553efd1b7d",
+  "toy_lattice_bits.json": "f5b49d54f00aa46b0bc070f3ba2322777b8fcf0fa35472145a18272142266182",
+  "toy_results.json": "95421f27f625307d53e1e44122eb05cc79f761323317db99e8b612f590c0ee6c"
+ },
+ "code_sha": "a939d80ecb5b-99c7a92b9a56",
+ "utc": "2026-12-11T17:27:49Z",
+ "track": "CDQ"
+}

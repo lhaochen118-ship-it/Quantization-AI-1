@@ -13,14 +13,17 @@ def boot_weights(n_docs, reps=N_BOOT, seed=0):
     return W
 
 
-def boot_stat(X, fn, reps=N_BOOT, seed=0, alpha=0.05):
+def boot_stat(X, fn, reps=N_BOOT, seed=0, alpha=0.05, draws=False):
     """X [n_docs, K] per-document sums; fn(S [R,K]) -> stat [R]. Returns point, lo, hi (percentile CI)."""
     X = np.asarray(X, np.float64)
     point = float(fn(X.sum(0, keepdims=True))[0])
     W = boot_weights(X.shape[0], reps, seed)
     s = fn(W @ X)
     lo, hi = np.nanquantile(s, [alpha / 2, 1 - alpha / 2])
-    return {"point": point, "lo": float(lo), "hi": float(hi), "reps": reps, "n_docs": int(X.shape[0])}
+    out = {"point": point, "lo": float(lo), "hi": float(hi), "reps": reps, "n_docs": int(X.shape[0])}
+    if draws:
+        out["draws"] = s
+    return out
 
 
 def per_doc_sums(doc_ids, cols, weights=None):

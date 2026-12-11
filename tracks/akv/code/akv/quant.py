@@ -48,15 +48,19 @@ class Codec:
     """Codec spec: mode 'kivi' (K per-channel blocks of B, V per-token groups, FP residual R) or 'rtn' (per-token
     K and V, quantize on append) or 'fp' (no quantization)."""
 
-    def __init__(self, mode="kivi", bits=2, B=32, R=128, group=32):
+    def __init__(self, mode="kivi", bits=2, B=32, R=128, group=32, arm="rtn", m=16, sweeps=3, lam=0.0, isolated=False):
+        """arm != 'rtn' (kivi mode only): V codes of each sealed block are refined at seal time from m causal probes
+        (AKV 'coupled', OptR-style 'separate', ...); grids, code count and metadata are unchanged."""
         self.mode, self.bits, self.group = mode, bits, group
+        self.arm, self.m, self.sweeps, self.lam, self.isolated = arm, m, sweeps, lam, isolated
+        assert arm == "rtn" or mode == "kivi"
         if mode == "rtn":
             self.B, self.R = 1, 0
         else:
             self.B, self.R = B, R
 
     def __repr__(self):
-        return f"Codec({self.mode},b{self.bits},B{self.B},R{self.R},G{self.group})"
+        return f"Codec({self.mode},b{self.bits},B{self.B},R{self.R},G{self.group},{self.arm},m{self.m})"
 
     def quant_k(self, kb):
         """kb [..., B, d] -> (codes, scale, zero) in float tensors (codes integral)."""

@@ -159,3 +159,18 @@ def edges_frame(edges, node_index, mt, mq):
     df["mt_minus"], df["mt_plus"] = np.asarray(mt)[si], np.asarray(mt)[di]
     df["mq_minus"], df["mq_plus"] = np.asarray(mq)[si], np.asarray(mq)[di]
     return add_derived(df)
+
+
+def flip_predictor(df):
+    """Margin-only flip predictor (CN control): P(endpoint sign kept) = 1 - Phi(-|m_t|/sigma), sigma = endpoint margin
+    RMSE of the cell, endpoints independent. Compares predicted vs actual pair sign retention on the primary subset."""
+    from scipy.stats import norm
+    prim = df[(df.edit_type == "relevant") & df.eligible]
+    if len(prim) == 0:
+        return {"n": 0}
+    e = np.concatenate([df.e_minus.values, df.e_plus.values])
+    sig = max(float(np.sqrt(np.mean(e ** 2))), 1e-8)
+    p = np.asarray((1 - norm.cdf(-prim.mt_minus.abs().values / sig)) * (1 - norm.cdf(-prim.mt_plus.abs().values / sig)))
+    y = prim.sign_kept.astype(float).values
+    return {"n": int(len(prim)), "sigma": sig, "pred_retention": float(np.mean(p)), "actual_retention": float(y.mean()),
+            "brier": float(np.mean((p - y) ** 2)), "brier_const": float(np.mean((y.mean() - y) ** 2))}

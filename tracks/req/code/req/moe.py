@@ -167,6 +167,8 @@ class REQBlock(nn.Module):
         x = hidden_states.reshape(-1, shp[-1])
         student = ctx.mode == "student"
         W = ctx.router_w.get(L.idx) if student else None
+        if callable(W):
+            W = W()
         logits, w, topi, _ = L.route(x, W)
         hess = ctx.hess.get(L.idx) if ctx.hess is not None else None
         routed = L.expert_fwd(x, topi, w, quant=student, hess=hess)
@@ -335,6 +337,7 @@ def pack_torch(codes, bits):
     return by[:nbytes]
 
 
+@torch.no_grad()
 def quantize_experts(ctx, cal_ids, method="gptq", bits=3, group=128, bs=8, hess_budget_gb=20.0, log=print):
     """Quantize every routed expert (RTN or GPTQ with FP-input Hessians from calibration docs only).
     Shared experts / attention / router / embeddings stay native precision. Returns report dict."""

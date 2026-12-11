@@ -1,0 +1,140 @@
+{
+ "gate": "A01",
+ "all_pass": true,
+ "checks": [
+  {
+   "check": "identity y'-y=a+b (fp64, rel)",
+   "value": 5.782108014131455e-16,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "norm expansion ||a+b||^2 (fp64, rel)",
+   "value": 4.339160324177445e-16,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "min-norm residual = (I-PP^+)R",
+   "value": 7.216449660063518e-16,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "pinv solution = lstsq",
+   "value": 3.9968028886505635e-15,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "ridge normal equations (grad=0)",
+   "value": 2.275957200481571e-15,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "finite-difference ridge gradient (rel)",
+   "value": 4.061756925462519e-09,
+   "tol": 1e-06,
+   "pass": true
+  },
+  {
+   "check": "discrete move objective change exact (rel)",
+   "value": 1.5278661427621218e-13,
+   "tol": 1e-08,
+   "pass": true
+  },
+  {
+   "check": "lattice roundtrip encode(decode(c))==c",
+   "value": 0.0,
+   "tol": 1e-06,
+   "pass": true
+  },
+  {
+   "check": "dequant error <= scale/2",
+   "value": 0.0,
+   "tol": 1e-06,
+   "pass": true
+  },
+  {
+   "check": "pack/unpack exact + byte count",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "coordinate descent monotone (obj_after-obj_before)",
+   "value": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "check": "refined codes legal/on-lattice/incremental-E exact",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "causal probes <= seal time (violations)",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "no-future invariant: sealed codes unchanged by future perturbation",
+   "value": 0.0,
+   "tol": 0.0,
+   "pass": true
+  },
+  {
+   "check": "oracle policy detected as future-using (audit sensitivity)",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true,
+   "n_oracle_future": 10
+  },
+  {
+   "check": "single-pass seal mask == incremental cache (max abs)",
+   "value": 6.661338147750939e-16,
+   "tol": 1e-06,
+   "pass": true
+  },
+  {
+   "check": "no retained FP beyond residual window",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "persistent bytes == byte-accounting formula",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "trace-level decomposition identity (fp32 rel)",
+   "value": 1.0100691838488274e-07,
+   "tol": 0.0001,
+   "pass": true
+  },
+  {
+   "check": "softmax Jacobian spectral norm <= 1/2",
+   "value": 0.47213241171028514,
+   "tol": 0.5,
+   "pass": true
+  },
+  {
+   "check": "generalisation Lipschitz bound holds (violations)",
+   "value": 0.0,
+   "tol": 0,
+   "pass": true
+  },
+  {
+   "check": "toy rerun matches handoff toy_results.json (max |d mean_mse|)",
+   "value": 0.0,
+   "tol": 1e-09,
+   "pass": true,
+   "ref_sha": "7f077cdc3c909a3d"
+  }
+ ]
+}

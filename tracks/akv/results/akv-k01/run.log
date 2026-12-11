@@ -1,0 +1,31 @@
+QTRI_PROGRESS k01_checks 1/8 0
+QTRI_PROGRESS k01_checks 2/8 0
+QTRI_PROGRESS k01_checks 3/8 0
+QTRI_PROGRESS k01_checks 4/8 0
+QTRI_PROGRESS k01_checks 5/8 16
+QTRI_PROGRESS k01_checks 6/8 24
+QTRI_PROGRESS k01_checks 7/8 25
+QTRI_PROGRESS k01_checks 8/8 25
+PASS identity y'-y=a+b (fp64, rel)  value=5.782108014131455e-16
+PASS norm expansion ||a+b||^2 (fp64, rel)  value=4.339160324177445e-16
+PASS min-norm residual = (I-PP^+)R  value=7.216449660063518e-16
+PASS pinv solution = lstsq  value=3.9968028886505635e-15
+PASS ridge normal equations (grad=0)  value=2.275957200481571e-15
+PASS finite-difference ridge gradient (rel)  value=4.061756925462519e-09
+PASS discrete move objective change exact (rel)  value=1.5278661427621218e-13
+PASS lattice roundtrip encode(decode(c))==c  value=0.0
+PASS dequant error <= scale/2  value=0.0
+PASS pack/unpack exact + byte count  value=0.0
+PASS coordinate descent monotone (obj_after-obj_before)  value=0.0
+PASS refined codes legal/on-lattice/incremental-E exact  value=0.0
+PASS causal probes <= seal time (violations)  value=0.0
+PASS no-future invariant: sealed codes unchanged by future perturbation  value=0.0
+PASS oracle policy detected as future-using (audit sensitivity)  value=0.0
+PASS single-pass seal mask == incremental cache (max abs)  value=6.661338147750939e-16
+PASS no retained FP beyond residual window  value=0.0
+PASS persistent bytes == byte-accounting formula  value=0.0
+PASS trace-level decomposition identity (fp32 rel)  value=1.0100691838488274e-07
+PASS softmax Jacobian spectral norm <= 1/2  value=0.47213241171028514
+PASS generalisation Lipschitz bound holds (violations)  value=0.0
+PASS toy rerun matches handoff toy_results.json (max |d mean_mse|)  value=0.0
+QTRI_DONE K01 29.1s

@@ -219,72 +219,101 @@ def _layer_call(layer, x, kw):
     return out[0] if isinstance(out, (tuple, list)) else out
 
 
+def as_batches(calib_ids, bs):
+    """Fixed-length text tensor [n,T] -> list of batch dicts (no padding)."""
+    return [{"ids": calib_ids[i:i + bs], "att": None, "kind": "text"} for i in range(0, calib_ids.shape[0], bs)]
+
+
 @torch.no_grad()
-def capture_layer0_inputs(model, ids, bs):
-    """Run embeddings only; capture hidden_states + kwargs entering layer 0 for every calibration batch."""
+def capture_layer0_inputs(model, batches, bs=None):
+    """Run embeddings only; capture hidden_states + kwargs entering layer 0 for every calibration batch.
+    `batches`: tensor [n,T] (text) or list of dicts {ids, att (or None), kind, last (optional)}."""
+    if torch.is_tensor(batches):
+        batches = as_batches(batches, bs or 8)
     layer0 = layers_of(model)[0]
-    store = {"x": [], "kw": None}
+    store = {"x": [], "kw": []}
+    dev = next(model.parameters()).device
 
     class _Stop(Exception):
         pass
 
     def pre(mod, args, kwargs):
+        kwargs = dict(kwargs)
         x = args[0] if args else kwargs.pop("hidden_states")
-        store["x"].append(x.detach())
-        kw = dict(kwargs)
         if args[1:]:
             raise RuntimeError("unexpected positional args to decoder layer")
-        store["kw"] = kw
+        store["x"].append(x.detach())
+        store["kw"].append({k: v for k, v in kwargs.items() if k not in ("cache", "past_key_value", "past_key_values")}
+                           | {"use_cache": False})
         raise _Stop
 
     h = layer0.register_forward_pre_hook(pre, with_kwargs=True)
     try:
-        for i in range(0, ids.shape[0], bs):
+        for b in batches:
             try:
-                model(input_ids=ids[i:i + bs], use_cache=False)
+                att = b["att"].to(dev) if b.get("att") is not None else None
+                model(input_ids=b["ids"].to(dev), attention_mask=att, use_cache=False)
             except _Stop:
                 pass
     finally:
         h.remove()
-    kw = {k: v for k, v in store["kw"].items() if k not in ("cache", "past_key_value", "past_key_values")}
-    kw["use_cache"] = False
-    return store["x"], kw
+    return store["x"], store["kw"], batches
 
 
 @torch.no_grad()
-def quantize_gptq(model, calib_ids, bits, gs, bs=8, percdamp=0.01, progress=None):
-    """Sequential layer-by-layer GPTQ: layer l Hessians use inputs produced by already-quantized layers < l."""
-    qm = QModel(model, bits, gs, "GPTQ-reimpl")
-    xs, kw = capture_layer0_inputs(model, calib_ids, bs)
+def quantize_gptq(model, calib, bits, gs, bs=8, percdamp=0.01, progress=None, pair_alpha=0.0):
+    """Sequential layer-by-layer GPTQ: layer l Hessians use inputs produced by already-quantized layers < l.
+    calib: text tensor [n,T] or list of batch dicts. Batches of kind 'text'/'calib' add X^T X over real (unpadded)
+    tokens. Batches of kind 'pairdiff' (rows ordered minus,plus,minus,plus..., field 'last') add nothing to H but
+    accumulate D = sum dX^T dX of answer-position input differences; final H' = H + a*D with
+    a = pair_alpha * tr(H)/tr(D) (Fair-GPTQ-style preservation control; pair_alpha=0 -> plain GPTQ)."""
+    qm = QModel(model, bits, gs, "GPTQ-reimpl" if not pair_alpha else f"GPTQ+pairdiff(a={pair_alpha})")
+    xs, kws, batches = capture_layer0_inputs(model, calib, bs)
     L = layers_of(model)
+    groups = {"qkv": ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"], "o": ["self_attn.o_proj"],
+              "gu": ["mlp.gate_proj", "mlp.up_proj"], "down": ["mlp.down_proj"]}
     for li, layer in enumerate(L):
         mods = {n: get_mod(layer, n) for n in LINEARS}
-        groups = {"qkv": ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj"], "o": ["self_attn.o_proj"],
-                  "gu": ["mlp.gate_proj", "mlp.up_proj"], "down": ["mlp.down_proj"]}
         Hs = {g: None for g in groups}
+        Ds = {g: None for g in groups}
+        cur = {"b": None}
 
         def mk(g):
             def hook(mod, inp, out):
-                x = inp[0].reshape(-1, inp[0].shape[-1]).float()
+                b = cur["b"]
+                x = inp[0]
+                if b["kind"] == "pairdiff":
+                    xl = x[torch.arange(x.shape[0], device=x.device), b["last"].to(x.device)].float()
+                    d = xl[1::2] - xl[0::2]
+                    D = d.t() @ d
+                    Ds[g] = D if Ds[g] is None else Ds[g] + D
+                    return
+                if b.get("att") is not None:
+                    x = x[b["att"].to(x.device).bool()]
+                x = x.reshape(-1, x.shape[-1]).float()
                 H = x.t() @ x
                 Hs[g] = H if Hs[g] is None else Hs[g] + H
             return hook
         hooks = [mods[ns[0]].register_forward_hook(mk(g)) for g, ns in groups.items()]
-        for x in xs:
+        for x, kw, b in zip(xs, kws, batches):
+            cur["b"] = b
             _layer_call(layer, x, kw)
         for h in hooks:
             h.remove()
         for g, ns in groups.items():
+            H = Hs[g]
+            if pair_alpha and Ds[g] is not None:
+                H = H + pair_alpha * torch.trace(H) / torch.trace(Ds[g]).clamp(min=1e-12) * Ds[g]
             Ws = [mods[n].weight.data.float() for n in ns]
-            qt = gptq_tensor(torch.cat(Ws, 0), Hs[g], bits, gs, percdamp)
+            qt = gptq_tensor(torch.cat(Ws, 0), H, bits, gs, percdamp)
             r = 0
             for n, W in zip(ns, Ws):
                 o = W.shape[0]
                 qm.set(f"model.layers.{li}.{n}", QTensor(qt.q[r:r + o].contiguous(), qt.s[r:r + o].contiguous(),
                                                          qt.z[r:r + o].contiguous(), bits, gs))
                 r += o
-        del Hs
-        xs = [_layer_call(layer, x, kw) for x in xs]
+        del Hs, Ds
+        xs = [_layer_call(layer, x, kw) for x, kw in zip(xs, kws)]
         if progress:
             progress(li + 1, len(L))
     return qm
@@ -295,7 +324,7 @@ def quantize_awq(model, calib_ids, bits, gs, bs=8, n_grid=20, max_shrink=0.5, n_
                  progress=None, seed=0):
     """AWQ reimplementation. Mutates RMSNorm / up_proj weights (scale folding) -> caller must restore originals."""
     qm = QModel(model, bits, gs, "AWQ-reimpl")
-    xs, kw = capture_layer0_inputs(model, calib_ids, bs)
+    xs, kws, _ = capture_layer0_inputs(model, calib_ids, bs)
     L = layers_of(model)
     gen = torch.Generator(device="cpu").manual_seed(seed)
     for li, layer in enumerate(L):
@@ -308,7 +337,7 @@ def quantize_awq(model, calib_ids, bits, gs, bs=8, n_grid=20, max_shrink=0.5, n_
             return hook
         taps = {"qkv": "self_attn.q_proj", "o": "self_attn.o_proj", "gu": "mlp.gate_proj", "down": "mlp.down_proj"}
         hooks = [get_mod(layer, n).register_forward_hook(mk(k)) for k, n in taps.items()]
-        outs = [_layer_call(layer, x, kw) for x in xs]  # FP outputs (scaling below is function-preserving)
+        outs = [_layer_call(layer, x, kw) for x, kw in zip(xs, kws)]  # FP outputs (scaling below is function-preserving)
         for h in hooks:
             h.remove()
         X = {k: torch.cat(v, 0) for k, v in feats.items()}
@@ -414,12 +443,12 @@ def restore_fp_state(model, st):
             params[n].data.copy_(v)
 
 
-def quantize(method, model, calib_ids, bits, gs, bs=8, progress=None):
+def quantize(method, model, calib_ids, bits, gs, bs=8, progress=None, **kw):
     t0 = time.time()
     if method == "rtn":
         qm = quantize_rtn(model, bits, gs)
     elif method == "gptq":
-        qm = quantize_gptq(model, calib_ids, bits, gs, bs=bs, progress=progress)
+        qm = quantize_gptq(model, calib_ids, bits, gs, bs=bs, progress=progress, **kw)
     elif method == "awq":
         qm = quantize_awq(model, calib_ids, bits, gs, bs=bs, progress=progress)
     else:

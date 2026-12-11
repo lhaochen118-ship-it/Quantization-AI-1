@@ -169,7 +169,7 @@ def check_stream_parity(rows):
     worst, resid_bad, bytes_bad = 0.0, 0, 0
     for mode in ("kivi", "rtn"):
         codec = Codec(mode, 3, B=16, R=32, group=8)
-        Qg, K, V = _rand_traces(5, L=1, T=150)
+        Qg, K, V = _rand_traces(5, L=1, T=150, dtype=torch.float64)
         Qg, K, V = Qg[0], K[0], V[0]
         from .model_io import quantize_seq
         kq, vq = quantize_seq(codec, K, V)

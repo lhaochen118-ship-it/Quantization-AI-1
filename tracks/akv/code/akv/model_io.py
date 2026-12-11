@@ -101,6 +101,10 @@ def quantize_seq(codec, k, v):
     return torch.cat([kd, k[..., nf:, :]], -2), torch.cat([vd, v[..., nf:, :]], -2)
 
 
+def _f(x):
+    return x if x.dtype == torch.float64 else x.float()
+
+
 class StreamCache:
     """Incremental per-layer cache. Persistent state: packed codes + fp16 scale/zero per sealed block, bf16 FP
     residual. A dequantized mirror of sealed blocks (derived from the packed codes and checked bit-exact against
@@ -141,15 +145,15 @@ class StreamCache:
             out = mixed_attention(qg, kf, vf, q_pos=q_pos, scale=scale)
         else:
             # temp quantized view of unsealed region (blocks that may seal inside this chunk); exact per-token semantics
-            kq_u, vq_u = quantize_seq(c, fk.float(), fv.float())
+            kq_u, vq_u = quantize_seq(c, _f(fk), _f(fv))
             Hkv, d, dv = k.shape[0], k.shape[-1], v.shape[-1]
             if self.n_sealed:
-                kf = torch.cat([torch.zeros(Hkv, self.n_sealed, d, device=dev), fk.float()], -2)
-                vf = torch.cat([torch.zeros(Hkv, self.n_sealed, dv, device=dev), fv.float()], -2)
+                kf = torch.cat([torch.zeros(Hkv, self.n_sealed, d, device=dev, dtype=kq_u.dtype), _f(fk)], -2)
+                vf = torch.cat([torch.zeros(Hkv, self.n_sealed, dv, device=dev, dtype=vq_u.dtype), _f(fv)], -2)
                 kq = torch.cat([self.mir_k, kq_u], -2)
                 vq = torch.cat([self.mir_v, vq_u], -2)
             else:
-                kf, vf, kq, vq = fk.float(), fv.float(), kq_u, vq_u
+                kf, vf, kq, vq = _f(fk), _f(fv), kq_u, vq_u
             seal = c.seal_time(S, dev)
             assert bool((seal[: self.n_sealed] < p0).all()), "sealed token visible at FP"
             out = mixed_attention(qg, kf, vf, kq=kq, vq=vq, q_pos=q_pos, seal=seal, scale=scale)
@@ -166,8 +170,8 @@ class StreamCache:
             e = st + c.B - 1
             if e + c.R > t_last or self.fp_tokens() < c.B:
                 break
-            kb = self.fp_k[..., : c.B, :].float()
-            vb = self.fp_v[..., : c.B, :].float()
+            kb = _f(self.fp_k[..., : c.B, :])
+            vb = _f(self.fp_v[..., : c.B, :])
             kc, ks, kz = c.quant_k(kb)
             vc, vs, vz = c.quant_v(vb)
             blk = {"k": pack_codes(kc, c.bits), "ks": ks.half(), "kz": kz.half(),

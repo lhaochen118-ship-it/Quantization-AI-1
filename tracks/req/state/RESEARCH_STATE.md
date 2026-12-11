@@ -1,0 +1,25 @@
+# REQ research state (clean-room) — 2026-12-11
+
+## What exists (code, not evidence)
+- `code/req/oracle.py` exact simplex-QP oracle (FISTA warm start + vectorised active-set, CPU fp64), k=2 segment closed
+  form, exhaustive-face reference, N_1 one-swap sets, small-pool exhaustive (top k+2), random-swap controls, KKT residual.
+- `code/req/quant.py` W3 g128 RTN and GPTQ-style (column error feedback, batched over experts) reimplementations,
+  exact bit packing (numpy reference + fast torch), byte accounting.
+- `code/req/moe.py` runtime-inspected MoE adapter (fused 3-D or ModuleList experts; tuple/non-tuple block returns),
+  single REQ forward for teacher / quantized student / corrected router; captures, early stop, chunked-vocab NLL/KL,
+  own greedy KV-cache loop.
+- `code/req/router.py` targets (imitation, OPERA-style masked imitation, reweight, REQ swap, equal-rate placebo,
+  margin-bin shuffled labels), matched Delta-W trainer (label KD or direct block-output loss), fold, AUC.
+- `code/req/runner.py` nodes R02-R06; `code/req/synth.py` R01; `run.py`, `jobs.py`, `gates.py` per CONTRACT.
+
+## Evidence so far
+- R01 (local CPU, synthetic only, NOT LLM evidence): all checks PASS. Supplied toy reproduced exactly (max abs diff
+  4e-17 on reweight/exchange gains); exchange increment 3.0% / 6.9% / 19.3% at corr 0 / .5 / .9; general-k QP equals
+  exhaustive enumeration (k<=5), KKT < 1e-13; degenerate cases, packing roundtrip, native-gain representation,
+  nesting/permutation invariants, GPTQ<=RTN Hessian error all pass. Toy student negative transfer kept on record.
+- No GPU/LLM result exists yet. R03N novelty: coordinator reports preliminary narrowed PASS (state/novelty).
+
+## Open risks
+- H2 is the decisive high-risk gate (toy student transfer ~0). W3-headroom risk preregistered.
+- GPTQ Hessians use teacher-prefix (FP) inputs, not sequentially quantized inputs (documented deviation).
+- Projected/Jacobian metric (R04) not run; deferred to R14/R17.

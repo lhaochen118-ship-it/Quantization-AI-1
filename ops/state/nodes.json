@@ -1,6 +1,7 @@
 {
  "AKV": {
   "K01": {
+   "active": true,
    "status": "PENDING"
   },
   "K02": {

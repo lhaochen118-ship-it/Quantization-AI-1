@@ -1,0 +1,32 @@
+{
+ "status": "DONE",
+ "node": "K01",
+ "job_id": "akv-k01",
+ "cfg": {
+  "node": "K01",
+  "job_id": "akv-k01",
+  "out": "/home/user/Quantization-AI-1/tracks/akv/results/akv-k01/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "k01_s": 29.1,
+  "total_s": 29.1
+ },
+ "wall_s": 29.8,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "tests.json": "f3c54253b43b80e5e6a7ee1b05778f16d69da6ace39026094d6b4638f5feb6cd",
+  "toy_results.json": "cb18f57ca0b3a405f037e76b17ea699dc50d3ae0f6cabc418e01e0bf00b7f96e"
+ },
+ "code_sha": "07748071d287-99c7a92b9a56",
+ "utc": "2026-12-11T17:19:48Z",
+ "a01_all_pass": true
+}

@@ -12,3 +12,20 @@
 2026-12-11T17:04:10Z EXIT for attention: ['nocode-AKV-K01', 'nocode-CDQ-E01', 'nocode-REQ-R01', 'review-CDQ-CN']
 2026-12-11T17:04:25Z REVIEW CDQ/CN -> PASS: preliminary scoped joint claim (plan s07): signed teacher-relative finite-difference margin loss over designed counterfactual pairs + pointwise anchor; layer-wise Hessian+pair-difference form NOT novel (Fair-GPTQ); controls: Fair-GPTQ-style H+a*dXdX^T, CFQ-style CF-augmented calibration, FINE/LGP gradient matching; re-audit before CFREEZE
 2026-12-11T17:04:25Z START accounts=13 rtx=12 t4=1 pid=6555
+2026-12-11T17:16:35Z ASSET-PUSH k01/qtri-asset-llama32-3b ok
+2026-12-11T17:16:48Z ASSET-PUSH k02/qtri-asset-llama32-3b ok
+2026-12-11T17:17:00Z ASSET-PUSH k03/qtri-asset-llama32-3b ok
+2026-12-11T17:17:13Z ASSET-PUSH k04/qtri-asset-llama32-3b ok
+2026-12-11T17:17:25Z ASSET-PUSH k05/qtri-asset-llama32-3b ok
+2026-12-11T17:17:37Z ASSET-PUSH k06/qtri-asset-llama32-3b ok
+2026-12-11T17:17:50Z ASSET-PUSH k07/qtri-asset-llama32-3b ok
+2026-12-11T17:18:03Z ASSET-PUSH k08/qtri-asset-llama32-3b ok
+2026-12-11T17:18:15Z ASSET-PUSH k09/qtri-asset-llama32-3b ok
+2026-12-11T17:18:28Z ASSET-PUSH k10/qtri-asset-llama32-3b ok
+2026-12-11T17:18:38Z ASSET-PUSH k11/qtri-asset-data ok
+2026-12-11T17:18:45Z ASSET-PUSH k11/qtri-asset-llama32-3b ok
+2026-12-11T17:18:51Z ASSET-PUSH k11/qtri-asset-qwen-small ok
+2026-12-11T17:19:01Z ASSET-PUSH k12/qtri-asset-llama32-3b ok
+2026-12-11T17:19:14Z ASSET-PUSH k13/qtri-asset-llama32-3b ok
+2026-12-11T17:19:17Z LOCAL akv-k01 [AKV/K01]
+2026-12-11T17:19:49Z DONE akv-k01 (local rc=0)

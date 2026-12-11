@@ -94,7 +94,7 @@ def tiny_tokenizer(corpus_texts, vocab_size=512):
     tk.decoder = decoders.ByteLevel()
     tr = trainers.BpeTrainer(vocab_size=vocab_size, special_tokens=["<unk>", "<pad>", "<eos>", "<|user|>", "<|assistant|>"],
                              initial_alphabet=pre_tokenizers.ByteLevel.alphabet(), show_progress=False)
-    tk.train_from_iterator(list(corpus_texts) + [" A", " B", "Answer: A", "Answer: B"], tr)
+    tk.train_from_iterator(list(corpus_texts) + ["Answer: A", "Answer: B", " A", " B"] * 300, tr)
     tok = PreTrainedTokenizerFast(tokenizer_object=tk, unk_token="<unk>", pad_token="<pad>", eos_token="<eos>")
     tok.chat_template = ("{% for m in messages %}<|user|>{{ m['content'] }}\n{% endfor %}"
                          "{% if add_generation_prompt %}<|assistant|>{% endif %}")
@@ -120,6 +120,7 @@ def load_lm(cfg, timer, corpus_for_smoke=None):
     """(model, tok, prov). Smoke -> tiny random model built offline; else lmio asset (fail loudly if missing)."""
     import torch
     if cfg.get("smoke"):
+        torch.set_num_threads(1)  # tiny CPU models: multi-thread overhead dominates (measured ~50x slower with 4)
         t0 = time.time()
         tok = tiny_tokenizer(corpus_for_smoke or ["hello world"])
         fam = "llama" if "llama" in cfg.get("model", "").lower() else "qwen"

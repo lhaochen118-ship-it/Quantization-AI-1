@@ -23,7 +23,7 @@ def mixed_attention(q, kf, vf, kq=None, vq=None, q_pos=None, k_pos=None, seal=No
         k_pos = torch.arange(S, device=dev)
     if q_pos is None:
         q_pos = torch.arange(S - Tq, S, device=dev)
-    f32 = lambda x: None if x is None else x.float()
+    f32 = lambda x: None if x is None else (x if x.dtype == torch.float64 else x.float())
     kf, vf, kq, vq = f32(kf), f32(vf), f32(kq), f32(vq)
     kfT = kf.unsqueeze(-3).transpose(-1, -2)
     kqT = kq.unsqueeze(-3).transpose(-1, -2) if kq is not None else None
@@ -31,7 +31,7 @@ def mixed_attention(q, kf, vf, kq=None, vq=None, q_pos=None, k_pos=None, seal=No
     vq_ = vq.unsqueeze(-3) if vq is not None else None
     outs, ents, probs = [], [], []
     for c0 in range(0, Tq, chunk):
-        qc = q[..., c0:c0 + chunk, :].float()
+        qc = f32(q[..., c0:c0 + chunk, :])
         qp = q_pos[c0:c0 + chunk]
         vis = k_pos[None, :] <= qp[:, None]
         s = torch.matmul(qc, kfT) * scale

@@ -132,6 +132,7 @@ def accounts():
     os.makedirs(WORK, exist_ok=True)
     cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
     no_rtx = set(os.environ.get("QTRI_NO_RTX", "").split())          # aliases without competition acceptance
+    t4_only = set(os.environ.get("QTRI_T4_ONLY", "").split())        # aliases that only get T4 x2 (owner info)
     retired = set(os.environ.get("QTRI_RETIRE", "").split())         # polled, never given new jobs (QL-A50)
     accs = []
     for i, t in enumerate(toks):
@@ -141,7 +142,8 @@ def accounts():
             m = re.search(r"username:\s*(\S+)", out)
             cache[key] = m.group(1) if m else None
         alias = f"k{i + 1:02d}"
-        accs.append({"alias": alias, "user": cache[key], "token": t, "rtx": alias not in no_rtx, "retired": alias in retired})
+        accs.append({"alias": alias, "user": cache[key], "token": t, "rtx": alias not in no_rtx and alias not in t4_only,
+                     "t4": alias in t4_only, "retired": alias in retired})
         _ALIAS[cache[key]] = alias
     json.dump(cache, open(cache_f, "w"))
     bad = [a["alias"] for a in accs if not a["user"]]
@@ -298,7 +300,7 @@ def build_kernel(job, owner, shape, code_sha, st):
     d = os.path.join(WORK, "kernels", job["id"])
     os.makedirs(d, exist_ok=True)
     code = f"tracks/{TRACKS[job['track']]}/code"
-    src = BOOT.replace("__JID__", job["id"]).replace("__SHA__", code_sha).replace("__GPU__", repr(shape == "rtx")) \
+    src = BOOT.replace("__JID__", job["id"]).replace("__SHA__", code_sha).replace("__GPU__", repr(shape in ("rtx", "t4"))) \
         .replace("__CFG__", repr(json.dumps(job["cfg"]))).replace("__JID_R__", repr(job["id"])) \
         .replace("__CODE__", repr(code)).replace("__SHA_R__", repr(code_sha))
     src = "BUNDLE = " + repr(bundle(job["track"])) + "\n" + src
@@ -307,11 +309,13 @@ def build_kernel(job, owner, shape, code_sha, st):
     ks = [f"{owner}/{a}" for a in job.get("assets", [])]
     ks += [f"{owner}/{st['jobs'][p]['slug']}" for p in job.get("inputs_from", []) if p in st["jobs"]]
     meta = {"id": f"{owner}/{slug(job['id'])}", "title": slug(job["id"]), "code_file": "script.py", "language": "python",
-            "kernel_type": "script", "is_private": True, "enable_gpu": shape == "rtx", "enable_tpu": False,
+            "kernel_type": "script", "is_private": True, "enable_gpu": shape in ("rtx", "t4"), "enable_tpu": False,
             "enable_internet": shape != "rtx", "dataset_sources": [], "kernel_sources": ks, "model_sources": [],
             "competition_sources": ["generalist-gaming-agent"] if shape == "rtx" else []}
     if shape == "rtx":
         meta["machine_shape"] = "NvidiaRtxPro6000"
+    elif shape == "t4":
+        meta["machine_shape"] = "NvidiaTeslaT4"
     json.dump(meta, open(os.path.join(d, "kernel-metadata.json"), "w"), indent=1)
     return d
 
@@ -347,7 +351,7 @@ def kstatus(a, ref):
 def refresh_assets(st, accs, wanted):
     """Poll unfinished asset kernels; push wanted-but-missing ones (CPU slot permitting)."""
     for a in accs:
-        if a["retired"] or not a["rtx"]:
+        if a["retired"] or not (a["rtx"] or a.get("t4")):
             continue
         for name in sorted(wanted):
             key = f"{a['user']}/{name}"
@@ -381,7 +385,7 @@ def cpu_used(st, a):
 
 
 def gpu_used(st, a):
-    return sum(1 for s in st["jobs"].values() if s.get("owner") == a["user"] and s.get("shape") == "rtx"
+    return sum(1 for s in st["jobs"].values() if s.get("owner") == a["user"] and s.get("shape") in ("rtx", "t4")
                and s["status"] in ("PUSHED", "QUEUED", "RUNNING"))
 
 
@@ -425,7 +429,8 @@ def pick_account(st, accs, kind, job):
         pinned = src.get("owner")
     cands = [a for a in accs if not a["retired"] and (pinned is None or a["user"] == pinned)]
     if kind == "gpu":
-        cands = [a for a in cands if a["rtx"] and st["acc"].get(a["user"], {}).get("rtx_cool_until", 0) < now()]
+        t4 = [a for a in cands if a.get("t4")] if job.get("t4_ok") and not job.get("no_t4") else []
+        cands = t4 + [a for a in cands if a["rtx"] and st["acc"].get(a["user"], {}).get("rtx_cool_until", 0) < now()]
     if len(avoid) < len(cands):            # only go back to avoided accounts when all are avoided (rule update 4)
         cands = [a for a in cands if a["user"] not in avoid]
     for a in cands:
@@ -446,7 +451,7 @@ def push_job(st, accs, job, code_sha):
     a = pick_account(st, accs, kind, job)
     if a is None:
         return False
-    shape = "rtx" if kind == "gpu" else "cpu"
+    shape = ("t4" if a.get("t4") else "rtx") if kind == "gpu" else "cpu"
     d = build_kernel(job, a["user"], shape, code_sha, st)
     rc, out = kg(a["token"], "kernels", "push", "-p", d, timeout=900)
     s = st["jobs"].setdefault(job["id"], {"track": job["track"], "node": job["node"], "kind": kind, "tries": 0, "misses": {}})
@@ -513,7 +518,7 @@ def poll_job(st, accs, jid, job):
             s["started_at"] = t
             ev(f"RUNNING {jid} on {a['alias']} (queued {int((t - s['pushed_at']) / 60)} min)")
         s["status"] = stt
-        limit = RTX_QUEUE_TIMEOUT if s["shape"] == "rtx" else CPU_QUEUE_TIMEOUT
+        limit = RTX_QUEUE_TIMEOUT if s["shape"] in ("rtx", "t4") else CPU_QUEUE_TIMEOUT
         if stt == "QUEUED" and t - s["pushed_at"] > limit:
             cancel_requeue(st, a, jid, "QUEUE-TIMEOUT")
         if stt == "RUNNING" and s.get("est_h") and t - s["started_at"] > max(2 * s["est_h"], s["est_h"] + 2) * 3600:
@@ -797,7 +802,7 @@ def main():
                 st["attn"].pop(f"code-{jid}", None)
         save_state(st)
         return
-    ev(f"START accounts={len(accs)} rtx={sum(a['rtx'] for a in accs)} pid={os.getpid()}")
+    ev(f"START accounts={len(accs)} rtx={sum(a['rtx'] for a in accs)} t4={sum(bool(a.get('t4')) for a in accs)} pid={os.getpid()}")
     last_sync = 0
     while True:
         n_done_before = sum(1 for s in st["jobs"].values() if s["status"] == "DONE")

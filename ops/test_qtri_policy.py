@@ -93,3 +93,20 @@ if __name__ == "__main__":
     for k, f in list(globals().items()):
         if k.startswith("test_"):
             f(); print("ok", k)
+
+
+def test_t4_ok_prefers_t4_only_account():
+    st = qtri.load_state()
+    a = accs() + [{"alias": "k05", "user": "u5", "token": "t", "rtx": False, "t4": True, "retired": False}]
+    for x in a:
+        st["assets"][f"{x['user']}/qtri-asset-qwen-small"] = {"status": "COMPLETE"}
+    job = {"id": "cdq-e02-m0", "track": "CDQ", "node": "E02", "kind": "gpu", "assets": ["qtri-asset-qwen-small"], "t4_ok": True}
+    assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k05"
+    job2 = dict(job, t4_ok=False)
+    assert qtri.pick_account(st, a, "gpu", job2)["alias"] == "k01"
+    job3 = dict(job, no_t4=True)                             # QL-A53: no_t4 always wins
+    assert qtri.pick_account(st, a, "gpu", job3)["alias"] == "k01"
+
+
+if __name__ == "__main__":
+    test_t4_ok_prefers_t4_only_account(); print("ok t4")

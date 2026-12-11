@@ -6,6 +6,7 @@ set -u
 cd "$(dirname "$0")/.."
 if pgrep -f "ops/qtri.py loop" >/dev/null; then echo "already running (pid $(pgrep -f 'ops/qtri.py loop'))"; exit 0; fi
 export QTRI_WORK="${QTRI_WORK:-/tmp/qtri_work}"
-export QTRI_NO_RTX="${QTRI_NO_RTX:-k11}"          # duykhangh: competition rules not accepted (2026-12-11)
+export QTRI_NO_RTX="${QTRI_NO_RTX:-}"
+export QTRI_T4_ONLY="${QTRI_T4_ONLY:-k11}"         # k11: T4 x2 only (owner, 2026-12-11); re-test RTX at 21:00 UTC
 export QTRI_QUIET="${QTRI_QUIET:-nocode-,rules-}"  # informational attention keys that must not trigger an exit
 exec python3 -u ops/qtri.py loop

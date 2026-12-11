@@ -1,0 +1,31 @@
+{
+ "status": "DONE",
+ "node": "R01",
+ "job_id": "req-r01",
+ "cfg": {
+  "node": "R01",
+  "out": "/home/user/Quantization-AI-1/tracks/req/results/req-r01/out",
+  "job_id": "req-r01"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "total_s": 57.0
+ },
+ "wall_s": 57.6,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "r01_summary.json": "252b1c780f160c44b8819ac585d6468bdb4f910298e0e3a85e4fd41ebfce42c7",
+  "toy_rows.jsonl": "d5752369f453cc1eabca9d5f981153bfae34a962e9028ede1bfac8ea183b86b0"
+ },
+ "code_sha": "9830d3483cea-99c7a92b9a56",
+ "utc": "2026-12-11T17:52:34Z",
+ "pass": true
+}

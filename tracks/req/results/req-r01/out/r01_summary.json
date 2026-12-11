@@ -1,0 +1,59 @@
+{
+ "pass": true,
+ "checks": {
+  "toy_nesting_violations": 0,
+  "toy_segment_vs_qp_max_rel": 3.616137767946164e-15,
+  "toy_monotone_in_corr": true,
+  "toy_reproduction_max_abs_diff": 4.163336342344337e-17,
+  "generalk_vs_exhaustive_max_rel": 0.0,
+  "generalk_kkt_max": 4.173441336583409e-14,
+  "degenerate": {
+   "identical_experts": true,
+   "inside_hull_zero": true,
+   "vertex_target": true,
+   "collinear": true,
+   "k1_best_single": true,
+   "m_eq_k_no_swap": true,
+   "zero_gain": true
+  },
+  "packing": {
+   "w2_roundtrip": true,
+   "w3_roundtrip": true,
+   "w4_roundtrip": true,
+   "dequant_from_packed_exact": true,
+   "byte_formula": true,
+   "torch_pack_equals_numpy": true
+  },
+  "native_gain": {
+   "gain_lt1": true,
+   "repr_exact": 3.3306690738754696e-16,
+   "gain_mean": 0.42654909189188855
+  },
+  "invariants": {
+   "nesting_violations": 0,
+   "perm_invariance_max": 0.0,
+   "set_size_k": true,
+   "n1_size": true
+  },
+  "gptq_le_rtn": true
+ },
+ "toy_summary": {
+  "0": {
+   "reweight_gain": 0.11471556104753781,
+   "exchange_gain": 0.14505834667981807,
+   "exchange_increment": 0.03034278563228025
+  },
+  "0.5": {
+   "reweight_gain": 0.1230303087113422,
+   "exchange_gain": 0.19217447773774954,
+   "exchange_increment": 0.06914416902640735
+  },
+  "0.9": {
+   "reweight_gain": 0.12525269794830102,
+   "exchange_gain": 0.3184022468872961,
+   "exchange_increment": 0.19314954893899514
+  }
+ },
+ "note": "synthetic CPU only; toy student negative transfer (0/0/0.21%) preserved as reference, not re-tuned",
+ "runtime_s": 55.8
+}

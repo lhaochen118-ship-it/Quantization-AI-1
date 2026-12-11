@@ -249,4 +249,10 @@ def r14(r):
     r.save_json("r14_summary.json", {"valid": bool(rows) and all(x["nesting_ok"] for x in rows), "n_files": len(rows)})
 
 
-NODES = {"R07": r07, "R08": r08, "R09": r09, "R14": r14}
+def r15(r):
+    """Learnability/efficiency (Wave 2): frozen configs, one trace budget per shard (cfg n_train), all R05 arms."""
+    r.cfg.setdefault("fixed_cfg", r.cfg.get("arm_cfg") or {})
+    r05(r)
+
+
+NODES = {"R07": r07, "R08": r08, "R09": r09, "R13": r08, "R14": r14, "R15": r15}

@@ -166,9 +166,13 @@ def g_r05(sh, P, fam):
     t = P["H2"]
     d, _ = sh[0]
     summ = json.load(open(os.path.join(d, "r05_summary.json")))
+    dirs = [x for x, _ in sh]
     base = t["baselines"]
     cols = ["D_native", "D_weight", "D_swap", "swap", "reweight"] + [b for b in base if b != "reweight"]
-    X, nl = _mech_matrix(d, cols)
+    mats = [_mech_matrix(x, cols) for x in dirs]
+    nl = mats[0][1]
+    assert all(m_[1] == nl for m_ in mats), "layer count differs across shards"
+    X = np.vstack([m_[0] for m_ in mats])  # documents of independent seeds stacked (pooled document bootstrap)
     C = len(cols); ix = {c: j for j, c in enumerate(cols)}
 
     def norm_sum(Ss, c):
@@ -202,13 +206,17 @@ def g_r06(sh, P, fam):
     t = P["H3"]
     d, _ = sh[0]
     summ = json.load(open(os.path.join(d, "r06_summary.json")))
+    sums = [json.load(open(os.path.join(x, "r06_summary.json"))) for x, _ in sh]
 
     def doc_mat(prefix, arms, key):
-        Xs = []
-        for a in arms:
-            z = np.load(os.path.join(d, f"{prefix}_{a}.npz"))
-            Xs.append(z[key].sum(-1)); n = z[key].shape[-1]
-        return np.stack(Xs, 1), n
+        blocks = []
+        for x, _ in sh:
+            Xs = []
+            for a in arms:
+                z = np.load(os.path.join(x, f"{prefix}_{a}.npz"))
+                Xs.append(z[key].sum(-1)); n = z[key].shape[-1]
+            blocks.append(np.stack(Xs, 1))
+        return np.vstack(blocks), n
     arms = summ["arms"]
     nllX, n = doc_mat("eval_dev", arms, "nll")
     accX, _ = doc_mat("eval_dev", arms, "acc")
@@ -220,9 +228,9 @@ def g_r06(sh, P, fam):
     others = [a for a in arms if a not in ("native", "swap")]
     best = min(others, key=lambda a: nllX[:, arms.index(a)].sum()) if others else None
     vs_best = S.boot_stat(nllX, lambda Ss: (Ss[:, arms.index(best)] - Ss[:, a_req]) / (nllX.shape[0] * n), seed=13) if best else None
-    exact_k = all(v["exact_k"] for v in summ["eval"].values())
+    exact_k = all(v["exact_k"] for sm in sums for v in sm["eval"].values())
     checks = {"nll_improve_ci_pos": dn["lo"] > 0, "freerun_kl_improve_ci_pos": dk["lo"] > 0,
-              "acc_drop_le": acc_drop <= t["max_acc_drop"], "exact_k": exact_k, "codes_unchanged": bool(summ["codes_unchanged"])}
+              "acc_drop_le": acc_drop <= t["max_acc_drop"], "exact_k": exact_k, "codes_unchanged": all(bool(sm["codes_unchanged"]) for sm in sums)}
     ok = all(checks.values())
     metrics = {"dnll_native_minus_req": dn["point"], "dsuffixkl_native_minus_req": dk["point"], "acc_drop": acc_drop,
                "best_router_ft_baseline": best, "dnll_best_baseline_minus_req": vs_best["point"] if vs_best else None,
@@ -230,7 +238,104 @@ def g_r06(sh, P, fam):
     cis = {"dnll_native_minus_req": [dn["lo"], dn["hi"]], "dsuffixkl_native_minus_req": [dk["lo"], dk["hi"]]}
     if vs_best:
         cis["dnll_best_baseline_minus_req"] = [vs_best["lo"], vs_best["hi"]]
-    return ("PASS" if ok else "FAIL"), metrics, cis, ("H3 met" if ok else "H3 not met: " + ",".join(k for k, v in checks.items() if not v)), {}
+    sel = {f"R06_{fam}.best_baseline": best} if best and len(sh) == 1 else {}
+    return ("PASS" if ok else "FAIL"), metrics, cis, ("H3 met" if ok else "H3 not met: " + ",".join(k for k, v in checks.items() if not v)), sel
+
+
+def g_r07(sh, P, fam):
+    t = P["H5"]
+    d, _ = sh[0]
+    load = json.load(open(os.path.join(d, "r07_load.json")))
+    summ = json.load(open(os.path.join(d, "r07_summary.json")))
+    nat, req = load["c4_dev:native"], load["c4_dev:swap"]
+    inc = req["max_over_mean_mean"] / nat["max_over_mean_mean"] - 1
+    ood_inc = {k.split(":")[0]: v["max_over_mean_mean"] / load[k.split(":")[0] + ":native"]["max_over_mean_mean"] - 1
+               for k, v in load.items() if k.endswith(":swap")}
+    tasks = summ["tasks"]
+    A = {a: np.load(os.path.join(d, f"tasks_{a}.npz")) for a in summ["arms"]}
+    macro = {a: float(np.mean([A[a][t_].mean() for t_ in tasks])) if tasks else float("nan") for a in A}
+    # paired item bootstrap of the macro difference (items resampled within task)
+    rng = np.random.default_rng(3)
+    draws = []
+    for _ in range(S.N_BOOT):
+        v = []
+        for t_ in tasks:
+            n = len(A["native"][t_]); ix = rng.integers(0, n, n)
+            v.append(A["native"][t_][ix].mean() - A["swap"][t_][ix].mean())
+        draws.append(np.mean(v) if v else np.nan)
+    drop = macro["native"] - macro["swap"]
+    checks = {"load_increase_le": inc <= t["max_load_increase_rel"], "no_new_drops": req["token_drops"] <= t["new_drops"] and req["bad_k_batches"] == 0,
+              "macro_drop_le_1pp": drop <= P["H4"]["max_dev_acc_drop_pp"] / 100, "tasks_present": len(tasks) > 0}
+    ok = all(checks.values())
+    metrics = {"load_increase_rel_c4": inc, "load_increase_rel_by_domain": ood_inc, "js_vs_native_c4": req["js_mean"],
+               "macro": macro, "macro_drop_native_minus_req": drop, "checks": checks,
+               "R19_trigger_candidate": (not checks["load_increase_le"] or not checks["no_new_drops"]) and checks["macro_drop_le_1pp"]}
+    cis = {"macro_drop_native_minus_req": [float(np.nanquantile(draws, .025)), float(np.nanquantile(draws, .975))]}
+    return ("PASS" if ok else "FAIL"), metrics, cis, ("H5 met" if ok else "H5 not met: " + ",".join(k for k, v in checks.items() if not v)), {}
+
+
+def g_r08(sh, P, fam):
+    seeds = sorted(m["cfg"].get("seed") for _, m in sh)
+    if len(set(seeds)) < 3:
+        return "BLOCKED", {"seeds": seeds}, {}, "need 3 independent seed shards (17, 29, 43)", {}
+    per = {}
+    for x in sh:
+        s2 = g_r05([x], P, fam); s3 = g_r06([x], P, fam)
+        per[x[1]["cfg"].get("seed")] = {"recovery": s2[1]["recovery"], "mse_gain_vs_best": s2[1]["mse_gain_vs_best"],
+                                         "dnll": s3[1]["dnll_native_minus_req"], "dkl": s3[1]["dsuffixkl_native_minus_req"]}
+    p2 = g_r05(sh, P, fam); p3 = g_r06(sh, P, fam)
+    direction = all(v["recovery"] > 0 and v["mse_gain_vs_best"] > 0 and v["dnll"] > 0 and v["dkl"] > 0 for v in per.values())
+    checks = {"all_seeds_positive_direction": direction, "pooled_H2": p2[0] == "PASS", "pooled_H3": p3[0] == "PASS"}
+    ok = all(checks.values())
+    metrics = {"per_seed": per, "pooled_H2": p2[1], "pooled_H3": {k: v for k, v in p3[1].items() if k != "eval"}, "checks": checks}
+    cis = {**{"H2_" + k: v for k, v in p2[2].items()}, **{"H3_" + k: v for k, v in p3[2].items()}}
+    return ("PASS" if ok else "FAIL"), metrics, cis, ("replicated" if ok else "not replicated: " + ",".join(k for k, v in checks.items() if not v)), {}
+
+
+def g_r09(sh, P, fam):
+    d, _ = sh[0]
+    s = json.load(open(os.path.join(d, "r09_summary.json")))
+    t = P["R02"]
+    checks = {"fold_route_parity": s["fold_route_agree_excl_ties"] >= t["route_agree_min"],
+              "fold_logits_parity": s["fold_logits_rel_err"] <= t["req_block_rel_err_max"], "exact_k": s["exact_k"],
+              "codes_unchanged": s["codes_unchanged"] and s["codes_match_r06"], "no_extra_experts": s["extra_experts"] == 0,
+              "bytes_equal_native_quant": s["router_bytes_delta"] == 0}
+    ok = all(checks.values())
+    return ("PASS" if ok else "FAIL"), {**{k: s[k] for k in ("fold_logits_rel_err", "fold_route_agree_excl_ties", "latency",
+                                                            "bytes", "kernel_limitation")}, "checks": checks}, {}, \
+        ("deployment smoke valid; kernel limitation recorded" if ok else "failed: " + ",".join(k for k, v in checks.items() if not v)), {}
+
+
+def g_r14(sh, P, fam):
+    vals = [json.load(open(os.path.join(d, "r14_summary.json"))) for d, _ in sh]
+    rows = [x for d, _ in sh for x in jl(os.path.join(d, "results.jsonl"))]
+    ok = bool(vals) and all(v["valid"] for v in vals)
+    keys = [k for k in ("D_weight", "D_swap_k2", "D_swap_m", "D_full_pool", "approx_gap_rel", "rand_swap_frac") if rows and k in rows[0]]
+    metrics = {"mean_frac": {k: float(np.mean([r_[k] for r_ in rows if k in r_])) for k in keys}, "n_files": len(rows),
+               "cost_s": {k: float(np.sum([r_[k] for r_ in rows if k in r_])) for k in ("t_exact_s", "t_full_pool_s", "t_approx_s")}}
+    return ("PASS" if ok else "FAIL"), metrics, {}, "diagnostic valid (nested supports)" if ok else "nesting/solver invalid", {}
+
+
+def g_r13(sh, P, fam):
+    """Bitwidth pilots: valid if every shard completed with finite H2/H3 metrics; per-bit outcomes stored, never pooled."""
+    per = {}
+    for x in sh:
+        b = x[1]["cfg"].get("bits")
+        s2 = g_r05([x], P, fam); s3 = g_r06([x], P, fam)
+        per[f"W{b}"] = {"H2_status": s2[0], "H2": {k: s2[1][k] for k in ("recovery", "mse_gain_vs_best", "exchange_capacity_norm")},
+                        "H2_ci": s2[2], "H3_status": s3[0], "H3_ci": s3[2]}
+    ok = bool(per) and all(np.isfinite(v["H2"]["exchange_capacity_norm"]) for v in per.values())
+    return ("PASS" if ok else "FAIL"), {"per_bit": per}, {}, "valid bit pilots (variant failures retained)" if ok else "invalid pilot", {}
+
+
+def g_r15(sh, P, fam):
+    per = {}
+    for x in sh:
+        s2 = g_r05([x], P, fam)
+        per[str(x[1]["cfg"].get("n_train"))] = {"status": s2[0], "recovery": s2[1]["recovery"], "mse_gain_vs_best": s2[1]["mse_gain_vs_best"],
+                                                 "arm_norm_mse": s2[1]["arm_norm_mse"], "ci": s2[2]}
+    ok = bool(per) and all(np.isfinite(v["mse_gain_vs_best"]) for v in per.values())
+    return ("PASS" if ok else "FAIL"), {"per_budget": per}, {}, "valid learning curve points" if ok else "invalid", {}
 
 
 def g_review(node, P):
@@ -241,9 +346,19 @@ def g_review(node, P):
             "novelty audit requires reviewer decision", {}
     if node.startswith("RG_"):
         parts = ["R03", "R05", "R06", "R07", "R08", "R09"]
-        ev = {f"{x}_{fam}": (evidence_of(f"{x}_{fam}") or {}).get("status") for x in parts}
-        ev["R03N"] = (evidence_of("R03N") or {}).get("status")
-        return "NEEDS_REVIEW", {"component_status": ev}, {}, "local family gate: reviewer must check H1-H5 evidence", {}
+        ev = {f"{x}_{fam}": (evidence_of(f"{x}_{fam}") or {}).get("gate_status") for x in parts}
+        ev["R03N"] = (evidence_of("R03N") or {}).get("gate_status")
+        summ = {}
+        for x in parts:
+            e = evidence_of(f"{x}_{fam}") or {}
+            summ[f"{x}_{fam}"] = {"reason": e.get("decision_reason"), "ci": e.get("confidence_intervals"),
+                                  "threshold_version": e.get("threshold_version")}
+        missing = [k for k, v in ev.items() if v is None]
+        failed = [k for k, v in ev.items() if v in ("FAIL", "BLOCKED")]
+        why = ("missing evidence: " + ",".join(missing) + "; ") if missing else ""
+        why += ("failed/blocked: " + ",".join(failed) + "; ") if failed else ""
+        return "NEEDS_REVIEW", {"component_status": ev, "summaries": summ, "all_pass_or_review": not missing and not failed}, {}, \
+            why + "local family gate: reviewer must check H1-H5 evidence and R03N", {}
     if node.startswith("R18_"):
         e = evidence_of(f"R05_{fam}")
         if not e or e.get("status") not in ("PASS", "FAIL"):
@@ -275,7 +390,9 @@ def main(node, root):
             else:
                 base, fam = (node.split("_") + [None])[:2]
                 fn = {"R01": lambda: g_r01(sh, P), "R02": lambda: g_r02(sh, P, fam), "R03": lambda: g_r03(sh, P, fam),
-                      "R04": lambda: g_r04(sh, P, fam), "R05": lambda: g_r05(sh, P, fam), "R06": lambda: g_r06(sh, P, fam)}.get(base)
+                      "R04": lambda: g_r04(sh, P, fam), "R05": lambda: g_r05(sh, P, fam), "R06": lambda: g_r06(sh, P, fam),
+                      "R07": lambda: g_r07(sh, P, fam), "R08": lambda: g_r08(sh, P, fam), "R09": lambda: g_r09(sh, P, fam),
+                      "R14": lambda: g_r14(sh, P, fam), "R13": lambda: g_r13(sh, P, fam), "R15": lambda: g_r15(sh, P, fam)}.get(base)
                 if fn is None:
                     reason = f"no gate evaluator for {node} in this release"
                 else:

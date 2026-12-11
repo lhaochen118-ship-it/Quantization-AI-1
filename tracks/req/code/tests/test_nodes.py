@@ -15,7 +15,9 @@ REQ = ["track", "job_id", "candidate_version", "status", "threshold_version", "i
 
 
 def _run(cfg):
-    p = subprocess.run([sys.executable, os.path.join(CODE, "run.py"), json.dumps(cfg)], capture_output=True, text=True, timeout=600)
+    env = dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    p = subprocess.run([sys.executable, os.path.join(CODE, "run.py"), json.dumps(cfg)], capture_output=True, text=True,
+                       timeout=600, env=env)
     assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-3000:]
     meta = json.load(open(os.path.join(cfg["out"], "meta.json")))
     assert meta["status"] == "DONE" and meta["node"] == cfg["node"] and meta["artifacts"]
@@ -34,10 +36,20 @@ def results(tmp_path_factory):
         cfg = dict(J[jid]["cfg"], smoke=True, job_id=jid, out=str(root / jid / "out"))
         _run(cfg)
     for s in (17, 29, 43):
-        jid = f"req-r04-o-s{s}"
-        cfg = dict(J[jid]["cfg"], smoke=True, job_id=jid, out=str(root / jid / "out"),
-                   r03_dir=str(root / f"req-r03-o-s{s}" / "out"))
-        _run(cfg)
+        for node in ("r04", "r14"):
+            jid = f"req-{node}-o-s{s}"
+            cfg = dict(J[jid]["cfg"], smoke=True, job_id=jid, out=str(root / jid / "out"),
+                       prev_dir=str(root / f"req-r03-o-s{s}" / "out"))
+            _run(cfg)
+        jid = f"req-r08-o-s{s}"
+        _run(dict(J[jid]["cfg"], smoke=True, job_id=jid, out=str(root / jid / "out"), arm_cfg={"swap": {"T": 2.0}},
+                  best_baseline="direct"))
+    for jid in ("req-r13-q-w2", "req-r15-o-n2048"):
+        extra = {"n_train": 32} if "r15" in jid else {}
+        _run(dict(J[jid]["cfg"], smoke=True, job_id=jid, out=str(root / jid / "out"), best_baseline="router_kd", **extra))
+    for jid in ("req-r07-o", "req-r09-o", "req-r07-q", "req-r09-q"):
+        fam = jid[-1]
+        _run(dict(J[jid]["cfg"], smoke=True, job_id=jid, out=str(root / jid / "out"), prev_dir=str(root / f"req-r06-{fam}" / "out")))
     return root
 
 
@@ -61,7 +73,10 @@ def test_jobs_contract():
                                          ("R05_O", {"PASS", "FAIL"}), ("R05_Q", {"PASS", "FAIL"}),
                                          ("R06_O", {"PASS", "FAIL"}), ("R06_Q", {"PASS", "FAIL"}),
                                          ("R03N", {"NEEDS_REVIEW"}), ("RG_O", {"NEEDS_REVIEW"}),
-                                         ("R07_O", {"BLOCKED"})])
+                                         ("R07_O", {"PASS", "FAIL"}), ("R07_Q", {"PASS", "FAIL"}),
+                                         ("R08_O", {"PASS", "FAIL"}), ("R09_O", {"PASS"}), ("R09_Q", {"PASS"}),
+                                         ("R14_O", {"PASS"}), ("R13_Q", {"PASS"}), ("R15_O", {"PASS"}), ("RG_Q", {"NEEDS_REVIEW"}), ("R18_O", {"BLOCKED"}),
+                                         ("R12_O", {"BLOCKED"})])
 def test_gates(results, node, expect, tmp_path):
     os.makedirs(tmp_path / "state")
     shutil.copy(os.path.join(TRACK, "state", "PREREG.md"), tmp_path / "state" / "PREREG.md")

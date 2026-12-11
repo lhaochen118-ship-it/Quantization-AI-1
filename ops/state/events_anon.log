@@ -63,3 +63,40 @@
 2026-12-11T17:30:16Z ASSET k02/qtri-asset-llama32-3b COMPLETE
 2026-12-11T17:34:34Z START accounts=13 rtx=12 t4=1 pid=11561
 2026-12-11T17:35:42Z ASSET k13/qtri-asset-llama32-3b COMPLETE
+2026-12-11T17:39:23Z RUNNING akv-k02-m0 on k06 (queued 13 min)
+2026-12-11T17:42:32Z RUNNING cdq-e02-m0 on k06 (queued 12 min)
+2026-12-11T17:44:13Z DONE cdq-e02-m0 (COMPLETE, DONE) on k06
+2026-12-11T17:44:13Z GATE CDQ/E02 -> PASS
+2026-12-11T17:44:25Z ASSET-PUSH k01/qtri-asset-qmoe-p0 ok
+2026-12-11T17:44:32Z ASSET-PUSH k01/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:44:44Z ASSET-PUSH k02/qtri-asset-qmoe-p0 ok
+2026-12-11T17:44:46Z API 429: pause 90 s
+2026-12-11T17:46:22Z ASSET-PUSH k02/qtri-asset-qmoe-p1 ok
+2026-12-11T17:46:37Z ASSET-PUSH k03/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:46:43Z ASSET-PUSH k03/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:47:01Z ASSET-PUSH k04/qtri-asset-qmoe-p0 ok
+2026-12-11T17:47:18Z ASSET-PUSH k05/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:47:25Z ASSET-PUSH k05/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:47:39Z ASSET-PUSH k06/qtri-asset-qmoe-p0 ok
+2026-12-11T17:47:46Z ASSET-PUSH k06/qtri-asset-qmoe-p1 ok
+2026-12-11T17:48:01Z ASSET-PUSH k07/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:48:07Z ASSET-PUSH k07/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:48:24Z ASSET-PUSH k08/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:48:31Z ASSET-PUSH k08/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:48:48Z ASSET-PUSH k09/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:48:54Z ASSET-PUSH k09/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-11T17:49:07Z ASSET-PUSH k10/qtri-asset-qmoe-p0 ok
+2026-12-11T17:49:14Z ASSET-PUSH k10/qtri-asset-qmoe-p1 ok
+2026-12-11T17:49:21Z ASSET-PUSH k11/qtri-asset-olmoe ok
+2026-12-11T17:49:27Z ASSET-PUSH k11/qtri-asset-qmoe-p0 ok
+2026-12-11T17:49:34Z ASSET-PUSH k11/qtri-asset-qmoe-p1 ok
+2026-12-11T17:49:39Z API 429: pause 90 s
+2026-12-11T17:51:14Z ASSET-PUSH k12/qtri-asset-qmoe-p0 ok
+2026-12-11T17:51:21Z ASSET-PUSH k12/qtri-asset-qmoe-p1 ok
+2026-12-11T17:51:30Z ASSET-PUSH k13/qtri-asset-qmoe-p0 ok
+2026-12-11T17:51:37Z ASSET-PUSH k13/qtri-asset-qmoe-p1 ok
+2026-12-11T17:51:37Z LOCAL req-r01 [REQ/R01]
+2026-12-11T17:52:35Z DONE req-r01 (local rc=0)
+2026-12-11T17:52:37Z PUSH cdq-e03q-w2 [CDQ/E03_Q] -> k06 (rtx) code 8c68d8405911-99c7a92b9a56
+2026-12-11T17:52:41Z PUSH cdq-e03q-w3 [CDQ/E03_Q] -> k10 (rtx) code 8c68d8405911-99c7a92b9a56
+2026-12-11T17:52:45Z PUSH cdq-e03q-w4 [CDQ/E03_Q] -> k10 (rtx) code 8c68d8405911-99c7a92b9a56

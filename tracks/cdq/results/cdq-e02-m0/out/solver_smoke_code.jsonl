@@ -1,0 +1,7 @@
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 4096, "pred_dL": -39.01902389526367, "actual_dL": 4.322509765625, "taylor_err": 43.34153366088867, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 2048, "pred_dL": -25.948680877685547, "actual_dL": 3.446378231048584, "taylor_err": 29.39505910873413, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 1024, "pred_dL": -16.856618881225586, "actual_dL": 1.7108521461486816, "taylor_err": 18.567471027374268, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 512, "pred_dL": -10.726472854614258, "actual_dL": 0.38077056407928467, "taylor_err": 11.107243418693542, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 256, "pred_dL": -6.613338470458984, "actual_dL": 0.35977041721343994, "taylor_err": 6.973108887672424, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 128, "pred_dL": -3.9377756118774414, "actual_dL": 0.17253637313842773, "taylor_err": 4.110311985015869, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 64, "pred_dL": -2.2915072441101074, "actual_dL": -0.22135639190673828, "taylor_err": 2.070150852203369, "accepted": true}

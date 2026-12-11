@@ -26,6 +26,8 @@ def main(argv):
     t0 = time.time()
     import torch
     torch.manual_seed(int(cfg.get("seed", 17)))
+    if cfg.get("smoke"):
+        torch.set_num_threads(1)  # tiny CPU tensors: threading only adds contention
     if base == "R01":
         from req.synth import run_r01
         res, rows = run_r01(cfg["out"], smoke=bool(cfg.get("smoke")))

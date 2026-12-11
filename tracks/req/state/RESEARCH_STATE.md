@@ -23,3 +23,11 @@
 - H2 is the decisive high-risk gate (toy student transfer ~0). W3-headroom risk preregistered.
 - GPTQ Hessians use teacher-prefix (FP) inputs, not sequentially quantized inputs (documented deviation).
 - Projected/Jacobian metric (R04) not run; deferred to R14/R17.
+
+## Phase 2 code (2026-12-11, still no GPU evidence)
+- `code/req/phase2.py`: R07 (same-k load on C4 dev + OOD slices, JS vs native, drops; zero-shot ARC-E/C, HellaSwag,
+  PIQA, WinoGrande validation via `code/req/tasks.py`), R08 (frozen candidate, seeds 17/29/43: R05 block H2 + R06
+  causal H3 in one model load), R09 (folded router + dequantized experts written into the native modules; parity,
+  exact k, codes, bytes, latency with kernel limitation), R13 (W2/W4 pilots), R14 (oracle ablations from R03
+  traces, CPU), R15 (trace budgets 2k/32k). Gates for all + RG_* evidence summary. PREREG addendum A (no v1
+  threshold changed). R12B (external baselines) and R17 (causal mechanism) not yet coded.

@@ -60,3 +60,29 @@ seeing W3 results; W2/W4 are only R13 (after R05+R06+R03N), with their own prere
   KL(teacher||student) improvement CI lower > 0; dev top-1 next-token accuracy drop <= 1 pp; exact k on every token;
   expert codes unchanged. Comparison vs best router-FT baseline is reported (H4 precursor), not gating at R06.
 - R18 trigger: R05 FAIL with exchange-capacity CI lower > 0. R19 trigger: R07 FAIL on load with R06 PASS.
+
+## Addendum A (2026-12-11, before any R07/R08/R09/R14 run; adds definitions, changes no v1 threshold)
+- R07 (H5 + dev quality): routers from the R06 shard (same codes required: code sha256 must equal R06's).
+  Load = expert assignment counts of the deployed same-k router on 64 C4 dev docs (primary) and OOD dev slices
+  (codeparrot, wikipedia vi/de, when present; reported, not gating). H5: mean-over-MoE-layers max/mean load of REQ
+  vs native-quant router, relative increase <= 10%; token drops: none possible without a capacity factor (OLMoE /
+  Qwen1.5-MoE), any route with != k experts counts as a drop. Utilisation JS divergence vs native reported.
+  Dev quality: zero-shot validation splits, first 500 items by sha256 of item text: ARC-E, ARC-C, HellaSwag, PIQA
+  (acc_norm = log-likelihood / continuation characters) and WinoGrande (acc, partial scoring); macro = equal-task
+  mean; REQ macro drop vs native-quant <= 1 pp (point), paired item bootstrap CI reported. Validation splits only.
+- R08: seeds 17, 29, 43; frozen R05-selected configs (no re-selection), R06 arms = native, REQ, and the best R06
+  router baseline (lowest dev NLL in R06, locked as R06_<F>.best_baseline). PASS = every seed positive direction on
+  recovery, MSE gain vs best block baseline, dev dNLL and free-run dKL; and pooled (documents of the 3 seeds stacked,
+  document bootstrap) H2 and H3 criteria met with the v1 thresholds.
+- R09: folded BF16 router + dequantized expert tensors written into the native modules; PASS = route agreement
+  excl. ties >= 0.999 and logits rel err <= 1e-2 vs the REQ path, exact k, codes unchanged and equal to R06's, no
+  extra experts, router bytes unchanged. Latency (32 prompts x 512 prefill, 32-token greedy decode) is recorded with
+  the kernel limitation (no packed W3 kernel offline); no speed claim.
+- R14 (Wave 2 diagnostic, CPU from R03 traces, 2,048 tokens/file): one-swap at m=k+2 vs m=k+4, full pool (all
+  k-subsets of the m pool), approximate solver (30 FISTA iters, no active-set refinement) vs exact; PASS = valid
+  nesting D_full <= D_swap(m) <= D_swap(k+2) <= D_weight on every token.
+- R13 (Wave 2, after R05+R06+R03N): W2 and W4 pilots, seed 17, same group 128 grid, frozen R05 configs and R06 best
+  baseline; H2/H3 statistics computed per bit with v1 thresholds and stored per variant (never pooled across bits,
+  no switch of the primary W3 claim). Node PASS = valid completed pilots.
+- R15 (Wave 2, after R05+R06): calibration trace budgets 2,048 and 32,768 tokens/layer (8,192 = R05), frozen
+  configs, all R05 arms; node PASS = valid learning-curve points; realised fraction of oracle gain reported.

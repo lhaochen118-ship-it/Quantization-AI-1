@@ -188,9 +188,15 @@
   },
   "E01": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/cdq/state/evidence/E01.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-11T17:28:23Z"
+   },
+   "status": "PASS"
   },
   "E02": {
+   "active": true,
    "status": "PENDING"
   },
   "E03_L": {

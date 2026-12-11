@@ -36,7 +36,8 @@ def main(argv):
         lmio.write_meta(cfg["out"], cfg, timings, extra={"pass": res["pass"]})
         print(f"R01 pass={res['pass']}", flush=True)
         return 0
-    from req import runner
+    from req import runner, phase2
+    runner.NODES.update(phase2.NODES)
     if base not in runner.NODES:
         lmio.fail(f"node {node} has no code in this release")
     r = runner.Run(cfg)

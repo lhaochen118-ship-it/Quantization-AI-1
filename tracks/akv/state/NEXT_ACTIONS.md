@@ -1,8 +1,11 @@
 # AKV next actions
 
-1. Launch K02 (akv-k02-m0), since K01 passed locally. Once A02 passes, launch the three K03_Q shards (b2/b3/b4) in parallel.
-2. K03_Q PASS → K04_Q (akv-k04-q-b2). Its gate writes `K04_Q.m` to selections.json.
-3. K04_Q PASS → K05_Q (akv-k05-q-b2), then K06_Q (mech + shift shards, in parallel).
-4. Replace est_h with the measured `QTRI_PROGRESS` and timing values after the first GPU shard.
-5. Phase 2, waiting for the coordinator: K07_Q (incremental AKV codec: prefill/decode with seal-time refinement inside StreamCache, 2k/8k retrieval on synthetic KV plus WikiText-2 dev PPL, packed parity, leak checks), K09R_Q (seeds 17/29/43), K09T_Q (runtime), KG_Q evidence; then the L family; then Wave-2 code prep (K12B, K13, K14, K15, K17).
-6. Policy: K03_L is held until K06_Q and K08 (PRIORITY_WAVE1), even though its jobs are listed.
+1. Phase-1 chain: K02 → K03_Q (3 shards) → K04_Q (writes `K04_Q.m`) → K05_Q, then K06_Q (mech + shift).
+2. After K06_Q PASS: K07_Q (2k and 8k shards) → K09R_Q (3 seeds) and K09T_Q in parallel → `gates.py KG_Q` (NEEDS_REVIEW) → review.
+   - K15_Q opens once K04/K05/K06 pass; it has no `needs`.
+   - K13_Q opens on K05 + K06 + K08; K14_Q on K03 + K04 + K05; K17_Q on K03 + K04.
+3. L family once K06_Q and K08 pass (priority policy): K03_L … K09T_L → KG_L → KG_ALL (pooled cross-family CI computed for review).
+4. Replace est_h with measured timings. Watch two things:
+   - K07 8k: the per-layer seal loop is about 250 blocks per layer.
+   - K09T: per-token decode through the reference backend.
+5. Blocked, needs assets staged: Qwen2.5-7B (K10), Llama-3.1-8B (K11), official baseline repos (K12B: KIVI, KVQuant, OptR, Argus), then K16/K20 on the scale models.

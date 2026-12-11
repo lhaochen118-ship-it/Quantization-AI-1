@@ -1,0 +1,23 @@
+{
+ "track": "CDQ",
+ "job_id": "E01",
+ "candidate_version": "cdq-wave1-v1",
+ "status": "PASS",
+ "threshold_version": "CDQ-PREREG-v1.1-2026-12-11",
+ "input_hashes": {
+  "cdq-e01/meta.json": "1598b99d22dc2c941cefb69688e5d2dcb64b388828770e14cef30673a8b9da08",
+  "PREREG.md": "a0c03b1affd82cbf909629c1e14061ee41d17c1354742a561bbf820f54166340"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e01/out/meta.json"
+ ],
+ "metric_summary": {
+  "n_checks": 58,
+  "failed": []
+ },
+ "confidence_intervals": {},
+ "decision_reason": "all exact identities / pack / toy checks pass",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-11T17:28:23Z",
+ "code_commit": ""
+}

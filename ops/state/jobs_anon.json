@@ -35,5 +35,20 @@
   "status": "DONE",
   "track": "CDQ",
   "tries": 1
+ },
+ "cdq-e02-m0": {
+  "alias": "k06",
+  "code_sha": "a939d80ecb5b-99c7a92b9a56",
+  "est_h": 0.6,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E02",
+  "owner": "k06",
+  "pushed_at": 1797010173.135001,
+  "shape": "rtx",
+  "slug": "cdq-e02-m0",
+  "status": "QUEUED",
+  "track": "CDQ",
+  "tries": 1
  }
 }

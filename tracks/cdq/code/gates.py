@@ -9,6 +9,7 @@ import json
 import glob
 import time
 import hashlib
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -244,12 +245,228 @@ def g_e07(outs, th):
     return "PASS", summ, {}, f"solver={pick} (dev objective {dict((k, o) for o, k in viable)} vs init {ref})", {"E07.solver": pick}
 
 
-def g_gate(node, th):
+# ------------------------------------------------------------------------------------------------ Phase 2 evaluators
+def _done(d):
+    mp = os.path.join(d, "meta.json")
+    return os.path.exists(mp) and json.load(open(mp)).get("status") == "DONE"
+
+
+def _pe(d, arm, split):
+    import pandas as pd
+    p = os.path.join(d, f"edges_{arm}_{split}.parquet")
+    return pd.read_parquet(p) if os.path.exists(p) else None
+
+
+def g_e04(outs, th, node):
+    import pandas as pd
+    t = th[node]
+    d = list(outs.values())[0]
+    bp = pd.read_csv(os.path.join(d, "block_probe.csv"))
+    summ = json.load(open(os.path.join(d, "e04_summary.json")))
+    nul = bp[bp.kind == "matched_rms_code_null"]
+    mech = bp[bp.split == "mech"]
+    lo, hi = t["null_rms_ratio_range"]
+    crit = {"legal": bool(summ["legal"]),
+            "null_rms_matched": bool(len(nul) and nul.rms_ratio_median.between(lo, hi).all()),
+            "restored_blocks": int((mech.kind == "block_restoration").sum()) >= t["min_restored_blocks"],
+            "pair_shuffled_null": bool((mech.kind == "pair_shuffled_null").any()),
+            "n_primary": int(mech[mech.kind == "reference"].n_primary.min()) >= t["min_primary_edges"],
+            "finite": bool(np.isfinite(mech[["DNR", "R_cov", "retention", "margin_rmse"]].values.astype(float)).all())}
+    from cdq import metrics as M
+    ref = [k for k in mech.intervention if k.startswith("gptq_w") and "pairshuf" not in k][0]
+    dref = _pe(d, ref, "mech")
+    cis = {}
+    for k in mech.intervention.unique():
+        if k == ref or "pairshuf" in k:
+            continue
+        dk = _pe(d, k, "mech")
+        if dk is not None:
+            cis[f"{k}-minus-{ref}"] = {"dDNR": M.paired_bootstrap(dk, dref, "DNR", th["common"]["n_boot"]),
+                                       "dR_cov": M.paired_bootstrap(dk, dref, "R_cov", th["common"]["n_boot"])}
+    ok = all(crit.values())
+    return ("PASS" if ok else "FAIL"), {"criteria": crit, "probe": bp.to_dict("records")}, cis, \
+        "intervention protocol valid (diagnostic; direction may be negative)" if ok else f"invalid: {[k for k, v in crit.items() if not v]}"
+
+
+def collect_e08(fam, root, sel, split):
+    """seed -> (pointwise_df, cdq_df). Qwen seed 17 + code solver: reuse E05 (same solver, budget, init, data)."""
+    import jobs as J
+    pairs, src = {}, {}
+    for j in J.jobs(sel):
+        if j["node"] != f"E08_{fam}":
+            continue
+        d = os.path.join(root, j["id"], "out")
+        sd = j["cfg"]["seed"]
+        if _done(d):
+            a, b = _pe(d, f"pointwise_s{sd}", split), _pe(d, f"cdq_s{sd}", split)
+            if a is not None and b is not None:
+                pairs[sd], src[sd] = (a, b), j["id"]
+    if fam == "Q" and 17 not in pairs and sel.get("E07.solver") == "code" and sel.get("E05.lambda_D") is not None:
+        lam = sel["E05.lambda_D"]
+        cand = [(k, a) for k, a in J.E05_ARMS.items() if a["lamD"] == lam]
+        dp, dc = os.path.join(root, "cdq-e05-pw", "out"), os.path.join(root, f"cdq-e05-{cand[0][0]}", "out") if cand else ""
+        if cand and _done(dp) and _done(dc):
+            a, b = _pe(dp, "pointwise", split), _pe(dc, cand[0][1]["name"], split)
+            if a is not None and b is not None:
+                pairs[17], src[17] = (a, b), f"reuse:cdq-e05-pw+cdq-e05-{cand[0][0]}"
+    return pairs, src
+
+
+def _pool(pairs):
+    import pandas as pd
+    A = pd.concat([a.assign(world_id=f"s{sd}|" + a.world_id) for sd, (a, b) in pairs.items()])
+    B = pd.concat([b.assign(world_id=f"s{sd}|" + b.world_id) for sd, (a, b) in pairs.items()])
+    return A, B
+
+
+def g_e08(node, root, th, sel):
+    from cdq import metrics as M
+    fam = node[-1]
+    t, nb = th[node], th["common"]["n_boot"]
+    pairs, src = collect_e08(fam, root, sel, t["split"])
+    missing = [sd for sd in t["seeds"] if sd not in pairs]
+    if missing:
+        return "BLOCKED", {"sources": src}, {}, f"missing seeds {missing}"
+    per, dirs = {}, []
+    for sd, (pw, cq) in sorted(pairs.items()):
+        a, b = M.summarize(pw), M.summarize(cq)
+        per[sd] = {"DNR_pw": a["DNR_primary"], "DNR_cdq": b["DNR_primary"], "ret_pw": a["pair_sign_retention"],
+                   "ret_cdq": b["pair_sign_retention"], "n_primary": a["n_primary"]}
+        dirs.append(b["DNR_primary"] < a["DNR_primary"] and b["pair_sign_retention"] >= a["pair_sign_retention"])
+    A, B = _pool(pairs)
+    sa, sb = M.summarize(A), M.summarize(B)
+    cis = {"pooled_dDNR": M.paired_bootstrap(B, A, "DNR", nb), "pooled_dRetention": M.paired_bootstrap(B, A, "retention", nb),
+           "pooled_dCorrectPair": M.paired_bootstrap(B, A, "correct_pair_rel", nb)}
+    targets = {"rel_dnr_reduction": 1 - sb["DNR_primary"] / max(sa["DNR_primary"], 1e-12),
+               "retention_gain_pp": 100 * cis["pooled_dRetention"]["est"], "retention_ci_lo_pp": 100 * cis["pooled_dRetention"]["lo"]}
+    cg = th["CG"]
+    targets["targets_met"] = bool(targets["rel_dnr_reduction"] >= cg["min_rel_dnr_reduction"] and
+                                  targets["retention_gain_pp"] >= cg["min_retention_gain_pp"] and targets["retention_ci_lo_pp"] > 0)
+    summ = {"per_seed": per, "sources": src, "pooled": {"pw": {k: sa[k] for k in ("DNR_primary", "pair_sign_retention", "per_family")},
+                                                        "cdq": {k: sb[k] for k in ("DNR_primary", "pair_sign_retention", "per_family")}},
+            "targets": targets}
+    ok = all(dirs) and cis["pooled_dDNR"]["hi"] < t["pooled_dnr_ci_hi_lt"]
+    return ("PASS" if ok else "FAIL"), summ, cis, \
+        f"all seeds favorable={all(dirs)}; pooled dDNR CI={cis['pooled_dDNR']['lo']:.4g}..{cis['pooled_dDNR']['hi']:.4g}"
+
+
+def _item_ci(da, db, n_boot=2000, seed=0):
+    """Paired bootstrap over items, per task resampled independently; returns macro diff (a-b) CI in pp."""
+    rng = np.random.default_rng(seed)
+    j = da.merge(db, on=["task", "item"], suffixes=("_a", "_b"))
+    tasks = sorted(j.task.unique())
+    diffs = np.zeros(n_boot)
+    est = 0.0
+    for tk in tasks:
+        d = (j[j.task == tk].correct_a - j[j.task == tk].correct_b).values.astype(float)
+        est += d.mean() / len(tasks)
+        idx = rng.integers(0, len(d), size=(n_boot, len(d)))
+        diffs += d[idx].mean(1) / len(tasks)
+    lo, hi = np.quantile(diffs, [0.025, 0.975])
+    return {"est_pp": 100 * est, "lo_pp": 100 * lo, "hi_pp": 100 * hi}
+
+
+def g_e09(outs, th, node):
+    import pandas as pd
+    t = th[node]
+    arms = _arms(outs)
+    need = ["finalist"] + t["baselines"]
+    if any(a not in arms or "external" not in arms[a] for a in need):
+        return "BLOCKED", {"have": list(arms)}, {}, "missing E09 arms"
+    f = arms["finalist"]
+    summ, cis, crit = {"arms": {k: {"external": v["external"], "bytes": v["info"]["bytes"]} for k, v in arms.items()}}, {}, {}
+    tasks = [k for k in f["external"] if k not in ("wikitext_val", "macro")]
+    for b in t["baselines"]:
+        bb = arms[b]
+        ppl_rel = f["external"]["wikitext_val"]["ppl"] / bb["external"]["wikitext_val"]["ppl"] - 1
+        macro_drop = 100 * (bb["external"]["macro"] - f["external"]["macro"])
+        worst = max(100 * (bb["external"][k] - f["external"][k]) for k in tasks)
+        same_bytes = f["info"]["bytes"]["quant_payload_bytes"] == bb["info"]["bytes"]["quant_payload_bytes"] and \
+            f["info"]["pack_roundtrip_ok"] and bb["info"]["pack_roundtrip_ok"]
+        crit[b] = {"ppl_rel": ppl_rel, "macro_drop_pp": macro_drop, "worst_task_drop_pp": worst, "same_bytes": same_bytes,
+                   "ok": bool(ppl_rel <= t["max_ppl_rel_degradation"] and macro_drop <= t["max_macro_drop_pp"] and
+                              worst <= t["max_worst_task_drop_pp"] and same_bytes)}
+        pa, pb = os.path.join(f["_dir"], "tasks_finalist.parquet"), os.path.join(bb["_dir"], f"tasks_{b}.parquet")
+        if os.path.exists(pa) and os.path.exists(pb):
+            cis[f"macro_finalist_minus_{b}"] = _item_ci(pd.read_parquet(pa), pd.read_parquet(pb))
+    summ["criteria"] = crit
+    ok = all(v["ok"] for v in crit.values())
+    return ("PASS" if ok else "FAIL"), summ, cis, "generic dev non-inferiority met vs all baselines" if ok else \
+        f"non-inferiority failed vs {[b for b, v in crit.items() if not v['ok']]}"
+
+
+def _pair_dev(outs, tag_pairs, nb, split="dev"):
+    from cdq import metrics as M
+    out = {}
+    for name, (a, b) in tag_pairs.items():
+        da = db = None
+        for d in outs.values():
+            da = _pe(d, a, split) if da is None else da
+            db = _pe(d, b, split) if db is None else db
+        if da is None or db is None:
+            out[name] = None
+            continue
+        out[name] = {"dDNR": M.paired_bootstrap(da, db, "DNR", nb), "dRetention": M.paired_bootstrap(da, db, "retention", nb)}
+    return out
+
+
+def g_wave2(node, outs, th):
+    base = node.split("_")[0]
+    t, nb = th[base], th["common"]["n_boot"]
+    arms = _arms(outs)
+    valid = all(v["info"].get("legal") and v["info"].get("pack_roundtrip_ok") for v in arms.values())
+    if base == "E12":
+        cis = _pair_dev(outs, {f"w{b}": (f"cdq_w{b}", f"pointwise_w{b}") for b in t["bits"]}, nb, t["split"])
+        rel = [k for k, v in cis.items() if v and v["dDNR"]["hi"] < t["release_dnr_ci_hi_lt"]
+               and v["dRetention"]["est"] * 100 >= -t["max_retention_drop_pp"]]
+        ok = valid and all(cis.values())
+        return ("PASS" if ok else "FAIL"), {"release_settings": rel}, cis, f"valid pilot; released settings {rel}", \
+            ({f"{node}.release_bits": [int(r[1:]) for r in rel]} if ok else None)
+    if base == "E14":
+        have = set(arms)
+        miss = [a for a in t["required_arms"] if a not in have]
+        cis = _pair_dev(outs, {a: (a, "combined") for a in t["required_arms"] if a != "combined"}, nb, t["split"])
+        ok = valid and not miss
+        return ("PASS" if ok else "FAIL"), {"missing": miss}, cis, "factorial valid (diagnostic)" if ok else f"missing {miss}", None
+    if base == "E15":
+        cis = _pair_dev(outs, {f"n{n}": (f"cdq_n{n}", f"pointwise_n{n}") for n in t["sizes"]}, nb, t["split"])
+        ok = valid and all(cis.values())
+        return ("PASS" if ok else "FAIL"), {}, cis, "calibration-size curve valid" if ok else "missing sizes", None
+    return "BLOCKED", {}, {}, f"no evaluator for {node}", None
+
+
+def g_gate(node, th, root=None, sel=None):
     ev = {}
     for p in PREREQ.get(node, []):
         f = os.path.join(STATE, "evidence", f"{p}.json")
         ev[p] = json.load(open(f)).get("status") if os.path.exists(f) else "MISSING"
     extra = {}
+    if node in ("CG_Q", "CG_L"):
+        fam = node[-1]
+        e8 = os.path.join(STATE, "evidence", f"E08_{fam}.json")
+        e9 = os.path.join(STATE, "evidence", f"E09_{fam}.json")
+        tg = json.load(open(e8))["metric_summary"].get("targets", {}) if os.path.exists(e8) else {}
+        c9 = json.load(open(e9))["metric_summary"].get("criteria", {}) if os.path.exists(e9) else {}
+        extra = {"E08_targets": tg, "E09_criteria": c9,
+                 "proposed": "PASS" if (all(v == "PASS" for v in ev.values()) and tg.get("targets_met")) else
+                 ("BLOCKED" if any(v in ("MISSING", "BLOCKED") for v in ev.values()) else "FAIL")}
+    if node == "CG_ALL" and root:
+        from cdq import metrics as M
+        import pandas as pd
+        pq, _ = collect_e08("Q", root, sel or {}, "mech")
+        pl, _ = collect_e08("L", root, sel or {}, "mech")
+        if pq and pl:
+            AQ, BQ = _pool(pq)
+            AL, BL = _pool(pl)
+            A, B = pd.concat([AQ, AL]), pd.concat([BQ, BL])
+            t = th["CG_ALL"]
+            d = M.paired_bootstrap(B, A, "DNR", th["common"]["n_boot"])
+            r = M.paired_bootstrap(B, A, "retention", th["common"]["n_boot"])
+            pooled_ok = d["hi"] < t["pooled_dnr_ci_hi_lt"] and r["lo"] > t["pooled_retention_ci_lo_gt"]
+            extra = {"pooled_dDNR": d, "pooled_dRetention": r, "pooled_ok": bool(pooled_ok),
+                     "proposed": "PASS" if pooled_ok and all(v == "PASS" for v in ev.values()) else "FAIL"}
+        else:
+            extra = {"proposed": "BLOCKED", "reason": "E08 outputs missing for a family"}
     if node == "CN":
         f = os.path.join(STATE, "novelty", "CN_AUDIT.md")
         extra = {"audit_file": f if os.path.exists(f) else None, "audit_sha": sha(f) if os.path.exists(f) else None}
@@ -265,16 +482,17 @@ def main(argv):
     os.makedirs(os.path.join(STATE, "evidence"), exist_ok=True)
     new_sel = None
     if node in GATE_NODES:
-        ev_status, extra = g_gate(node, th)
+        ev_status, extra = g_gate(node, th, root, sel)
         status = "NEEDS_REVIEW"
-        record = evidence(node, "BLOCKED" if any(v in ("MISSING", "FAIL", "BLOCKED") for v in ev_status.values()) else "PASS",
+        auto = extra.get("proposed") or ("BLOCKED" if any(v in ("MISSING", "FAIL", "BLOCKED") for v in ev_status.values()) else "PASS")
+        record = evidence(node, auto,
                           ver, {"PREREG.md": prereg_sha}, [], {"prerequisite_status": ev_status, **extra}, {},
                           "gate node: orchestrator review required; status field = automated prerequisite roll-up",
                           {"review_required": True})
     else:
         outs, missing, refs, hashes = shard_outputs(node, root, sel)
         hashes["PREREG.md"] = prereg_sha
-        if missing or not outs:
+        if missing or (not outs and node not in ("E08_Q",)):
             status, summ, cis, reason = "BLOCKED", {"missing_shards": missing}, {}, f"missing/undone shards: {missing}"
         else:
             try:
@@ -290,8 +508,16 @@ def main(argv):
                     status, summ, cis, reason, new_sel = g_e06(outs, th)
                 elif node == "E07":
                     status, summ, cis, reason, new_sel = g_e07(outs, th)
+                elif node in ("E04_Q", "E04_L"):
+                    status, summ, cis, reason = g_e04(outs, th, node)
+                elif node in ("E08_Q", "E08_L"):
+                    status, summ, cis, reason = g_e08(node, root, th, sel)
+                elif node in ("E09_Q", "E09_L"):
+                    status, summ, cis, reason = g_e09(outs, th, node)
+                elif node.split("_")[0] in ("E12", "E14", "E15"):
+                    status, summ, cis, reason, new_sel = g_wave2(node, outs, th)
                 else:
-                    status, summ, cis, reason = "BLOCKED", {}, {}, f"no gate evaluator for {node} yet (Phase 2)"
+                    status, summ, cis, reason = "BLOCKED", {}, {}, f"no gate evaluator for {node}"
             except Exception as e:  # noqa: BLE001  evaluator crash = infrastructure, not science
                 import traceback
                 traceback.print_exc()

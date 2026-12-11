@@ -44,6 +44,21 @@ class Run:
 
 # ------------------------------------------------------------------ setup
 def setup(r, quant=None):
+    if getattr(r, "_setup", None) is not None:  # one model load per shard (R08 runs R05+R06 arms in one load)
+        return r._setup
+    r._setup = _setup(r, quant)
+    return r._setup
+
+
+def prev_dir(cfg, marker):
+    """out/ of the upstream job (cfg prev_dir override for local tests, else lmio.find_prev(inputs_from[0]))."""
+    src = cfg.get("prev_dir") or cfg.get("r03_dir") or (lmio.find_prev(cfg["inputs_from"][0]) if cfg.get("inputs_from") else None)
+    if src is None or not os.path.exists(os.path.join(src, marker)):
+        lmio.fail(f"missing input {marker} from {cfg.get('inputs_from')}")
+    return src
+
+
+def _setup(r, quant=None):
     cfg = r.cfg
     fam = cfg.get("family", "O")
     t0 = time.time()
@@ -57,6 +72,7 @@ def setup(r, quant=None):
             lmio.fail(f"missing asset {REPO[fam]}")
         model, tok, prov = lmio.load_model(REPO[fam], dtype="bfloat16", device="cuda")
     model.requires_grad_(False)
+    r._tok = tok
     r.tick("model_load_s", t0)
     ctx = M.install(model)
     r.prov = prov
@@ -316,9 +332,7 @@ def r03(r):
 # ------------------------------------------------------------------ R04 geometry controls (from R03 traces)
 def r04(r):
     cfg = r.cfg
-    src = cfg.get("r03_dir") or (lmio.find_prev(cfg["inputs_from"][0]) if cfg.get("inputs_from") else None)
-    if src is None or not os.path.exists(os.path.join(src, "r03_summary.json")):
-        lmio.fail(f"missing input R03 traces for {cfg.get('inputs_from')}")
+    src = prev_dir(cfg, "r03_summary.json")
     from scipy.stats import spearmanr
     files = sorted(f for f in os.listdir(src) if f.startswith("trace_") and f.endswith(".npz"))
     rows = []
@@ -473,9 +487,14 @@ def r05(r):
         return tot / len(layers)
 
     selected = {}
+    fixed = cfg.get("fixed_cfg")  # R08: frozen candidate configs, no re-selection
     for ai, arm in enumerate(R.TRAINED_ARMS):
-        best, tried = arm_configs_staged(lambda c, a=arm: fit(a, c), {"lr": tcfg["lr"]})
-        selected[arm] = {"cfg": best[1], "dev_rel_mse": best[0], "n_configs": len(tried)}
+        if fixed:
+            c = dict(ARM_CFG_DEFAULT, lr=tcfg["lr"], **fixed.get(arm, {}))
+            selected[arm] = {"cfg": c, "dev_rel_mse": fit(arm, c), "n_configs": 1, "frozen": True}
+        else:
+            best, tried = arm_configs_staged(lambda c, a=arm: fit(a, c), {"lr": tcfg["lr"]})
+            selected[arm] = {"cfg": best[1], "dev_rel_mse": best[0], "n_configs": len(tried)}
         r.log({"phase": "select", "arm": arm, **selected[arm]})
         lmio.progress("r05_arm", ai + 1, len(R.TRAINED_ARMS))
     # ---- held-out mechanism evaluation (selected config per arm; same tokens for all arms)
@@ -562,7 +581,11 @@ def r06(r):
     del Tc
     r.tick("teacher_trace_s", t0)
     routers = {"native": {}}
-    for ai, arm in enumerate(R06_LAYER_ARMS):
+    want = cfg.get("r06_arms")
+    layer_arms = [a for a in R06_LAYER_ARMS if not want or a in want]
+    lm_arms = [a for a in R06_LM_ARMS if not want or a in want]
+    n_arms = len(layer_arms) + len(lm_arms) + 1
+    for ai, arm in enumerate(layer_arms):
         c = dict(ARM_CFG_DEFAULT, **sel_cfg.get(arm, {}))
         ctx.router_w = {}
         t1 = time.time()
@@ -589,11 +612,11 @@ def r06(r):
             del Sc, d
         routers[arm] = dict(ctx.router_w)
         r.log({"phase": "arm_trained", "arm": arm, "secs": round(time.time() - t1, 1)})
-        lmio.progress("r06_arm", ai + 1, len(R06_LAYER_ARMS) + len(R06_LM_ARMS) + 1)
+        lmio.progress("r06_arm", ai + 1, n_arms)
     # end-to-end router-only fine-tuning controls (same trainable params: Delta W of every router)
-    for arm in R06_LM_ARMS:
+    for i, arm in enumerate(lm_arms):
         routers[arm] = lm_router_ft(r, ctx, cal, arm, tcfg, seed)
-        lmio.progress("r06_arm", len(R06_LAYER_ARMS) + R06_LM_ARMS.index(arm) + 1, len(R06_LAYER_ARMS) + len(R06_LM_ARMS) + 1)
+        lmio.progress("r06_arm", len(layer_arms) + i + 1, n_arms)
     ctx.router_w = {}
     torch.save({a: {l: w.cpu() for l, w in d.items()} for a, d in routers.items()}, os.path.join(r.out, "routers.pt"))
     # ---- evaluation: teacher-forced replay (dev + mech) and free-run suffix KL (dev)

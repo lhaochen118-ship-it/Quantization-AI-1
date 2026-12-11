@@ -371,6 +371,73 @@ def g_k09t(dirs):
                                     "pytorch backend) -> Pareto justification requires review"), {}
 
 
+def _valid(rs, extra=""):
+    leaks = sum(x.get("future_probe_blocks", 0) for x in rs)
+    ident = max([x.get("identity_relerr", 0) for x in rs] or [0])
+    return leaks == 0 and ident <= 1e-3 and bool(rs), {"rows": len(rs), "causal_future_leaks": leaks, "identity_relerr_max": ident}
+
+
+def g_k13(dirs):
+    rs = rows(dirs, "k13_b*.jsonl")
+    ok, ms = _valid(rs)
+    ci = {}
+    for b in sorted({x["bits"] for x in rs}):
+        sub = [x for x in rs if x["bits"] == b]
+        ctrl, means = strongest(sub, TH["A05"]["controls"])
+        ci[f"b{b}_coupled_vs_{ctrl}"] = paired(sub, ctrl, "coupled")
+        ci[f"b{b}_coupled_vs_rtn"] = paired(sub, "rtn", "coupled")
+        ms[f"b{b}_means"] = means
+    ms["bits_present"] = sorted({x["bits"] for x in rs})
+    ok = ok and ms["bits_present"] == [2, 3, 4]
+    return ("PASS" if ok else "FAIL"), ms, ci, "valid bitwidth dev matrix (per-variant outcomes in CI table)" if ok else "invalid/incomplete matrix", {}
+
+
+def g_k14(dirs):
+    rs = rows(dirs, "k14_b*.jsonl")
+    ok, ms = _valid(rs)
+    ci = {f"coupled_vs_{a}": paired(rs, a, "coupled") for a in sorted({x["arm"] for x in rs} - {"coupled"})}
+    return ("PASS" if ok else "FAIL"), ms, ci, "diagnostic: valid factorial measurement (negative allowed)" if ok else "invalid measurement", {}
+
+
+def g_k15(dirs):
+    rs = rows(dirs, "k15_b*.jsonl")
+    ok, ms = _valid([x for x in rs if x.get("policy") != "oracle"])
+    ci, best = {}, None
+    for R in sorted({x["R"] for x in rs}):
+        base = [dict(x, arm="rtn") for x in rs if x["R"] == R and x["arm"] == "rtn"]
+        for m in sorted({x["m"] for x in rs if x["m"]}):
+            for pol in sorted({x["policy"] for x in rs if x["policy"] != "none"}):
+                cand = [dict(x, arm="cand") for x in rs if x["R"] == R and x["m"] == m and x["policy"] == pol and x["arm"] == "coupled"]
+                sep = [dict(x, arm="sep") for x in rs if x["R"] == R and x["m"] == m and x["policy"] == pol and x["arm"] == "separate"]
+                if not cand:
+                    continue
+                g = paired(base + cand, "rtn", "cand")
+                ci[f"R{R}_m{m}_{pol}_coupled_vs_rtn"] = g
+                if sep:
+                    ci[f"R{R}_m{m}_{pol}_coupled_vs_separate"] = paired(sep + cand, "sep", "cand")
+                if pol in ("causal", "stride") and g.get("lo", -1) > 0 and (best is None or g["gain"] > best[1]):
+                    best = ((R, m, pol), g["gain"])
+    sel = {}
+    if ok and best:
+        fam = "Q" if "_Q" in NODE else "L"
+        sel = {f"K15_{fam}.anchor": {"R": best[0][0], "m": best[0][1], "policy": best[0][2]}}
+    return ("PASS" if ok else "FAIL"), ms, ci, f"valid anchor design matrix; dev-best causal config {best}", sel
+
+
+def g_k17(dirs):
+    rs = rows(dirs, "k17_b*.jsonl")
+    ms = {"rows": len(rs)}
+    for a in sorted({x["arm"] for x in rs}):
+        xs = [x for x in rs if x["arm"] == a]
+        for k in ("head_local", "projected", "cancel_ratio", "proj_cross", "gqa_cross_within_group"):
+            ms[f"{a}_{k}"] = sum(sum(l[k] for l in x["layers"]) / len(x["layers"]) for x in xs) / len(xs)
+    ci = {"projected_coupled_vs_separate": rel_gain(
+        [sum(l["projected"] for l in x["layers"]) for x in rs if x["arm"] == "separate"],
+        [sum(l["projected"] for l in x["layers"]) for x in rs if x["arm"] == "coupled"])}
+    ok = bool(rs)
+    return ("PASS" if ok else "FAIL"), ms, ci, "diagnostic: valid head/W_O measurement (negative allowed)", {}
+
+
 def pooled_family(root):
     """KG_ALL: pooled primary contrast (causal coupled vs per-family strongest control, K06 mech docs) across Q and L."""
     out, b, c, st = {}, [], [], []
@@ -393,7 +460,9 @@ def pooled_family(root):
 
 GATES = {"K01": g_k01, "K02": g_k02, "K03_Q": g_k03, "K03_L": g_k03, "K04_Q": g_k04, "K04_L": g_k04,
          "K05_Q": g_k05, "K05_L": g_k05, "K06_Q": g_k06, "K06_L": g_k06, "K07_Q": g_k07, "K07_L": g_k07,
-         "K09R_Q": g_k09r, "K09R_L": g_k09r, "K09T_Q": g_k09t, "K09T_L": g_k09t}
+         "K09R_Q": g_k09r, "K09R_L": g_k09r, "K09T_Q": g_k09t, "K09T_L": g_k09t,
+         "K13_Q": g_k13, "K13_L": g_k13, "K14_Q": g_k14, "K14_L": g_k14, "K15_Q": g_k15, "K15_L": g_k15,
+         "K17_Q": g_k17, "K17_L": g_k17}
 NODE = ""
 
 

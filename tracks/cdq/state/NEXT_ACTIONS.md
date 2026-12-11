@@ -1,11 +1,12 @@
 # CDQ — Next actions
 
-1. Orchestrator: launch `cdq-e02-m0` (E01 runs locally first). On E02 PASS launch `cdq-e03q-w2/-w3/-w4` in parallel.
-   Check `smoke.json → cells.gptq.solver_smoke` (seconds, peak VRAM, acceptance) and revise est_h for E05–E07.
-2. On E03_Q PASS: launch `cdq-e05-{pw,ld01,ld03,ld1}` in parallel. `gates.py E05` writes `E05.lambda_D` to
-   state/selections.json (only on PASS).
-3. With `E05.lambda_D` locked: launch all `cdq-e06-*` (9 shards: 5 gate arms + 4 descriptive CN controls) and
-   `cdq-e07-{code,scale,both}` in parallel.
-4. Phase 2 (on request): E04_Q/L, E03_L/E04_L (Llama-3.2-3B), E08_Q/L (seeds 17/29/43), E09_Q/L (WikiText-2 PPL +
-   ARC/HellaSwag/PIQA/WinoGrande validation, exact bytes), CG_Q/CG_L/CG_ALL evidence aggregation; Wave-2 prep.
-5. If E03_Q FAILS on eligibility: revise generator on fit/dev only, bump PREREG threshold_version, rerun E02/E03.
+1. Wave 1 dispatch (orchestrator): E01 → E02 → E03_Q (w2/w3/w4 in parallel) → E05 (4 shards) → E06 (9) ∥ E07 (3).
+   Check `cdq-e02-m0/out/smoke.json → cells.gptq.solver_smoke` first (time, VRAM, acceptance) and re-estimate est_h.
+2. After E05.lambda_D and E07.solver are locked: E08_Q (s29, s43; s17 reused from E05 if solver = code), E08_L
+   (s17/29/43), E09_Q/L, and as Type-2 slots allow: E03_L, E04_Q, E04_L, E12_*, E14_*, E15_*.
+3. CG_Q/CG_L: review the NEEDS_REVIEW evidence (proposed status = prerequisites PASS + E08 targets ≥ 10% DNR / ≥ 2 pp
+   retention with CI > 0 + E09 non-inferiority). A CG_Q pass opens E10, which needs a Qwen2.5-7B-Instruct asset
+   (not in the asset list); a CG_L pass opens E11, which needs Llama-3.1-8B-Instruct or an approved replacement.
+4. Wave 2 still to code: E10/E11 (scale; reuse the E08 runner with the new model once assets exist), E13B/E13
+   (strong baselines + Jacobian-matching / QDPO controls), E16 OOD generator, E17, E20.
+5. If E03_Q FAILS on teacher eligibility: revise the generator on fit/dev only, bump the PREREG version, rerun E02/E03.

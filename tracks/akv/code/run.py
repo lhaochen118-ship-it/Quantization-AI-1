@@ -14,7 +14,9 @@ import lmio  # noqa: E402
 
 NODES = {"K01": "k01", "K02": "k02", "K03_Q": "k03", "K03_L": "k03", "K04_Q": "k04", "K04_L": "k04",
          "K05_Q": "k05", "K05_L": "k05", "K06_Q": "k06", "K06_L": "k06", "K07_Q": "k07", "K07_L": "k07",
-         "K09R_Q": "k09r", "K09R_L": "k09r", "K09T_Q": "k09t", "K09T_L": "k09t"}
+         "K09R_Q": "k09r", "K09R_L": "k09r", "K09T_Q": "k09t", "K09T_L": "k09t",
+         "K13_Q": "k13", "K13_L": "k13", "K14_Q": "k14", "K14_L": "k14", "K15_Q": "k15", "K15_L": "k15",
+         "K17_Q": "k17", "K17_L": "k17"}
 
 
 def main(cfg):
@@ -35,9 +37,10 @@ def main(cfg):
             timings, allpass = run_k01(cfg, out)
             extra["a01_all_pass"] = allpass
         else:
-            from akv import nodes, nodes2
+            from akv import nodes, nodes2, nodes3
             fn = {"k02": nodes.run_k02, "k03": nodes.run_k03, "k04": nodes.run_k04, "k05": nodes.run_k05,
-                  "k06": nodes.run_k06, "k07": nodes2.run_k07, "k09r": nodes2.run_k09r, "k09t": nodes2.run_k09t}[kind]
+                  "k06": nodes.run_k06, "k07": nodes2.run_k07, "k09r": nodes2.run_k09r, "k09t": nodes2.run_k09t,
+                  "k13": nodes3.run_k13, "k14": nodes3.run_k14, "k15": nodes3.run_k15, "k17": nodes3.run_k17}[kind]
             timings, prov = fn(cfg, out)
             extra["model"] = prov
     except torch.cuda.OutOfMemoryError:

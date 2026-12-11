@@ -39,6 +39,8 @@ def _smoke_text(seed, n_chars):
 
 def docs(split, n, T, tok, smoke=False, skip=0):
     """First n eligible docs (file order) with >= T tokens, truncated to T. Returns [{'id','src','ids'}]."""
+    if n <= 0:
+        return []
     if smoke:
         return [{"id": h16(f"smoke{split}{i}"), "src": f"smoke-{split}", "ids": tok.encode(_smoke_text(i + 99 * len(split), 6 * T))[:T]}
                 for i in range(skip, skip + n)]

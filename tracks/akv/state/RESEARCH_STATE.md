@@ -1,4 +1,4 @@
-# AKV research state — 2026-12-11 (phase 1 code ready, no LLM results yet)
+# AKV research state — 2026-12-11 (phase 1 released, 07748071d287; phase 2 + wave-2 prep code ready; no LLM results yet)
 
 ## Evidence so far
 - **K01 (A01), local CPU: all checks pass.** The fp64 identities hold at ~1e-15. Single-pass seal-mask attention matches the per-token incremental cache in fp64 to 7e-16. Codes of sealed blocks are bit-identical when future Q/K/V are perturbed. The audit detects the oracle (future-probe) policy. The port of `toy_reference.py` reproduces the handoff `toy_results.json` exactly (max |Δ| = 0), including the toy headline: correlated, 2-bit, held-out coupled vs separate = 20.3%. This is a CPU toy, **not LLM evidence**.
@@ -13,6 +13,11 @@
 - `solver.py`: exact vectorized coordinate descent (columns in parallel, tokens in sequence), ridge on CPU fp64, spectrum.
 - `nodes.py`: K02–K06 runners (one model load per shard, traces captured once per doc and reused by every arm). `k01.py`: the A01 checks plus the toy port.
 
+## Phase 2 (code ready, smoke-tested, not run on GPU)
+- **K07 incremental AKV codec.** `StreamCache` now refines V codes at seal time. Each block is encoded right after query e_b+R, and chunks are split at seal events so the order is exactly causal. The code reuses `stream.seal_block`, the same arithmetic as the trace simulation. One-pass `sim` mode runs `simulate` per layer inside the real model, so errors propagate across layers. Probe policy `stride` keeps only queries on the lattice e_b+k·R/m: about m queries per layer instead of the whole window, an 8× smaller probe state at m=16, R=128. The probe state is charged in the bytes. Incremental vs simulation parity is about 1e-6 (tests).
+- **K09R:** per-seed mechanism-holdout replication plus seeded retrieval. **K09T:** runtime of the reference backend. **KG_ALL:** pooled cross-family primary CI for review.
+- **Wave-2 prep:** K13 (bitwidth matrix), K14 (factorial: separate/origkey/λ/sweeps-1 move budget/shuffled/ridge-polish/joint), K15 (m × R × probe policy), K17 (post-W_O projected error, cross-head cancellation, GQA within-group cross). K10/K11 (Qwen 7B / Llama 8B), K12B (official KIVI/KVQuant/OptR/Argus code), K16 and K20 need assets that are not staged. They are not in jobs.py and are BLOCKED.
+
 ## Deviations from the plan (all recorded in PREREG)
 1. K03–K06 are **layer-local** trace analyses with a head-local (pre-W_O) metric. Cross-layer propagation is measured end-to-end in K07, and post-W_O analysis is deferred to K17.
 2. Mechanism traces use T=1024 because few C4 docs are long enough. K02 uses 512/2k as the plan says. 8k is in K07.
@@ -22,6 +27,9 @@
 6. The joint STE control gets 32 Adam steps, which is not exactly equal FLOPs; encoder seconds are logged per arm.
 7. gates.py prints `NEEDS_REVIEW` for K08/KG_*. This status is not in the `gate_evidence_schema.json` enum.
 8. KIVI and RTN are reimplementations, not official code.
+9. K07 and later use stride probes, while K05/K06 used linspace probes: the probe sets differ slightly. K15 compares both.
+10. K07 "generic dev macro" means next-token top-1 averaged over WikiText-2 val and C4 dev, since short multiple-choice tasks never reach a sealed block at R=128. Retrieval is scored as teacher-forced exact match (equal to greedy exact match).
+11. K09T measures the reference PyTorch implementation, not a fused kernel. It supports no deployment-speed claim (that is K20).
 
 ## Open risks
 - In the tiny random smoke models attention is near-uniform, so smoke gains are meaningless.

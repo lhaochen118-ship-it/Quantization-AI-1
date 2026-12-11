@@ -19,7 +19,17 @@ SMOKE = [("akv-k01", {"node": "K01"}),
          ("akv-k04-q-b2", {"node": "K04_Q", "model": "M1", "bits": 2}),
          ("akv-k05-q-b2", {"node": "K05_Q", "model": "M1", "bits": 2, "m": 8}),
          ("akv-k06-q-mech", {"node": "K06_Q", "model": "M1", "bits": 2, "m": 8, "part": "mech"}),
-         ("akv-k06-q-shift", {"node": "K06_Q", "model": "M1", "bits": 2, "m": 8, "part": "shift"})]
+         ("akv-k06-q-shift", {"node": "K06_Q", "model": "M1", "bits": 2, "m": 8, "part": "shift"}),
+         # phase 2
+         ("akv-k07-q-2k", {"node": "K07_Q", "model": "M1", "bits": 2, "m": 8, "T": 192, "n_ppl": 2, "n_c4": 1, "n_ret": 2,
+                           "arms": ["fp", "kivi", "separate", "coupled", "coupled_iso"]}),
+         ("akv-k09r-q-s17", {"node": "K09R_Q", "model": "M1", "bits": 2, "m": 8, "seed": 17}),
+         ("akv-k09t-l", {"node": "K09T_L", "model": "M2", "bits": 2, "m": 8}),
+         # wave-2 prep
+         ("akv-k13-q-b2", {"node": "K13_Q", "model": "M1", "bits": 2, "m": 8}),
+         ("akv-k14-q-b2", {"node": "K14_Q", "model": "M1", "bits": 2, "m": 8}),
+         ("akv-k15-q-b2", {"node": "K15_Q", "model": "M1", "bits": 2, "n_dev": 1, "n_synth": 1}),
+         ("akv-k17-q-b2", {"node": "K17_Q", "model": "M1", "bits": 2, "m": 8})]
 
 
 @pytest.fixture(scope="module")
@@ -64,7 +74,8 @@ def test_k01_all_pass(results):
     assert t["all_pass"], [c for c in t["checks"] if not c["pass"]]
 
 
-@pytest.mark.parametrize("node", ["K01", "K02", "K03_Q", "K03_L", "K04_Q", "K05_Q", "K06_Q", "K08", "KG_Q", "K07_Q"])
+@pytest.mark.parametrize("node", ["K01", "K02", "K03_Q", "K03_L", "K04_Q", "K05_Q", "K06_Q", "K08", "KG_Q", "K07_Q",
+                                  "K09R_Q", "K09T_L", "K13_Q", "K14_Q", "K15_Q", "K17_Q", "KG_ALL", "K10"])
 def test_gates_emit_valid_evidence(results, node, tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("QTRI_TRACK_ROOT", str(tmp_path))
     sys.path.insert(0, CODE)
@@ -74,10 +85,14 @@ def test_gates_emit_valid_evidence(results, node, tmp_path, monkeypatch, capsys)
     assert d["node"] == node and d["status"] in ("PASS", "FAIL", "BLOCKED", "NEEDS_REVIEW")
     for k in REQ:
         assert k in d["evidence"], k
-    if node in ("K08", "KG_Q"):
+    if node in ("K08", "KG_Q", "KG_ALL"):
         assert d["status"] == "NEEDS_REVIEW"
-    if node == "K07_Q":
+    if node == "K10":
         assert d["status"] == "BLOCKED"
+    if node in ("K14_Q", "K17_Q"):
+        assert d["status"] == "PASS"
+    if node == "K07_Q":
+        assert d["evidence"]["metric_summary"]["checks"]["parity"], d["evidence"]["metric_summary"]
     if node in ("K01", "K02"):
         assert d["status"] == "PASS", d["evidence"]["decision_reason"]
     if node != "K08":
@@ -115,3 +130,26 @@ def test_stream_arms_same_bytes_and_causal():
         # coupled solver can only lower its own anchor objective
         if arm == "coupled":
             assert all(a["obj_final"] <= a["obj_rtn"] + 1e-9 for a in s["anchor"])
+
+
+def test_akv_incremental_codec_matches_simulation():
+    """K07 core: AKV refinement inside the true incremental cache == one-pass simulation; only probe-lattice
+    queries are retained and charged; no probe after seal."""
+    sys.path.insert(0, CODE)
+    from akv.model_io import tiny_model, use_akv, run_tf
+    from akv.quant import Codec
+    m = use_akv(tiny_model())
+    for p in m.parameters():
+        p.data *= 3  # sharpen attention so refinement moves codes
+    ids = torch.randint(0, 512, (260,), generator=torch.Generator().manual_seed(1)).tolist()
+    for arm, pol in (("coupled", "stride"), ("separate", "causal")):
+        c = Codec("kivi", 2, B=32, R=64, group=16, arm=arm, m=8, probe_policy=pol)
+        n1, _, _ = run_tf(m, ids, "sim", c)
+        n2, _, caches = run_tf(m, ids, "inc", c, chunk=37)
+        assert float((n1 - n2).abs().max()) < 1e-4
+        cc = caches[0]
+        assert cc.parity_max == 0 and cc.fp_tokens() <= c.R + c.B
+        if pol == "stride":
+            assert cc.fp_q.shape[-2] <= c.m + 2  # ~m probe queries retained, not the whole window
+    c0 = Codec("kivi", 2, B=32, R=64, group=16)
+    assert run_tf(m, ids, "sim", c0)[0].mean() != n1.mean()

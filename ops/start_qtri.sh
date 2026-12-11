@@ -1,0 +1,11 @@
+#!/bin/bash
+# Start the qtri orchestrator. Tokens ONLY via env QTRI_ACC (never written to disk). Refuses 0 accounts (QL-A57).
+# Run as a background task of the agent session: the process exits (re-invoking the agent) only when a decision is needed.
+set -u
+[ -z "${QTRI_ACC:-}" ] && { echo "QTRI_ACC empty: refuse (QL-A57)"; exit 2; }
+cd "$(dirname "$0")/.."
+if pgrep -f "ops/qtri.py loop" >/dev/null; then echo "already running (pid $(pgrep -f 'ops/qtri.py loop'))"; exit 0; fi
+export QTRI_WORK="${QTRI_WORK:-/tmp/qtri_work}"
+export QTRI_NO_RTX="${QTRI_NO_RTX:-k11}"          # duykhangh: competition rules not accepted (2026-12-11)
+export QTRI_QUIET="${QTRI_QUIET:-nocode-,rules-}"  # informational attention keys that must not trigger an exit
+exec python3 -u ops/qtri.py loop

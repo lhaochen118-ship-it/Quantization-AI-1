@@ -1,0 +1,18 @@
+test_early_diagnostics (test_scheduler.SchedulerTest.test_early_diagnostics) ... ok
+test_early_scale_akv (test_scheduler.SchedulerTest.test_early_scale_akv) ... ok
+test_early_scale_cdq (test_scheduler.SchedulerTest.test_early_scale_cdq) ... ok
+test_graphs (test_scheduler.SchedulerTest.test_graphs) ... ok
+test_initial (test_scheduler.SchedulerTest.test_initial) ... ok
+test_novelty_failure_blocks (test_scheduler.SchedulerTest.test_novelty_failure_blocks) ... ok
+test_optional_tail_rescue (test_scheduler.SchedulerTest.test_optional_tail_rescue) ... ok
+test_report_failure_evidence (test_scheduler.SchedulerTest.test_report_failure_evidence) ... ok
+test_req_early_diagnostic (test_scheduler.SchedulerTest.test_req_early_diagnostic) ... ok
+test_req_early_q (test_scheduler.SchedulerTest.test_req_early_q) ... ok
+test_req_failed_student_blocks_scale (test_scheduler.SchedulerTest.test_req_failed_student_blocks_scale) ... ok
+test_req_novelty (test_scheduler.SchedulerTest.test_req_novelty) ... ok
+test_req_optional_freeze (test_scheduler.SchedulerTest.test_req_optional_freeze) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.010s
+
+OK

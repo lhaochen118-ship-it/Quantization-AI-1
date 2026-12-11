@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gate evidence record",
+  "type": "object",
+  "required": [
+    "track",
+    "job_id",
+    "candidate_version",
+    "status",
+    "threshold_version",
+    "input_hashes",
+    "run_manifest_refs",
+    "metric_summary",
+    "confidence_intervals",
+    "decision_reason",
+    "reviewer",
+    "timestamp_utc"
+  ],
+  "properties": {
+    "track": {
+      "enum": [
+        "CDQ",
+        "AKV",
+        "REQ"
+      ]
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "candidate_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT_APPLICABLE",
+        "STALE"
+      ]
+    },
+    "threshold_version": {
+      "type": "string"
+    },
+    "input_hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "run_manifest_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metric_summary": {
+      "type": "object"
+    },
+    "confidence_intervals": {
+      "type": "object"
+    },
+    "decision_reason": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trigger": {
+      "type": "object"
+    },
+    "code_commit": {
+      "type": "string"
+    },
+    "freeze_hash": {
+      "type": "string"
+    }
+  }
+}

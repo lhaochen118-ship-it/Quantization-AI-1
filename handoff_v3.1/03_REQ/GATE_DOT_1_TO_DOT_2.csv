@@ -1,0 +1,37 @@
+wave1_job_or_gate,direct_wave2_job,all_prerequisites,wave2_kind,wave2_release_criteria
+R02_O,R12B_O,R02_O,experiment,Native/strong baseline parity and matching manifest
+RG_O,R12_O,RG_O;R12B_O,experiment,Fair strong comparisons; gain over best matched control with CI
+R05_O,R13_O,R05_O;R06_O;R03N,experiment,Valid W2/W4 pilots; negative variants retained
+R06_O,R13_O,R05_O;R06_O;R03N,experiment,Valid W2/W4 pilots; negative variants retained
+R03N,R13_O,R05_O;R06_O;R03N,experiment,Valid W2/W4 pilots; negative variants retained
+R03_O,R14_O,R03_O;R04_O,diagnostic,"Valid nested support, placebo and solver ablation"
+R04_O,R14_O,R03_O;R04_O,diagnostic,"Valid nested support, placebo and solver ablation"
+R05_O,R15_O,R05_O;R06_O,diagnostic,Matched compute and trace budgets; valid learning curves
+R06_O,R15_O,R05_O;R06_O,diagnostic,Matched compute and trace budgets; valid learning curves
+R03_O,R17_O,R03_O;R04_O,diagnostic,Matched interventions and suffix measurement valid
+R04_O,R17_O,R03_O;R04_O,diagnostic,Matched interventions and suffix measurement valid
+R05_O,R18_O,R05_O,conditional,Confirmed H2 failure with capacity; one bounded rescue; new version
+R07_O,R19_O,R07_O,conditional,Confirmed load failure with positive transfer; one total rescue per family
+RG_O,R11,RG_O,experiment,"Scale/full-depth capacity, transfer, H4 and matched quality pass"
+R07_O,R16_O,R11;R07_O,experiment,Held-out OOD dev protocol valid; record any scope-limiting failure
+R09_O,R20_O,R11;R09_O,experiment,Real kernel measurement; unavailable kernel may block deployment claim
+R02_Q,R12B_Q,R02_Q,experiment,Native/strong baseline parity and matching manifest
+RG_Q,R12_Q,RG_Q;R12B_Q,experiment,Fair strong comparisons; gain over best matched control with CI
+R05_Q,R13_Q,R05_Q;R06_Q;R03N,experiment,Valid W2/W4 pilots; negative variants retained
+R06_Q,R13_Q,R05_Q;R06_Q;R03N,experiment,Valid W2/W4 pilots; negative variants retained
+R03N,R13_Q,R05_Q;R06_Q;R03N,experiment,Valid W2/W4 pilots; negative variants retained
+R03_Q,R14_Q,R03_Q;R04_Q,diagnostic,"Valid nested support, placebo and solver ablation"
+R04_Q,R14_Q,R03_Q;R04_Q,diagnostic,"Valid nested support, placebo and solver ablation"
+R05_Q,R15_Q,R05_Q;R06_Q,diagnostic,Matched compute and trace budgets; valid learning curves
+R06_Q,R15_Q,R05_Q;R06_Q,diagnostic,Matched compute and trace budgets; valid learning curves
+R03_Q,R17_Q,R03_Q;R04_Q,diagnostic,Matched interventions and suffix measurement valid
+R04_Q,R17_Q,R03_Q;R04_Q,diagnostic,Matched interventions and suffix measurement valid
+R05_Q,R18_Q,R05_Q,conditional,Confirmed H2 failure with capacity; one bounded rescue; new version
+R07_Q,R19_Q,R07_Q,conditional,Confirmed load failure with positive transfer; one total rescue per family
+RG_Q,R10,RG_Q,experiment,"Scale/full-depth capacity, transfer, H4 and matched quality pass"
+R07_Q,R16_Q,R10;R07_Q,experiment,Held-out OOD dev protocol valid; record any scope-limiting failure
+R09_Q,R20_Q,R10;R09_Q,experiment,Real kernel measurement; unavailable kernel may block deployment claim
+RG_O,R11M0,RG_O;R03N,conditional,Approved memory budget and transfer justification; separate capacity/transfer smoke
+R03N,R11M0,RG_O;R03N,conditional,Approved memory budget and transfer justification; separate capacity/transfer smoke
+RG_O,RALL,RG_O;RG_Q;R10;R11;R12_O;R12_Q,gate,"Pooled claim review, both required families pass"
+RG_Q,RALL,RG_O;RG_Q;R10;R11;R12_O;R12_Q,gate,"Pooled claim review, both required families pass"

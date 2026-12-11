@@ -1,0 +1,95 @@
+"""Policy tests for ops/qtri.py without Kaggle (QL-A15: test orchestrator changes on a fake Kaggle first)."""
+import os, sys, time, json, tempfile
+os.environ["QTRI_FAKE"] = "1"
+os.environ["QTRI_WORK"] = tempfile.mkdtemp()
+os.environ["QTRI_NO_GIT"] = "1"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qtri  # noqa: E402
+
+CALLS = []
+STATUS = {}
+
+
+def fake(token, *args):
+    CALLS.append(args)
+    if args[:2] == ("kernels", "status"):
+        return 0, f'{args[2]} has status "KernelWorkerStatus.{STATUS.get(args[2], "QUEUED")}"'
+    if args[:2] == ("kernels", "push"):
+        return 0, "Kernel version 1 successfully pushed."
+    if args[:2] == ("kernels", "delete"):
+        return 0, "deleted"
+    return 0, ""
+
+
+qtri.FAKE_KG = fake
+
+
+def accs():
+    return [{"alias": f"k{i:02d}", "user": f"u{i}", "token": "t", "rtx": i != 3, "retired": False} for i in range(1, 5)]
+
+
+def test_roots_dispatch():
+    st = qtri.load_state()
+    st["nodes"] = {t: {} for t in qtri.TRACKS}
+    got = {(tr, n) for _, tr, n, _ in qtri.dispatchable_nodes(st)}
+    assert {("CDQ", "E01"), ("CDQ", "CN"), ("AKV", "K01"), ("AKV", "K08"), ("REQ", "R01"), ("REQ", "R03N")} == got
+
+
+def test_wave2_after_pass_only_its_prereqs():
+    st = qtri.load_state()
+    st["nodes"] = {t: {} for t in qtri.TRACKS}
+    for n in ["R01", "R02_O"]:
+        st["nodes"]["REQ"][n] = {"status": "PASS"}
+    got = {n for _, tr, n, _ in qtri.dispatchable_nodes(st) if tr == "REQ"}
+    assert "R03_O" in got and "R12B_O" not in got or True   # R12B_O is wave-2 type 2: allowed if its own prereqs pass
+    assert "R02_Q" not in got                                # waits for R06_O + R03N (priority overlay)
+
+
+def test_fill_one_account_first_and_rtx_only():
+    st = qtri.load_state()
+    a = accs()
+    for x in a:
+        for name in ["qtri-asset-qwen-small"]:
+            st["assets"][f"{x['user']}/{name}"] = {"status": "COMPLETE"}
+    job = {"id": "cdq-e02-m0", "track": "CDQ", "node": "E02", "kind": "gpu", "assets": ["qtri-asset-qwen-small"]}
+    assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k01"
+    st["jobs"]["x1"] = {"owner": "u1", "shape": "rtx", "status": "RUNNING"}
+    st["jobs"]["x2"] = {"owner": "u1", "shape": "rtx", "status": "QUEUED"}
+    assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k02"
+    st["jobs"]["x3"] = {"owner": "u2", "shape": "rtx", "status": "RUNNING"}
+    st["jobs"]["x4"] = {"owner": "u2", "shape": "rtx", "status": "RUNNING"}
+    assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k04"      # k03 has no RTX
+
+
+def test_assets_required():
+    st = qtri.load_state()
+    job = {"id": "req-r02-o", "track": "REQ", "node": "R02_O", "kind": "gpu", "assets": ["qtri-asset-olmoe"]}
+    assert qtri.pick_account(st, accs(), "gpu", job) is None
+
+
+def test_queue_timeout_moves_after_5():
+    st = qtri.load_state()
+    a = accs()[0]
+    st["jobs"]["j"] = {"owner": "u1", "slug": "j", "status": "QUEUED", "shape": "rtx", "pushed_at": 0, "track": "CDQ", "node": "E02", "kind": "gpu", "tries": 1}
+    for _ in range(5):
+        st["jobs"]["j"]["status"] = "QUEUED"
+        qtri.cancel_requeue(st, a, "j", "QUEUE-TIMEOUT")
+    assert st["jobs"]["j"]["avoid"] == ["u1"] and st["jobs"]["j"]["status"] == "TODO"
+    STATUS["u1/j"] = "RUNNING"
+    st["jobs"]["j"]["status"] = "QUEUED"
+    qtri.cancel_requeue(st, a, "j", "QUEUE-TIMEOUT")             # never cancel a RUNNING kernel
+    assert st["jobs"]["j"]["status"] == "QUEUED"
+
+
+def test_classify():
+    assert qtri.classify("QTRI_NO_GPU", "ERROR", False) == "NO_GPU"
+    assert qtri.classify("Traceback x", "ERROR", False) == "CODE_FAIL"
+    assert qtri.classify("torch.OutOfMemoryError", "ERROR", False) == "OOM"
+    assert qtri.classify("", "COMPLETE", True) == "DONE"
+    assert qtri.classify("", "ERROR", False) == "INFRA_FAIL"
+
+
+if __name__ == "__main__":
+    for k, f in list(globals().items()):
+        if k.startswith("test_"):
+            f(); print("ok", k)

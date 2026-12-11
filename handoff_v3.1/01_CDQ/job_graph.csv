@@ -1,0 +1,46 @@
+track,id,wave,prerequisites,kind,scope,release_criteria,job
+CDQ,E01,1,,experiment,all,Math/unit/roundtrip checks pass,CPU tests
+CDQ,E02,1,E01,experiment,all,"Smoke parity, valid splits, finite losses",M0 smoke
+CDQ,CN,1,,gate,all,Full-text/code novelty audit; no unresolved equivalent method,Independent novelty audit
+CDQ,E03_Q,1,E02,experiment,Q,Conditional contrast damage beyond matched RMSE/margin; dedicated mechanism holdout,Small-family trace
+CDQ,E04_Q,1,E03_Q,diagnostic,Q,Intervention protocol valid; result can be negative,Matched-RMS restoration
+CDQ,E03_L,1,E02,experiment,L,Conditional contrast damage beyond matched RMSE/margin; dedicated mechanism holdout,Small-family trace
+CDQ,E04_L,1,E03_L,diagnostic,L,Intervention protocol valid; result can be negative,Matched-RMS restoration
+CDQ,E05,1,E02;E03_Q,experiment,Q,At least one viable same-budget differential objective on dev,Objective screening
+CDQ,E06,1,E05,experiment,Q,True pairs outperform shuffled/placebo at matched endpoints/compute; no test tuning,Pair specificity
+CDQ,E07,1,E05,experiment,Q,Solver viable and codes legal; choose one solver using dev,Solver choice
+CDQ,E08_Q,1,E06;E07;E03_Q,experiment,Q,"3 seeds, positive family direction; >=10% DNR reduction target and >=2pp pair improvement target; CI logged",Replication
+CDQ,E09_Q,1,E08_Q,experiment,Q,"PPL degradation <=2% relative, dev macro drop <=1pp, worst group drop <=5pp; exact bytes",Generic dev noninferiority
+CDQ,CG_Q,1,CN;E03_Q;E06;E07;E08_Q;E09_Q,gate,Q,"Predeclared local quality and novelty criteria met, no open serious contradiction; immutable candidate version",Family scale release
+CDQ,E08_L,1,E06;E07;E03_L,experiment,L,"3 seeds, positive family direction; >=10% DNR reduction target and >=2pp pair improvement target; CI logged",Replication
+CDQ,E09_L,1,E08_L,experiment,L,"PPL degradation <=2% relative, dev macro drop <=1pp, worst group drop <=5pp; exact bytes",Generic dev noninferiority
+CDQ,CG_L,1,CN;E03_L;E06;E07;E08_L;E09_L,gate,L,"Predeclared local quality and novelty criteria met, no open serious contradiction; immutable candidate version",Family scale release
+CDQ,CG_ALL,1,CG_Q;CG_L,gate,all,Pooled paired bootstrap CI positive; both families pass; global evidence review,Full scientific gate
+CDQ,E10,2,CG_Q,experiment,Q,Scale Qwen checkpoint valid; report all seeds,Qwen 7B scale
+CDQ,E11,2,CG_L,experiment,L,Scale Llama checkpoint valid; report all seeds,Llama 8B scale
+CDQ,E12_Q,2,E06;E07;E03_Q;CN,experiment,Q,Dev-only small-family bitwidth pilot; quality release per setting after matched controls,W2/W4 small model
+CDQ,E12S_Q,2,E12_Q;E10,experiment,Q,Passing selected small bit setting and scale artifact; no final test,Scale bitwidth shard
+CDQ,E13B_Q,2,E02,baseline,Q,Baseline environment/parity verified; no candidate comparison yet,Strong external baseline
+CDQ,E13_Q,2,E13B_Q;CG_Q;CN,experiment,Q,Candidate comparison matched by actual bytes and compute; use dev,Closest prior-art comparisons
+CDQ,E14_Q,2,E06;E07;E03_Q,diagnostic,Q,Valid factorial and true-edge/placebo test on dev; negative allowed,Ablations
+CDQ,E15_Q,2,E06;E07;E03_Q,experiment,Q,"Frozen objective family, calibration-size dev curve; no final test",Calibration efficiency
+CDQ,E16_Q,2,E10;CG_Q,experiment,Q,Dedicated OOD dev set disjoint from locked final; pass or flag regression,OOD pilot
+CDQ,E17_Q,2,E04_Q;E10,diagnostic,Q,Restoration traces available; negative allowed,Scale mechanism
+CDQ,E18_Q,2,E14_Q,conditional,Q,"Only if signed tail failure evidence exists; bounded CVaR rescue, rerun affected local gates",Tail rescue
+CDQ,E19_Q,2,E12_Q;CN,conditional,Q,"Only if uniform precision fails dev Pareto; bounded mixed-bit rescue, rerun affected local gates",Mixed-bit rescue
+CDQ,E20_Q,2,E02;E10,experiment,Q,"Actual packed backend parity; if unsupported, record BLOCKED and no speed claim",Serving benchmark
+CDQ,E12_L,2,E06;E07;E03_L;CN,experiment,L,Dev-only small-family bitwidth pilot; quality release per setting after matched controls,W2/W4 small model
+CDQ,E12S_L,2,E12_L;E11,experiment,L,Passing selected small bit setting and scale artifact; no final test,Scale bitwidth shard
+CDQ,E13B_L,2,E02,baseline,L,Baseline environment/parity verified; no candidate comparison yet,Strong external baseline
+CDQ,E13_L,2,E13B_L;CG_L;CN,experiment,L,Candidate comparison matched by actual bytes and compute; use dev,Closest prior-art comparisons
+CDQ,E14_L,2,E06;E07;E03_L,diagnostic,L,Valid factorial and true-edge/placebo test on dev; negative allowed,Ablations
+CDQ,E15_L,2,E06;E07;E03_L,experiment,L,"Frozen objective family, calibration-size dev curve; no final test",Calibration efficiency
+CDQ,E16_L,2,E11;CG_L,experiment,L,Dedicated OOD dev set disjoint from locked final; pass or flag regression,OOD pilot
+CDQ,E17_L,2,E04_L;E11,diagnostic,L,Restoration traces available; negative allowed,Scale mechanism
+CDQ,E18_L,2,E14_L,conditional,L,"Only if signed tail failure evidence exists; bounded CVaR rescue, rerun affected local gates",Tail rescue
+CDQ,E19_L,2,E12_L;CN,conditional,L,"Only if uniform precision fails dev Pareto; bounded mixed-bit rescue, rerun affected local gates",Mixed-bit rescue
+CDQ,E20_L,2,E02;E11,experiment,L,"Actual packed backend parity; if unsupported, record BLOCKED and no speed claim",Serving benchmark
+CDQ,CFREEZE,2,CG_ALL;E10;E11;E12_Q;E12_L;E12S_Q;E12S_L;E13_Q;E13_L;E14_Q;E14_L;E15_Q;E15_L;E16_Q;E16_L;E18_Q;E18_L;E19_Q;E19_L,freeze,all,All selection-affecting work closed; optional jobs PASS or NOT_APPLICABLE with reason; nonselected failed variants archived; final config/data/metrics frozen and hashed; no final access,Candidate freeze
+CDQ,E21,2,CFREEZE,experiment,all,"Final benchmark report complete, no tuning",Locked final benchmarks
+CDQ,E22,2,E21,experiment,all,Independent reproduction and provenance complete,Reproduction
+CDQ,E23,2,E21;E22;E17_Q;E17_L;E20_Q;E20_L,report,all,Negative results and blocked hardware disclosed; claims limited to verified evidence,Failure atlas

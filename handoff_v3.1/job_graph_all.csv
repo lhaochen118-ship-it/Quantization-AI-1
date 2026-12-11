@@ -1,0 +1,149 @@
+track,id,wave,prerequisites,kind,scope,release_criteria,job
+CDQ,E01,1,,experiment,all,Math/unit/roundtrip checks pass,CPU tests
+CDQ,E02,1,E01,experiment,all,"Smoke parity, valid splits, finite losses",M0 smoke
+CDQ,CN,1,,gate,all,Full-text/code novelty audit; no unresolved equivalent method,Independent novelty audit
+CDQ,E03_Q,1,E02,experiment,Q,Conditional contrast damage beyond matched RMSE/margin; dedicated mechanism holdout,Small-family trace
+CDQ,E04_Q,1,E03_Q,diagnostic,Q,Intervention protocol valid; result can be negative,Matched-RMS restoration
+CDQ,E03_L,1,E02,experiment,L,Conditional contrast damage beyond matched RMSE/margin; dedicated mechanism holdout,Small-family trace
+CDQ,E04_L,1,E03_L,diagnostic,L,Intervention protocol valid; result can be negative,Matched-RMS restoration
+CDQ,E05,1,E02;E03_Q,experiment,Q,At least one viable same-budget differential objective on dev,Objective screening
+CDQ,E06,1,E05,experiment,Q,True pairs outperform shuffled/placebo at matched endpoints/compute; no test tuning,Pair specificity
+CDQ,E07,1,E05,experiment,Q,Solver viable and codes legal; choose one solver using dev,Solver choice
+CDQ,E08_Q,1,E06;E07;E03_Q,experiment,Q,"3 seeds, positive family direction; >=10% DNR reduction target and >=2pp pair improvement target; CI logged",Replication
+CDQ,E09_Q,1,E08_Q,experiment,Q,"PPL degradation <=2% relative, dev macro drop <=1pp, worst group drop <=5pp; exact bytes",Generic dev noninferiority
+CDQ,CG_Q,1,CN;E03_Q;E06;E07;E08_Q;E09_Q,gate,Q,"Predeclared local quality and novelty criteria met, no open serious contradiction; immutable candidate version",Family scale release
+CDQ,E08_L,1,E06;E07;E03_L,experiment,L,"3 seeds, positive family direction; >=10% DNR reduction target and >=2pp pair improvement target; CI logged",Replication
+CDQ,E09_L,1,E08_L,experiment,L,"PPL degradation <=2% relative, dev macro drop <=1pp, worst group drop <=5pp; exact bytes",Generic dev noninferiority
+CDQ,CG_L,1,CN;E03_L;E06;E07;E08_L;E09_L,gate,L,"Predeclared local quality and novelty criteria met, no open serious contradiction; immutable candidate version",Family scale release
+CDQ,CG_ALL,1,CG_Q;CG_L,gate,all,Pooled paired bootstrap CI positive; both families pass; global evidence review,Full scientific gate
+CDQ,E10,2,CG_Q,experiment,Q,Scale Qwen checkpoint valid; report all seeds,Qwen 7B scale
+CDQ,E11,2,CG_L,experiment,L,Scale Llama checkpoint valid; report all seeds,Llama 8B scale
+CDQ,E12_Q,2,E06;E07;E03_Q;CN,experiment,Q,Dev-only small-family bitwidth pilot; quality release per setting after matched controls,W2/W4 small model
+CDQ,E12S_Q,2,E12_Q;E10,experiment,Q,Passing selected small bit setting and scale artifact; no final test,Scale bitwidth shard
+CDQ,E13B_Q,2,E02,baseline,Q,Baseline environment/parity verified; no candidate comparison yet,Strong external baseline
+CDQ,E13_Q,2,E13B_Q;CG_Q;CN,experiment,Q,Candidate comparison matched by actual bytes and compute; use dev,Closest prior-art comparisons
+CDQ,E14_Q,2,E06;E07;E03_Q,diagnostic,Q,Valid factorial and true-edge/placebo test on dev; negative allowed,Ablations
+CDQ,E15_Q,2,E06;E07;E03_Q,experiment,Q,"Frozen objective family, calibration-size dev curve; no final test",Calibration efficiency
+CDQ,E16_Q,2,E10;CG_Q,experiment,Q,Dedicated OOD dev set disjoint from locked final; pass or flag regression,OOD pilot
+CDQ,E17_Q,2,E04_Q;E10,diagnostic,Q,Restoration traces available; negative allowed,Scale mechanism
+CDQ,E18_Q,2,E14_Q,conditional,Q,"Only if signed tail failure evidence exists; bounded CVaR rescue, rerun affected local gates",Tail rescue
+CDQ,E19_Q,2,E12_Q;CN,conditional,Q,"Only if uniform precision fails dev Pareto; bounded mixed-bit rescue, rerun affected local gates",Mixed-bit rescue
+CDQ,E20_Q,2,E02;E10,experiment,Q,"Actual packed backend parity; if unsupported, record BLOCKED and no speed claim",Serving benchmark
+CDQ,E12_L,2,E06;E07;E03_L;CN,experiment,L,Dev-only small-family bitwidth pilot; quality release per setting after matched controls,W2/W4 small model
+CDQ,E12S_L,2,E12_L;E11,experiment,L,Passing selected small bit setting and scale artifact; no final test,Scale bitwidth shard
+CDQ,E13B_L,2,E02,baseline,L,Baseline environment/parity verified; no candidate comparison yet,Strong external baseline
+CDQ,E13_L,2,E13B_L;CG_L;CN,experiment,L,Candidate comparison matched by actual bytes and compute; use dev,Closest prior-art comparisons
+CDQ,E14_L,2,E06;E07;E03_L,diagnostic,L,Valid factorial and true-edge/placebo test on dev; negative allowed,Ablations
+CDQ,E15_L,2,E06;E07;E03_L,experiment,L,"Frozen objective family, calibration-size dev curve; no final test",Calibration efficiency
+CDQ,E16_L,2,E11;CG_L,experiment,L,Dedicated OOD dev set disjoint from locked final; pass or flag regression,OOD pilot
+CDQ,E17_L,2,E04_L;E11,diagnostic,L,Restoration traces available; negative allowed,Scale mechanism
+CDQ,E18_L,2,E14_L,conditional,L,"Only if signed tail failure evidence exists; bounded CVaR rescue, rerun affected local gates",Tail rescue
+CDQ,E19_L,2,E12_L;CN,conditional,L,"Only if uniform precision fails dev Pareto; bounded mixed-bit rescue, rerun affected local gates",Mixed-bit rescue
+CDQ,E20_L,2,E02;E11,experiment,L,"Actual packed backend parity; if unsupported, record BLOCKED and no speed claim",Serving benchmark
+CDQ,CFREEZE,2,CG_ALL;E10;E11;E12_Q;E12_L;E12S_Q;E12S_L;E13_Q;E13_L;E14_Q;E14_L;E15_Q;E15_L;E16_Q;E16_L;E18_Q;E18_L;E19_Q;E19_L,freeze,all,All selection-affecting work closed; optional jobs PASS or NOT_APPLICABLE with reason; nonselected failed variants archived; final config/data/metrics frozen and hashed; no final access,Candidate freeze
+CDQ,E21,2,CFREEZE,experiment,all,"Final benchmark report complete, no tuning",Locked final benchmarks
+CDQ,E22,2,E21,experiment,all,Independent reproduction and provenance complete,Reproduction
+CDQ,E23,2,E21;E22;E17_Q;E17_L;E20_Q;E20_L,report,all,Negative results and blocked hardware disclosed; claims limited to verified evidence,Failure atlas
+AKV,K01,1,,experiment,all,"A01 math, mask and packing tests",CPU tests
+AKV,K02,1,K01,experiment,all,"A02 causal smoke, no future, no retained full cache",M0 smoke
+AKV,K08,1,,gate,all,A08 full-text/code audit; distinct scientific claim or halt candidate,Novelty audit
+AKV,K03_Q,1,K02,experiment,Q,A03 real trace signed interaction and matched error evidence,Trace atlas
+AKV,K04_Q,1,K03_Q,experiment,Q,A04 compensation capacity and feasible code gain,Capacity test
+AKV,K05_Q,1,K04_Q;K02,experiment,Q,"A05 >=10% relative heldout MSE gain vs strongest separate same-grid fit, positive CI, same bytes",Conditional solver
+AKV,K06_Q,1,K05_Q,experiment,Q,"A06 causal transfer >=5%, positive CI, p95 error rise <=10%, placebo not equivalent",Causal vs oracle
+AKV,K07_Q,1,K06_Q;K02,experiment,Q,"A07 PPL <=2% relative degradation, dev macro <=1pp drop, retrieval gain target >=2pp; packed parity",Incremental codec
+AKV,K09R_Q,1,K07_Q,experiment,Q,A10 3 seeds and positive local CI; later pooled check across both families,Replication shard
+AKV,K09T_Q,1,K07_Q,experiment,Q,"A09 measured runtime/bytes, <=10% steady-state penalty target or justified Pareto",Runtime shard
+AKV,KG_Q,1,K05_Q;K06_Q;K07_Q;K09R_Q;K08,gate,Q,All local evidence gates pass; no open novelty blocker,Family scale release
+AKV,K03_L,1,K02,experiment,L,A03 real trace signed interaction and matched error evidence,Trace atlas
+AKV,K04_L,1,K03_L,experiment,L,A04 compensation capacity and feasible code gain,Capacity test
+AKV,K05_L,1,K04_L;K02,experiment,L,"A05 >=10% relative heldout MSE gain vs strongest separate same-grid fit, positive CI, same bytes",Conditional solver
+AKV,K06_L,1,K05_L,experiment,L,"A06 causal transfer >=5%, positive CI, p95 error rise <=10%, placebo not equivalent",Causal vs oracle
+AKV,K07_L,1,K06_L;K02,experiment,L,"A07 PPL <=2% relative degradation, dev macro <=1pp drop, retrieval gain target >=2pp; packed parity",Incremental codec
+AKV,K09R_L,1,K07_L,experiment,L,A10 3 seeds and positive local CI; later pooled check across both families,Replication shard
+AKV,K09T_L,1,K07_L,experiment,L,"A09 measured runtime/bytes, <=10% steady-state penalty target or justified Pareto",Runtime shard
+AKV,KG_L,1,K05_L;K06_L;K07_L;K09R_L;K08,gate,L,All local evidence gates pass; no open novelty blocker,Family scale release
+AKV,KG_ALL,1,KG_Q;KG_L,gate,all,A10 both families same direction and positive pooled primary CI; novelty pass,Full scientific gate
+AKV,K10,2,KG_Q,experiment,Q,Scale Qwen quality checkpoint valid,Qwen 7B scale
+AKV,K11,2,KG_L,experiment,L,Scale Llama quality checkpoint valid,Llama 8B scale
+AKV,K12B_Q,2,K02,baseline,Q,Official baseline parity; candidate comparison not released,External baseline
+AKV,K12_Q,2,K12B_Q;K05_Q;K06_Q;K08,experiment,Q,"Matched bytes, encoder cost and causal policy; dev only",Strong comparison
+AKV,K13_Q,2,K05_Q;K06_Q;K08,experiment,Q,Small model bitwidth dev matrix; no final access,Bitwidth sensitivity
+AKV,K13S_Q,2,K13_Q;K10,experiment,Q,Selected passing small setting; scale model artifact,Scale bitwidth shard
+AKV,K14_Q,2,K03_Q;K04_Q;K05_Q,diagnostic,Q,Factorial and same-compute controls; negative diagnostic allowed,Mechanistic factorial
+AKV,K15_Q,2,K04_Q;K05_Q;K06_Q,experiment,Q,Causal anchor design only on dev,Anchor design
+AKV,K16_Q,2,K06_Q;K07_Q;K08;K10,experiment,Q,Long-context causal dev pass or flag failure,Long-context dev
+AKV,K17_Q,2,K03_Q;K04_Q,diagnostic,Q,GQA and W_O trace diagnostics; negative allowed,Head mechanism
+AKV,K17S_Q,2,K17_Q;K10,diagnostic,Q,Scale trace exists; negative allowed,Scale head mechanism
+AKV,K18_Q,2,K05_Q;K06_Q,conditional,Q,Only with documented tail failure; bounded robust rescue and revalidate causal gates; can use K16 result when available,Tail rescue
+AKV,K19_Q,2,K13_Q;K08,conditional,Q,Only if uniform bitwidth fails Pareto; bounded mixed precision rescue,Mixed precision
+AKV,K20_Q,2,K02;K07_Q;K09T_Q;K10,experiment,Q,Packed kernel parity; if unsupported/slow report failure and restrict claims,Packed serving
+AKV,K12B_L,2,K02,baseline,L,Official baseline parity; candidate comparison not released,External baseline
+AKV,K12_L,2,K12B_L;K05_L;K06_L;K08,experiment,L,"Matched bytes, encoder cost and causal policy; dev only",Strong comparison
+AKV,K13_L,2,K05_L;K06_L;K08,experiment,L,Small model bitwidth dev matrix; no final access,Bitwidth sensitivity
+AKV,K13S_L,2,K13_L;K11,experiment,L,Selected passing small setting; scale model artifact,Scale bitwidth shard
+AKV,K14_L,2,K03_L;K04_L;K05_L,diagnostic,L,Factorial and same-compute controls; negative diagnostic allowed,Mechanistic factorial
+AKV,K15_L,2,K04_L;K05_L;K06_L,experiment,L,Causal anchor design only on dev,Anchor design
+AKV,K16_L,2,K06_L;K07_L;K08;K11,experiment,L,Long-context causal dev pass or flag failure,Long-context dev
+AKV,K17_L,2,K03_L;K04_L,diagnostic,L,GQA and W_O trace diagnostics; negative allowed,Head mechanism
+AKV,K17S_L,2,K17_L;K11,diagnostic,L,Scale trace exists; negative allowed,Scale head mechanism
+AKV,K18_L,2,K05_L;K06_L,conditional,L,Only with documented tail failure; bounded robust rescue and revalidate causal gates; can use K16 result when available,Tail rescue
+AKV,K19_L,2,K13_L;K08,conditional,L,Only if uniform bitwidth fails Pareto; bounded mixed precision rescue,Mixed precision
+AKV,K20_L,2,K02;K07_L;K09T_L;K11,experiment,L,Packed kernel parity; if unsupported/slow report failure and restrict claims,Packed serving
+AKV,KFREEZE,2,KG_ALL;K10;K11;K12_Q;K12_L;K13_Q;K13_L;K13S_Q;K13S_L;K14_Q;K14_L;K15_Q;K15_L;K16_Q;K16_L;K18_Q;K18_L;K19_Q;K19_L,freeze,all,All selection work closed; optional jobs PASS or NOT_APPLICABLE; no unresolved selected rescue; freeze hash; final holdout unopened,Candidate freeze
+AKV,K21,2,KFREEZE,experiment,all,Locked final metrics complete,Final benchmarks
+AKV,K22,2,K21,experiment,all,Independent clean reproduction and audit,Reproduction
+AKV,K23,2,K21;K22;K17S_Q;K17S_L;K20_Q;K20_L,report,all,"Failure atlas includes blocked hardware, negative results, no unsupported claims",Failure atlas
+REQ,R01,1,,experiment,all,"Exact oracle, simplex, packing and native gain checks",CPU reference checks
+REQ,R03N,1,,gate,all,Full-text/code audit; no unresolved equivalent method,Novelty audit
+REQ,R02_O,1,R01,experiment,O,"Smoke parity, valid splits, packed byte checks and VRAM",Pilot smoke
+REQ,R03_O,1,R02_O,experiment,O,H1: exchange increment >=5% native MSE; positive paired CI,Capacity measurement
+REQ,R04_O,1,R03_O,diagnostic,O,Matched margin/gain/geometry controls valid; result may be negative,Geometry controls
+REQ,R05_O,1,R03_O;R04_O,experiment,O,H2: >=20% oracle exchange recovery and >=3% MSE improvement vs best matched router control; positive CI,Oracle-to-router transfer
+REQ,R06_O,1,R05_O,experiment,O,"Positive free-run NLL/suffix KL, no >1pp dev accuracy drop; k preserved",Causal transfer
+REQ,R07_O,1,R06_O,experiment,O,"H5: load max/mean increase <=10%, no extra drops, dev quality",Load and quality
+REQ,R08_O,1,R07_O,experiment,O,"Three seeds, positive aggregate CI, H2/H3 repeated",Pilot replication
+REQ,R09_O,1,R06_O,experiment,O,"Fold parity, exact k and codes, byte accounting; kernel limitation recorded",Deployment smoke
+REQ,RG_O,1,R03_O;R05_O;R06_O;R07_O;R08_O;R09_O;R03N,gate,O,Local family gate; review versioned evidence and all H1-H5 prerequisites,Local research gate
+REQ,R12B_O,2,R02_O,experiment,O,Native/strong baseline parity and matching manifest,Baseline prep
+REQ,R12_O,2,RG_O;R12B_O,experiment,O,Fair strong comparisons; gain over best matched control with CI,Strong baselines
+REQ,R13_O,2,R05_O;R06_O;R03N,experiment,O,Valid W2/W4 pilots; negative variants retained,Bitwidth pilots
+REQ,R14_O,2,R03_O;R04_O,diagnostic,O,"Valid nested support, placebo and solver ablation",Oracle ablations
+REQ,R15_O,2,R05_O;R06_O,diagnostic,O,Matched compute and trace budgets; valid learning curves,Learnability/efficiency
+REQ,R17_O,2,R03_O;R04_O,diagnostic,O,Matched interventions and suffix measurement valid,Causal mechanism
+REQ,R18_O,2,R05_O,conditional,O,Confirmed H2 failure with capacity; one bounded rescue; new version,Ranking rescue
+REQ,R19_O,2,R07_O,conditional,O,Confirmed load failure with positive transfer; one total rescue per family,Load rescue
+REQ,R11,2,RG_O,experiment,O,"Scale/full-depth capacity, transfer, H4 and matched quality pass",OLMoE full-depth
+REQ,R16_O,2,R11;R07_O,experiment,O,Held-out OOD dev protocol valid; record any scope-limiting failure,OOD validation
+REQ,R17S_O,2,R11;R17_O,diagnostic,O,Valid scale intervention and all outcomes,Scale mechanism
+REQ,R13S_O,2,R11;R13_O,conditional,O,Positive local bit pilot and budget; same bytes,Scale bitwidth optional
+REQ,R20_O,2,R11;R09_O,experiment,O,Real kernel measurement; unavailable kernel may block deployment claim,Hardware benchmark
+REQ,R02_Q,1,R01,experiment,Q,"Smoke parity, valid splits, packed byte checks and VRAM",Pilot smoke
+REQ,R03_Q,1,R02_Q,experiment,Q,H1: exchange increment >=5% native MSE; positive paired CI,Capacity measurement
+REQ,R04_Q,1,R03_Q,diagnostic,Q,Matched margin/gain/geometry controls valid; result may be negative,Geometry controls
+REQ,R05_Q,1,R03_Q;R04_Q,experiment,Q,H2: >=20% oracle exchange recovery and >=3% MSE improvement vs best matched router control; positive CI,Oracle-to-router transfer
+REQ,R06_Q,1,R05_Q,experiment,Q,"Positive free-run NLL/suffix KL, no >1pp dev accuracy drop; k preserved",Causal transfer
+REQ,R07_Q,1,R06_Q,experiment,Q,"H5: load max/mean increase <=10%, no extra drops, dev quality",Load and quality
+REQ,R08_Q,1,R07_Q,experiment,Q,"Three seeds, positive aggregate CI, H2/H3 repeated",Pilot replication
+REQ,R09_Q,1,R06_Q,experiment,Q,"Fold parity, exact k and codes, byte accounting; kernel limitation recorded",Deployment smoke
+REQ,RG_Q,1,R03_Q;R05_Q;R06_Q;R07_Q;R08_Q;R09_Q;R03N,gate,Q,Local family gate; review versioned evidence and all H1-H5 prerequisites,Local research gate
+REQ,R12B_Q,2,R02_Q,experiment,Q,Native/strong baseline parity and matching manifest,Baseline prep
+REQ,R12_Q,2,RG_Q;R12B_Q,experiment,Q,Fair strong comparisons; gain over best matched control with CI,Strong baselines
+REQ,R13_Q,2,R05_Q;R06_Q;R03N,experiment,Q,Valid W2/W4 pilots; negative variants retained,Bitwidth pilots
+REQ,R14_Q,2,R03_Q;R04_Q,diagnostic,Q,"Valid nested support, placebo and solver ablation",Oracle ablations
+REQ,R15_Q,2,R05_Q;R06_Q,diagnostic,Q,Matched compute and trace budgets; valid learning curves,Learnability/efficiency
+REQ,R17_Q,2,R03_Q;R04_Q,diagnostic,Q,Matched interventions and suffix measurement valid,Causal mechanism
+REQ,R18_Q,2,R05_Q,conditional,Q,Confirmed H2 failure with capacity; one bounded rescue; new version,Ranking rescue
+REQ,R19_Q,2,R07_Q,conditional,Q,Confirmed load failure with positive transfer; one total rescue per family,Load rescue
+REQ,R10,2,RG_Q,experiment,Q,"Scale/full-depth capacity, transfer, H4 and matched quality pass",Qwen 30B scale
+REQ,R16_Q,2,R10;R07_Q,experiment,Q,Held-out OOD dev protocol valid; record any scope-limiting failure,OOD validation
+REQ,R17S_Q,2,R10;R17_Q,diagnostic,Q,Valid scale intervention and all outcomes,Scale mechanism
+REQ,R13S_Q,2,R10;R13_Q,conditional,Q,Positive local bit pilot and budget; same bytes,Scale bitwidth optional
+REQ,R20_Q,2,R10;R09_Q,experiment,Q,Real kernel measurement; unavailable kernel may block deployment claim,Hardware benchmark
+REQ,R11M0,2,RG_O;R03N,conditional,M,Approved memory budget and transfer justification; separate capacity/transfer smoke,Mixtral smoke optional
+REQ,R11M,2,R11M0,experiment,M,Transfer smoke PASS; H4 and H5 on new family,Mixtral external transfer optional
+REQ,RALL,2,RG_O;RG_Q;R10;R11;R12_O;R12_Q,gate,all,"Pooled claim review, both required families pass",Cross-family gate
+REQ,RFREEZE,2,RALL;R13_O;R14_O;R15_O;R16_O;R17_O;R17S_O;R18_O;R19_O;R13S_O;R13_Q;R14_Q;R15_Q;R16_Q;R17_Q;R17S_Q;R18_Q;R19_Q;R13S_Q;R11M0;R11M,freeze,all,"Immutable candidate/model/data/metrics hashes; optional closure, core PASS, no final tuning",Final freeze
+REQ,R21,2,RFREEZE,experiment,all,Frozen final benchmark with complete results and no tuning,Locked final
+REQ,R22,2,R21,experiment,all,Clean reproduction; discrepancies logged,Reproduction
+REQ,R23,2,R21;R22;R20_O;R20_Q,report,all,"Terminal evidence including failures, no unsupported claims",Paper evidence report

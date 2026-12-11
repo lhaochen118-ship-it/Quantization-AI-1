@@ -1,0 +1,51 @@
+track,id,wave,prerequisites,kind,scope,release_criteria,job
+AKV,K01,1,,experiment,all,"A01 math, mask and packing tests",CPU tests
+AKV,K02,1,K01,experiment,all,"A02 causal smoke, no future, no retained full cache",M0 smoke
+AKV,K08,1,,gate,all,A08 full-text/code audit; distinct scientific claim or halt candidate,Novelty audit
+AKV,K03_Q,1,K02,experiment,Q,A03 real trace signed interaction and matched error evidence,Trace atlas
+AKV,K04_Q,1,K03_Q,experiment,Q,A04 compensation capacity and feasible code gain,Capacity test
+AKV,K05_Q,1,K04_Q;K02,experiment,Q,"A05 >=10% relative heldout MSE gain vs strongest separate same-grid fit, positive CI, same bytes",Conditional solver
+AKV,K06_Q,1,K05_Q,experiment,Q,"A06 causal transfer >=5%, positive CI, p95 error rise <=10%, placebo not equivalent",Causal vs oracle
+AKV,K07_Q,1,K06_Q;K02,experiment,Q,"A07 PPL <=2% relative degradation, dev macro <=1pp drop, retrieval gain target >=2pp; packed parity",Incremental codec
+AKV,K09R_Q,1,K07_Q,experiment,Q,A10 3 seeds and positive local CI; later pooled check across both families,Replication shard
+AKV,K09T_Q,1,K07_Q,experiment,Q,"A09 measured runtime/bytes, <=10% steady-state penalty target or justified Pareto",Runtime shard
+AKV,KG_Q,1,K05_Q;K06_Q;K07_Q;K09R_Q;K08,gate,Q,All local evidence gates pass; no open novelty blocker,Family scale release
+AKV,K03_L,1,K02,experiment,L,A03 real trace signed interaction and matched error evidence,Trace atlas
+AKV,K04_L,1,K03_L,experiment,L,A04 compensation capacity and feasible code gain,Capacity test
+AKV,K05_L,1,K04_L;K02,experiment,L,"A05 >=10% relative heldout MSE gain vs strongest separate same-grid fit, positive CI, same bytes",Conditional solver
+AKV,K06_L,1,K05_L,experiment,L,"A06 causal transfer >=5%, positive CI, p95 error rise <=10%, placebo not equivalent",Causal vs oracle
+AKV,K07_L,1,K06_L;K02,experiment,L,"A07 PPL <=2% relative degradation, dev macro <=1pp drop, retrieval gain target >=2pp; packed parity",Incremental codec
+AKV,K09R_L,1,K07_L,experiment,L,A10 3 seeds and positive local CI; later pooled check across both families,Replication shard
+AKV,K09T_L,1,K07_L,experiment,L,"A09 measured runtime/bytes, <=10% steady-state penalty target or justified Pareto",Runtime shard
+AKV,KG_L,1,K05_L;K06_L;K07_L;K09R_L;K08,gate,L,All local evidence gates pass; no open novelty blocker,Family scale release
+AKV,KG_ALL,1,KG_Q;KG_L,gate,all,A10 both families same direction and positive pooled primary CI; novelty pass,Full scientific gate
+AKV,K10,2,KG_Q,experiment,Q,Scale Qwen quality checkpoint valid,Qwen 7B scale
+AKV,K11,2,KG_L,experiment,L,Scale Llama quality checkpoint valid,Llama 8B scale
+AKV,K12B_Q,2,K02,baseline,Q,Official baseline parity; candidate comparison not released,External baseline
+AKV,K12_Q,2,K12B_Q;K05_Q;K06_Q;K08,experiment,Q,"Matched bytes, encoder cost and causal policy; dev only",Strong comparison
+AKV,K13_Q,2,K05_Q;K06_Q;K08,experiment,Q,Small model bitwidth dev matrix; no final access,Bitwidth sensitivity
+AKV,K13S_Q,2,K13_Q;K10,experiment,Q,Selected passing small setting; scale model artifact,Scale bitwidth shard
+AKV,K14_Q,2,K03_Q;K04_Q;K05_Q,diagnostic,Q,Factorial and same-compute controls; negative diagnostic allowed,Mechanistic factorial
+AKV,K15_Q,2,K04_Q;K05_Q;K06_Q,experiment,Q,Causal anchor design only on dev,Anchor design
+AKV,K16_Q,2,K06_Q;K07_Q;K08;K10,experiment,Q,Long-context causal dev pass or flag failure,Long-context dev
+AKV,K17_Q,2,K03_Q;K04_Q,diagnostic,Q,GQA and W_O trace diagnostics; negative allowed,Head mechanism
+AKV,K17S_Q,2,K17_Q;K10,diagnostic,Q,Scale trace exists; negative allowed,Scale head mechanism
+AKV,K18_Q,2,K05_Q;K06_Q,conditional,Q,Only with documented tail failure; bounded robust rescue and revalidate causal gates; can use K16 result when available,Tail rescue
+AKV,K19_Q,2,K13_Q;K08,conditional,Q,Only if uniform bitwidth fails Pareto; bounded mixed precision rescue,Mixed precision
+AKV,K20_Q,2,K02;K07_Q;K09T_Q;K10,experiment,Q,Packed kernel parity; if unsupported/slow report failure and restrict claims,Packed serving
+AKV,K12B_L,2,K02,baseline,L,Official baseline parity; candidate comparison not released,External baseline
+AKV,K12_L,2,K12B_L;K05_L;K06_L;K08,experiment,L,"Matched bytes, encoder cost and causal policy; dev only",Strong comparison
+AKV,K13_L,2,K05_L;K06_L;K08,experiment,L,Small model bitwidth dev matrix; no final access,Bitwidth sensitivity
+AKV,K13S_L,2,K13_L;K11,experiment,L,Selected passing small setting; scale model artifact,Scale bitwidth shard
+AKV,K14_L,2,K03_L;K04_L;K05_L,diagnostic,L,Factorial and same-compute controls; negative diagnostic allowed,Mechanistic factorial
+AKV,K15_L,2,K04_L;K05_L;K06_L,experiment,L,Causal anchor design only on dev,Anchor design
+AKV,K16_L,2,K06_L;K07_L;K08;K11,experiment,L,Long-context causal dev pass or flag failure,Long-context dev
+AKV,K17_L,2,K03_L;K04_L,diagnostic,L,GQA and W_O trace diagnostics; negative allowed,Head mechanism
+AKV,K17S_L,2,K17_L;K11,diagnostic,L,Scale trace exists; negative allowed,Scale head mechanism
+AKV,K18_L,2,K05_L;K06_L,conditional,L,Only with documented tail failure; bounded robust rescue and revalidate causal gates; can use K16 result when available,Tail rescue
+AKV,K19_L,2,K13_L;K08,conditional,L,Only if uniform bitwidth fails Pareto; bounded mixed precision rescue,Mixed precision
+AKV,K20_L,2,K02;K07_L;K09T_L;K11,experiment,L,Packed kernel parity; if unsupported/slow report failure and restrict claims,Packed serving
+AKV,KFREEZE,2,KG_ALL;K10;K11;K12_Q;K12_L;K13_Q;K13_L;K13S_Q;K13S_L;K14_Q;K14_L;K15_Q;K15_L;K16_Q;K16_L;K18_Q;K18_L;K19_Q;K19_L,freeze,all,All selection work closed; optional jobs PASS or NOT_APPLICABLE; no unresolved selected rescue; freeze hash; final holdout unopened,Candidate freeze
+AKV,K21,2,KFREEZE,experiment,all,Locked final metrics complete,Final benchmarks
+AKV,K22,2,K21,experiment,all,Independent clean reproduction and audit,Reproduction
+AKV,K23,2,K21;K22;K17S_Q;K17S_L;K20_Q;K20_L,report,all,"Failure atlas includes blocked hardware, negative results, no unsupported claims",Failure atlas

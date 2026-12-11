@@ -1,0 +1,751 @@
+{
+  "note": "Initial template only; no GPU jobs have been completed or gates passed.",
+  "tracks": {
+    "CDQ": {
+      "E01": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E02": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "CN": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E03_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E04_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E03_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E04_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E05": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E06": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E07": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E08_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E09_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "CG_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E08_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E09_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "CG_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "CG_ALL": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E10": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E11": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E12_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E12S_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E13B_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E13_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E14_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E15_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E16_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E17_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E18_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E19_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E20_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E12_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E12S_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E13B_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E13_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E14_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E15_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E16_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E17_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E18_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E19_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E20_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "CFREEZE": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E21": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E22": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "E23": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      }
+    },
+    "AKV": {
+      "K01": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K02": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K08": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K03_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K04_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K05_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K06_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K07_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K09R_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K09T_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "KG_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K03_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K04_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K05_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K06_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K07_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K09R_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K09T_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "KG_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "KG_ALL": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K10": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K11": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K12B_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K12_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K13_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K13S_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K14_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K15_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K16_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K17_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K17S_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K18_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K19_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K20_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K12B_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K12_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K13_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K13S_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K14_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K15_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K16_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K17_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K17S_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K18_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K19_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K20_L": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "KFREEZE": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K21": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K22": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "K23": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      }
+    },
+    "REQ": {
+      "R01": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R03N": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R02_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R03_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R04_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R05_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R06_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R07_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R08_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R09_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "RG_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R12B_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R12_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R13_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R14_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R15_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R17_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R18_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R19_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R11": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R16_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R17S_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R13S_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R20_O": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R02_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R03_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R04_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R05_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R06_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R07_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R08_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R09_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "RG_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R12B_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R12_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R13_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R14_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R15_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R17_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R18_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R19_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R10": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R16_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R17S_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R13S_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R20_Q": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R11M0": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R11M": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "RALL": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "RFREEZE": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R21": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R22": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      },
+      "R23": {
+        "status": "PENDING",
+        "evidence_ref": null,
+        "candidate_version": null
+      }
+    }
+  }
+}

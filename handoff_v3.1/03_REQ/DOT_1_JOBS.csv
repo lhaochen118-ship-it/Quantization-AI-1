@@ -1,0 +1,21 @@
+track,id,wave,prerequisites,kind,scope,release_criteria,job
+REQ,R01,1,,experiment,all,"Exact oracle, simplex, packing and native gain checks",CPU reference checks
+REQ,R03N,1,,gate,all,Full-text/code audit; no unresolved equivalent method,Novelty audit
+REQ,R02_O,1,R01,experiment,O,"Smoke parity, valid splits, packed byte checks and VRAM",Pilot smoke
+REQ,R03_O,1,R02_O,experiment,O,H1: exchange increment >=5% native MSE; positive paired CI,Capacity measurement
+REQ,R04_O,1,R03_O,diagnostic,O,Matched margin/gain/geometry controls valid; result may be negative,Geometry controls
+REQ,R05_O,1,R03_O;R04_O,experiment,O,H2: >=20% oracle exchange recovery and >=3% MSE improvement vs best matched router control; positive CI,Oracle-to-router transfer
+REQ,R06_O,1,R05_O,experiment,O,"Positive free-run NLL/suffix KL, no >1pp dev accuracy drop; k preserved",Causal transfer
+REQ,R07_O,1,R06_O,experiment,O,"H5: load max/mean increase <=10%, no extra drops, dev quality",Load and quality
+REQ,R08_O,1,R07_O,experiment,O,"Three seeds, positive aggregate CI, H2/H3 repeated",Pilot replication
+REQ,R09_O,1,R06_O,experiment,O,"Fold parity, exact k and codes, byte accounting; kernel limitation recorded",Deployment smoke
+REQ,RG_O,1,R03_O;R05_O;R06_O;R07_O;R08_O;R09_O;R03N,gate,O,Local family gate; review versioned evidence and all H1-H5 prerequisites,Local research gate
+REQ,R02_Q,1,R01,experiment,Q,"Smoke parity, valid splits, packed byte checks and VRAM",Pilot smoke
+REQ,R03_Q,1,R02_Q,experiment,Q,H1: exchange increment >=5% native MSE; positive paired CI,Capacity measurement
+REQ,R04_Q,1,R03_Q,diagnostic,Q,Matched margin/gain/geometry controls valid; result may be negative,Geometry controls
+REQ,R05_Q,1,R03_Q;R04_Q,experiment,Q,H2: >=20% oracle exchange recovery and >=3% MSE improvement vs best matched router control; positive CI,Oracle-to-router transfer
+REQ,R06_Q,1,R05_Q,experiment,Q,"Positive free-run NLL/suffix KL, no >1pp dev accuracy drop; k preserved",Causal transfer
+REQ,R07_Q,1,R06_Q,experiment,Q,"H5: load max/mean increase <=10%, no extra drops, dev quality",Load and quality
+REQ,R08_Q,1,R07_Q,experiment,Q,"Three seeds, positive aggregate CI, H2/H3 repeated",Pilot replication
+REQ,R09_Q,1,R06_Q,experiment,Q,"Fold parity, exact k and codes, byte accounting; kernel limitation recorded",Deployment smoke
+REQ,RG_Q,1,R03_Q;R05_Q;R06_Q;R07_Q;R08_Q;R09_Q;R03N,gate,Q,Local family gate; review versioned evidence and all H1-H5 prerequisites,Local research gate

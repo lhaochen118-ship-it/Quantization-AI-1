@@ -5,3 +5,6 @@
 2026-12-11T17:02:28Z ATTENTION review-AKV-K08: gate node ready for evidence review (evidence PASS)
 2026-12-11T17:02:28Z ATTENTION review-REQ-R03N: gate node ready for evidence review (evidence PASS)
 2026-12-11T17:02:28Z EXIT for attention: ['nocode-AKV-K01', 'nocode-CDQ-E01', 'nocode-REQ-R01', 'review-AKV-K08', 'review-REQ-R03N']
+2026-12-11T17:02:57Z REVIEW AKV/K08 -> PASS: preliminary narrowed claim: causal per-instance conditional V-code selection on fixed grid given frozen quantized K; decisive control = OptR-style separate solver at equal compute; re-audit at K10/K11 and before K21
+2026-12-11T17:02:57Z REVIEW REQ/R03N -> PASS: preliminary narrowed claim: per-token exchange-oracle targets distilled into foldable fixed-k router correction; must beat parameter-matched GEMQ-style router FT and Router-KD; W3 headroom risk preregistered; re-audit before RFREEZE
+2026-12-11T17:03:08Z START accounts=13 rtx=12 t4=1 pid=5716

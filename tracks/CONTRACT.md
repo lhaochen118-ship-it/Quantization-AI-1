@@ -84,3 +84,9 @@ vào `ops/releases/<t>/`. `jobs.py`, `run.py`, `gates.py` được chạy TỪ S
   `dirname(dirname(abspath(__file__)))` khi chạy tay. Ghi `state/evidence/`, `state/selections.json` vào đó.
 - `jobs.py` không đọc file ngoài code dir (selections được truyền qua tham số `sel`).
 - Không import theo đường dẫn tuyệt đối tới `tracks/<t>/code`.
+
+## 9. T4 (tài khoản chỉ có T4 ×2)
+Job đặt `"t4_ok": true` được ưu tiên giao cho tài khoản chỉ có T4 (16 GB/GPU, KHÔNG có bf16 → fp16/fp32, có internet).
+Chỉ gắn `t4_ok` khi: đỉnh VRAM < 14 GB (tính cả logits [T, vocab]), chạy đúng ở fp16/fp32, < 12 h, và không cần so sánh
+cùng dtype với ô chạy trên RTX (QL-A22/A28/A53, QR-G02). `run.py` phải đọc dtype từ `torch.cuda.is_bf16_supported()`.
+`"no_t4": true` luôn thắng.

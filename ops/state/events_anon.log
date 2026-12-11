@@ -2,3 +2,6 @@
 2026-12-11T16:59:56Z ATTENTION nocode-CDQ-E01: node READY but jobs.py has no shards (phase-2 code needed)
 2026-12-11T16:59:56Z ATTENTION nocode-AKV-K01: node READY but jobs.py has no shards (phase-2 code needed)
 2026-12-11T16:59:56Z ATTENTION nocode-REQ-R01: node READY but jobs.py has no shards (phase-2 code needed)
+2026-12-11T17:02:28Z ATTENTION review-AKV-K08: gate node ready for evidence review (evidence PASS)
+2026-12-11T17:02:28Z ATTENTION review-REQ-R03N: gate node ready for evidence review (evidence PASS)
+2026-12-11T17:02:28Z EXIT for attention: ['nocode-AKV-K01', 'nocode-CDQ-E01', 'nocode-REQ-R01', 'review-AKV-K08', 'review-REQ-R03N']

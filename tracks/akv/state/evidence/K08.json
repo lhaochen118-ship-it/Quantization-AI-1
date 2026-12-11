@@ -1,0 +1,78 @@
+{
+  "track": "AKV",
+  "job_id": "K08",
+  "candidate_version": "AKV-plan-handoff_v3.1 (narrowed claim: causal per-instance conditional V-code selection on fixed grid targeting total attention-output error given frozen quantized K)",
+  "status": "PASS",
+  "threshold_version": "A08-v1",
+  "input_hashes": {
+    "handoff_v3.1/02_AKV/plan.md": "sha256:b0107c0f677a56fdc9bb0295f452ca9885e924becc735d09111b454c030927c7",
+    "handoff_v3.1/gate_evidence_schema.json": "sha256:0c09da9c8ac6bc0f0d2122028071fcbfe8cfd923439c0702eb1892361758602c",
+    "tracks/akv/state/novelty/K08_AUDIT.md": "sha256:86c1e820b654796c0029e8bce9ab60ea5bdd00c65d49eaecd6d9753a01fc825c",
+    "github.com/daniel-eai/Output-Aware-INT2-KV-Cache-Quantization": "git:5909624e310a5c45dc8c4891f5b9ccb36c07c46e",
+    "github.com/XiancaiTian/Argus": "git:c2fb410367237d6b272a546e77327e5bfc0efe85",
+    "github.com/adamzweiger/compaction": "git:2020f6d37940fe013e7e7f1ebf409e5d107c5670"
+  },
+  "run_manifest_refs": [
+    "tracks/akv/state/novelty/K08_AUDIT.md",
+    "https://arxiv.org/abs/2611.10511",
+    "https://arxiv.org/abs/2608.02691",
+    "https://arxiv.org/abs/2602.16284",
+    "https://arxiv.org/abs/2603.27819",
+    "https://arxiv.org/abs/2503.24358",
+    "https://arxiv.org/abs/2609.26425",
+    "https://arxiv.org/abs/2608.14191",
+    "https://arxiv.org/abs/2608.04074",
+    "https://arxiv.org/abs/2510.05373",
+    "https://arxiv.org/abs/2501.19392",
+    "https://arxiv.org/abs/2610.11245",
+    "https://arxiv.org/abs/2405.03917",
+    "https://neurips.cc/virtual/2026/poster/153808"
+  ],
+  "metric_summary": {
+    "works_screened": 45,
+    "works_full_text_method_read": 12,
+    "official_code_inspected": 3,
+    "equivalent_methods_found": 0,
+    "closest_works": ["Argus (2611.10511)", "OptR (2608.02691)", "Attention Matching (2602.16284)", "SQuat (2503.24358)", "QuantWM (2609.26425)"],
+    "claims_now_prior_art": [
+      "exact K/V output-error identity and signed cross term (OptR, Argus)",
+      "joint K/V post-W_O output objective (Argus, offline codebooks)",
+      "K-first then V under quantized-K attention (OptR; V target excludes key error)",
+      "ridge/least-squares V refit given fixed K on reference queries (Attention Matching, KVSculpt)",
+      "query-aware code selection with causal queries (SQuat, QuantWM; K-side only)",
+      "V conditioned on reconstructed K for prediction (AQUA-KV; MSE target)"
+    ],
+    "residual_distinct_claim": "per-instance discrete V-code selection on unchanged grid/packing, conditional on frozen quantized K, targeting total output error (deliberate negative cross term), from strictly causal past-query anchors at seal time with full hybrid-cache context; plus causal-transfer diagnostics",
+    "audit_nature": "preliminary, not certification",
+    "residual_risks": [
+      "combination-novelty / incremental judgment",
+      "ODM-KV (NeurIPS 2026) full text not accessed",
+      "some HTML read only first 100k chars; appendices unchecked",
+      "SQuat/KVLinC/AQUA-KV/NOVA-KV code not inspected (GitHub API blocked)",
+      "under-review ICLR/ICML 2027 submissions not searchable",
+      "fast-moving area: Argus v2 posted 2026-12-05; re-audit before scale-up and pre-K21",
+      "user's own unpublished repository ideas not inspected (clean-room)"
+    ],
+    "required_controls": [
+      "RTN/KIVI same grid",
+      "separate solver (target P'V, OptR-style V objective) at equal compute - decisive",
+      "static offline joint-output calibration control (Argus/WKVQuant-style) on same grid",
+      "original-key fit; shuffled-target and random-anchor placebos; future-query oracle diagnostic",
+      "continuous ridge projection bound (credit AM/KVSculpt) and ridge->nearest->polish",
+      "direct joint K/V STE or coordinate search at equal compute",
+      "SQuat-K and causal QSAC-like K selection; SQuat-K + AKV-V stack",
+      "OptR and OptR+AKV; KVLinC with state bytes charged",
+      "K12: KIVI, KVQuant, CQ; NOVA-KV, AQUA-KV, Argus where regime matches"
+    ]
+  },
+  "confidence_intervals": {
+    "note": "not applicable: literature/code audit, no sampled metrics"
+  },
+  "decision_reason": "After full-text reading of the closest 12 works and inspection of official code for OptR, Argus and Attention Matching, no equivalent method was found. OptR's value objective excludes the key-induced term (code-verified), so it is AKV's 'separate' control. Argus optimizes a joint K/V output objective with an explicit cross term, but only for offline codebook calibration; runtime codes are nearest-codeword. Attention Matching and KVSculpt refit continuous V given K for token compaction with non-causal or synthetic queries. SQuat and QuantWM use causal queries but only for key codes. PASS applies only to the narrowed claim. Claiming the identity, cross-term decomposition, joint output objective, K->V sequencing or the projection bound as novel would be FAIL. Preliminary audit, not a certification of novelty; novelty now hinges on A05/A06 beating the separate and static-joint controls.",
+  "reviewer": "k08-audit-agent",
+  "timestamp_utc": "2026-12-11T17:02:08Z",
+  "trigger": {
+    "type": "plan_first_actions",
+    "note": "K08 launched in parallel with K01 per plan section 09; 0 GPU-h"
+  }
+}

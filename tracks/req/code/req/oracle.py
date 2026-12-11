@@ -64,7 +64,7 @@ def _eq_solve(G, b, mask):
     return torch.nan_to_num(a), ok
 
 
-def solve_simplex_qp(G, b, c, iters=400, refine_rounds=None):
+def solve_simplex_qp(G, b, c, iters=100, refine_rounds=None):
     """Batched exact-ish simplex QP: FISTA warm start + vectorised active-set refinement.
     G [B,n,n], b [B,n], c [B]. Returns (a [B,n], obj [B], kkt [B])."""
     G = G.to(DT); b = b.to(DT); c = c.to(DT)
@@ -165,7 +165,7 @@ def _restrict(Gp, bp, sets):
     return Gi, bi
 
 
-def best_over_sets(Gp, bp, c, sets, chunk=200_000, iters=400):
+def best_over_sets(Gp, bp, c, sets, chunk=200_000, iters=100):
     """Solve the simplex QP for every token x set; return per-token min objective, argmin set, weights, max KKT."""
     T = Gp.shape[0]
     S, k = sets.shape
@@ -181,7 +181,7 @@ def best_over_sets(Gp, bp, c, sets, chunk=200_000, iters=400):
     return best, arg, A[torch.arange(T), arg], kk.amax(-1), objs
 
 
-def capacity(Gp, bp, c, a0, k, n_small=None, gen=None, iters=400):
+def capacity(Gp, bp, c, a0, k, n_small=None, gen=None, iters=100):
     """Route-exchange capacity on a pool sorted by native logit (native S0 = pool positions 0..k-1).
     Gp/bp already include the fixed native gain (g^2 V V^T, g V y). a0 [T,k] = native weights / g (in simplex).
     Returns dict of per-token tensors (float64)."""

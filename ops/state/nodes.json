@@ -37,7 +37,7 @@
    "status": "PENDING"
   },
   "K08": {
-   "status": "PENDING"
+   "status": "READY_REVIEW"
   },
   "K09R_L": {
    "status": "PENDING"
@@ -299,7 +299,7 @@
    "status": "PENDING"
   },
   "R03N": {
-   "status": "PENDING"
+   "status": "READY_REVIEW"
   },
   "R03_O": {
    "status": "PENDING"

@@ -1,0 +1,41 @@
+{
+  "track": "REQ",
+  "job_id": "R03N",
+  "candidate_version": "REQ-plan-V1@sha256:4f247ea208f7f98867ee43b912b42e8152c1820364ca66a0d3370d16b0d5d8be",
+  "status": "PASS",
+  "threshold_version": "R03N-v1",
+  "input_hashes": {
+    "handoff_v3.1/03_REQ/plan.md": "sha256:4f247ea208f7f98867ee43b912b42e8152c1820364ca66a0d3370d16b0d5d8be",
+    "handoff_v3.1/gate_evidence_schema.json": "sha256:0c09da9c8ac6bc0f0d2122028071fcbfe8cfd923439c0702eb1892361758602c",
+    "tracks/req/state/novelty/R03N_AUDIT.md": "sha256:538e689201b0458815ea16673a7a510166a19be6fe4314a521f94fdc8bd216db",
+    "github.com/jndeng/GEMQ@HEAD": "git:5eb2240cb46d9811bc9f79026100b46f62a7b642"
+  },
+  "run_manifest_refs": [
+    "tracks/req/state/novelty/R03N_AUDIT.md"
+  ],
+  "metric_summary": {
+    "audit_type": "preliminary desk audit (web search + full-text/method reading), not certification",
+    "searches_run_approx": 20,
+    "sources_opened_approx": 30,
+    "works_in_matrix": 40,
+    "full_method_read": ["OPERA-MoE", "VSRAQ", "GEMQ (+code)", "Router-KD 2603.02217", "What-to-Protect 2612.13752", "EAQuant v3", "EAC-MoE", "EEP", "MoE-Spec", "kNN-MoE", "BuddyMoE", "ProQuant (routing sections)"],
+    "equivalent_methods_found": 0,
+    "high_overlap_works": ["GEMQ (ICML 2026)", "Router KD (arXiv 2603.02217)", "What to Protect (arXiv 2612.13752)", "OPERA-MoE / SRA-MoE (EMNLP-F 2026 / ICML 2026)"],
+    "medium_overlap_works": ["MENDS-MoE", "2612.12529 routing repair", "2608.11212 route-flip sign", "MoE-Spec oracle", "kNN-MoE", "NAEE", "EEP", "BuddyMoE/cache-conditional routing", "EAC-MoE"],
+    "unaudited_or_partial": ["SRA-MoE OpenReview (bot-gated)", "MENDS-MoE full text", "Route-Consistent Adaptation (NeurIPS 2026) full text", "2612.12529 full text", "2612.13752 gate-retraining loss", "GEMQ appendix", "official code of all works except GEMQ"],
+    "novel_residual_claim": "per-token block-local constrained exchange oracle (<=1 swap in top-m pool, simplex weights, frozen quantized experts) with reweight/membership decomposition, distilled into foldable affine router correction at fixed k",
+    "not_novel": ["benign/beneficial routing change", "router-only recalibration after quantization", "departing from FP router", "fixed-k expert substitution", "oracle routing headroom"],
+    "required_controls": ["GEMQ-style router-only LM-CE FT (param-matched)", "Router-KD teacher next-token KL", "block-level direct output loss", "teacher-route imitation RA + OPERA-masked", "FP-route replay + binary replay oracle + unquantized placebo", "same-norm noise / random equal-rate swap / shuffled labels / reweight-only", "beneficial-swap AUC vs margin-only features", "routing-change rate, next-layer drift, load"],
+    "risk_flags": ["2612.13752 reports ~0.5% router-repair headroom at INT3 vs 29% at INT2: H1/H2 may fail at W3", "2608.11212 reports flip benefit sign unpredictable from router stats on OLMoE (KV quant)"]
+  },
+  "confidence_intervals": {
+    "note": "Not applicable: qualitative literature audit; no statistical estimate produced."
+  },
+  "decision_reason": "PASS (preliminary, conditional). No public work found that builds per-token constrained exchange-oracle targets against the teacher block output with frozen quantized experts and distills them into a foldable fixed-k router correction. Closest works (GEMQ router LM-CE fine-tuning; Router-KD output-KL router calibration for pruned/merged MoE; What-to-Protect binary replay oracle and gate retraining away from FP; OPERA/SRA selective FP-route alignment) differ in target construction and/or compression type but pre-empt the observation-level claims. The novelty is narrow: the method claim stands only if REQ beats equal-budget GEMQ-style, Router-KD-style and direct-output router baselines. Some sources were only partly audited (OpenReview gated; several without code), so R03N-v2 must be re-run before RFREEZE/submission.",
+  "reviewer": "r03n-audit-agent",
+  "timestamp_utc": "2026-12-11T17:00:48Z",
+  "trigger": {
+    "type": "root_node",
+    "reason": "Type-1 novelty gate per plan section 6/8; no scale or expensive candidate comparison until PASS"
+  }
+}

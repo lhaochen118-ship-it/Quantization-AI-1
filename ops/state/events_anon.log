@@ -100,3 +100,4 @@
 2026-12-11T17:52:37Z PUSH cdq-e03q-w2 [CDQ/E03_Q] -> k06 (rtx) code 8c68d8405911-99c7a92b9a56
 2026-12-11T17:52:41Z PUSH cdq-e03q-w3 [CDQ/E03_Q] -> k10 (rtx) code 8c68d8405911-99c7a92b9a56
 2026-12-11T17:52:45Z PUSH cdq-e03q-w4 [CDQ/E03_Q] -> k10 (rtx) code 8c68d8405911-99c7a92b9a56
+2026-12-11T17:52:48Z EXIT for attention: ['nocode-AKV-K01', 'nocode-CDQ-E01', 'nocode-REQ-R01', 'nogpu-k02']

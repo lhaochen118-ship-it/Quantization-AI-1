@@ -1,7 +1,7 @@
 # Lỗi đã mắc — Cơ chế nền tảng Kaggle: metadata, API, rate limit, logs, dataset, offline
 
 > Định dạng và cách thêm mục: [`README.md`](README.md). Thêm mục mới vào cuối nhóm phù hợp, ID duy nhất.
-> Tổng: 47 mục.
+> Tổng: 48 mục.
 > Bản GỘP 11/12/2026 từ các nhánh repo cũ (claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f (= claude/robust-fisher-seqnorm-allocation), gpu-tier-quant): hợp mọi mục `### <ID>`; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm của nhánh khác ghi ở "Bổ sung (nhánh X)". Tên tài khoản thật đã ẩn danh.
 
 ## Dự án Quantization-AI (qlab V10–V14, hướng B/C; quy tắc HMM đã áp dụng vào qlab: HMMREF) (18 mục)
@@ -279,3 +279,8 @@
 ### NEW-20261211-Q4 — Tài khoản đã "accept" luật nhưng push RTX vẫn báo "must accept this competition's rules"
 - **Nguồn:** k10, 11/12/2026 16:58 UTC, ngay sau khi chủ dự án báo đã accept.
 - **Quy tắc:** bộ điều phối tự tắt RTX cho tài khoản khi gặp lỗi này (không tính là lần thử) và nêu trong báo cáo; thử lại khi khởi động lại (có thể do trễ đồng bộ hoặc thiếu bước verify điện thoại).
+
+### NEW-20261211-Q5 — Bộ điều phối chạy bằng tác vụ nền của agent bị giết sau 30 phút (giới hạn mặc định)
+- **Nguồn:** phiên Quantization-AI-1, 11/12/2026 17:33 UTC (task `start_qtri.sh` status killed: "background time limit").
+- **Chuyện gì xảy ra:** `run_in_background` không đặt `timeout` → mặc định 30 phút → tiến trình orchestrator bị dừng giữa chừng (slot có thể bỏ trống tới lượt kiểm tra sau).
+- **Quy tắc:** chạy orchestrator tách rời (`setsid nohup ops/start_qtri.sh &`), và một watcher nền riêng (`while pgrep ...; do sleep 20; done`, timeout tối đa 2 h) để đánh thức agent khi nó thoát; mỗi lượt check-in đặt lại watcher.

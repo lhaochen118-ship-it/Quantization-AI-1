@@ -1,0 +1,4 @@
+2026-12-11T16:59:56Z START accounts=13 rtx=12 pid=4616
+2026-12-11T16:59:56Z ATTENTION nocode-CDQ-E01: node READY but jobs.py has no shards (phase-2 code needed)
+2026-12-11T16:59:56Z ATTENTION nocode-AKV-K01: node READY but jobs.py has no shards (phase-2 code needed)
+2026-12-11T16:59:56Z ATTENTION nocode-REQ-R01: node READY but jobs.py has no shards (phase-2 code needed)

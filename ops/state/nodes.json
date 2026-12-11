@@ -1,0 +1,452 @@
+{
+ "AKV": {
+  "K01": {
+   "status": "PENDING"
+  },
+  "K02": {
+   "status": "PENDING"
+  },
+  "K03_L": {
+   "status": "PENDING"
+  },
+  "K03_Q": {
+   "status": "PENDING"
+  },
+  "K04_L": {
+   "status": "PENDING"
+  },
+  "K04_Q": {
+   "status": "PENDING"
+  },
+  "K05_L": {
+   "status": "PENDING"
+  },
+  "K05_Q": {
+   "status": "PENDING"
+  },
+  "K06_L": {
+   "status": "PENDING"
+  },
+  "K06_Q": {
+   "status": "PENDING"
+  },
+  "K07_L": {
+   "status": "PENDING"
+  },
+  "K07_Q": {
+   "status": "PENDING"
+  },
+  "K08": {
+   "status": "PENDING"
+  },
+  "K09R_L": {
+   "status": "PENDING"
+  },
+  "K09R_Q": {
+   "status": "PENDING"
+  },
+  "K09T_L": {
+   "status": "PENDING"
+  },
+  "K09T_Q": {
+   "status": "PENDING"
+  },
+  "K10": {
+   "status": "PENDING"
+  },
+  "K11": {
+   "status": "PENDING"
+  },
+  "K12B_L": {
+   "status": "PENDING"
+  },
+  "K12B_Q": {
+   "status": "PENDING"
+  },
+  "K12_L": {
+   "status": "PENDING"
+  },
+  "K12_Q": {
+   "status": "PENDING"
+  },
+  "K13S_L": {
+   "status": "PENDING"
+  },
+  "K13S_Q": {
+   "status": "PENDING"
+  },
+  "K13_L": {
+   "status": "PENDING"
+  },
+  "K13_Q": {
+   "status": "PENDING"
+  },
+  "K14_L": {
+   "status": "PENDING"
+  },
+  "K14_Q": {
+   "status": "PENDING"
+  },
+  "K15_L": {
+   "status": "PENDING"
+  },
+  "K15_Q": {
+   "status": "PENDING"
+  },
+  "K16_L": {
+   "status": "PENDING"
+  },
+  "K16_Q": {
+   "status": "PENDING"
+  },
+  "K17S_L": {
+   "status": "PENDING"
+  },
+  "K17S_Q": {
+   "status": "PENDING"
+  },
+  "K17_L": {
+   "status": "PENDING"
+  },
+  "K17_Q": {
+   "status": "PENDING"
+  },
+  "K18_L": {
+   "status": "PENDING"
+  },
+  "K18_Q": {
+   "status": "PENDING"
+  },
+  "K19_L": {
+   "status": "PENDING"
+  },
+  "K19_Q": {
+   "status": "PENDING"
+  },
+  "K20_L": {
+   "status": "PENDING"
+  },
+  "K20_Q": {
+   "status": "PENDING"
+  },
+  "K21": {
+   "status": "PENDING"
+  },
+  "K22": {
+   "status": "PENDING"
+  },
+  "K23": {
+   "status": "PENDING"
+  },
+  "KFREEZE": {
+   "status": "PENDING"
+  },
+  "KG_ALL": {
+   "status": "PENDING"
+  },
+  "KG_L": {
+   "status": "PENDING"
+  },
+  "KG_Q": {
+   "status": "PENDING"
+  }
+ },
+ "CDQ": {
+  "CFREEZE": {
+   "status": "PENDING"
+  },
+  "CG_ALL": {
+   "status": "PENDING"
+  },
+  "CG_L": {
+   "status": "PENDING"
+  },
+  "CG_Q": {
+   "status": "PENDING"
+  },
+  "CN": {
+   "status": "PENDING"
+  },
+  "E01": {
+   "status": "PENDING"
+  },
+  "E02": {
+   "status": "PENDING"
+  },
+  "E03_L": {
+   "status": "PENDING"
+  },
+  "E03_Q": {
+   "status": "PENDING"
+  },
+  "E04_L": {
+   "status": "PENDING"
+  },
+  "E04_Q": {
+   "status": "PENDING"
+  },
+  "E05": {
+   "status": "PENDING"
+  },
+  "E06": {
+   "status": "PENDING"
+  },
+  "E07": {
+   "status": "PENDING"
+  },
+  "E08_L": {
+   "status": "PENDING"
+  },
+  "E08_Q": {
+   "status": "PENDING"
+  },
+  "E09_L": {
+   "status": "PENDING"
+  },
+  "E09_Q": {
+   "status": "PENDING"
+  },
+  "E10": {
+   "status": "PENDING"
+  },
+  "E11": {
+   "status": "PENDING"
+  },
+  "E12S_L": {
+   "status": "PENDING"
+  },
+  "E12S_Q": {
+   "status": "PENDING"
+  },
+  "E12_L": {
+   "status": "PENDING"
+  },
+  "E12_Q": {
+   "status": "PENDING"
+  },
+  "E13B_L": {
+   "status": "PENDING"
+  },
+  "E13B_Q": {
+   "status": "PENDING"
+  },
+  "E13_L": {
+   "status": "PENDING"
+  },
+  "E13_Q": {
+   "status": "PENDING"
+  },
+  "E14_L": {
+   "status": "PENDING"
+  },
+  "E14_Q": {
+   "status": "PENDING"
+  },
+  "E15_L": {
+   "status": "PENDING"
+  },
+  "E15_Q": {
+   "status": "PENDING"
+  },
+  "E16_L": {
+   "status": "PENDING"
+  },
+  "E16_Q": {
+   "status": "PENDING"
+  },
+  "E17_L": {
+   "status": "PENDING"
+  },
+  "E17_Q": {
+   "status": "PENDING"
+  },
+  "E18_L": {
+   "status": "PENDING"
+  },
+  "E18_Q": {
+   "status": "PENDING"
+  },
+  "E19_L": {
+   "status": "PENDING"
+  },
+  "E19_Q": {
+   "status": "PENDING"
+  },
+  "E20_L": {
+   "status": "PENDING"
+  },
+  "E20_Q": {
+   "status": "PENDING"
+  },
+  "E21": {
+   "status": "PENDING"
+  },
+  "E22": {
+   "status": "PENDING"
+  },
+  "E23": {
+   "status": "PENDING"
+  }
+ },
+ "REQ": {
+  "R01": {
+   "status": "PENDING"
+  },
+  "R02_O": {
+   "status": "PENDING"
+  },
+  "R02_Q": {
+   "status": "PENDING"
+  },
+  "R03N": {
+   "status": "PENDING"
+  },
+  "R03_O": {
+   "status": "PENDING"
+  },
+  "R03_Q": {
+   "status": "PENDING"
+  },
+  "R04_O": {
+   "status": "PENDING"
+  },
+  "R04_Q": {
+   "status": "PENDING"
+  },
+  "R05_O": {
+   "status": "PENDING"
+  },
+  "R05_Q": {
+   "status": "PENDING"
+  },
+  "R06_O": {
+   "status": "PENDING"
+  },
+  "R06_Q": {
+   "status": "PENDING"
+  },
+  "R07_O": {
+   "status": "PENDING"
+  },
+  "R07_Q": {
+   "status": "PENDING"
+  },
+  "R08_O": {
+   "status": "PENDING"
+  },
+  "R08_Q": {
+   "status": "PENDING"
+  },
+  "R09_O": {
+   "status": "PENDING"
+  },
+  "R09_Q": {
+   "status": "PENDING"
+  },
+  "R10": {
+   "status": "PENDING"
+  },
+  "R11": {
+   "status": "PENDING"
+  },
+  "R11M": {
+   "status": "PENDING"
+  },
+  "R11M0": {
+   "status": "PENDING"
+  },
+  "R12B_O": {
+   "status": "PENDING"
+  },
+  "R12B_Q": {
+   "status": "PENDING"
+  },
+  "R12_O": {
+   "status": "PENDING"
+  },
+  "R12_Q": {
+   "status": "PENDING"
+  },
+  "R13S_O": {
+   "status": "PENDING"
+  },
+  "R13S_Q": {
+   "status": "PENDING"
+  },
+  "R13_O": {
+   "status": "PENDING"
+  },
+  "R13_Q": {
+   "status": "PENDING"
+  },
+  "R14_O": {
+   "status": "PENDING"
+  },
+  "R14_Q": {
+   "status": "PENDING"
+  },
+  "R15_O": {
+   "status": "PENDING"
+  },
+  "R15_Q": {
+   "status": "PENDING"
+  },
+  "R16_O": {
+   "status": "PENDING"
+  },
+  "R16_Q": {
+   "status": "PENDING"
+  },
+  "R17S_O": {
+   "status": "PENDING"
+  },
+  "R17S_Q": {
+   "status": "PENDING"
+  },
+  "R17_O": {
+   "status": "PENDING"
+  },
+  "R17_Q": {
+   "status": "PENDING"
+  },
+  "R18_O": {
+   "status": "PENDING"
+  },
+  "R18_Q": {
+   "status": "PENDING"
+  },
+  "R19_O": {
+   "status": "PENDING"
+  },
+  "R19_Q": {
+   "status": "PENDING"
+  },
+  "R20_O": {
+   "status": "PENDING"
+  },
+  "R20_Q": {
+   "status": "PENDING"
+  },
+  "R21": {
+   "status": "PENDING"
+  },
+  "R22": {
+   "status": "PENDING"
+  },
+  "R23": {
+   "status": "PENDING"
+  },
+  "RALL": {
+   "status": "PENDING"
+  },
+  "RFREEZE": {
+   "status": "PENDING"
+  },
+  "RG_O": {
+   "status": "PENDING"
+  },
+  "RG_Q": {
+   "status": "PENDING"
+  }
+ }
+}

@@ -284,3 +284,26 @@
 2026-12-12T06:07:34Z ASSET k09/qtri-asset-qmoe-p1 RUNNING
 2026-12-12T06:07:56Z START accounts=13 rtx=12 t4=1 pid=10547
 2026-12-12T06:08:12Z ASSET k03/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T06:09:21Z ASSET k03/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T06:09:29Z ASSET k05/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T06:09:34Z ASSET k07/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T06:09:44Z ASSET k09/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T06:10:31Z ASSET k05/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T06:10:33Z ASSET k07/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T06:10:36Z ASSET k08/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T06:10:41Z ASSET k09/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T06:13:00Z ASSET k08/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T06:15:12Z ASSET k04/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T06:17:53Z QUEUE-TIMEOUT akv-k02-m0 on k03 cancelled (rc=0); miss 3 on this account
+2026-12-12T06:18:09Z QUEUE-TIMEOUT req-r02-q on k06 cancelled (rc=0); miss 4 on this account
+2026-12-12T06:18:13Z PUSH akv-k02-m0 [AKV/K02] -> k06 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T06:18:17Z PUSH req-r02-q [REQ/R02_Q] -> k03 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T06:29:17Z MOVE-ACC cdq-e05-ld01 away from k03 after 5 misses
+2026-12-12T06:29:17Z QUEUE-TIMEOUT cdq-e05-ld01 on k03 cancelled (rc=0); miss 5 on this account
+2026-12-12T06:29:26Z MOVE-ACC cdq-e05-ld03 away from k04 after 5 misses
+2026-12-12T06:29:26Z QUEUE-TIMEOUT cdq-e05-ld03 on k04 cancelled (rc=0); miss 5 on this account
+2026-12-12T06:29:34Z MOVE-ACC cdq-e05-ld1 away from k04 after 5 misses
+2026-12-12T06:29:34Z QUEUE-TIMEOUT cdq-e05-ld1 on k04 cancelled (rc=0); miss 5 on this account
+2026-12-12T06:29:40Z PUSH cdq-e05-ld01 [CDQ/E05] -> k04 (rtx) code 78f46922b98d-99c7a92b9a56
+2026-12-12T06:29:45Z PUSH cdq-e05-ld03 [CDQ/E05] -> k03 (rtx) code 78f46922b98d-99c7a92b9a56
+2026-12-12T06:29:48Z PUSH cdq-e05-ld1 [CDQ/E05] -> k05 (rtx) code 78f46922b98d-99c7a92b9a56

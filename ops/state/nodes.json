@@ -378,7 +378,12 @@
   },
   "R03_O": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/req/state/evidence/R03_O.json",
+   "gate_result": {
+    "status": "FAIL",
+    "utc": "2026-12-12T03:13:48Z"
+   },
+   "status": "FAIL"
   },
   "R03_Q": {
    "status": "PENDING"

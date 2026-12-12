@@ -1,0 +1,61 @@
+{
+ "status": "DONE",
+ "node": "R03_O",
+ "job_id": "req-r03-o-s29",
+ "cfg": {
+  "node": "R03_O",
+  "seed": 29,
+  "quant": "gptq",
+  "out": "/kaggle/working/out",
+  "job_id": "req-r03-o-s29",
+  "family": "O"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 847.66,
+  "data_s": 3.97,
+  "quantize_s": 29.95,
+  "trace_s": 4.96,
+  "total_s": 943.6
+ },
+ "wall_s": 943.6,
+ "peak_vram_gb": 51.49,
+ "artifacts": {
+  "arch.json": "fdbdfb47a08401a6038c08023decdb8d873d0b7249e1d54ee8eef0f962bf9efe",
+  "quant.json": "c4883b09cbbe286ab9d9dc1d421e2ca13f66317d262b05741e5371f5238d25d4",
+  "r03_summary.json": "96709a1a0da2fa0e9817eaa432e4a406357fe753783b7e2558e4235d9a789f11",
+  "results.jsonl": "9bc40a0b62e3dac1dbc1b41b74dd64faf5de430f32eca9738759fa6466733803",
+  "splits.json": "da8925320435da5b30d6933d417a92a81d7d3d40ea83c6b33b09b553657e3a5c",
+  "trace_L0_clean.npz": "095f9cd81b11d9332ae2b1449474bbc50104aa34eaefe693775d9e05fbd7e1d1",
+  "trace_L0_qprefix.npz": "095f9cd81b11d9332ae2b1449474bbc50104aa34eaefe693775d9e05fbd7e1d1",
+  "trace_L12_clean.npz": "79541504611232aa43161db4d8334c14368aee4fa3a0e649702e9f796e5fcbfc",
+  "trace_L12_qprefix.npz": "7ec307191e79d9e28646d1c2a09d50dd0f0ceb4427df5106c9c252de749bc867",
+  "trace_L15_clean.npz": "0d1e054636f7492df87c367f134e04017376deef1fb285256f96aaaa80d2194f",
+  "trace_L15_qprefix.npz": "a51b578393bbe6aacf01cbffb508169be40ed736dde74aba0a0705b8ea395d07",
+  "trace_L3_clean.npz": "a37da8ae44f208fceced1ab28af5a71e36168e43362c902eff6b6e49473f8f55",
+  "trace_L3_qprefix.npz": "900cf804619b5d52ef24e8ef798509c88bdf726a5dd72f40d2d51cf4c981fb9b",
+  "trace_L6_clean.npz": "f04f7fa7f55693d5da66486e76089c94ee62911bafe2bf359163df0d72df21a9",
+  "trace_L6_qprefix.npz": "00ba8d1e2bcdbb32be85f03162f1f2d1e171156daf0a47e09242ddef1b585f7d",
+  "trace_L9_clean.npz": "9d9c576d46c9e4fef93355340ec6e66a97fd6d38be6fefe8e0b3d35d025e8e5a",
+  "trace_L9_qprefix.npz": "b3348f75cb8fa0832c4bc6a64707036b023d02ec844082b8180d077ac385688a"
+ },
+ "code_sha": "2b45de8291fa-99c7a92b9a56",
+ "utc": "2026-12-12T03:13:11Z",
+ "prov": {
+  "repo": "allenai/OLMoE-1B-7B-0924",
+  "src": "asset",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 808.3,
+  "config_sha": "e4a30219f4f1e70e"
+ }
+}

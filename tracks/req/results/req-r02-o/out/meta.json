@@ -1,0 +1,54 @@
+{
+ "status": "DONE",
+ "node": "R02_O",
+ "job_id": "req-r02-o",
+ "cfg": {
+  "node": "R02_O",
+  "seed": 17,
+  "out": "/kaggle/working/out",
+  "job_id": "req-r02-o",
+  "family": "O",
+  "n_docs": {
+   "cal": 32,
+   "dev": 32,
+   "mech": 32
+  },
+  "seq_len": 128
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 374.69,
+  "data_s": 2.81,
+  "fp_eval_s": 1.07,
+  "quant_rtn_s": 2.82,
+  "quant_gptq_s": 16.78,
+  "total_s": 431.6
+ },
+ "wall_s": 431.6,
+ "peak_vram_gb": 52.59,
+ "artifacts": {
+  "arch.json": "f615b72f28463753783529b4adfa116735bc7b402c265f6933e7ee0c65dd021a",
+  "r02_summary.json": "cd5e7e5efa42b9c6b8d94418f08343c587af127cb078cc78c0c7394a076e1c94",
+  "results.jsonl": "6bc310cc45a451e2ccba03ba76ddf71a25dc456a2f84b115339f47fe892385fd",
+  "splits.json": "366e02084bf5ebb9a6526146981c6b27eceaebd1ce029b58ee4618f74d6d9a2a"
+ },
+ "code_sha": "2b45de8291fa-99c7a92b9a56",
+ "utc": "2026-12-12T02:41:14Z",
+ "prov": {
+  "repo": "allenai/OLMoE-1B-7B-0924",
+  "src": "asset",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 360.3,
+  "config_sha": "ddb1574f54b42336"
+ }
+}

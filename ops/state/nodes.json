@@ -357,7 +357,12 @@
   },
   "R02_O": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/req/state/evidence/R02_O.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-12T02:41:54Z"
+   },
+   "status": "PASS"
   },
   "R02_Q": {
    "status": "PENDING"
@@ -372,6 +377,7 @@
    "status": "PASS"
   },
   "R03_O": {
+   "active": true,
    "status": "PENDING"
   },
   "R03_Q": {

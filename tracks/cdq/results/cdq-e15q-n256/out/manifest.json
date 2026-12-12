@@ -1,0 +1,121 @@
+{
+ "graph_sha": "1f38326927b3fa68",
+ "n_nodes": 7048,
+ "n_edges": 5286,
+ "counts": {
+  "fit/F1/relevant": 24,
+  "fit/F1/nuisance": 24,
+  "fit/F1/paraphrase": 24,
+  "fit/F2/relevant": 22,
+  "fit/F2/nuisance": 22,
+  "fit/F2/paraphrase": 22,
+  "fit/F3/relevant": 20,
+  "fit/F3/nuisance": 20,
+  "fit/F3/paraphrase": 20,
+  "fit/F4/relevant": 20,
+  "fit/F4/nuisance": 20,
+  "fit/F4/paraphrase": 20,
+  "dev/F1/relevant": 86,
+  "dev/F1/nuisance": 86,
+  "dev/F1/paraphrase": 86,
+  "dev/F2/relevant": 86,
+  "dev/F2/nuisance": 86,
+  "dev/F2/paraphrase": 86,
+  "dev/F3/relevant": 86,
+  "dev/F3/nuisance": 86,
+  "dev/F3/paraphrase": 86,
+  "dev/F4/relevant": 84,
+  "dev/F4/nuisance": 84,
+  "dev/F4/paraphrase": 84,
+  "mech/F1/relevant": 346,
+  "mech/F1/nuisance": 346,
+  "mech/F1/paraphrase": 346,
+  "mech/F2/relevant": 345,
+  "mech/F2/nuisance": 345,
+  "mech/F2/paraphrase": 345,
+  "mech/F3/relevant": 344,
+  "mech/F3/nuisance": 344,
+  "mech/F3/paraphrase": 344,
+  "mech/F4/relevant": 299,
+  "mech/F4/nuisance": 299,
+  "mech/F4/paraphrase": 299
+ },
+ "templates": {
+  "fit": [
+   "F1-T2",
+   "F1-T3",
+   "F1-T6",
+   "F1-T7",
+   "F2-T0",
+   "F2-T2",
+   "F2-T3",
+   "F2-T7",
+   "F3-T0",
+   "F3-T3",
+   "F3-T4",
+   "F3-T6",
+   "F4-T0",
+   "F4-T4",
+   "F4-T5",
+   "F4-T6"
+  ],
+  "dev": [
+   "F1-T1",
+   "F1-T5",
+   "F2-T1",
+   "F2-T5",
+   "F3-T1",
+   "F3-T8",
+   "F4-T1",
+   "F4-T8"
+  ],
+  "mech": [
+   "F1-T0",
+   "F1-T8",
+   "F2-T6",
+   "F2-T8",
+   "F3-T5",
+   "F3-T7",
+   "F4-T3",
+   "F4-T7"
+  ]
+ },
+ "split_check": {
+  "duplicate_ids": 0,
+  "cross_split": 0,
+  "n_worlds": 1762,
+  "n_nodes": 7048,
+  "ok": true
+ },
+ "graph_jsonl_sha256": "b466ffd485cda929374c03fbb3848f0550f1a0e9069a09bacd761a53de3a7a78",
+ "dropped_worlds": {
+  "fit": 0,
+  "dev": 0,
+  "mech": 0
+ },
+ "invalid_label_nodes": {
+  "fit": 0,
+  "dev": 0,
+  "mech": 0
+ },
+ "realized": {
+  "fit": {
+   "nodes": 344,
+   "edges": 258,
+   "tokens": 33048
+  },
+  "dev": {
+   "nodes": 1368,
+   "edges": 1026,
+   "tokens": 128721
+  },
+  "mech": {
+   "nodes": 5336,
+   "edges": 4002,
+   "tokens": 517665
+  }
+ },
+ "seed": 17,
+ "final_test_generated": false,
+ "generator_version": "v2-2026-12-12"
+}

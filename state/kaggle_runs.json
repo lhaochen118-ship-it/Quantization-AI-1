@@ -14,6 +14,23 @@
   "pushed_utc": "2026-12-12T14:36:49Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212143647",
-  "checked_utc": "2026-12-12T14:40:03Z"
+  "checked_utc": "2026-12-12T14:41:42Z"
+ },
+ {
+  "job": "PROBE",
+  "user": "internswe",
+  "ref": "internswe/qv02-probe-1212144125",
+  "kind": "cpu",
+  "commit": "c2052e5cf1f6525d85be3a89dd435fa782b43d78",
+  "entry": "jobs/PROBE/run.py",
+  "args": [],
+  "sources": [
+   "qtri-asset-qwen-small",
+   "qtri-asset-data"
+  ],
+  "pushed_utc": "2026-12-12T14:41:27Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/internswe/qv02-probe-1212144125",
+  "checked_utc": "2026-12-12T14:41:43Z"
  }
 ]

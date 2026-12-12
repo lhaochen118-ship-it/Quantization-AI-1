@@ -99,17 +99,32 @@ def linear_bound(Wq_, dW, db, x, e):
     return opnorm(Wq_) * e + (x @ dW.T + db).norm(dim=-1)
 
 
-def norm_bound(x, e, g, gq, eps, kappa=KAPPA):
-    """L3: RMSNorm local bound.  Returns (bound, certified_mask).
-    ||g~*u(x~) - g*u(x)|| <= ||g~||_inf * e / s_min + ||(g~-g)*u(x)||,  s_min = sqrt(max(||x||-e,0)^2/d + eps).
-    Domain: e <= (1-kappa)||x|| and s_min > 0 and everything finite."""
+def unorm_bound(x, e, eps, kappa=KAPPA):
+    """L3 (core): u(x) = x / s(x), s(x) = sqrt(||x||^2/d + eps).  For ||x~ - x|| <= e:
+    ||u(x~) - u(x)|| <= e / s_min,  s_min = sqrt(max(||x|| - e, 0)^2/d + eps).
+    Domain (declared): e <= (1-kappa)||x||, s_min > 0, all finite.  Returns (bound, ok, u(x))."""
     d = x.shape[-1]
     r = x.norm(dim=-1)
     smin = torch.sqrt(torch.clamp(r - e, min=0.0) ** 2 / d + eps)
     u = x / torch.sqrt(r * r / d + eps)[..., None]
-    B = gq.abs().max() * e / smin + ((gq - g) * u).norm(dim=-1)
+    B = e / smin
     ok = (e <= (1.0 - kappa) * r) & (smin > 0) & torch.isfinite(B) & torch.isfinite(r) & torch.isfinite(e)
-    return B, ok
+    return B, ok, u
+
+
+def norm_bound(x, e, g, gq, eps, kappa=KAPPA, factor=1.0):
+    """L3: RMSNorm with gain.  ||g~*u(x~) - g*u(x)|| <= ||g~||_inf * e / s_min + ||(g~-g)*u(x)||.
+    factor=2 reproduces the job brief's candidate constant (ablation only)."""
+    Bu, ok, u = unorm_bound(x, e, eps, kappa)
+    return factor * gq.abs().max() * Bu + ((gq - g) * u).norm(dim=-1), ok
+
+
+def fold_gamma(p, g, keys):
+    """L3c: W (g * u) = (W diag(g)) u  -- exact identity used to move the RMSNorm gain into the next linear."""
+    q = dict(p)
+    for k in keys:
+        q[k] = p[k] * g[None, :]
+    return q
 
 
 def softmax_l1_bound(osc):
@@ -158,31 +173,36 @@ def attention_bound(pc, pq, n, en, aa, cfg, variant="full"):
         C2 = eq[:, :, None] * ekH[:, None, :]
         beta = torch.minimum(beta_cs, (A1 + A2 + B1 + B2 + C2) / sq)
     mask = torch.ones(T, T, dtype=torch.bool).tril()
-    bm = beta.masked_fill(~mask, float("-inf"))
-    # osc(dz over s<=t) <= sum of two largest beta (L6 corollary); single key -> osc = 0
-    if T >= 2:
-        top2 = torch.topk(bm, 2, dim=-1).values
-        top2 = torch.where(torch.isfinite(top2), top2, torch.zeros_like(top2))
-        R = top2.sum(-1)
-        R = torch.cat([torch.zeros_like(R[:, :1]), R[:, 1:]], 1)
-    else:
-        R = torch.zeros(H, T, dtype=DT)
+    beta = beta.masked_fill(~mask, 0.0)
+    P = aa["P"]
+    vH, evH = v[gidx], ev[gidx]                                # H,S,dh ; H,S
     if variant == "naive":
-        l1 = torch.minimum(torch.expm1(2 * bm.max(-1).values.clamp(min=0)), torch.full_like(R, 2.0))  # e^{2 beta_max}-1, cap 2
-        tvdiam_coef = l1  # times max ||v_s - 0||
-        vrad = torch.cummax(v.norm(dim=-1), dim=1).values[gidx]
-        evmax = torch.cummax(ev, dim=1).values[gidx]
-        do = evmax + tvdiam_coef * vrad
+        bmax = beta.max(-1).values
+        l1 = torch.minimum(torch.expm1(2 * bmax), torch.full_like(bmax, 2.0))   # e^{R}-1, R = 2 beta_max, cap 2
+        l1[:, 0] = 0.0
+        vrad = torch.cummax(vH.norm(dim=-1), dim=1).values    # max_{s<=t} ||v_s - 0||
+        evmax = torch.cummax(evH, dim=1).values
+        do = evmax + l1 * vrad
+        R = 2 * bmax
     else:
-        tv = torch.tanh(R / 4.0)                             # L6: TV = ||p~-p||_1 / 2 <= tanh(R/4)
-        Dv = torch.cdist(v, v)                               # Hkv,S,S  (L7 diameter)
-        Dv = Dv.masked_fill(~mask[None], 0.0)
-        diam = torch.cummax(Dv.max(-1).values, dim=1).values[gidx]   # max_{s,s'<=t}
-        evmax = torch.cummax(ev, dim=1).values[gidx]
-        var1 = evmax + tv * diam                             # L7(a)
-        P = aa["P"]
-        var2 = (P @ qv[gidx]).norm(dim=-1) + opv[gidx][:, None] * (P @ en) + tv * (diam + 2 * evmax)   # L7(b)
-        do = torch.minimum(var1, var2)                       # H,T
+        sb = softmax_box(P, beta, mask)                        # L6, L6b
+        R, tv, pr, ub = sb["R"], sb["tv"], sb["pr"], sb["u"]
+        Dv = torch.cdist(vH, vH)                               # H,S,S
+        diam = torch.cummax(Dv.masked_fill(~mask[None], 0.0).max(-1).values, dim=1).values   # max_{s,s'<=t}
+        evmax = torch.cummax(evH, dim=1).values
+        prD = pr @ Dv                                          # [h,t,j] = sum_s pr_s ||v_s - v_j||
+        o = aa["o"]                                            # clean head outputs H,T,dh
+        dist_o = (vH[:, None, :, :] - o[:, :, None, :]).norm(dim=-1)   # ||v_s - o_t||
+        S1 = pr.sum(-1)
+        # L7: o~-o = sum p~ dv + sum w v  (a)   = sum p dv + sum w v~  (b),  w = p~ - p, sum w = 0
+        W1 = torch.minimum(evmax, (P * ub * evH[:, None, :]).sum(-1))
+        W2 = torch.minimum(torch.minimum(tv * diam, prD.min(-1).values), (pr * dist_o).sum(-1))
+        W3 = torch.minimum((P * evH[:, None, :]).sum(-1),
+                           (P @ qv[gidx]).norm(dim=-1) + opv[gidx][:, None] * (P @ en))
+        pre = (pr * evH[:, None, :]).sum(-1, keepdim=True)
+        W4c = prD + pre - pr * evH[:, None, :] + evH[:, None, :] * (S1[..., None] - pr)
+        W4 = torch.minimum(tv * (diam + 2 * evmax), W4c.min(-1).values)
+        do = torch.minimum(W1 + W2, W3 + W4)                   # H,T
     # --- L8 concat + o_proj
     Eo = torch.sqrt((do * do).sum(0))
     Wo_t = pq["Wo"]
@@ -194,6 +214,28 @@ def attention_bound(pc, pq, n, en, aa, cfg, variant="full"):
     else:
         Bo = torch.minimum(opo * Eo, (opo_h[:, None] * do).sum(0)) + qo
     return Bo, dict(eq=eq, ek=ek, ev=ev, beta=beta, R=R, do=do)
+
+
+def softmax_box(P, beta, mask=None):
+    """L6/L6b. P: clean softmax rows (...,S) (exact zeros where masked); beta: |dz_s| <= beta_s (0 where masked).
+    Returns R (osc bound), tv (bound on ||p~-p||_1/2), pr_s = p_s*rho_s (|p~_s-p_s| <= pr_s), u_s (p~_s <= p_s u_s)."""
+    S = P.shape[-1]
+    valid = (P > 0) if mask is None else mask.expand_as(P)
+    bm = beta.masked_fill(~valid, float("-inf"))
+    if S >= 2:
+        top2 = torch.topk(bm, 2, dim=-1).values
+        R = torch.where(torch.isfinite(top2), top2, torch.zeros_like(top2)).sum(-1)   # sum of 2 largest (L6 cor.)
+        R = torch.where(valid.sum(-1) >= 2, R, torch.zeros_like(R))
+    else:
+        R = torch.zeros(P.shape[:-1], dtype=DT)
+    lam_p = torch.log((P * torch.exp(beta)).sum(-1, keepdim=True))       # LSE upper   (L6b)
+    lam_m = -torch.log((P * torch.exp(-beta)).sum(-1, keepdim=True))     # -LSE lower
+    rho = torch.maximum(torch.expm1(beta + lam_m), -torch.expm1(-beta - lam_p))
+    pr = P * rho
+    u = torch.exp(beta + lam_m)
+    S1 = pr.sum(-1)
+    tv = torch.minimum(torch.minimum(torch.tanh(R / 4.0), S1 - pr.max(-1).values), torch.ones_like(R))
+    return dict(R=R, tv=tv, pr=pr, u=u)
 
 
 def mlp_bound(pc, pq, n, en, ma, variant="full"):
@@ -238,25 +280,49 @@ def mlp_bound(pc, pq, n, en, ma, variant="full"):
 def certify(params, qparams, X, rho, cfg, variant="full", kappa=KAPPA):
     """Theorem T1 (L11): input-local certificate.
     X: clean input (T,d); rho: (T,) bound on ||X~_t - X_t||; params: clean weights; qparams: quantized weights.
-    Returns dict(certified: bool, B: (T,) bound on ||F~(X~)_t - F(X)_t|| (inf where not certified), sites...)."""
+    Returns dict(certified, B: (T,) bound on ||F~(X~)_t - F(X)_t|| (inf where not certified), sites, ...).
+    variant 'full': gamma folded into the next linear (L3c) + refined attention/MLP bounds.
+    variant 'naive': job-brief candidate constants (2/s_min, CS logits, e^R-1, centre 0, no folding) - ablation."""
+    T = X.shape[0]
+    bad = dict(certified=False, B=torch.full((T,), float("inf"), dtype=DT), B_raw=None, sites=[], e_resid=None)
+    if not (bool(torch.isfinite(X).all()) and bool(torch.isfinite(rho).all())):
+        return bad
     y, acts, xL = forward(params, X, cfg, keep=True)
+    if not bool(torch.isfinite(y).all()):
+        return bad
     e = rho.clone()
-    ok = torch.isfinite(X).all() & torch.isfinite(rho).all()
+    ok = True
     sites = []
     for a, pc, pq in zip(acts, params["blocks"], qparams["blocks"]):
-        en1, ok1 = norm_bound(a["x"], e, pc["g1"], pq["g1"], cfg["eps"], kappa)        # L3
-        ea, _ = attention_bound(pc, pq, a["n1"], en1, a["attn"], cfg, variant)          # L4-L8
+        if variant == "full":
+            eu1, ok1, u1 = unorm_bound(a["x"], e, cfg["eps"], kappa)                    # L3
+            ea, _ = attention_bound(fold_gamma(pc, pc["g1"], ("Wq", "Wk", "Wv")),     # L3c + L4-L8
+                                    fold_gamma(pq, pq["g1"], ("Wq", "Wk", "Wv")), u1, eu1, a["attn"], cfg, variant)
+        else:
+            eu1, ok1 = norm_bound(a["x"], e, pc["g1"], pq["g1"], cfg["eps"], kappa, factor=2.0)
+            ea, _ = attention_bound(pc, pq, a["n1"], eu1, a["attn"], cfg, variant)
         em_in = e + ea                                                                  # L2
-        en2, ok2 = norm_bound(a["xm"], em_in, pc["g2"], pq["g2"], cfg["eps"], kappa)    # L3
-        em, _ = mlp_bound(pc, pq, a["n2"], en2, a["mlp"], variant)                      # L10
+        if variant == "full":
+            eu2, ok2, u2 = unorm_bound(a["xm"], em_in, cfg["eps"], kappa)               # L3
+            em, _ = mlp_bound(fold_gamma(pc, pc["g2"], ("Wg", "Wu")), fold_gamma(pq, pq["g2"], ("Wg", "Wu")),
+                              u2, eu2, a["mlp"], variant)                               # L3c + L9-L10
+        else:
+            eu2, ok2 = norm_bound(a["xm"], em_in, pc["g2"], pq["g2"], cfg["eps"], kappa, factor=2.0)
+            em, _ = mlp_bound(pc, pq, a["n2"], eu2, a["mlp"], variant)
         e_out = em_in + em                                                              # L2
-        ok = ok & ok1.all() & ok2.all()
-        sites.append(dict(e_in=e, en1=en1, attn=ea, e_mid=em_in, en2=en2, mlp=em, e_out=e_out))
+        ok = ok and bool(ok1.all()) and bool(ok2.all())
+        sites.append(dict(e_in=e, eu1=eu1, attn=ea, e_mid=em_in, eu2=eu2, mlp=em, e_out=e_out))
         e = e_out
-    ef, okf = norm_bound(xL, e, params["gf"], qparams["gf"], cfg["eps"], kappa)          # L3
-    ok = ok & okf.all() & torch.isfinite(ef).all()
-    B = ef if bool(ok) else torch.full_like(ef, float("inf"))
-    return dict(certified=bool(ok), B=B, B_raw=ef, sites=sites, y=y, e_resid=e)
+        if not ok:
+            break
+    if not ok:
+        bad.update(sites=sites)
+        return bad
+    ef, okf = norm_bound(xL, e, params["gf"], qparams["gf"], cfg["eps"], kappa,
+                         factor=1.0 if variant == "full" else 2.0)                       # L3
+    ok = bool(okf.all()) and bool(torch.isfinite(ef).all())
+    B = ef if ok else torch.full_like(ef, float("inf"))
+    return dict(certified=ok, B=B, B_raw=ef, sites=sites, y=y, e_resid=e)
 
 
 # ----------------------------------------------------------------------------- quantization / toy model

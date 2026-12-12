@@ -1,0 +1,297 @@
+{
+ "Z00": {
+  "job_id": "W0-01",
+  "wave": 0,
+  "track": "ROOT",
+  "deps": [],
+  "runs": [
+   [
+    "runs/Z00/20261212T142037Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "Z01": {
+  "job_id": "W0-02",
+  "wave": 0,
+  "track": "ROOT",
+  "deps": [],
+  "runs": [
+   [
+    "runs/Z01/20261212T143204Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "A00": {
+  "job_id": "W0-03",
+  "wave": 0,
+  "track": "SOQ",
+  "deps": [],
+  "runs": [
+   [
+    "runs/A00/20261212T143240Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "B00": {
+  "job_id": "W0-04",
+  "wave": 0,
+  "track": "KCQ",
+  "deps": [],
+  "runs": [],
+  "status": "READY"
+ },
+ "C00": {
+  "job_id": "W0-05",
+  "wave": 0,
+  "track": "CQS",
+  "deps": [],
+  "runs": [],
+  "status": "READY"
+ },
+ "Z02": {
+  "job_id": "W1-01",
+  "wave": 1,
+  "track": "ROOT",
+  "deps": [
+   "Z00"
+  ],
+  "runs": [
+   [
+    "runs/Z02/20261212T142331Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "Z03": {
+  "job_id": "W1-02",
+  "wave": 1,
+  "track": "ROOT",
+  "deps": [
+   "Z00"
+  ],
+  "runs": [],
+  "status": "RUNNING"
+ },
+ "Z04": {
+  "job_id": "W1-03",
+  "wave": 1,
+  "track": "ROOT",
+  "deps": [
+   "Z00",
+   "Z01"
+  ],
+  "runs": [
+   [
+    "runs/Z04/20261212T143800Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "A01": {
+  "job_id": "W1-04",
+  "wave": 1,
+  "track": "SOQ",
+  "deps": [
+   "Z00",
+   "A00"
+  ],
+  "runs": [
+   [
+    "runs/A01/20261212T143754Z",
+    "FAIL"
+   ],
+   [
+    "runs/A01/20261212T143907Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "B01": {
+  "job_id": "W1-05",
+  "wave": 1,
+  "track": "KCQ",
+  "deps": [
+   "Z00",
+   "B00"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "C01": {
+  "job_id": "W1-06",
+  "wave": 1,
+  "track": "CQS",
+  "deps": [
+   "Z00",
+   "C00"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L01": {
+  "job_id": "W1-07",
+  "wave": 1,
+  "track": "LEGACY",
+  "deps": [
+   "Z00"
+  ],
+  "runs": [
+   [
+    "runs/L01/20261212T142331Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
+ },
+ "A02": {
+  "job_id": "W2-01",
+  "wave": 2,
+  "track": "SOQ",
+  "deps": [
+   "A01",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "B02": {
+  "job_id": "W2-02",
+  "wave": 2,
+  "track": "KCQ",
+  "deps": [
+   "B01",
+   "Z03"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "C02": {
+  "job_id": "W2-03",
+  "wave": 2,
+  "track": "CQS",
+  "deps": [
+   "C01",
+   "Z03"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L02": {
+  "job_id": "W2-04",
+  "wave": 2,
+  "track": "CDQ",
+  "deps": [
+   "L01",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L03": {
+  "job_id": "W2-05",
+  "wave": 2,
+  "track": "AKV",
+  "deps": [
+   "L01",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L04": {
+  "job_id": "W2-06",
+  "wave": 2,
+  "track": "REQ",
+  "deps": [
+   "L01",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "A03": {
+  "job_id": "W3-01",
+  "wave": 3,
+  "track": "SOQ",
+  "deps": [
+   "A02",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "B03": {
+  "job_id": "W3-02",
+  "wave": 3,
+  "track": "KCQ",
+  "deps": [
+   "B02",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "C03": {
+  "job_id": "W3-03",
+  "wave": 3,
+  "track": "CQS",
+  "deps": [
+   "C02",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L05": {
+  "job_id": "W3-04",
+  "wave": 3,
+  "track": "CDQ",
+  "deps": [
+   "L02",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L06": {
+  "job_id": "W3-05",
+  "wave": 3,
+  "track": "AKV",
+  "deps": [
+   "L03",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ },
+ "L07": {
+  "job_id": "W3-06",
+  "wave": 3,
+  "track": "REQ",
+  "deps": [
+   "L04",
+   "Z03",
+   "Z04"
+  ],
+  "runs": [],
+  "status": "PENDING"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "job_id": "Z04",
+ "gate": "G3 - novelty admission",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-Z04-01",
+   "desc": "SOQ comparison table (transformation set/objective/group-boundary/inference graph) vs FPTQuant/SpinQuant/OSTQuant(+InvarExplore etc.); unique mechanism or NO-GO recorded",
+   "passed": true
+  },
+  {
+   "id": "TC-Z04-02",
+   "desc": "KCQ comparison (native arithmetic model/emulator parity/code-selection objective); contribution boundary explicit",
+   "passed": true
+  },
+  {
+   "id": "TC-Z04-03",
+   "desc": "CQS comparison (assumptions/tightness/compositionality/use); not generic Lipschitz/bit allocation",
+   "passed": true
+  },
+  {
+   "id": "TC-Z04-04",
+   "desc": "CDQ/AKV/REQ each KEEP/REVISE/RETIRE with rationale vs current methods and actual V3.1 source",
+   "passed": true
+  },
+  {
+   "id": "Z04-C5",
+   "desc": "no unresolved obvious equivalence: found equivalences named and excluded; remaining risks assigned to resolving experiments/readings",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "comparison_rows": 172,
+  "tracks_with_table": [
+   "AKV",
+   "CDQ",
+   "CQS",
+   "KCQ",
+   "REQ",
+   "SOQ"
+  ],
+  "methods_per_track": {
+   "AKV": 8,
+   "CDQ": 7,
+   "CQS": 6,
+   "KCQ": 8,
+   "REQ": 6,
+   "SOQ": 8
+  },
+  "decisions": {
+   "SOQ": "GO-WITH-REVISION",
+   "KCQ": "GO-WITH-REVISION",
+   "CQS": "GO-WITH-REVISION",
+   "CDQ": "REVISE",
+   "AKV": "REVISE",
+   "REQ": "REVISE (high retire risk)"
+  },
+  "closest_work": {
+   "SOQ": "InvarExplore arXiv:2502.06844",
+   "KCQ": "llama.cpp k-quant reference quantizer (ggml-quants.c)",
+   "CQS": "Budzinskiy et al. arXiv:2503.10251",
+   "CDQ": "Relational KD arXiv:1904.05068 / Jacobian matching arXiv:1803.00443 (objective); DRQ arXiv:2610.11226 (solver)",
+   "AKV": "OptR arXiv:2608.02691",
+   "REQ": "What to Protect When You Quantize a MoE arXiv:2612.13752"
+  },
+  "unread_items": [
+   "Contrastive PTQ calibration (CVPR 2024)",
+   "KV Cache Compression via Attention Output Distortion Minimization (NeurIPS 2026, per V3.1 plan)",
+   "OPERA-MoE; MENDS-MoE"
+  ],
+  "equivalent_or_strong_overlaps_named": [
+   "SOQ: InvarExplore -> equivalent on Pi_ffn sub-mechanism; no Pi_res, no structured objective",
+   "SOQ: PermuQuant -> partial-strong (same lever, heuristic, different domain)",
+   "KCQ: llama.cpp k-quant quantizer -> partial (equivalent on storage contract)",
+   "KCQ: AXE / A2Q -> partial (equivalent on accumulator field)",
+   "AKV: KV Cache Compression via Attention Output Distortion Minimization (NeurIPS 2026, per V3.1 plan) -> UNREAD - unresolved (could be equivalent)",
+   "REQ: What to Protect When You Quantize a MoE -> partial-strong (oracle-gap anatomy + learned-gate comparator already measured; REQ oracle-label distillation itself not tested)"
+  ],
+  "legacy_source_code": "no LLM-level source in V3.1 archive; only CPU toy_reference.py (CDQ 35, AKV 57, REQ 40 lines) + scheduler scripts",
+  "legacy_toy_signals": {
+   "CDQ": "lattice: codes differ in 1/20 seeds; diff MSE 0.1415->0.1365",
+   "AKV": "2-bit correlated heldout MSE coupled 0.0115 vs separate 0.0144 (synthetic, non-causal)",
+   "REQ": "exchange increment 0.030/0.069/0.193 of native MSE; learned student gain 0.000/0.000/0.002"
+  }
+ },
+ "rationale": "Every track has a precise comparison table. Equivalences found (InvarExplore on SOQ MLP permutation; llama.cpp storage-exact quantizer and AXE accumulator constraints on KCQ; RKD/Jacobian/DRQ on CDQ objective+solver) are excluded from claims. Residual risks (auto_LiRPA for CQS, unread ODM-KV for AKV, OPERA-MoE for REQ, activation-requant equivalence for KCQ, post-rotation gain for SOQ) are non-obvious and assigned kill criteria at A02/B02/C02/L02-L04. New tracks GO-WITH-REVISION; legacy tracks REVISE (REQ high retire risk).",
+ "artifact_sha256": {
+  "NOVELTY_DECISION_V02.md": "8ba9f03b8b192f9d44e76cbace4a433bcb7129c518ce34d858d5f71ef23d55ac",
+  "method_comparison.csv": "82bfdcbcee0ca59adb4842787c42dc11057baf4d8a06a7e9e82c53a7788c2f3e",
+  "Z04_GATE.md": "44e25d8064d1a38a3037f48cafdde8d56c3b36e6923c7a11aa7e15a527e3a3d7",
+  "job_manifest.json": "0262dd9c1b71d1922ceea0a6876643dcba0c11cef93272d01ac3de7c98b77bb3"
+ },
+ "source_commit": "b04baa0a2c74783178155a461dd9e172a0fea16b",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:41:00Z"
+}

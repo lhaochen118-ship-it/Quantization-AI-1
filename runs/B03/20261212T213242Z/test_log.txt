@@ -1,0 +1,3 @@
+...........                                                              [100%]
+- generated xml file: /kaggle/working/src/runs/B03/20261212T213242Z/test_junit.xml -
+11 passed in 1.85s

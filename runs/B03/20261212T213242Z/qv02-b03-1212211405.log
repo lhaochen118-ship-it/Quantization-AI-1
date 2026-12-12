@@ -1,0 +1,132 @@
+[{"stream_name":"stdout","time":0.598119698,"data":"QV02_START\n"}
+,{"stream_name":"stdout","time":1.335971083,"data":"/kaggle/input\n"}
+,{"stream_name":"stdout","time":1.335981753,"data":"/kaggle/input/notebooks\n"}
+,{"stream_name":"stdout","time":1.335983363,"data":"/kaggle/input/notebooks/dangnguyenngoc\n"}
+,{"stream_name":"stdout","time":1.335984353,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data\n"}
+,{"stream_name":"stdout","time":1.335985303,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/EleutherAI__lambada_openai\n"}
+,{"stream_name":"stdout","time":1.335986093,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/EleutherAI__lambada_openai/default\n"}
+,{"stream_name":"stdout","time":1.335987293,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Rowan__hellaswag\n"}
+,{"stream_name":"stdout","time":1.335988033,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Rowan__hellaswag/data\n"}
+,{"stream_name":"stdout","time":1.335988873,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Salesforce__wikitext\n"}
+,{"stream_name":"stdout","time":1.335989613,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Salesforce__wikitext/wikitext-2-raw-v1\n"}
+,{"stream_name":"stdout","time":1.335990503,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__output__.json\n"}
+,{"stream_name":"stdout","time":1.335991243,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__results__.html\n"}
+,{"stream_name":"stdout","time":1.3359920029999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":1.3359927329999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__script__.py\n"}
+,{"stream_name":"stdout","time":1.335993473,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc\n"}
+,{"stream_name":"stdout","time":1.335994213,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc/ARC-Challenge\n"}
+,{"stream_name":"stdout","time":1.335994973,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc/ARC-Easy\n"}
+,{"stream_name":"stdout","time":1.335995723,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__c4\n"}
+,{"stream_name":"stdout","time":1.335996463,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__c4/en\n"}
+,{"stream_name":"stdout","time":1.335997213,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande\n"}
+,{"stream_name":"stdout","time":1.335997963,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande/winogrande_debiased\n"}
+,{"stream_name":"stdout","time":1.335998733,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande/winogrande_xl\n"}
+,{"stream_name":"stdout","time":1.335999483,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/baber__piqa\n"}
+,{"stream_name":"stdout","time":1.336000223,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/baber__piqa/piqa_validation.parquet\n"}
+,{"stream_name":"stdout","time":1.336000993,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/cais__mmlu\n"}
+,{"stream_name":"stdout","time":1.336001743,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/cais__mmlu/all\n"}
+,{"stream_name":"stdout","time":1.336002493,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/custom.css\n"}
+,{"stream_name":"stdout","time":1.336003253,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/openai__gsm8k\n"}
+,{"stream_name":"stdout","time":1.336004023,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/openai__gsm8k/main\n"}
+,{"stream_name":"stdout","time":1.3360108529999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.336011943,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia\n"}
+,{"stream_name":"stdout","time":1.336012703,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia/20231101.de\n"}
+,{"stream_name":"stdout","time":1.336013473,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia/20231101.vi\n"}
+,{"stream_name":"stdout","time":1.336014253,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small\n"}
+,{"stream_name":"stdout","time":1.336015013,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B\n"}
+,{"stream_name":"stdout","time":1.336015763,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/LICENSE\n"}
+,{"stream_name":"stdout","time":1.336017103,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/config.json\n"}
+,{"stream_name":"stdout","time":1.336017863,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.336018663,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/merges.txt\n"}
+,{"stream_name":"stdout","time":1.336019433,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.336020213,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.336020993,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.336021763,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/vocab.json\n"}
+,{"stream_name":"stdout","time":1.336022513,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.336023293,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.336024073,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.336024853,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.336025633,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.336026433,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.336027203,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.336028093,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.3360289029999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.336029713,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B\n"}
+,{"stream_name":"stdout","time":1.336030473,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/LICENSE\n"}
+,{"stream_name":"stdout","time":1.336032463,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/config.json\n"}
+,{"stream_name":"stdout","time":1.336033263,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.336034053,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/merges.txt\n"}
+,{"stream_name":"stdout","time":1.336034803,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.3360355830000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.336036543,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.336037353,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/vocab.json\n"}
+,{"stream_name":"stdout","time":1.336038153,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.336038933,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.336039693,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.336040463,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.336041243,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.336042023,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.336042793,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.336043553,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.3360443229999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.336045103,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__output__.json\n"}
+,{"stream_name":"stdout","time":1.336045863,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__results__.html\n"}
+,{"stream_name":"stdout","time":1.336046803,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":1.336047593,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__script__.py\n"}
+,{"stream_name":"stdout","time":1.336048353,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/custom.css\n"}
+,{"stream_name":"stdout","time":1.336049093,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.336049863,"data":"/kaggle/input/datasets\n"}
+,{"stream_name":"stdout","time":1.336050593,"data":"/kaggle/input/datasets/dangnguyenngoc\n"}
+,{"stream_name":"stdout","time":1.336051323,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets\n"}
+,{"stream_name":"stdout","time":1.336052103,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.336059163,"data":"\n"}
+,{"stream_name":"stdout","time":6.707626679,"data":"QV02_GPU True NVIDIA RTX PRO 6000 Blackwell Server Edition 2.11.0+cu130\n"}
+,{"stream_name":"stderr","time":6.70839749,"data":"/kaggle/src/script.py:26: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":6.70840718,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(B64)), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stdout","time":7.452023215,"data":"B03 start FULL /kaggle/working/src/runs/B03/20261212T213242Z\n"}
+,{"stream_name":"stdout","time":10.417684266,"data":"pip install rc 0\n"}
+,{"stream_name":"stdout","time":15.11367689,"data":"env {\"cuda_available\": true, \"torch\": \"2.11.0+cu130\", \"torch_cuda\": \"13.0\", \"python\": \"3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\", \"device\": \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"capability\": \"sm_120\", \"total_mem_gb\": 95.0, \"bnb_version\": \"0.51.0\", \"native\": \"bitsandbytes 0.51.0 cuda backend\"}\n"}
+,{"stream_name":"stdout","time":20.125369519,"data":"cpu tests {'returncode': 0, 'tail': ['11 passed in 1.85s']}\n"}
+,{"stream_name":"stderr","time":31.823528396,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":32.79586775,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 15423.17it/s]\n"}
+,{"stream_name":"stderr","time":33.978431806,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 \u003e 131072). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":42.363046477,"data":"assets {\"model\": \"Qwen__Qwen2.5-0.5B\", \"model_dir\": \"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B\", \"model_revision\": null, \"model_safetensors_sha256\": {\"model.safetensors\": \"88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342\"}, \"wikitext_file_sha256\": \"5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91\", \"c4_val_file_sha256\": \"7838bd5f9bdaf2ae9bb06307242fadd66679b995cd4320deb344e3a4a4871f9a\", \"c4_val_file\": \"c4-validation.00000-of-00008.json\", \"c4_train_file_sha256\": \"de0723fdb55d5b9a5e4e3f1cd7683bac68f8f235314ae423adb1f87ab5926d16\", \"wikitext2_tokens_sha256\": \"9a590bbe468c4971af409387aaac3a7e917bcf6503ef5a8588b501128c84483b\", \"wikitext2_windows\": 146, \"c4_tokens_sha256\": \"24c3f2835ff9b0f7e4b3eff98bf1aa060421c2e35d8b0e8e2463b0354e2efd56\", \"c4_windows\": 128, \"calib_shape\": [128, 2048], \"calib_sha256\": \"916b5909b4e5803ff32eaf6f2260783d6adddfbde509bff58ebe3467b0a8017a\"}\n"}
+,{"stream_name":"stdout","time":57.757662266,"data":"FP bf16 ppl {'wikitext2': 13.087, 'c4': 20.3752}\n"}
+,{"stream_name":"stdout","time":74.653034291,"data":"H captured 96 groups 12.9 s\n"}
+,{"stream_name":"stdout","time":75.218103008,"data":"K0 quantized 168 linears; emulator(RN) code mismatches 0 ; native-table bit mismatches 0 0.6 s\n"}
+,{"stream_name":"stdout","time":81.75354146,"data":"refine K1 layer 0 done (6.5 s)\n"}
+,{"stream_name":"stdout","time":120.634157344,"data":"refine K1 layer 6 done (45.4 s)\n"}
+,{"stream_name":"stdout","time":159.529929872,"data":"refine K1 layer 12 done (84.3 s)\n"}
+,{"stream_name":"stdout","time":198.551589873,"data":"refine K1 layer 18 done (123.3 s)\n"}
+,{"stream_name":"stdout","time":231.050507705,"data":"refine K1 layer 23 done (155.8 s)\n"}
+,{"stream_name":"stdout","time":237.566892297,"data":"refine K2 layer 0 done (6.5 s)\n"}
+,{"stream_name":"stdout","time":276.666079858,"data":"refine K2 layer 6 done (45.6 s)\n"}
+,{"stream_name":"stdout","time":315.728423731,"data":"refine K2 layer 12 done (84.7 s)\n"}
+,{"stream_name":"stdout","time":354.829695032,"data":"refine K2 layer 18 done (123.8 s)\n"}
+,{"stream_name":"stdout","time":387.485336232,"data":"refine K2 layer 23 done (156.4 s)\n"}
+,{"stream_name":"stdout","time":394.025942961,"data":"refine K1n layer 0 done (6.5 s)\n"}
+,{"stream_name":"stdout","time":433.122473939,"data":"refine K1n layer 6 done (45.6 s)\n"}
+,{"stream_name":"stdout","time":472.229387947,"data":"refine K1n layer 12 done (84.7 s)\n"}
+,{"stream_name":"stdout","time":511.423191452,"data":"refine K1n layer 18 done (123.9 s)\n"}
+,{"stream_name":"stdout","time":544.061870177,"data":"refine K1n layer 23 done (156.6 s)\n"}
+,{"stream_name":"stdout","time":555.55293638,"data":"TC-01 {'packed_len_equal': True, 'qs_identical': True, 'k0_repack_equal': True, 'per_arm_packed_bytes': {'K0': 178913280, 'K1': 178913280, 'K2': 178913280, 'K1n': 178913280}} TC-03a {'K0': {'linears': 168, 'bit_mismatch': 0}, 'K1': {'linears': 168, 'bit_mismatch': 0}, 'K2': {'linears': 168, 'bit_mismatch': 0}, 'K1n': {'linears': 168, 'bit_mismatch': 0}}\n"}
+,{"stream_name":"stdout","time":556.423654661,"data":"TC-03b {'cases': 168, 'outputs': 608256, 'bit_mismatch': 0, 'examples': []}\n"}
+,{"stream_name":"stdout","time":558.024118913,"data":"TC-03c {'K0': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}, 'K1': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}, 'K2': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}}\n"}
+,{"stream_name":"stdout","time":573.65569094,"data":"eval K0 {'wikitext2': 14.5877, 'c4': 22.5858}\n"}
+,{"stream_name":"stdout","time":589.284177568,"data":"eval K1 {'wikitext2': 14.1799, 'c4': 21.7483}\n"}
+,{"stream_name":"stdout","time":604.913695684,"data":"eval K2 {'wikitext2': 14.1913, 'c4': 21.8247}\n"}
+,{"stream_name":"stdout","time":620.545419335,"data":"eval K1n {'wikitext2': 14.2027, 'c4': 21.8094}\n"}
+,{"stream_name":"stdout","time":669.893524817,"data":"deploy {'K0': {'prefill_mean_s': 0.05105448116665533, 'decode_mean_s_per_token': 0.01271751820781244}, 'K1': {'prefill_mean_s': 0.05104708546668538, 'decode_mean_s_per_token': 0.012710261324999906}, 'K2': {'prefill_mean_s': 0.051053771866668284, 'decode_mean_s_per_token': 0.012715581151562284}, 'K1n': {'prefill_mean_s': 0.05106050083334139, 'decode_mean_s_per_token': 0.01271384776875042}}\n"}
+,{"stream_name":"stderr","time":669.928386386,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":669.928404556,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":669.931623256,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":669.931626786,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":669.932130566,"data":"GATE FAIL | KCQ_ENGINEERING_PARITY_FINDING | total s 662.4\n"}
+,{"stream_name":"stdout","time":671.12330507,"data":"QV02_EXIT 0\n"}
+,{"stream_name":"stderr","time":672.378495193,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":672.378514853,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":672.50613805,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":672.50615185,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":672.878290892,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":673.41868197,"data":"[NbConvertApp] Writing 762304 bytes to __results__.html\n"}
+]

@@ -37,3 +37,12 @@ Conditional on owner decisions: L02, L03, L04 re-runs (each 1 RTX session, ≤ 1
 
 ## GPU usage (Kaggle RTX, approx.)
 Z03 6 min, Z03-Instruct+L02 15 min, A02 46 min, L03 4 min, B02 4 min, L04 3 min ≈ 1.3 h of the weekly quotas.
+
+## Addendum — Wave 3 (B03), 21:44 UTC
+- **B03 gate B3: FAIL — KCQ_ENGINEERING_PARITY_FINDING** (runs/B03/20261212T213242Z). Same bytes for all arms
+  (178,913,280 packed), native kernel == emulator bit-for-bit (168 linears; 608,256 gemv outputs). Native ppl
+  wikitext / C4: K0 (bnb default) 14.59 / 22.59, K1 (fake-quant-scored refinement) 14.18 / 21.75,
+  K2 (native-scored refinement) 14.19 / 21.82. Refinement helps; scoring with native semantics does not.
+  No latency difference. KCQ ends as an engineering parity result (B01–B02 PASS stand).
+- Final tally (24 jobs): PASS 11, FAIL 3 (A02, B03, C00), BLOCKED at own gate 3 (L02, L03, L04),
+  pruned/blocked by dependency 7. Nothing left to run without an owner decision.

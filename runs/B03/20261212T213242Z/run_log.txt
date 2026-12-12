@@ -1,0 +1,32 @@
+21:32:42 B03 start FULL /kaggle/working/src/runs/B03/20261212T213242Z
+21:32:45 pip install rc 0
+21:32:50 env {"cuda_available": true, "torch": "2.11.0+cu130", "torch_cuda": "13.0", "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]", "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": "sm_120", "total_mem_gb": 95.0, "bnb_version": "0.51.0", "native": "bitsandbytes 0.51.0 cuda backend"}
+21:32:55 cpu tests {'returncode': 0, 'tail': ['11 passed in 1.85s']}
+21:33:17 assets {"model": "Qwen__Qwen2.5-0.5B", "model_dir": "/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B", "model_revision": null, "model_safetensors_sha256": {"model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"}, "wikitext_file_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91", "c4_val_file_sha256": "7838bd5f9bdaf2ae9bb06307242fadd66679b995cd4320deb344e3a4a4871f9a", "c4_val_file": "c4-validation.00000-of-00008.json", "c4_train_file_sha256": "de0723fdb55d5b9a5e4e3f1cd7683bac68f8f235314ae423adb1f87ab5926d16", "wikitext2_tokens_sha256": "9a590bbe468c4971af409387aaac3a7e917bcf6503ef5a8588b501128c84483b", "wikitext2_windows": 146, "c4_tokens_sha256": "24c3f2835ff9b0f7e4b3eff98bf1aa060421c2e35d8b0e8e2463b0354e2efd56", "c4_windows": 128, "calib_shape": [128, 2048], "calib_sha256": "916b5909b4e5803ff32eaf6f2260783d6adddfbde509bff58ebe3467b0a8017a"}
+21:33:33 FP bf16 ppl {'wikitext2': 13.087, 'c4': 20.3752}
+21:33:50 H captured 96 groups 12.9 s
+21:33:50 K0 quantized 168 linears; emulator(RN) code mismatches 0 ; native-table bit mismatches 0 0.6 s
+21:33:57 refine K1 layer 0 done (6.5 s)
+21:34:36 refine K1 layer 6 done (45.4 s)
+21:35:14 refine K1 layer 12 done (84.3 s)
+21:35:53 refine K1 layer 18 done (123.3 s)
+21:36:26 refine K1 layer 23 done (155.8 s)
+21:36:32 refine K2 layer 0 done (6.5 s)
+21:37:12 refine K2 layer 6 done (45.6 s)
+21:37:51 refine K2 layer 12 done (84.7 s)
+21:38:30 refine K2 layer 18 done (123.8 s)
+21:39:02 refine K2 layer 23 done (156.4 s)
+21:39:09 refine K1n layer 0 done (6.5 s)
+21:39:48 refine K1n layer 6 done (45.6 s)
+21:40:27 refine K1n layer 12 done (84.7 s)
+21:41:06 refine K1n layer 18 done (123.9 s)
+21:41:39 refine K1n layer 23 done (156.6 s)
+21:41:50 TC-01 {'packed_len_equal': True, 'qs_identical': True, 'k0_repack_equal': True, 'per_arm_packed_bytes': {'K0': 178913280, 'K1': 178913280, 'K2': 178913280, 'K1n': 178913280}} TC-03a {'K0': {'linears': 168, 'bit_mismatch': 0}, 'K1': {'linears': 168, 'bit_mismatch': 0}, 'K2': {'linears': 168, 'bit_mismatch': 0}, 'K1n': {'linears': 168, 'bit_mismatch': 0}}
+21:41:51 TC-03b {'cases': 168, 'outputs': 608256, 'bit_mismatch': 0, 'examples': []}
+21:41:53 TC-03c {'K0': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}, 'K1': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}, 'K2': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}}
+21:42:09 eval K0 {'wikitext2': 14.5877, 'c4': 22.5858}
+21:42:24 eval K1 {'wikitext2': 14.1799, 'c4': 21.7483}
+21:42:40 eval K2 {'wikitext2': 14.1913, 'c4': 21.8247}
+21:42:55 eval K1n {'wikitext2': 14.2027, 'c4': 21.8094}
+21:43:45 deploy {'K0': {'prefill_mean_s': 0.05105448116665533, 'decode_mean_s_per_token': 0.01271751820781244}, 'K1': {'prefill_mean_s': 0.05104708546668538, 'decode_mean_s_per_token': 0.012710261324999906}, 'K2': {'prefill_mean_s': 0.051053771866668284, 'decode_mean_s_per_token': 0.012715581151562284}, 'K1n': {'prefill_mean_s': 0.05106050083334139, 'decode_mean_s_per_token': 0.01271384776875042}}
+21:43:45 GATE FAIL | KCQ_ENGINEERING_PARITY_FINDING | total s 662.4

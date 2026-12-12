@@ -1,0 +1,168 @@
+{
+ "job_id": "B03",
+ "dependencies": [
+  "B02",
+  "B01",
+  "Z03",
+  "Z04"
+ ],
+ "source_commit": "e1305555846279fb5ca67440f3cdd5326e208e9b",
+ "config": {
+  "prereg": {
+   "seed": 20261212,
+   "bootstrap_seed_quality": 20261214,
+   "bootstrap_seed_latency": 20261215,
+   "b02_gate": {
+    "path": "runs/B02/20261212T204939Z/gate_evidence.json",
+    "sha256": "a6fc85170cfacd173f3029bbeef95f4c712df810d718d49052ec91a2d517e7ea",
+    "status": "PASS",
+    "kcq_method_claim": "CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED)"
+   },
+   "emulator_sha256": "b31908c20155423e7d5302766f399ccc058ac5b9f8a1bc0dbcd99eebb358b738",
+   "bnb_version": "0.51.0",
+   "format": {
+    "quant_type": "nf4",
+    "blocksize": 64,
+    "compress_statistics": true,
+    "state2_blocksize": 256,
+    "quant_storage": "uint8",
+    "compute_dtype": "bfloat16"
+   },
+   "arms": {
+    "K0": "bnb native quantize_4bit (RTN wrt fp32 absmax)",
+    "K1": "CD refinement, fake-quant table fp32(lut_f32[c]*s_unfused[b]) (control)",
+    "K2": "CD refinement, native table RN_bf16(FMUL.FTZ(lut_f32[c], s_unfused[b])) (treatment)",
+    "K1n": "CD refinement, naive fake-quant table fp32(lut_f32[c]*absmax_fp32[b]) (secondary, non-gating)"
+   },
+   "refinement": {
+    "method": "cyclic coordinate descent, all 16 codes per element, accept iff fp64 delta < 0, exact per-sweep recompute with row revert",
+    "column_block": 128,
+    "objective": "sum_rows (T[C]-W) H (T[C]-W)^T, H = (1/T) sum x x^T of bf16 FP-model inputs, no damping"
+   },
+   "gain_rule": {
+    "quality": "both datasets x both comparators {K1,K0}: CI95_upper(mean dNLL(K2-X)) < 0 and NOT CI95_upper(dacc(K2-X)) < 0",
+    "pareto": "bytes(K2)<=bytes(X) and (prefill or decode) mean paired latency diff <= -2% of X with CI95_upper<0 for both X in {K1,K0}, and CI95_lower(dNLL(K2-X)) <= 0 on both datasets",
+    "pareto_rel_threshold": 0.02
+   },
+   "full": {
+    "model": "Qwen__Qwen2.5-0.5B",
+    "refine_layers": "all",
+    "sweeps": 8,
+    "calib_n": 128,
+    "calib_seqlen": 2048,
+    "calib_seed": 0,
+    "seqlen": 2048,
+    "wt_windows": "all",
+    "c4_windows": 128,
+    "bootstrap_B": 10000,
+    "tc3_layers": [
+     0,
+     12,
+     23
+    ],
+    "tc3_M": [
+     1,
+     3
+    ],
+    "prefill_warmup": 3,
+    "prefill_reps": 30,
+    "decode_prompt": 128,
+    "decode_steps": 64,
+    "decode_warmup": 2,
+    "decode_reps": 10,
+    "budget_elements_per_sweep": 357826560
+   },
+   "smoke": {
+    "model": "Qwen__Qwen2.5-0.5B",
+    "refine_layers": [
+     0
+    ],
+    "sweeps": 1,
+    "calib_n": 4,
+    "calib_seqlen": 128,
+    "calib_seed": 0,
+    "seqlen": 128,
+    "wt_windows": 4,
+    "c4_windows": 4,
+    "bootstrap_B": 1000,
+    "tc3_layers": [
+     0
+    ],
+    "tc3_M": [
+     1,
+     3
+    ],
+    "prefill_warmup": 1,
+    "prefill_reps": 3,
+    "decode_prompt": 16,
+    "decode_steps": 4,
+    "decode_warmup": 1,
+    "decode_reps": 2,
+    "budget_elements_per_sweep": null
+   }
+  },
+  "mode": "full"
+ },
+ "config_hash": "6a3c727075caccf912c71130552dc98607962b386935e729f5605f57c75a3a20",
+ "environment": {
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.16.3",
+  "cuda": "13.0",
+  "gpus": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ]
+ },
+ "created_utc": "2026-12-12T21:43:45Z",
+ "prereg_md_sha256": "b814e6ba10adac1a7f854febe827d3aa10f234464cce303a7b49ce00b943a516",
+ "dependency": {
+  "prereg_recorded": {
+   "path": "runs/B02/20261212T204939Z/gate_evidence.json",
+   "sha256": "a6fc85170cfacd173f3029bbeef95f4c712df810d718d49052ec91a2d517e7ea",
+   "status": "PASS",
+   "kcq_method_claim": "CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED)"
+  },
+  "file_present": false,
+  "ok": true,
+  "note": "runs/ not shipped with this kernel; prerequisite recorded at preregistration (sha256 above)",
+  "emulator_sha256_ok": true
+ },
+ "bitsandbytes": {
+  "wheel_candidates": [
+   "/kaggle/input/datasets/dangnguyenngoc/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl"
+  ],
+  "wheel": "/kaggle/input/datasets/dangnguyenngoc/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+  "wheel_sha256": "9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4",
+  "pip_cmd": "/usr/bin/python3 -m pip install --no-index --no-deps --disable-pip-version-check /kaggle/input/datasets/dangnguyenngoc/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+  "pip_rc": 0,
+  "pip_tail": "Processing /kaggle/input/datasets/dangnguyenngoc/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\nInstalling collected packages: bitsandbytes\nSuccessfully installed bitsandbytes-0.51.0\n",
+  "how": "installed_offline_from_wheel",
+  "version": "0.51.0",
+  "file": "/usr/local/lib/python3.13/dist-packages/bitsandbytes/__init__.py"
+ },
+ "model_data_assets": {
+  "model": "Qwen__Qwen2.5-0.5B",
+  "model_dir": "/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B",
+  "model_revision": null,
+  "model_safetensors_sha256": {
+   "model.safetensors": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+  },
+  "wikitext_file_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "c4_val_file_sha256": "7838bd5f9bdaf2ae9bb06307242fadd66679b995cd4320deb344e3a4a4871f9a",
+  "c4_val_file": "c4-validation.00000-of-00008.json",
+  "c4_train_file_sha256": "de0723fdb55d5b9a5e4e3f1cd7683bac68f8f235314ae423adb1f87ab5926d16",
+  "wikitext2_tokens_sha256": "9a590bbe468c4971af409387aaac3a7e917bcf6503ef5a8588b501128c84483b",
+  "wikitext2_windows": 146,
+  "c4_tokens_sha256": "24c3f2835ff9b0f7e4b3eff98bf1aa060421c2e35d8b0e8e2463b0354e2efd56",
+  "c4_windows": 128,
+  "calib_shape": [
+   128,
+   2048
+  ],
+  "calib_sha256": "916b5909b4e5803ff32eaf6f2260783d6adddfbde509bff58ebe3467b0a8017a"
+ },
+ "non_evidence": false
+}

@@ -1,0 +1,99 @@
+{
+ "track": "CDQ",
+ "job_id": "E15_Q",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "PASS",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e15q-n256/meta.json": "03a41719b4e3bb58afae9d4a48cd0b0956246f34d6458cdb32c76093396d4bec",
+  "cdq-e15q-n512/meta.json": "a4bf9ba24de526844cf83922869b39b47451b0d0e091f261969a8252c36c3d82",
+  "cdq-e15q-n1024/meta.json": "49a90bf3e4fbf7bd3a10eeacb8c3322bc64209cd83e8cf381775946488a402a6",
+  "cdq-e15q-n2048/meta.json": "8cb581c1f37651b3801054feaf33503678fb67e1a2241f154a7cd76fdae53a9d",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e15q-n256/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e15q-n512/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e15q-n1024/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e15q-n2048/out/meta.json"
+ ],
+ "metric_summary": {},
+ "confidence_intervals": {
+  "n256": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.018714250136102673,
+    "lo": 0.0068369000365152465,
+    "hi": 0.030628567909870258,
+    "p_two": 0.0022
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.027874564459930307,
+    "lo": 0.0,
+    "hi": 0.059233449477351874,
+    "p_two": 0.0764
+   }
+  },
+  "n512": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.025197840118344306,
+    "lo": 0.00796695195295016,
+    "hi": 0.041503065419689476,
+    "p_two": 0.0042
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.03484320557491294,
+    "lo": 0.013937282229965153,
+    "hi": 0.059233449477351874,
+    "p_two": 0.0014
+   }
+  },
+  "n1024": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.0004809703594978454,
+    "lo": -0.01666999705412523,
+    "hi": 0.014217312511568624,
+    "p_two": 0.9458
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.03484320557491294,
+    "lo": 0.013937282229965153,
+    "hi": 0.059233449477351874,
+    "p_two": 0.0004
+   }
+  },
+  "n2048": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.33438623660067124,
+    "lo": 0.267096297024166,
+    "hi": 0.3985222366044268,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.10801393728222997,
+    "lo": -0.16027874564459932,
+    "hi": -0.05574912891986061,
+    "p_two": 0.0
+   }
+  }
+ },
+ "decision_reason": "calibration-size curve valid",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T22:09:26Z",
+ "code_commit": ""
+}

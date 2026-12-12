@@ -1,0 +1,73 @@
+{
+ "status": "DONE",
+ "node": "E15_Q",
+ "job_id": "cdq-e15q-n512",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "sizes": {
+   "fit": 512
+  },
+  "arms": [
+   {
+    "name": "pointwise_n512",
+    "solver": "sel",
+    "lamD": 0.0
+   },
+   {
+    "name": "cdq_n512",
+    "solver": "sel",
+    "lamD": "sel"
+   }
+  ],
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "solver": "scale",
+  "node": "E15_Q",
+  "job_id": "cdq-e15q-n512",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.128,
+  "model_load": 30.9,
+  "tokenize": 0.61,
+  "teacher_pairs": 9.896,
+  "text_load": 0.245,
+  "teacher_text": 1.692,
+  "init_gptq": 68.151,
+  "solve_pointwise_n512": 353.127,
+  "pack_pointwise_n512": 36.335,
+  "eval_pointwise_n512": 10.784,
+  "solve_cdq_n512": 352.886,
+  "pack_cdq_n512": 36.171,
+  "eval_cdq_n512": 10.695,
+  "total_s": 929.0
+ },
+ "wall_s": 934.7,
+ "peak_vram_gb": 34.39,
+ "artifacts": {
+  "arms.jsonl": "ff8fbe8ae7b8bdd46065099b26ab94de543b5f245f4bccdf4c2cbade04f311ae",
+  "cells.jsonl": "6badd5fe113c34067ca5a3a2d944797763b4acb8a990653b751af8ab72fd0484",
+  "edges_cdq_n512_dev.parquet": "6c1949836bf7210b49d1ec8599e6923f93e25384dff6bedb679e8744e0e95221",
+  "edges_cdq_n512_mech.parquet": "e0779a6102df211bea90e53539810520cf6c33fe44a0db12f7444abcf9073f76",
+  "edges_pointwise_n512_dev.parquet": "b85a58a639caf2c7ed230467cc7eda31e5d445b896156678a7865643104ed46d",
+  "edges_pointwise_n512_mech.parquet": "155b277f2126dd7331056a5a6ef725aeb6d7d0125ce98cbc6d72399dcc63d43b",
+  "graph.jsonl": "516926094d652b1a74559dda8434809b345baf08d6ebf4011cc61818a200559a",
+  "manifest.json": "6c7dc800a3867034de5d7b285c84ce5bb81a55e5700c6fe0aa5140c8a83f9fe9",
+  "trace_cdq_n512.jsonl": "37f4865bebb634effd6b14e4a9efc7edf9b7a59dd88a87a4d9fc586929a7170e",
+  "trace_pointwise_n512.jsonl": "9dee86b0b24c0b4670c914435b225674ee66c45e148de0e9c91f3039798c49e5"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T22:06:42Z",
+ "track": "CDQ"
+}

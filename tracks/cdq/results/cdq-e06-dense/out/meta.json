@@ -1,0 +1,58 @@
+{
+ "status": "DONE",
+ "node": "E06",
+ "job_id": "cdq-e06-dense",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "arms": [
+   {
+    "name": "dense_allpairs",
+    "lamD": "sel",
+    "edges": "dense"
+   }
+  ],
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "node": "E06",
+  "job_id": "cdq-e06-dense",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.159,
+  "model_load": 30.4,
+  "tokenize": 0.715,
+  "teacher_pairs": 12.379,
+  "text_load": 0.615,
+  "teacher_text": 1.703,
+  "init_gptq": 67.554,
+  "solve_dense_allpairs": 298.741,
+  "pack_dense_allpairs": 36.196,
+  "eval_dense_allpairs": 10.799,
+  "total_s": 475.2
+ },
+ "wall_s": 481.0,
+ "peak_vram_gb": 26.41,
+ "artifacts": {
+  "arms.jsonl": "59430e823e90af427f041a7ed839c8814c12656b81be5c13662124a17705cdb3",
+  "cells.jsonl": "69781f721967898c178871447b3c1c147f15acb3ef4bf2ef447a8be50f3d8af8",
+  "edges_dense_allpairs_dev.parquet": "7a8f571a091e2dc40214a7d318e737fc65ec98d78ad621e025053f4897fee372",
+  "edges_dense_allpairs_mech.parquet": "5f39265e31871e0a949651f517d9efa5cf0b5dbc890e4f2530125beda8fdb6ee",
+  "graph.jsonl": "d6c5a2e34cea146cc235698df1f0b4cd063d953be7f6b52e8f342bf0c7e22a91",
+  "manifest.json": "6bfe800cb80a702ccf0affb8ecc68366ede51e9739328445fb5a69f0d4e0cb27",
+  "trace_dense_allpairs.jsonl": "040afcfb1b33d7f01571e330ea23fa8d5a0eb3acc5e3f0269257196f808f2bf0"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T21:26:26Z",
+ "track": "CDQ"
+}

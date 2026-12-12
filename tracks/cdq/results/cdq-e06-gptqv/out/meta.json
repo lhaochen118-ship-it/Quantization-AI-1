@@ -1,0 +1,75 @@
+{
+ "status": "DONE",
+ "node": "E06",
+ "job_id": "cdq-e06-gptqv",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "arms": [
+   {
+    "name": "gptq_plain",
+    "solver": "none"
+   },
+   {
+    "name": "gptq_pairs_calib",
+    "solver": "none",
+    "init": "gptq_pairs"
+   },
+   {
+    "name": "fairgptq_a1",
+    "solver": "none",
+    "init": "fairgptq"
+   }
+  ],
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "node": "E06",
+  "job_id": "cdq-e06-gptqv",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.162,
+  "model_load": 31.8,
+  "tokenize": 0.7,
+  "teacher_pairs": 12.324,
+  "text_load": 0.475,
+  "teacher_text": 1.69,
+  "init_gptq": 67.576,
+  "pack_gptq_plain": 36.113,
+  "eval_gptq_plain": 10.732,
+  "init_gptq_pairs": 78.554,
+  "pack_gptq_pairs_calib": 35.937,
+  "eval_gptq_pairs_calib": 10.642,
+  "init_fairgptq": 77.226,
+  "pack_fairgptq_a1": 36.16,
+  "eval_fairgptq_a1": 10.641,
+  "total_s": 429.8
+ },
+ "wall_s": 435.6,
+ "peak_vram_gb": 16.85,
+ "artifacts": {
+  "arms.jsonl": "d8412e6bbed29be802e21b7bda651f6ed820ba43312d8dd082a63a0e382154f2",
+  "cells.jsonl": "e8f62e7a5b6703ca19a22fc656de320462cd005c14ceee4d9c11a3c863ea2b0f",
+  "edges_fairgptq_a1_dev.parquet": "1dd204cfe11c8da221449b506b4f73019ebf339761fa10545136bd8a8aa706fc",
+  "edges_fairgptq_a1_mech.parquet": "adcd65dcffeb7f6b5eee1932370b13838582c7406a20fe1bd7ca9d125b4d9dda",
+  "edges_gptq_pairs_calib_dev.parquet": "c96a0036dcca078d47ffb849aa96f09f7e2ad33c94b4131d763f505d686592c8",
+  "edges_gptq_pairs_calib_mech.parquet": "5fa0d197302dd020e12df5a11fa02d18d27dae845dd8f21a69e9886358237a81",
+  "edges_gptq_plain_dev.parquet": "18eee85938c030dd1e9042bd1804dd1fe6fe8bb699b86ff7145182412a9e3f72",
+  "edges_gptq_plain_mech.parquet": "806ee098a6f176f2398eb63d5f829bb0b77245fe45c0d4124802af12d1382a79",
+  "graph.jsonl": "d6c5a2e34cea146cc235698df1f0b4cd063d953be7f6b52e8f342bf0c7e22a91",
+  "manifest.json": "6bfe800cb80a702ccf0affb8ecc68366ede51e9739328445fb5a69f0d4e0cb27"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T21:27:04Z",
+ "track": "CDQ"
+}

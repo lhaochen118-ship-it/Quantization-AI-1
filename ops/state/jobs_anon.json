@@ -22,7 +22,7 @@
   "shape": "rtx",
   "slug": "akv-k02-m0",
   "started_at": 1797043175.3493145,
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 5,
   "wall_h": 0.14
@@ -114,42 +114,51 @@
   "code_sha": "78f46922b98d-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
-  "misses": {},
+  "misses": {
+   "k03": 1
+  },
+  "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797045956.5568454,
+  "pushed_at": 1797048183.7933562,
   "shape": "rtx",
   "slug": "cdq-e05-ld01",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 1
+  "tries": 2
  },
  "cdq-e05-ld03": {
   "alias": "k04",
   "code_sha": "78f46922b98d-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
-  "misses": {},
+  "misses": {
+   "k04": 1
+  },
+  "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797045960.7166953,
+  "pushed_at": 1797048187.7570677,
   "shape": "rtx",
   "slug": "cdq-e05-ld03",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 1
+  "tries": 2
  },
  "cdq-e05-ld1": {
   "alias": "k04",
   "code_sha": "78f46922b98d-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
-  "misses": {},
+  "misses": {
+   "k04": 1
+  },
+  "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797045964.9418344,
+  "pushed_at": 1797048191.925594,
   "shape": "rtx",
   "slug": "cdq-e05-ld1",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 1
+  "tries": 2
  },
  "cdq-e05-pw": {
   "alias": "k03",
@@ -161,7 +170,8 @@
   "pushed_at": 1797045952.576685,
   "shape": "rtx",
   "slug": "cdq-e05-pw",
-  "status": "QUEUED",
+  "started_at": 1797048123.4974387,
+  "status": "RUNNING",
   "track": "CDQ",
   "tries": 1
  },
@@ -203,7 +213,7 @@
   "pushed_at": 1797047582.799974,
   "shape": "rtx",
   "slug": "req-r02-q",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "REQ",
   "tries": 1
  },

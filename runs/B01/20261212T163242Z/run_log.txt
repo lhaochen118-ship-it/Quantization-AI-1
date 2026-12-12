@@ -1,0 +1,7 @@
+16:32:42 run dir /home/user/Quantization-AI-1/runs/B01/20261212T163242Z
+16:32:42 clone {'path': '/tmp/claude-0/s/451481194147/scratchpad/b01/bnb_src', 'head': '29e6264c971d7da0f1737466eab600a4d7e8ce49', 'tag': '0.51.0', 'tag_commit': '29e6264c971d7da0f1737466eab600a4d7e8ce49', 'matches_pinned': True, 'worktree_clean': True, 'commit_date': '2026-12-11T13:20:12-05:00 Release 0.51.0'}
+16:32:42 citations resolved 90 unresolved []
+16:33:22 SASS checks {'SASS_ARCH_LIST': True, 'SASS_COMPILER_STRINGS': True, 'SASS_Q4_RCP': True, 'SASS_Q4_FTZ': True, 'SASS_Q4_THRESH': True, 'SASS_Q8': True, 'SASS_DQ4': True, 'SASS_SIMT_F16': True, 'SASS_SIMT_BF16': True}
+16:33:22 schema errors {'primary': 0, 'nested_dq_fp16_simt': 0, 'bf16_simt': 0, 'mma_sm80': 0, 'mma_sm75_fp16': 0, 'dequant_linear_fallback': 0}
+16:33:32 cpu backend compare {'random_normal:float32': (0, 0), 'nf4_boundary:float32': (31, 0), 'special:float32': (291, 0), 'b00_values:float32': (136, 0), 'random_normal:float16': (0, 0), 'nf4_boundary:float16': (0, 0), 'special:float16': (227, 0), 'b00_values:float16': (165, 0), 'random_normal:bfloat16': (0, 0), 'nf4_boundary:bfloat16': (0, 0), 'special:bfloat16': (291, 0), 'b00_values:bfloat16': (136, 0)}
+16:33:40 pytest {'tests': 20, 'failures': 1, 'errors': 0, 'skipped': 0, 'time_s': 6.386}

@@ -49,5 +49,72 @@
   "pushed_utc": "2026-12-12T15:28:17Z",
   "state": "COMPLETE",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-probe0-1212152815"
+ },
+ {
+  "job": "Z03",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-z03-1212153025",
+  "kind": "gpu",
+  "commit": "ba07e00d431c557ddd183706fa7697bbbe94a394",
+  "entry": "jobs/Z03/run.py",
+  "args": [
+   "Qwen__Qwen2.5-0.5B"
+  ],
+  "sources": [],
+  "pushed_utc": "2026-12-12T15:30:27Z",
+  "state": "CANCEL_ACKNOWLEDGED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212153025",
+  "checked_utc": "2026-12-12T16:07:11Z"
+ },
+ {
+  "job": "Z03I",
+  "user": "internswe",
+  "ref": "internswe/qv02-z03i-1212153027",
+  "kind": "gpu",
+  "commit": "ba07e00d431c557ddd183706fa7697bbbe94a394",
+  "entry": "jobs/Z03/run.py",
+  "args": [
+   "Qwen__Qwen2.5-0.5B-Instruct"
+  ],
+  "sources": [],
+  "pushed_utc": "2026-12-12T15:30:29Z",
+  "state": "CANCEL_ACKNOWLEDGED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/internswe/qv02-z03i-1212153027",
+  "checked_utc": "2026-12-12T16:07:12Z"
+ },
+ {
+  "job": "Z03",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-z03-1212160727",
+  "kind": "gpu",
+  "commit": "e7cf452223d581f8c8556437c819145b37182e71",
+  "entry": "jobs/Z03/run.py",
+  "args": [
+   "Qwen__Qwen2.5-0.5B"
+  ],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-qwen-small"
+  ],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T16:07:29Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212160727",
+  "checked_utc": "2026-12-12T16:09:15Z"
+ },
+ {
+  "job": "ASSET",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-asset-1212160838",
+  "kind": "cpu",
+  "commit": "9f647865738a269dad8db6b23b4a44fb72a4939f",
+  "entry": "jobs/ASSET/run.py",
+  "args": [],
+  "sources": [],
+  "machine": "cpu",
+  "pushed_utc": "2026-12-12T16:08:40Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-asset-1212160838",
+  "checked_utc": "2026-12-12T16:09:16Z"
  }
 ]

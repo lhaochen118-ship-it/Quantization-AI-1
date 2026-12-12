@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/user/Quantization-AI-1
+plugins: anyio-4.15.1, platformdirs-4.14.10
+collecting ... collected 21 items
+
+../../../jobs/B01/test_b01.py::test_target_has_no_cuda PASSED            [  4%]
+../../../jobs/B01/test_b01.py::test_pinned_clone_is_tag PASSED           [  9%]
+../../../jobs/B01/test_b01.py::test_lut_literals_match_all_sources PASSED [ 14%]
+../../../jobs/B01/test_b01.py::test_threshold_literals_parsed_from_source PASSED [ 19%]
+../../../jobs/B01/test_b01.py::test_tree_equals_threshold_count PASSED   [ 23%]
+../../../jobs/B01/test_b01.py::test_threshold_vs_midpoint PASSED         [ 28%]
+../../../jobs/B01/test_b01.py::test_tie_goes_low PASSED                  [ 33%]
+../../../jobs/B01/test_b01.py::test_absmax_model PASSED                  [ 38%]
+../../../jobs/B01/test_b01.py::test_special_blocks_model PASSED          [ 42%]
+../../../jobs/B01/test_b01.py::test_packing_high_nibble_first PASSED     [ 47%]
+../../../jobs/B01/test_b01.py::test_odd_tail_padding_code PASSED         [ 52%]
+../../../jobs/B01/test_b01.py::test_dynamic_map_matches_bnb PASSED       [ 57%]
+../../../jobs/B01/test_b01.py::test_nested_fused_vs_unfused PASSED       [ 61%]
+../../../jobs/B01/test_b01.py::test_simt_vector_equals_scalar[dt0] PASSED [ 66%]
+../../../jobs/B01/test_b01.py::test_simt_vector_equals_scalar[dt1] PASSED [ 71%]
+../../../jobs/B01/test_b01.py::test_simt_close_to_fp64_and_products_rounded PASSED [ 76%]
+../../../jobs/B01/test_b01.py::test_reference_roundtrip_error PASSED     [ 80%]
+../../../jobs/B01/test_b01.py::test_gpu_tests_registry PASSED            [ 85%]
+../../../jobs/B01/test_b01.py::test_b00_inputs_hash_pinned PASSED        [ 90%]
+../../../jobs/B01/test_b01.py::test_contract_artifacts PASSED            [ 95%]
+../../../jobs/B01/test_b01.py::test_cpu_backend_mismatches_all_attributed PASSED [100%]
+
+- generated xml file: /home/user/Quantization-AI-1/runs/B01/20261212T163445Z/test_junit.xml -
+============================== 21 passed in 6.83s ==============================
+
+--- stderr ---

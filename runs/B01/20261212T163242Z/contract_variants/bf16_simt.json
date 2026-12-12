@@ -1,0 +1,739 @@
+{
+ "schema_version": "0.2-b00",
+ "contract_id": "bnb-0.51.0-nf4-bs64-cuda-bf16_simt",
+ "status": "EXTRACTED",
+ "description": "bitsandbytes 0.51.0 NF4, blocksize 64, CUDA backend. Primary scope: Linear4bit inference with fp16 activations and M = rows(A) <= 3 (always the fused SIMT kernel), compress_statistics=False, K % 64 == 0. Other dispatch paths are separate contract files (contract_variants/). Status EXTRACTED: derived from the pinned source and the shipped SASS; no CUDA execution in B01 (GPU tests pending). VARIANT bf16_simt.",
+ "backend": {
+  "name": "bitsandbytes CUDA backend (libbitsandbytes_cuda<ver>.so): quantize_4bit / dequantize_4bit / gemm_4bit (Linear4bit.forward -> matmul_4bit)",
+  "version": "0.51.0",
+  "source_commit": "29e6264c971d7da0f1737466eab600a4d7e8ce49",
+  "kernel_symbol": "kQuantizeBlockwiseSmall<__nv_bfloat16,64,NF4>; gemm_4bit_simt<__nv_bfloat16,M>; kDequantizeBlockwise<__nv_bfloat16,512,64,8,NF4>",
+  "build_flags": [
+   "CMAKE_BUILD_TYPE=Release",
+   "--use_fast_math (=> -ftz=true -prec-div=false -prec-sqrt=false -fmad=true)",
+   "--compress-mode=size (CUDA >= 13.0)",
+   "-DCOMPUTE_CAPABILITY per CI: cuda118-126: 60;70;75;80;86;89;90, cuda128: 70;75;80;86;89;90;100;120, cuda13x: 75;80;86;89;90;100;120 (x86-64)",
+   "archs '-real' (SASS) except the highest",
+   "BNB_HAS_GEMM4BIT_SM75",
+   "BNB_HAS_GEMM4BIT_SM80"
+  ],
+  "compiler": "nvcc from nvidia/cuda:<CI matrix version>-devel-rockylinux8 + gcc-toolset-11 (GCC 11.2.1); CI matrix 11.8.0,12.4.1,12.6.3,12.8.1,13.0.3,13.2.1,13.4.3,13.5.0; embedded strings confirm 'release 12.8, V12.8.93' in cuda128 and GCC 11.2.1 in all libs (others compressed)",
+  "device_arch": "sm_75 (T4) and sm_120 (RTX PRO 6000) cubins present in cuda128+ libs; inspected SASS for both",
+  "min_device_arch": "sm_75 for the cuda13x libs; sm_70 cuda128; sm_60 cuda118-126 (SIMT kernel any arch)",
+  "native_available_on_target": false
+ },
+ "weight_code": {
+  "bits": 4,
+  "signedness": "UNSIGNED",
+  "storage_encoding": "CODEBOOK_INDEX",
+  "value_kind": "CODEBOOK",
+  "qmin": 0,
+  "qmax": 15,
+  "restricted_symmetric_range": false,
+  "codebook": [
+   -1.0,
+   -0.6961928009986877,
+   -0.5250730514526367,
+   -0.39491748809814453,
+   -0.28444138169288635,
+   -0.18477343022823334,
+   -0.09105003625154495,
+   0.0,
+   0.07958029955625534,
+   0.16093020141124725,
+   0.24611230194568634,
+   0.33791524171829224,
+   0.44070982933044434,
+   0.5626170039176941,
+   0.7229568362236023,
+   1.0
+  ],
+  "codebook_dtype": "FP32",
+  "minifloat": "UNKNOWN"
+ },
+ "code_rounding": {
+  "rule": "IMPLEMENTATION_DEFINED",
+  "quotient_computation": "FP32_MUL_RECIP",
+  "zero_point_added": "NOT_APPLICABLE",
+  "stochastic": "UNKNOWN",
+  "codebook_tie_break": "LOW_INDEX",
+  "quantization_is_offline": false
+ },
+ "code_clamp": {
+  "behaviour": "SATURATE",
+  "clamp_before_or_after_zero_point": "NOT_APPLICABLE"
+ },
+ "scale": {
+  "dtype": "FP32",
+  "rounding_to_dtype": "NOT_APPLICABLE",
+  "overflow": "INF",
+  "underflow": "FLUSH_TO_ZERO",
+  "computation": {
+   "statistic": "ABSMAX",
+   "divisor": 1,
+   "computed_in_dtype": "FP32",
+   "expression": "absmax_b = maxNaNignoring_{i in block, incl. zero padding of a partial last block} FTZ(|fp32(x_i)|) (all-NaN full block -> -FLT_MAX); r_b = MUFU.RCP(absmax_b); v_i = FMUL.FTZ(fp32(x_i), r_b)"
+  },
+  "zero_scale_policy": "IEEE",
+  "epsilon": "UNKNOWN",
+  "hierarchy": [
+   {
+    "level": 0,
+    "dtype": "FP32",
+    "group_size": 64,
+    "quantized_by": "none (compress_statistics=False)"
+   }
+  ],
+  "granularity": "PER_GROUP"
+ },
+ "zero_point": {
+  "kind": "NONE",
+  "dtype": "UNKNOWN",
+  "bits": "UNKNOWN",
+  "rounding": "UNKNOWN",
+  "range": "UNKNOWN",
+  "packed_like_codes": "UNKNOWN"
+ },
+ "dequant": {
+  "formula": "codebook[q]*s",
+  "operation_order": [
+   "lut_bf16 = cvt.rn.bf16(lut_f32)",
+   "scale_bf16 = cvt.rn.bf16(absmax)",
+   "w = mul.rn.bf16(lut, scale)",
+   "p = mul.rn.bf16(a, w)",
+   "p_f32 exact",
+   "pair/acc add.ftz.f32",
+   "sm75 (no bf16 HW): products emulated as FMUL.FTZ in fp32 + RN to bf16 (subnormal bf16 flushed)"
+  ],
+  "compute_dtype": "BF16",
+  "fused_multiply_add": "NO",
+  "output_dtype": "BF16",
+  "location": "REGISTER_BEFORE_MMA"
+ },
+ "activation_quantization": {
+  "enabled": false,
+  "bits": "UNKNOWN",
+  "signedness": "UNKNOWN",
+  "granularity": "NONE",
+  "dynamic": "UNKNOWN",
+  "scale_dtype": "UNKNOWN",
+  "rounding": "UNKNOWN",
+  "clamp": "UNKNOWN"
+ },
+ "accumulation": {
+  "product_dtype": "BF16",
+  "accumulator_dtype": "FP32",
+  "accumulator_bits": 32,
+  "overflow": "NOT_APPLICABLE",
+  "reduction_order": "TREE",
+  "split_k": 32,
+  "partial_sum_dtype": "FP32",
+  "scale_application_point": "BEFORE_MMA"
+ },
+ "epilogue": {
+  "steps": [
+   "ADD_BIAS",
+   "CAST_OUTPUT",
+   "OTHER"
+  ],
+  "activation_fn": "none",
+  "bias_dtype": "BF16",
+  "output_dtype": "BF16",
+  "output_cast_rounding": "RNE",
+  "output_saturation": "INF"
+ },
+ "packing": {
+  "mode": "CONTAINER",
+  "container_bits": 8,
+  "elements_per_container": 2,
+  "bit_order": "MSB_FIRST",
+  "endianness": "NOT_APPLICABLE",
+  "permutation": "IDENTITY",
+  "permutation_scope": "none: byte j of the flat [(N*K+1)//2, 1] tensor holds flat elements 2j (bits 7..4) and 2j+1 (bits 3..0) of the row-major [N, K] weight; quant_storage only reinterprets the bytes; matmul_4bit views B as [-1, 1]",
+  "axis_order": "N_MAJOR_K_CONTIGUOUS"
+ },
+ "grouping": {
+  "group_size": 64,
+  "group_axis": "K",
+  "groups_may_straddle_containers": false
+ },
+ "padding": {
+  "rule": "NO_PADDING_REQUIRE_DIVISIBLE",
+  "k_multiple": 64,
+  "n_multiple": 1,
+  "pad_code": 7,
+  "pad_scale": "UNKNOWN",
+  "scale_count_rule": "CEIL_K_OVER_G"
+ },
+ "tiling": {
+  "tile_m": 3,
+  "tile_n": 4,
+  "tile_k": 1024,
+  "min_k": 64,
+  "min_n": 1,
+  "shape_constraints": [
+   "M <= 3 (C dispatch: SIMT), M = A.numel() // K",
+   "K % blocksize == 0",
+   "N*K < 2^32, M*K < 2^31, M*N < 2^31",
+   "quant_state.shape == [N, K]",
+   "not nested, or nested with state2.blocksize == 256"
+  ]
+ },
+ "alignment": {
+  "base_pointer_bytes": 16,
+  "row_stride_bytes": 16,
+  "scale_alignment_bytes": 4
+ },
+ "metadata_layout": {
+  "scale_tensor_shape": "[ceil(N*K/64)] fp32 (flat)",
+  "scale_order": "ROW_MAJOR_N_BY_GROUPS",
+  "zero_point_shape": "none",
+  "block_struct": "UNKNOWN",
+  "block_bytes": "UNKNOWN"
+ },
+ "nonfinite_policy": {
+  "nan_weight": "UB",
+  "inf_weight": "UB",
+  "nan_activation": "PROPAGATE"
+ },
+ "provenance": {
+  "/backend/name": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/autograd/_functions.py#L414-L492 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L986-L1031 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/cextension.py#L22-L80",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/backend/version": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L886-L971",
+   "note": "basis=STATED_IN_SOURCE; CPU test(s): test_pinned_clone_is_tag"
+  },
+  "/backend/source_commit": {
+   "kind": "DIRECT_TEST",
+   "ref": "test_pinned_clone_is_tag",
+   "note": "basis=NONE; CPU test(s): test_pinned_clone_is_tag"
+  },
+  "/backend/kernel_symbol": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit.cu#L82-L86",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_BF16"
+  },
+  "/backend/build_flags": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/CMakeLists.txt#L55 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/CMakeLists.txt#L190 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/CMakeLists.txt#L194 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/CMakeLists.txt#L229-L230 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/CMakeLists.txt#L245-L257 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/.github/scripts/build-cuda.sh#L24-L30",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_ARCH_LIST, SASS_Q4_FTZ; spec: NVIDIA CUDA Compiler Driver NVCC manual, option --use_fast_math (implies --ftz=true --prec-div=false --prec-sqrt=false --fmad=true): https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#use-fast-math-use-fast-math"
+  },
+  "/backend/compiler": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/.github/workflows/python-package.yml#L62 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/.github/scripts/build-cuda.sh#L35-L42",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_COMPILER_STRINGS"
+  },
+  "/backend/device_arch": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/.github/scripts/build-cuda.sh#L24-L30",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_ARCH_LIST"
+  },
+  "/backend/min_device_arch": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/.github/scripts/build-cuda.sh#L24-L30",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_ARCH_LIST"
+  },
+  "/backend/native_available_on_target": {
+   "kind": "NONE",
+   "ref": "none",
+   "note": "basis=NONE; UNKNOWN: B01 runs CPU-only; bitsandbytes CUDA kernels were not executed (test:GT-ENV pending)"
+  },
+  "/weight_code/bits": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/signedness": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L108",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/storage_encoding": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L108 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L26-L43",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/value_kind": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L26-L43 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_common.cuh#L17-L34",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/qmin": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/qmax": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/restricted_symmetric_range": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L26-L43",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: 8 negative, zero and 7 positive levels; both -1 and +1 present"
+  },
+  "/weight_code/codebook": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L26-L43 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_common.cuh#L17-L34 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L778-L808",
+   "note": "basis=STATED_IN_SOURCE; CPU test(s): test_lut_literals_match_all_sources; direct test pending: GT-DQ4 (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/weight_code/codebook_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L26-L43 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_common.cuh#L17-L34",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/weight_code/minifloat": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L108",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: value_kind is CODEBOOK (LUT index), not a minifloat"
+  },
+  "/code_rounding/rule": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: decision = number of fp32 thresholds T_i with x > T_i (dQuantizeNF4 BST, strict '>'); x == T_i -> code i (lower index). T_i are the fp32 roundings of the decimal literals (sass:SASS_Q4_THRESH matches all 15). 11/15 T_i equal RN(exact midpoint) or lie below it; T1, T3, T4, T8 lie 1/2 ulp ABOVE the exact midpoint of their LUT neighbours, so for x exactly == those T_i the kernel returns the lower code although the upper code is nearer: the rule is a threshold table, not exact nearest-codebook (cpu:test_threshold_vs_midpoint).; static SASS check(s) on the shipped 0.51.0 wheel: SASS_Q4_THRESH; CPU test(s): test_threshold_vs_midpoint, test_tree_equals_threshold_count; direct test pending: GT-Q4 (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/code_rounding/quotient_computation": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L433-L434 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: r = 1.0f/absmax compiles (prec-div=false) to a single MUFU.RCP (rcp.approx.ftz.f32, <=1 ulp, NOT correctly rounded); v = FMUL.FTZ(x, r). Exact MUFU.RCP bits are hardware-defined: reference offers RN model + hardware-oracle mode + ambiguity set; static SASS check(s) on the shipped 0.51.0 wheel: SASS_Q4_RCP; spec: PTX ISA, rcp.approx.ftz.f32: fast approximate reciprocal, max 1 ulp error, subnormal inputs/results flushed: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#floating-point-instructions-rcp | NVIDIA CUDA Compiler Driver NVCC manual, option --use_fast_math (implies --ftz=true --prec-div=false --prec-sqrt=false --fmad=true): https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#use-fast-math-use-fast-math; direct test pending: GT-RCP (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/code_rounding/zero_point_added": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/code_rounding/stochastic": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L388-L461",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: kQuantizeBlockwiseSmall has no stochastic variant for NF4"
+  },
+  "/code_rounding/codebook_tie_break": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_Q4_THRESH; CPU test(s): test_tie_goes_low; direct test pending: GT-Q4 (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/code_rounding/quantization_is_offline": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L397-L434 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L886-L971",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: codes are produced by the native kQuantizeBlockwiseSmall kernel at weight load (Params4bit -> quantize_4bit) or loaded from a checkpoint made by it; the quantizer is part of this contract"
+  },
+  "/code_clamp/behaviour": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: the threshold tree maps every x > T14 to 15 and every x <= T0 to 0 (no wrap); |x*r| <= ~1 by construction; NaN -> 0 (see nonfinite_policy); CPU test(s): test_special_blocks_model; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/code_clamp/clamp_before_or_after_zero_point": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/scale/dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L397-L434 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L433-L434",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/scale/rounding_to_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L424-L429",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: absmax is max|x| of fp32-converted inputs (exact; fp16/bf16->fp32 exact), stored without rounding"
+  },
+  "/scale/overflow": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L424-L429",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: an Inf input gives absmax = +Inf, r = 0; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/scale/underflow": {
+   "kind": "DIRECT_TEST",
+   "ref": "SASS_Q4_FTZ",
+   "note": "basis=SPEC_ONLY; static SASS check(s) on the shipped 0.51.0 wheel: SASS_Q4_FTZ; spec: NVIDIA CUDA Compiler Driver NVCC manual, option --use_fast_math (implies --ftz=true --prec-div=false --prec-sqrt=false --fmad=true): https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#use-fast-math-use-fast-math; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/scale/computation": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L424-L429 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L422 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L433-L434 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/compat_device.cuh#L42-L47",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_Q4_FTZ; CPU test(s): test_absmax_model; spec: CUDA Math API fmaxf: if one argument is NaN the other is returned: https://docs.nvidia.com/cuda/cuda-math-api/index.html; direct test pending: GT-Q4 (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/scale/zero_scale_policy": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L433-L434",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: absmax 0 -> r = +Inf -> 0*Inf = NaN -> code 0b0000 for every element; dequant gives -1.0*0 = -0.0; CPU test(s): test_special_blocks_model; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/scale/epsilon": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L433-L434",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no epsilon clamp in the CUDA kernel (the default/CPU backend clamps at 1e-38)"
+  },
+  "/scale/hierarchy": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L940-L952 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L886-L971",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/scale/granularity": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L388-L461",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/zero_point/kind": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L108 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/zero_point/dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no zero-point"
+  },
+  "/zero_point/bits": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no zero-point"
+  },
+  "/zero_point/rounding": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no zero-point"
+  },
+  "/zero_point/range": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no zero-point"
+  },
+  "/zero_point/packed_like_codes": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no zero-point"
+  },
+  "/dequant/formula": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L355 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/dequant/operation_order": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L55-L63 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L355 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_BF16; spec: PTX ISA, mul/fma .rn .f16x2/.bf16x2: IEEE round-to-nearest-even, subnormals supported: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#half-precision-floating-point-instructions; direct test pending: GT-SIMT (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/dequant/compute_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L355 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_F16, SASS_SIMT_BF16"
+  },
+  "/dequant/fused_multiply_add": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: HFMA2 appears only as a*b + (-0) (== mul) or as a constant move; FFMA appears only in the nested-absmax scale; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_F16"
+  },
+  "/dequant/output_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L474-L479",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_BF16"
+  },
+  "/dequant/location": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L355",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: SIMT kernel (no MMA): weights are dequantised in registers and multiplied by activations immediately"
+  },
+  "/activation_quantization/enabled": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/activation_quantization/bits": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: activations stay fp16"
+  },
+  "/activation_quantization/signedness": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: activations not quantized"
+  },
+  "/activation_quantization/granularity": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/activation_quantization/dynamic": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: activations not quantized"
+  },
+  "/activation_quantization/scale_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: activations not quantized"
+  },
+  "/activation_quantization/rounding": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: activations not quantized; x is cast to compute_dtype by torch (RN)"
+  },
+  "/activation_quantization/clamp": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: activations not quantized"
+  },
+  "/accumulation/product_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L52",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_F16, SASS_SIMT_BF16; spec: PTX ISA, mul/fma .rn .f16x2/.bf16x2: IEEE round-to-nearest-even, subnormals supported: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#half-precision-floating-point-instructions; direct test pending: GT-SIMT (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/accumulation/accumulator_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_F16"
+  },
+  "/accumulation/accumulator_bits": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/accumulation/overflow": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: float accumulation: fp16 product overflow -> +-Inf (RN), fp32 sums overflow to Inf; no integer wrap/saturation; spec: PTX ISA, mul/fma .rn .f16x2/.bf16x2: IEEE round-to-nearest-even, subnormals supported: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#half-precision-floating-point-instructions; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/accumulation/reduction_order": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L137-L138 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L266 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L89-L90 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: lane l (0..31) owns K range [g*1024+32l, +32) for outer steps g; inside it acc_l = acc_l + (p[2i] + p[2i+1]) for i = 0..15 in order; then lane0 = shfl_down tree over offsets 16,8,4,2,1; fully deterministic (no atomics, no split across CTAs); CPU test(s): test_simt_vector_equals_scalar; spec: PTX ISA / CUDA C++ guide, __shfl_down_sync: lanes whose source lane is out of range keep their own value: https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#warp-shuffle-functions; direct test pending: GT-SIMT (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/accumulation/split_k": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L137-L138 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L89-L90",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: intra-warp split: 32 lane partials; no cross-CTA split-K"
+  },
+  "/accumulation/partial_sum_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L89-L90",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_F16"
+  },
+  "/accumulation/scale_application_point": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L355",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: scale folded into each fp16 weight before the product"
+  },
+  "/epilogue/steps": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L474-L479 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: out_T = cvt.rn(acc_f32 + float(bias_T)) (bias_f = +0.0 when absent); OTHER = Linear4bit's .to(inp_dtype) (torch cast, outside the kernel)"
+  },
+  "/epilogue/activation_fn": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L474-L479",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/epilogue/bias_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/nn/modules.py#L626-L637 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L474-L479",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: Linear4bit casts bias to x.dtype/compute_dtype, kernel widens it to fp32; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_BF16"
+  },
+  "/epilogue/output_dtype": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L474-L479 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L899-L954",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_BF16"
+  },
+  "/epilogue/output_cast_rounding": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L474-L479",
+   "note": "basis=STATED_IN_SOURCE; static SASS check(s) on the shipped 0.51.0 wheel: SASS_SIMT_F16; spec: PTX ISA, cvt.rn.f16.f32 / cvt.rn.bf16x2.f32: round-to-nearest-even, overflow to +-Inf: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cvt"
+  },
+  "/epilogue/output_saturation": {
+   "kind": "SPEC_DOCUMENT",
+   "ref": "PTX ISA, cvt.rn.f16.f32 / cvt.rn.bf16x2.f32: round-to-nearest-even, overflow to +-Inf: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cvt",
+   "note": "basis=SPEC_ONLY; spec: PTX ISA, cvt.rn.f16.f32 / cvt.rn.bf16x2.f32: round-to-nearest-even, overflow to +-Inf: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cvt; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/packing/mode": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/packing/container_bits": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/packing/elements_per_container": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/packing/bit_order": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L312 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=STATED_IN_SOURCE; CPU test(s): test_packing_high_nibble_first; direct test pending: GT-Q4 (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/packing/endianness": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: byte containers"
+  },
+  "/packing/permutation": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L286",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/packing/permutation_scope": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/autograd/_functions.py#L414-L492 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L286",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/packing/axis_order": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L286 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/autograd/_functions.py#L414-L492",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/grouping/group_size": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L886-L971 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/ops.cu#L61-L68",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/grouping/group_axis": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L271-L278",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: blocks run over the FLATTENED [N,K] tensor; they coincide with per-row K groups only when K % 64 == 0 (required by the fused path)"
+  },
+  "/grouping/groups_may_straddle_containers": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: 64 is even"
+  },
+  "/padding/rule": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L986-L1031",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: fused kernel requires K % blocksize == 0 (else dequant+F.linear fallback with a warning); quantization itself pads nothing: the last flat block is shorter"
+  },
+  "/padding/k_multiple": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L986-L1031",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/padding/n_multiple": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L504 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L266",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/padding/pad_code": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L422 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L454-L455",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: for an odd element count the last low nibble encodes the zero-padded element: code(0*r) = 0b0111, or 0b0000 if the block absmax is 0 (0*Inf = NaN); CPU test(s): test_odd_tail_padding_code"
+  },
+  "/padding/pad_scale": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no padded groups exist (partial last block has its own absmax)"
+  },
+  "/padding/scale_count_rule": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: absmax count = ceil(N*K/64) over the flat tensor"
+  },
+  "/tiling/tile_m": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L524-L532",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: M_BLOCK = min(M, 8) rows per CTA, i.e. M (<= 3) on this path; 3 is the largest value on this path"
+  },
+  "/tiling/tile_n": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L49 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L504",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/tiling/tile_k": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L137-L138",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/tiling/min_k": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L986-L1031",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/tiling/min_n": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L504",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/tiling/shape_constraints": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit.cu#L82-L86 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L986-L1031 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L618-L622 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L974 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/autograd/_functions.py#L414-L492",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/alignment/base_pointer_bytes": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L286 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L417",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: 128-bit vector loads of B and A"
+  },
+  "/alignment/row_stride_bytes": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L286 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L417",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: B row = K/2 bytes, A row = 2K bytes; K % 64 == 0 makes both multiples of 16"
+  },
+  "/alignment/scale_alignment_bytes": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L271-L278",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/metadata_layout/scale_tensor_shape": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/backends/cuda/ops.py#L403-L406",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/metadata_layout/scale_order": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L271-L278",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/metadata_layout/zero_point_shape": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L511-L512",
+   "note": "basis=STATED_IN_SOURCE"
+  },
+  "/metadata_layout/block_struct": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L547-L580",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: codes and scales are separate tensors (QuantState), not self-contained block structs"
+  },
+  "/metadata_layout/block_bytes": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/bitsandbytes/functional.py#L547-L580",
+   "note": "basis=NOT_APPLICABLE; NOT_APPLICABLE: no block struct"
+  },
+  "/nonfinite_policy/nan_weight": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L110-L152 https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L424-L429",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: not undefined in practice: NaN is ignored by the absmax max (fmaxf) and encodes deterministically to 0b0000 (all '>' false) = -1.0*absmax; the schema has no value for 'encode as a fixed code'; CPU test(s): test_special_blocks_model; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/nonfinite_policy/inf_weight": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/kernels.cu#L433-L434",
+   "note": "basis=INFERRED_FROM_CITED; INFERRED: not undefined in practice: absmax = Inf, r = 0, Inf*0 = NaN -> code 0 (dequant -1*Inf = -Inf, i.e. +Inf flips sign); other elements of the block x*0 = 0 -> code 7 (dequant 0*Inf = NaN); CPU test(s): test_special_blocks_model; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  },
+  "/nonfinite_policy/nan_activation": {
+   "kind": "SOURCE_CODE",
+   "ref": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/29e6264c971d7da0f1737466eab600a4d7e8ce49/csrc/gemm_4bit_simt.cu#L454-L455",
+   "note": "basis=STATED_IN_SOURCE; spec: PTX ISA, mul/fma .rn .f16x2/.bf16x2: IEEE round-to-nearest-even, subnormals supported: https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#half-precision-floating-point-instructions; direct test pending: GT-SPECIAL (jobs/B01/gpu_contract_tests.py)"
+  }
+ },
+ "test_vector_refs": [
+  "B00:R",
+  "B00:CB",
+  "B00:CL",
+  "B00:PO",
+  "B00:XS",
+  "B00:SR",
+  "B01:NF4_BOUNDARY",
+  "B01:SPECIAL",
+  "GT-DQ4",
+  "GT-ENV",
+  "GT-NEST",
+  "GT-PATH",
+  "GT-Q4",
+  "GT-RCP",
+  "GT-SIMT",
+  "GT-SPECIAL"
+ ]
+}

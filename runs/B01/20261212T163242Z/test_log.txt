@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/user/Quantization-AI-1
+plugins: anyio-4.15.1, platformdirs-4.14.10
+collecting ... collected 20 items
+
+../../../jobs/B01/test_b01.py::test_pinned_clone_is_tag PASSED           [  5%]
+../../../jobs/B01/test_b01.py::test_lut_literals_match_all_sources PASSED [ 10%]
+../../../jobs/B01/test_b01.py::test_threshold_literals_parsed_from_source PASSED [ 15%]
+../../../jobs/B01/test_b01.py::test_tree_equals_threshold_count PASSED   [ 20%]
+../../../jobs/B01/test_b01.py::test_threshold_vs_midpoint PASSED         [ 25%]
+../../../jobs/B01/test_b01.py::test_tie_goes_low PASSED                  [ 30%]
+../../../jobs/B01/test_b01.py::test_absmax_model PASSED                  [ 35%]
+../../../jobs/B01/test_b01.py::test_special_blocks_model PASSED          [ 40%]
+../../../jobs/B01/test_b01.py::test_packing_high_nibble_first PASSED     [ 45%]
+../../../jobs/B01/test_b01.py::test_odd_tail_padding_code PASSED         [ 50%]
+../../../jobs/B01/test_b01.py::test_dynamic_map_matches_bnb PASSED       [ 55%]
+../../../jobs/B01/test_b01.py::test_nested_fused_vs_unfused PASSED       [ 60%]
+../../../jobs/B01/test_b01.py::test_simt_vector_equals_scalar[dt0] PASSED [ 65%]
+../../../jobs/B01/test_b01.py::test_simt_vector_equals_scalar[dt1] PASSED [ 70%]
+../../../jobs/B01/test_b01.py::test_simt_close_to_fp64_and_products_rounded PASSED [ 75%]
+../../../jobs/B01/test_b01.py::test_reference_roundtrip_error PASSED     [ 80%]
+../../../jobs/B01/test_b01.py::test_gpu_tests_registry PASSED            [ 85%]
+../../../jobs/B01/test_b01.py::test_b00_inputs_hash_pinned PASSED        [ 90%]
+../../../jobs/B01/test_b01.py::test_contract_artifacts FAILED            [ 95%]
+../../../jobs/B01/test_b01.py::test_cpu_backend_mismatches_all_attributed PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_contract_artifacts ____________________________
+
+    @pytest.mark.skipif(not RUN, reason="needs B01_RUN_DIR")
+    def test_contract_artifacts():
+        import jsonschema
+        import contract_schema as B00S
+        sch = B00S.build_schema()
+        V = jsonschema.Draft202012Validator(sch)
+        prim = json.load(open(os.path.join(RUN, "native_kernel_contract.json")))
+        assert not list(V.iter_errors(prim))
+        assert prim["status"] == "EXTRACTED" and prim["backend"]["source_commit"] == CS.PINNED_COMMIT
+        fe = json.load(open(os.path.join(RUN, "field_evidence.json")))
+        for f, r in fe["primary"].items():
+>           assert r["source_urls"], f
+E           AssertionError: /backend/source_commit
+E           assert []
+
+../../../jobs/B01/test_b01.py:286: AssertionError
+- generated xml file: /home/user/Quantization-AI-1/runs/B01/20261212T163242Z/test_junit.xml -
+=========================== short test summary info ============================
+FAILED ../../../jobs/B01/test_b01.py::test_contract_artifacts - AssertionErro...
+========================= 1 failed, 19 passed in 6.39s =========================
+
+--- stderr ---

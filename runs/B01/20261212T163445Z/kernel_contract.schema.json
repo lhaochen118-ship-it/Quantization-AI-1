@@ -1,0 +1,2196 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://quantization-ai.local/schemas/kernel_contract/v0.2-b00.json",
+ "title": "Quantized kernel numerical/layout contract (B00, backend-neutral)",
+ "description": "Executable specification of what a quantizer must reproduce to be bit-faithful to a quantized matmul kernel. Any leaf or section may be \"UNKNOWN\".",
+ "type": "object",
+ "$defs": {
+  "unknown": {
+   "const": "UNKNOWN",
+   "description": "explicitly not (yet) determined"
+  },
+  "evidence": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "enum": [
+      "SOURCE_CODE",
+      "DIRECT_TEST",
+      "SPEC_DOCUMENT",
+      "INFERRED",
+      "ASSUMED",
+      "NONE"
+     ]
+    },
+    "ref": {
+     "type": "string"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "ref"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "properties": {
+  "schema_version": {
+   "const": "0.2-b00"
+  },
+  "contract_id": {
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "TEMPLATE",
+    "EXTRACTED",
+    "VERIFIED"
+   ]
+  },
+  "description": {
+   "type": "string"
+  },
+  "backend": {
+   "description": "backend identity; all UNKNOWN for a backend-neutral template",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "name": {
+       "description": "backend / library name",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "version": {
+       "description": "release or version",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "source_commit": {
+       "description": "pinned source revision",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "kernel_symbol": {
+       "description": "kernel entry point",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "build_flags": {
+       "description": "compiler/build flags",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "compiler": {
+       "description": "compiler + version",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "device_arch": {
+       "description": "target architecture, e.g. sm_75",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "min_device_arch": {
+       "description": "minimum supported architecture",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "native_available_on_target": {
+       "description": "kernel runs natively on the evaluation device",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "name",
+      "version",
+      "source_commit",
+      "kernel_symbol",
+      "build_flags",
+      "compiler",
+      "device_arch",
+      "min_device_arch",
+      "native_available_on_target"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "weight_code": {
+   "description": "weight code format",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "bits": {
+       "description": "bits per code",
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 16
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "signedness": {
+       "description": "logical code signedness",
+       "anyOf": [
+        {
+         "enum": [
+          "SIGNED",
+          "UNSIGNED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "storage_encoding": {
+       "description": "bit encoding of a code in storage",
+       "anyOf": [
+        {
+         "enum": [
+          "TWOS_COMPLEMENT",
+          "OFFSET_BINARY",
+          "UNSIGNED",
+          "CODEBOOK_INDEX",
+          "SIGN_MAGNITUDE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "value_kind": {
+       "description": "how a code maps to a real value",
+       "anyOf": [
+        {
+         "enum": [
+          "AFFINE_INT",
+          "SYMMETRIC_INT",
+          "CODEBOOK",
+          "MINIFLOAT"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "qmin": {
+       "description": "smallest legal logical code",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "qmax": {
+       "description": "largest legal logical code",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "restricted_symmetric_range": {
+       "description": "e.g. [-7, 7] instead of [-8, 7]",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "codebook": {
+       "description": "codebook values indexed by code (e.g. a normal-float table), ascending",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "codebook_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "minifloat": {
+       "description": "minifloat element format if value_kind == MINIFLOAT",
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "exp_bits": {
+           "type": "integer"
+          },
+          "man_bits": {
+           "type": "integer"
+          },
+          "bias": {
+           "type": "integer"
+          },
+          "has_inf": {
+           "type": "boolean"
+          },
+          "has_nan": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "exp_bits",
+          "man_bits",
+          "bias"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "bits",
+      "signedness",
+      "storage_encoding",
+      "value_kind",
+      "qmin",
+      "qmax"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "code_rounding": {
+   "description": "rounding of real values to codes",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "rule": {
+       "description": "integer rounding rule for codes",
+       "anyOf": [
+        {
+         "enum": [
+          "RNE",
+          "HALF_AWAY_FROM_ZERO",
+          "HALF_UP",
+          "HALF_DOWN",
+          "HALF_TOWARD_ZERO",
+          "TRUNC",
+          "FLOOR",
+          "CEIL",
+          "FLOOR_ADD_HALF_FP32",
+          "RNE_MAGIC_FP32",
+          "STOCHASTIC",
+          "NEAREST_CODEBOOK_TIE_LOW_INDEX",
+          "NEAREST_CODEBOOK_TIE_HIGH_INDEX",
+          "NEAREST_CODEBOOK_TIE_EVEN_INDEX",
+          "OFFLINE_EXTERNAL",
+          "IMPLEMENTATION_DEFINED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "quotient_computation": {
+       "description": "how x/s is evaluated before rounding",
+       "anyOf": [
+        {
+         "enum": [
+          "EXACT",
+          "FP32_DIV",
+          "FP32_MUL_RECIP",
+          "FP16_DIV",
+          "FP16_MUL_RECIP",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "zero_point_added": {
+       "description": "zero-point added to x/s before or after rounding",
+       "anyOf": [
+        {
+         "enum": [
+          "BEFORE_ROUNDING",
+          "AFTER_ROUNDING",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "stochastic": {
+       "description": "stochastic rounding parameters, e.g. formula floor(v + u)",
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "rng": {
+           "type": "string"
+          },
+          "random_bits": {
+           "type": "integer"
+          },
+          "formula": {
+           "type": "string"
+          }
+         },
+         "additionalProperties": false
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "codebook_tie_break": {
+       "description": "tie break for nearest-codebook search",
+       "anyOf": [
+        {
+         "enum": [
+          "LOW_INDEX",
+          "HIGH_INDEX",
+          "EVEN_INDEX",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "quantization_is_offline": {
+       "description": "codes produced offline (kernel only consumes codes)",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "rule",
+      "quotient_computation",
+      "zero_point_added",
+      "stochastic",
+      "codebook_tie_break",
+      "quantization_is_offline"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "code_clamp": {
+   "description": "saturation / clamp of codes",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "behaviour": {
+       "description": "out-of-range code handling",
+       "anyOf": [
+        {
+         "enum": [
+          "SATURATE",
+          "WRAP",
+          "UB",
+          "NONE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "clamp_before_or_after_zero_point": {
+       "description": "order of clamp relative to zero-point add",
+       "anyOf": [
+        {
+         "enum": [
+          "AFTER_ZERO_POINT",
+          "BEFORE_ZERO_POINT",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "behaviour",
+      "clamp_before_or_after_zero_point"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "scale": {
+   "description": "weight scale semantics",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "rounding_to_dtype": {
+       "description": "rounding when casting the computed scale to its dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "RNE",
+          "RTZ",
+          "RU",
+          "RD",
+          "RNA",
+          "CEIL_POW2",
+          "FLOOR_POW2",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "overflow": {
+       "description": "scale cast overflow behaviour",
+       "anyOf": [
+        {
+         "enum": [
+          "INF",
+          "SATURATE",
+          "NAN",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "underflow": {
+       "description": "scale cast underflow behaviour",
+       "anyOf": [
+        {
+         "enum": [
+          "SUBNORMAL",
+          "FLUSH_TO_ZERO",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "computation": {
+       "description": "rule that produces the scale",
+       "anyOf": [
+        {
+         "type": "object",
+         "properties": {
+          "statistic": {
+           "enum": [
+            "ABSMAX",
+            "MINMAX",
+            "MINMAX_INCLUDE_ZERO",
+            "MSE_SEARCH",
+            "PERCENTILE",
+            "LEARNED",
+            "EXTERNAL",
+            "OTHER"
+           ]
+          },
+          "divisor": {
+           "anyOf": [
+            {
+             "type": "number"
+            },
+            {
+             "enum": [
+              "QMAX",
+              "NEG_QMIN",
+              "QMAX_MINUS_QMIN",
+              "OTHER"
+             ]
+            }
+           ]
+          },
+          "computed_in_dtype": {
+           "enum": [
+            "FP64",
+            "FP32",
+            "TF32",
+            "FP16",
+            "BF16",
+            "FP8_E4M3FN",
+            "FP8_E5M2",
+            "E8M0",
+            "INT32",
+            "INT16",
+            "INT8",
+            "UINT8",
+            "OTHER"
+           ]
+          },
+          "expression": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "statistic"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "zero_scale_policy": {
+       "description": "behaviour when a group scale is 0",
+       "anyOf": [
+        {
+         "enum": [
+          "RAISE",
+          "GUARD_ZERO_CODE",
+          "IEEE",
+          "EPSILON_CLAMP",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "epsilon": {
+       "description": "minimum scale if EPSILON_CLAMP",
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "hierarchy": {
+       "description": "multi-level (super-block / double-quantized) scales",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "level": {
+            "type": "integer"
+           },
+           "dtype": {
+            "enum": [
+             "FP64",
+             "FP32",
+             "TF32",
+             "FP16",
+             "BF16",
+             "FP8_E4M3FN",
+             "FP8_E5M2",
+             "E8M0",
+             "INT32",
+             "INT16",
+             "INT8",
+             "UINT8",
+             "OTHER"
+            ]
+           },
+           "group_size": {
+            "type": "integer"
+           },
+           "quantized_by": {
+            "type": "string"
+           }
+          },
+          "additionalProperties": false
+         }
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "granularity": {
+       "description": "scale granularity",
+       "anyOf": [
+        {
+         "enum": [
+          "PER_TENSOR",
+          "PER_CHANNEL",
+          "PER_GROUP",
+          "PER_BLOCK_2D"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "dtype",
+      "rounding_to_dtype",
+      "overflow",
+      "underflow",
+      "computation",
+      "zero_scale_policy",
+      "epsilon",
+      "hierarchy",
+      "granularity"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "zero_point": {
+   "description": "zero-point semantics",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "description": "zero-point representation",
+       "anyOf": [
+        {
+         "enum": [
+          "NONE",
+          "INT",
+          "FLOAT",
+          "MIN_OFFSET"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "bits": {
+       "description": "bits if integer zero-point",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "rounding": {
+       "description": "rounding of computed zero-point",
+       "anyOf": [
+        {
+         "enum": [
+          "RNE",
+          "HALF_AWAY_FROM_ZERO",
+          "HALF_UP",
+          "HALF_DOWN",
+          "HALF_TOWARD_ZERO",
+          "TRUNC",
+          "FLOOR",
+          "CEIL",
+          "FLOOR_ADD_HALF_FP32",
+          "RNE_MAGIC_FP32",
+          "STOCHASTIC",
+          "NEAREST_CODEBOOK_TIE_LOW_INDEX",
+          "NEAREST_CODEBOOK_TIE_HIGH_INDEX",
+          "NEAREST_CODEBOOK_TIE_EVEN_INDEX",
+          "OFFLINE_EXTERNAL",
+          "IMPLEMENTATION_DEFINED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "range": {
+       "description": "[zmin, zmax]",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "packed_like_codes": {
+       "description": "zero-points stored with the same packing as codes",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "kind",
+      "dtype",
+      "bits",
+      "rounding",
+      "range",
+      "packed_like_codes"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "dequant": {
+   "description": "dequantization order of operations",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "formula": {
+       "description": "algebraic dequantization form",
+       "anyOf": [
+        {
+         "enum": [
+          "(q-z)*s",
+          "q*s-z*s",
+          "q*s+m",
+          "codebook[q]*s",
+          "q*s",
+          "(q-z)*s1*s2",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "operation_order": {
+       "description": "ordered list of rounded operations, e.g. ['sub_int', 'cvt_fp16', 'mul_fp16']",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 1
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "compute_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "fused_multiply_add": {
+       "description": "fma contraction of q*s + m",
+       "anyOf": [
+        {
+         "enum": [
+          "YES",
+          "NO",
+          "COMPILER_DEPENDENT"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "output_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "location": {
+       "description": "where dequant happens relative to the matmul",
+       "anyOf": [
+        {
+         "enum": [
+          "REGISTER_BEFORE_MMA",
+          "SHARED_MEMORY",
+          "SEPARATE_KERNEL",
+          "AFTER_ACCUMULATION"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "formula",
+      "operation_order",
+      "compute_dtype",
+      "fused_multiply_add",
+      "output_dtype",
+      "location"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "activation_quantization": {
+   "description": "activation quantization (if any)",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "enabled": {
+       "description": "activations are quantized",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "bits": {
+       "description": "activation code bits",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "signedness": {
+       "description": "signedness",
+       "anyOf": [
+        {
+         "enum": [
+          "SIGNED",
+          "UNSIGNED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "granularity": {
+       "description": "scale granularity",
+       "anyOf": [
+        {
+         "enum": [
+          "PER_TENSOR",
+          "PER_TOKEN",
+          "PER_GROUP",
+          "NONE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "dynamic": {
+       "description": "scales computed at runtime",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "scale_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "rounding": {
+       "description": "code rounding",
+       "anyOf": [
+        {
+         "enum": [
+          "RNE",
+          "HALF_AWAY_FROM_ZERO",
+          "HALF_UP",
+          "HALF_DOWN",
+          "HALF_TOWARD_ZERO",
+          "TRUNC",
+          "FLOOR",
+          "CEIL",
+          "FLOOR_ADD_HALF_FP32",
+          "RNE_MAGIC_FP32",
+          "STOCHASTIC",
+          "NEAREST_CODEBOOK_TIE_LOW_INDEX",
+          "NEAREST_CODEBOOK_TIE_HIGH_INDEX",
+          "NEAREST_CODEBOOK_TIE_EVEN_INDEX",
+          "OFFLINE_EXTERNAL",
+          "IMPLEMENTATION_DEFINED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "clamp": {
+       "description": "clamp behaviour",
+       "anyOf": [
+        {
+         "enum": [
+          "SATURATE",
+          "WRAP",
+          "UB",
+          "NONE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "enabled",
+      "bits",
+      "signedness",
+      "granularity",
+      "dynamic",
+      "scale_dtype",
+      "rounding",
+      "clamp"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "accumulation": {
+   "description": "accumulator semantics",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "product_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "accumulator_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "accumulator_bits": {
+       "description": "accumulator width in bits",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "overflow": {
+       "description": "integer accumulator overflow behaviour",
+       "anyOf": [
+        {
+         "enum": [
+          "WRAP",
+          "SATURATE_PER_STEP",
+          "SATURATE_FINAL",
+          "UB",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "reduction_order": {
+       "description": "order of the K reduction",
+       "anyOf": [
+        {
+         "enum": [
+          "SEQUENTIAL_K",
+          "TREE",
+          "SPLIT_K",
+          "TILE_DEPENDENT"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "split_k": {
+       "description": "split-K factor",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "partial_sum_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "scale_application_point": {
+       "description": "when group scales multiply partial sums",
+       "anyOf": [
+        {
+         "enum": [
+          "PER_GROUP_INSIDE_K_LOOP",
+          "AFTER_FULL_K",
+          "BEFORE_MMA"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "product_dtype",
+      "accumulator_dtype",
+      "accumulator_bits",
+      "overflow",
+      "reduction_order",
+      "split_k",
+      "partial_sum_dtype",
+      "scale_application_point"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "epilogue": {
+   "description": "output cast and fused epilogue order",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "steps": {
+       "description": "ordered fused epilogue operations",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "enum": [
+           "ACC_TO_FP32",
+           "APPLY_WEIGHT_SCALE",
+           "APPLY_ACT_SCALE",
+           "ADD_BIAS",
+           "ACTIVATION",
+           "ADD_RESIDUAL",
+           "OUTPUT_SCALE",
+           "CAST_OUTPUT",
+           "OTHER"
+          ]
+         }
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "activation_fn": {
+       "description": "activation function if fused",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "bias_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "output_dtype": {
+       "description": "numeric dtype",
+       "anyOf": [
+        {
+         "enum": [
+          "FP64",
+          "FP32",
+          "TF32",
+          "FP16",
+          "BF16",
+          "FP8_E4M3FN",
+          "FP8_E5M2",
+          "E8M0",
+          "INT32",
+          "INT16",
+          "INT8",
+          "UINT8",
+          "OTHER"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "output_cast_rounding": {
+       "description": "rounding of the output cast",
+       "anyOf": [
+        {
+         "enum": [
+          "RNE",
+          "RTZ",
+          "RU",
+          "RD",
+          "RNA",
+          "CEIL_POW2",
+          "FLOOR_POW2",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "output_saturation": {
+       "description": "behaviour on output overflow",
+       "anyOf": [
+        {
+         "enum": [
+          "INF",
+          "SATURATE",
+          "NAN",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "steps",
+      "activation_fn",
+      "bias_dtype",
+      "output_dtype",
+      "output_cast_rounding",
+      "output_saturation"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "packing": {
+   "description": "bit/byte packing",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "mode": {
+       "description": "codes packed into fixed containers or a contiguous bitstream",
+       "anyOf": [
+        {
+         "enum": [
+          "CONTAINER",
+          "BITSTREAM"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "container_bits": {
+       "description": "container width",
+       "anyOf": [
+        {
+         "enum": [
+          8,
+          16,
+          32,
+          64,
+          128
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "elements_per_container": {
+       "description": "codes per container",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "bit_order": {
+       "description": "first logical element in least/most significant bits",
+       "anyOf": [
+        {
+         "enum": [
+          "LSB_FIRST",
+          "MSB_FIRST"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "endianness": {
+       "description": "byte order of containers",
+       "anyOf": [
+        {
+         "enum": [
+          "LITTLE",
+          "BIG",
+          "NOT_APPLICABLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "permutation": {
+       "description": "logical element j stored in slot permutation[j] of its container",
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "const": "IDENTITY"
+          },
+          {
+           "type": "array",
+           "items": {
+            "type": "integer"
+           }
+          }
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "permutation_scope": {
+       "description": "description of any additional tile-level reordering",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "axis_order": {
+       "description": "matrix storage order",
+       "anyOf": [
+        {
+         "enum": [
+          "N_MAJOR_K_CONTIGUOUS",
+          "K_MAJOR_N_CONTIGUOUS",
+          "TILED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "mode",
+      "container_bits",
+      "elements_per_container",
+      "bit_order",
+      "endianness",
+      "permutation",
+      "permutation_scope",
+      "axis_order"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "grouping": {
+   "description": "group size and axis",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "group_size": {
+       "description": "codes per scale group",
+       "anyOf": [
+        {
+         "anyOf": [
+          {
+           "type": "integer",
+           "minimum": 1
+          },
+          {
+           "enum": [
+            "PER_CHANNEL",
+            "PER_TENSOR"
+           ]
+          }
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "group_axis": {
+       "description": "axis along which groups run (K = reduction axis)",
+       "anyOf": [
+        {
+         "enum": [
+          "K",
+          "N"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "groups_may_straddle_containers": {
+       "description": "a group boundary may fall inside a container",
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "group_size",
+      "group_axis",
+      "groups_may_straddle_containers"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "padding": {
+   "description": "padding for non-multiple shapes",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "rule": {
+       "description": "rule for shapes that are not multiples of group/tile",
+       "anyOf": [
+        {
+         "enum": [
+          "PAD_K_TO_MULTIPLE",
+          "PAD_EACH_GROUP",
+          "NO_PADDING_REQUIRE_DIVISIBLE"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "k_multiple": {
+       "description": "K padded to a multiple of this",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "n_multiple": {
+       "description": "N padded to a multiple",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "pad_code": {
+       "description": "logical code written in padding",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "pad_scale": {
+       "description": "scale for padded groups",
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "scale_count_rule": {
+       "description": "number of scale groups per row",
+       "anyOf": [
+        {
+         "enum": [
+          "CEIL_K_OVER_G",
+          "PADDED_K_OVER_G"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "rule",
+      "k_multiple",
+      "n_multiple",
+      "pad_code",
+      "pad_scale",
+      "scale_count_rule"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "tiling": {
+   "description": "tile shapes and shape constraints",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "tile_m": {
+       "description": "CTA tile M",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "tile_n": {
+       "description": "CTA tile N",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "tile_k": {
+       "description": "CTA tile K",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "min_k": {
+       "description": "smallest supported K",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "min_n": {
+       "description": "smallest supported N",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "shape_constraints": {
+       "description": "e.g. ['K % 128 == 0']",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "tile_m",
+      "tile_n",
+      "tile_k",
+      "min_k",
+      "min_n",
+      "shape_constraints"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "alignment": {
+   "description": "alignment requirements",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "base_pointer_bytes": {
+       "description": "required base-address alignment of packed weights",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "row_stride_bytes": {
+       "description": "row stride must be a multiple of this",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "scale_alignment_bytes": {
+       "description": "scale buffer alignment",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "base_pointer_bytes",
+      "row_stride_bytes",
+      "scale_alignment_bytes"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "metadata_layout": {
+   "description": "scale / zero-point / block metadata layout",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "scale_tensor_shape": {
+       "description": "symbolic shape, e.g. '[N, ceil(K/g)]'",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "scale_order": {
+       "description": "scale storage order",
+       "anyOf": [
+        {
+         "enum": [
+          "ROW_MAJOR_N_BY_GROUPS",
+          "GROUPS_BY_N",
+          "INTERLEAVED_WITH_CODES",
+          "TILED"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "zero_point_shape": {
+       "description": "symbolic zero-point shape",
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "block_struct": {
+       "description": "for self-contained blocks: ordered fields of one block",
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string"
+           },
+           "dtype": {
+            "type": "string"
+           },
+           "count": {
+            "type": "integer"
+           },
+           "offset_bytes": {
+            "type": "integer"
+           }
+          },
+          "required": [
+           "name",
+           "dtype",
+           "count"
+          ],
+          "additionalProperties": false
+         }
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "block_bytes": {
+       "description": "bytes per block struct",
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "scale_tensor_shape",
+      "scale_order",
+      "zero_point_shape",
+      "block_struct",
+      "block_bytes"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "nonfinite_policy": {
+   "description": "non-finite input handling",
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "nan_weight": {
+       "description": "NaN weight at quantization time",
+       "anyOf": [
+        {
+         "enum": [
+          "RAISE",
+          "CODE_ZERO_POINT",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "inf_weight": {
+       "description": "+-Inf weight at quantization time",
+       "anyOf": [
+        {
+         "enum": [
+          "RAISE",
+          "SATURATE",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      },
+      "nan_activation": {
+       "description": "NaN activation at runtime",
+       "anyOf": [
+        {
+         "enum": [
+          "PROPAGATE",
+          "RAISE",
+          "UB"
+         ]
+        },
+        {
+         "$ref": "#/$defs/unknown"
+        }
+       ]
+      }
+     },
+     "required": [
+      "nan_weight",
+      "inf_weight",
+      "nan_activation"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "$ref": "#/$defs/unknown"
+    }
+   ]
+  },
+  "provenance": {
+   "type": "object",
+   "description": "JSON pointer of a field -> evidence",
+   "propertyNames": {
+    "pattern": "^/"
+   },
+   "additionalProperties": {
+    "$ref": "#/$defs/evidence"
+   }
+  },
+  "test_vector_refs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "adversarial vector case ids exercising this contract"
+  }
+ },
+ "required": [
+  "schema_version",
+  "contract_id",
+  "status",
+  "backend",
+  "weight_code",
+  "code_rounding",
+  "code_clamp",
+  "scale",
+  "zero_point",
+  "dequant",
+  "activation_quantization",
+  "accumulation",
+  "epilogue",
+  "packing",
+  "grouping",
+  "padding",
+  "tiling",
+  "alignment",
+  "metadata_layout",
+  "nonfinite_policy",
+  "provenance"
+ ],
+ "additionalProperties": false
+}

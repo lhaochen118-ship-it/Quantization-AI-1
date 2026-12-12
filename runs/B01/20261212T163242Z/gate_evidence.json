@@ -1,0 +1,235 @@
+{
+ "job_id": "B01",
+ "gate": "B1 \u2014 backend contract",
+ "status": "FAIL",
+ "criteria": [
+  {
+   "id": "TC-B01-01",
+   "desc": "provenance: pinned clone == tag 0.51.0 == recorded sha; every citation resolves to a file:line permalink at that sha; every primary-contract field links to pinned source; build flags / compiler / archs pinned (CMake + CI + wheel SASS); all referenced SASS checks pass",
+   "passed": false
+  },
+  {
+   "id": "TC-B01-02",
+   "desc": "rounding/scale semantics: every primary field carries an explicit basis label (STATED_IN_SOURCE / INFERRED_FROM_CITED / NOT_APPLICABLE / UNKNOWN); no rounding/scale/zero-point/codebook field is UNKNOWN or spec-only; threshold literals match the shipped SASS; CPU tests of the rounding model pass",
+   "passed": false
+  },
+  {
+   "id": "TC-B01-03",
+   "desc": "accumulator/saturation/non-finite/output-cast fields are source-backed AND testable (a passing CPU test, a passing SASS check or a defined GPU test); SIMT accumulation order emulated and cross-checked by two independent implementations",
+   "passed": false
+  },
+  {
+   "id": "TC-B01-04",
+   "desc": "byte + execution semantics of the primary path complete: no UNKNOWN in packing/grouping/padding/tiling/alignment/metadata/op-order/epilogue fields (N/A allowed); packing/tail tests pass; other dispatch paths have their own contract files with UNKNOWNs explicitly listed",
+   "passed": true
+  },
+  {
+   "id": "TC-B01-05",
+   "desc": "no native-kernel claim without a real backend run: contract status EXTRACTED (not VERIFIED), native_available_on_target false here, every runtime-dependent field names a pending GPU test, GPU tests defined; software-only scope = bnb_nf4_reference.py",
+   "passed": true
+  },
+  {
+   "id": "SCHEMA",
+   "desc": "native_kernel_contract.json and all variant contracts validate against the B00 schema",
+   "passed": true
+  },
+  {
+   "id": "ALL_TESTS",
+   "desc": "every CPU test passes (no failures/errors/skips)",
+   "passed": false
+  }
+ ],
+ "measured": {
+  "n_primary_fields": 104,
+  "basis_counts_primary": {
+   "STATED_IN_SOURCE": 56,
+   "INFERRED_FROM_CITED": 27,
+   "NOT_APPLICABLE": 17,
+   "NONE": 2,
+   "SPEC_ONLY": 2
+  },
+  "unknown_primary": [],
+  "not_applicable_primary": [
+   "/activation_quantization/bits",
+   "/activation_quantization/clamp",
+   "/activation_quantization/dynamic",
+   "/activation_quantization/rounding",
+   "/activation_quantization/scale_dtype",
+   "/activation_quantization/signedness",
+   "/code_rounding/stochastic",
+   "/metadata_layout/block_bytes",
+   "/metadata_layout/block_struct",
+   "/padding/pad_scale",
+   "/scale/epsilon",
+   "/weight_code/minifloat",
+   "/zero_point/bits",
+   "/zero_point/dtype",
+   "/zero_point/packed_like_codes",
+   "/zero_point/range",
+   "/zero_point/rounding"
+  ],
+  "fields_without_source": [
+   "/backend/native_available_on_target",
+   "/backend/source_commit",
+   "/epilogue/output_saturation",
+   "/scale/underflow"
+  ],
+  "fields_without_any_link": [
+   "/backend/native_available_on_target",
+   "/epilogue/output_saturation"
+  ],
+  "unresolved_tokens": {},
+  "sass_checks": {
+   "SASS_ARCH_LIST": true,
+   "SASS_COMPILER_STRINGS": true,
+   "SASS_Q4_RCP": true,
+   "SASS_Q4_FTZ": true,
+   "SASS_Q4_THRESH": true,
+   "SASS_Q8": true,
+   "SASS_DQ4": true,
+   "SASS_SIMT_F16": true,
+   "SASS_SIMT_BF16": true
+  },
+  "sass_failed_referenced": [],
+  "cpu_tests_missing_or_failed": [
+   "test_simt_vector_equals_scalar"
+  ],
+  "boundary_fields_not_testable": [
+   "/accumulation/accumulator_bits",
+   "/accumulation/scale_application_point",
+   "/accumulation/split_k",
+   "/code_clamp/clamp_before_or_after_zero_point",
+   "/epilogue/output_saturation",
+   "/scale/underflow"
+  ],
+  "layout_unknown_primary": [],
+  "variant_unknown_fields": {
+   "nested_dq_fp16_simt": [],
+   "bf16_simt": [],
+   "mma_sm80": [
+    "/accumulation/product_dtype",
+    "/dequant/fused_multiply_add",
+    "/tiling/tile_k",
+    "/tiling/tile_m",
+    "/tiling/tile_n"
+   ],
+   "mma_sm75_fp16": [
+    "/accumulation/product_dtype",
+    "/dequant/fused_multiply_add",
+    "/tiling/tile_m",
+    "/tiling/tile_n"
+   ],
+   "dequant_linear_fallback": [
+    "/accumulation/accumulator_bits",
+    "/accumulation/accumulator_dtype",
+    "/accumulation/partial_sum_dtype",
+    "/accumulation/product_dtype",
+    "/accumulation/reduction_order",
+    "/accumulation/split_k",
+    "/epilogue/steps",
+    "/tiling"
+   ]
+  },
+  "runtime_fields_without_pending_gpu_test": [],
+  "gpu_tests_defined": [
+   "GT-DQ4",
+   "GT-ENV",
+   "GT-NEST",
+   "GT-PATH",
+   "GT-Q4",
+   "GT-RCP",
+   "GT-SIMT",
+   "GT-SPECIAL"
+  ],
+  "gpu_tests_missing": [],
+  "schema_errors": {
+   "primary": [],
+   "nested_dq_fp16_simt": [],
+   "bf16_simt": [],
+   "mma_sm80": [],
+   "mma_sm75_fp16": [],
+   "dequant_linear_fallback": []
+  },
+  "tests": {
+   "tests": 20,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time_s": 6.386,
+   "cases": {
+    "test_pinned_clone_is_tag": "passed",
+    "test_lut_literals_match_all_sources": "passed",
+    "test_threshold_literals_parsed_from_source": "passed",
+    "test_tree_equals_threshold_count": "passed",
+    "test_threshold_vs_midpoint": "passed",
+    "test_tie_goes_low": "passed",
+    "test_absmax_model": "passed",
+    "test_special_blocks_model": "passed",
+    "test_packing_high_nibble_first": "passed",
+    "test_odd_tail_padding_code": "passed",
+    "test_dynamic_map_matches_bnb": "passed",
+    "test_nested_fused_vs_unfused": "passed",
+    "test_simt_vector_equals_scalar[dt0]": "passed",
+    "test_simt_vector_equals_scalar[dt1]": "passed",
+    "test_simt_close_to_fp64_and_products_rounded": "passed",
+    "test_reference_roundtrip_error": "passed",
+    "test_gpu_tests_registry": "passed",
+    "test_b00_inputs_hash_pinned": "passed",
+    "test_contract_artifacts": "failure",
+    "test_cpu_backend_mismatches_all_attributed": "passed"
+   }
+  },
+  "cpu_backend_mismatch_unattributed": {
+   "random_normal:float32": 0,
+   "nf4_boundary:float32": 0,
+   "special:float32": 0,
+   "b00_values:float32": 0,
+   "random_normal:float16": 0,
+   "nf4_boundary:float16": 0,
+   "special:float16": 0,
+   "b00_values:float16": 0,
+   "random_normal:bfloat16": 0,
+   "nf4_boundary:bfloat16": 0,
+   "special:bfloat16": 0,
+   "b00_values:bfloat16": 0
+  },
+  "n_citations": 90,
+  "unresolved_citations": [],
+  "timing_s": {
+   "inputs": 0.2,
+   "sass": 39.8,
+   "cpu_compare": 10.3,
+   "tests": 7.2,
+   "total": 58.0
+  }
+ },
+ "rationale": "bitsandbytes 0.51.0 NF4/bs64 CUDA: contract extracted from the pinned tag and checked statically against the SASS in the shipped wheel; every primary-contract field links to pinned source. CUDA kernels were not executed (CPU-only); semantics that need execution are labelled and covered by pending GPU tests. PASS only if every criterion holds.",
+ "artifact_sha256": {
+  "native_kernel_contract.json": "c872fb7c7687d1310d47c79dd9dec3c958435d26f682d123afeb0a36643372a2",
+  "source_links.md": "96e9c45631e66eb5ff07e41ffbf872372c33ede1227b68b780249a20cddbf12b",
+  "B01_GATE.md": "7a5c994dd7482e99c932ffc6929e7684b64b6dbbd3cda73858c9ca5720c679a7",
+  "report.md": "7a5c994dd7482e99c932ffc6929e7684b64b6dbbd3cda73858c9ca5720c679a7",
+  "field_evidence.json": "8870a9236050cc56c338f829f347792af695cfebb4deefaf7cb9e0284c2a9d84",
+  "sass_checks.json": "cf22ff11694a3f38b8c32f796a2b7ab8918ff3d5678ff235cb99e5ee34b684d3",
+  "cpu_backend_compare.json": "38e3c71e9e11a0afa969e7f332b0afaacdef200d5bc696861d68d39b5998d98a",
+  "cpu_backend_compare.log": "79f843ee8de645b7db105f453f309b23b185b45c62d956c1f2bf3d9f9e6d125f",
+  "kernel_contract.schema.json": "6659edb98815bffc76ad4facd0da7c69c120532508df5a303e14b00c141abfb1",
+  "test_junit.xml": "bf877576b60bc4ad07af818c428f648b8a4eb4a5dfe120e30069acf8a396eff7",
+  "test_log.txt": "9c165d36246db1f29a1951d3797722d325b292f009d5c94cdb71cdf9a77190aa",
+  "run_log.txt": "e789ca03093dfcc5e0252a1b6fa1620a852f8ca9c168c191ee0a486bb55185b2",
+  "job_manifest.json": "bb98c663705dc13cad84cf8ef10ac522138eb55edbf7c86d06a21c1b9d12982b",
+  "contract_variants/nested_dq_fp16_simt.json": "04091f4cce36a383144f699dd7dac24ce312aae63533284ea095dd6d4f45f1af",
+  "contract_variants/bf16_simt.json": "1ecc88135fec9cb2af68d7933f76a29d1bc7e236ccebe021a2f8f5ddd4adf4b0",
+  "contract_variants/mma_sm80.json": "fea24b3559355c8ef047eef465d5730b9613f8ce8fd2668526b9fb557ea56580",
+  "contract_variants/mma_sm75_fp16.json": "5dc789fcf4fa68184877575a5712d2552ae8d44bfaa5ba82c4ce570832fd70d2",
+  "contract_variants/dequant_linear_fallback.json": "a9b4afb517bcd57bcc526bf450ce7cfacb6413ebddbffe0d79c8add0e53e2a3c",
+  "src/bnb_nf4_reference.py": "b31908c20155423e7d5302766f399ccc058ac5b9f8a1bc0dbcd99eebb358b738",
+  "src/contract_spec.py": "7a24fbd8ea8d6a4b9d7d3824d76e161902c074fd2b92afa1d61b1d9e834cf8d4",
+  "src/gpu_contract_tests.py": "b00169a82290dc18b4205feedb6e4ad76fef66d77b7038c838f400b9390e52b8",
+  "src/test_b01.py": "70b3db1cf8c9fd5273cad03ce47fb1535374ff46c60f1d41550ee03d41acd710",
+  "src/run.py": "af414bc396310a1ca5c9d7c03d8bc38ba3e833727a1c04a89a874468d1d774b4"
+ },
+ "source_commit": "9f647865738a269dad8db6b23b4a44fb72a4939f",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T16:33:40Z"
+}

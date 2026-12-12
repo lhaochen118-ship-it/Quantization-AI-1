@@ -1,0 +1,155 @@
+{
+ "job_id": "B01",
+ "dependencies": [
+  "W0-01",
+  "W0-04 (B00 run 20261212T144608Z)"
+ ],
+ "source_commit": "9f647865738a269dad8db6b23b4a44fb72a4939f",
+ "config": {
+  "backend": "bitsandbytes",
+  "version": "0.51.0",
+  "commit": "29e6264c971d7da0f1737466eab600a4d7e8ce49",
+  "quant_type": "nf4",
+  "blocksize": 64,
+  "primary_path": "CUDA gemm_4bit_simt fp16, M<=3, compress_statistics=False",
+  "variants": [
+   "bf16_simt",
+   "dequant_linear_fallback",
+   "mma_sm75_fp16",
+   "mma_sm80",
+   "nested_dq_fp16_simt"
+  ],
+  "b00_run": "runs/B00/20261212T144608Z",
+  "cpu_only": true
+ },
+ "config_hash": "ac4faf807b8b5fbd192d83b4652f49ea397d3aafdd09dfa09217fde3f7ab2475",
+ "environment": {
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.27.1",
+  "scipy": "1.18.1"
+ },
+ "created_utc": "2026-12-12T16:32:42Z",
+ "source_sha256": {
+  "bnb_nf4_reference.py": "b31908c20155423e7d5302766f399ccc058ac5b9f8a1bc0dbcd99eebb358b738",
+  "contract_spec.py": "7a24fbd8ea8d6a4b9d7d3824d76e161902c074fd2b92afa1d61b1d9e834cf8d4",
+  "gpu_contract_tests.py": "b00169a82290dc18b4205feedb6e4ad76fef66d77b7038c838f400b9390e52b8",
+  "test_b01.py": "70b3db1cf8c9fd5273cad03ce47fb1535374ff46c60f1d41550ee03d41acd710",
+  "run.py": "af414bc396310a1ca5c9d7c03d8bc38ba3e833727a1c04a89a874468d1d774b4"
+ },
+ "b00_artifacts": {
+  "kernel_contract.schema.json": "6659edb98815bffc76ad4facd0da7c69c120532508df5a303e14b00c141abfb1",
+  "gate_evidence.json": "91526e6ebfca821479920055a9ddc2a87c0d3f7c5c67c65087496f55d3cd5163",
+  "adversarial_vectors.npz": "aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854"
+ },
+ "pinned_inputs": {
+  "clone": {
+   "path": "/tmp/claude-0/s/451481194147/scratchpad/b01/bnb_src",
+   "head": "29e6264c971d7da0f1737466eab600a4d7e8ce49",
+   "tag": "0.51.0",
+   "tag_commit": "29e6264c971d7da0f1737466eab600a4d7e8ce49",
+   "matches_pinned": true,
+   "worktree_clean": true,
+   "commit_date": "2026-12-11T13:20:12-05:00 Release 0.51.0"
+  },
+  "wheel": {
+   "file": "bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+   "sha256": "9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4",
+   "bytes": 50225216,
+   "libs": {
+    "libbitsandbytes_cpu.so": {
+     "sha256": "53109224f147173b9ac3ec37d0382d94f2db825b8b15bc5010aa288422c05348",
+     "bytes": 63464,
+     "record_hash": "sha256=UxCSJPFHFzuaw-w30DgtlPLbgluLFbxQEKoohCLAU0g"
+    },
+    "libbitsandbytes_cuda118.so": {
+     "sha256": "818196cfab17b3646be06f047567de06e069dd927c0c40f49c0328c07d0029c9",
+     "bytes": 21961616,
+     "record_hash": "sha256=gYGWz6sXs2Rr4G8EdWfeBuBp3ZJ8DED0nAMowH0AKck"
+    },
+    "libbitsandbytes_cuda124.so": {
+     "sha256": "f94f9008b9ccc6fa6cd00b4acde50117aebe69e534e8a88df79d1afbc4dab400",
+     "bytes": 21442384,
+     "record_hash": "sha256=-U-QCLnMxvps0AtKzeUBF66-aeU06KiN950a-8TatAA"
+    },
+    "libbitsandbytes_cuda126.so": {
+     "sha256": "42cc7167d0d6edeadce4f570de72873e42cb9b6cc7f7e2b385dc0d28f1cafb67",
+     "bytes": 21530912,
+     "record_hash": "sha256=QsxxZ9DW7erc5PVw3nKHPkLLm2zH9-KzhdwNKPHK-2c"
+    },
+    "libbitsandbytes_cuda128.so": {
+     "sha256": "bd911d12206c923dd1a4397dd21b49bb55a41d283b3e1a2a85e50f9d6ad0ad11",
+     "bytes": 26692016,
+     "record_hash": "sha256=vZEdEiBskj3RpDl90htJu1WkHSg7PhoqheUPnWrQrRE"
+    },
+    "libbitsandbytes_cuda130.so": {
+     "sha256": "14bc8f6a1475d49eaa1adb0d8dd677100b45f0d4dd30298279d9c334ada5978a",
+     "bytes": 4020464,
+     "record_hash": "sha256=FLyPahR11J6qGtsNjdZ3EAtF8NTdMCmCednDNK2ll4o"
+    },
+    "libbitsandbytes_cuda132.so": {
+     "sha256": "56c592a40f661af5af50ddba51da93c3eb8c85fe91fc9f5f467164d10dde3d96",
+     "bytes": 4010008,
+     "record_hash": "sha256=VsWSpA9mGvWvUN26UdqTw-uMhf6R_J9fRnFk0Q3ePZY"
+    },
+    "libbitsandbytes_cuda134.so": {
+     "sha256": "13a75242cfafac869947daac80bd88eeec4720089a6be3ea0a0fa38ee41f0863",
+     "bytes": 4113048,
+     "record_hash": "sha256=E6dSQs-vrIaZR9qsgL2I7uxHIAiaa-PqCg-jjuQfCGM"
+    },
+    "libbitsandbytes_cuda135.so": {
+     "sha256": "628d90695b1130f6e74aafa70459f3db831128ed9fe9c58ade94bf06101fb6d8",
+     "bytes": 4126264,
+     "record_hash": "sha256=Yo2QaVsRMPbnSq-nBFnz24MRKO2f6cWK3pS_BhAfttg"
+    },
+    "libbitsandbytes_rocm64.so": {
+     "sha256": "32ff68d51c0791015da76d683f263417fbeffe25f377f97f156107c9c347bc64",
+     "bytes": 2296592,
+     "record_hash": "sha256=Mv9o1RwHkQFdp21oPyY0F_vv_iXzd_l_FWEHycNHvGQ"
+    },
+    "libbitsandbytes_rocm70.so": {
+     "sha256": "6456158f016894292bde89d3a52365343a593a4a123ba88bc96d359218abad7f",
+     "bytes": 2276112,
+     "record_hash": "sha256=ZFYVjwFolCkr3onTpSNlNDpZOkoSO6iLyW01khirrX8"
+    },
+    "libbitsandbytes_rocm71.so": {
+     "sha256": "256c4f327960d04a2ec830ff102a44e804f50ee43d83adb0c3494a1755b4b979",
+     "bytes": 2272016,
+     "record_hash": "sha256=JWxPMnlg0EouyDD_ECpE6AT1DuQ9g62ww0lKF1W0uXk"
+    },
+    "libbitsandbytes_rocm714.so": {
+     "sha256": "4adaeb4e25f1080ff1523aa94b1181c1ac9b9695140afdb75e2f8bec94b0f401",
+     "bytes": 2485224,
+     "record_hash": "sha256=StrrTiXxCA_xUjqpSxGBwayblpUUCv23Xi-L7JSw9AE"
+    },
+    "libbitsandbytes_rocm715.so": {
+     "sha256": "f1e32017c4b5db1a2af54486f9db33f5b7adfbc822f70cd63c6bc238eef7d097",
+     "bytes": 2493368,
+     "record_hash": "sha256=8eMgF8S12xoq9USG-dsz9bet-8gi9wzWPGvCOO730Jc"
+    },
+    "libbitsandbytes_rocm72.so": {
+     "sha256": "317a30abba28ffe6bce222108f633088f001532d860f539343a6f339defc5b8b",
+     "bytes": 2345744,
+     "record_hash": "sha256=MXowq7oo_-a84iIQj2MwiPABUy2GD1OTQ6bzOd78W4s"
+    },
+    "libbitsandbytes_xpu2025.so": {
+     "sha256": "1793ebb38351d461dfe3f7d227f688f315edba4ea7a46d9e90499ef4b71cacd8",
+     "bytes": 320024,
+     "record_hash": "sha256=F5Prs4NR1GHf4_fSJ_aI8xXtuk6npG2ekEme9LccrNg"
+    },
+    "libbitsandbytes_xpu2026.so": {
+     "sha256": "7187994932ce0807ac8062f81af5398dc8e9940b88881bf1421b34f2924864cc",
+     "bytes": 303496,
+     "record_hash": "sha256=cYeZSTLOCAesgGL4GvU5jcjplAuIiBvxQhs08pJIZMw"
+    }
+   }
+  },
+  "tools": {
+   "cuobjdump": "Build cuda_13.5.r13.5/compiler.39431206_0",
+   "nvdisasm": "Build cuda_13.5.r13.5/compiler.39431206_0"
+  }
+ },
+ "jsonschema_version": "4.26.0"
+}

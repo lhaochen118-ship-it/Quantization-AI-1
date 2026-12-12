@@ -45,7 +45,7 @@
   "pushed_at": 1797069848.7140524,
   "shape": "rtx",
   "slug": "akv-k03-q-b2",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 1
  },
@@ -59,7 +59,7 @@
   "pushed_at": 1797069852.6616826,
   "shape": "rtx",
   "slug": "akv-k03-q-b3",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 1
  },
@@ -73,7 +73,7 @@
   "pushed_at": 1797069856.6115406,
   "shape": "rtx",
   "slug": "akv-k03-q-b4",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 1
  },

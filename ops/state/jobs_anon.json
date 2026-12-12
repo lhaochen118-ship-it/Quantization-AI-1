@@ -179,6 +179,8 @@
   "alias": "k05",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
+  "finished_at": 1797045136.1939805,
+  "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {},
   "node": "R03_O",
@@ -187,8 +189,9 @@
   "shape": "rtx",
   "slug": "req-r03-o-s43",
   "started_at": 1797044366.9773793,
-  "status": "RUNNING",
+  "status": "DONE",
   "track": "REQ",
-  "tries": 1
+  "tries": 1,
+  "wall_h": 0.21
  }
 }

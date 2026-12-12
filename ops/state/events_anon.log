@@ -441,3 +441,15 @@
 2026-12-12T14:33:22Z PUSH akv-k03-q-b4 [AKV/K03_Q] -> k05 (rtx) code eb7779f7b51d-99c7a92b9a56
 2026-12-12T14:34:11Z RUNNING akv-k03-q-b4 on k05 (queued 0 min)
 2026-12-12T14:35:06Z DONE akv-k03-q-b4 (COMPLETE, DONE) on k05
+2026-12-12T14:35:53Z QUEUE-TIMEOUT req-r02-q on k11 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:36:02Z QUEUE-TIMEOUT cdq-e05v2-pw on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:36:10Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k10 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:36:19Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k13 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:36:25Z PUSH cdq-e05v2-pw [CDQ/E05] -> k09 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T14:36:30Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k06 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T14:36:34Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k08 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T14:36:38Z PUSH req-r02-q [REQ/R02_Q] -> k13 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T14:43:29Z QUEUE-TIMEOUT req-r03-o-s29 on k07 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:43:37Z QUEUE-TIMEOUT req-r03-o-s43 on k12 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:43:55Z PUSH req-r03-o-s29 [REQ/R03_O] -> k10 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T14:43:59Z PUSH req-r03-o-s43 [REQ/R03_O] -> k07 (rtx) code 2b45de8291fa-99c7a92b9a56

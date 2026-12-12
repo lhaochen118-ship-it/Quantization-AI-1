@@ -274,7 +274,7 @@
   "wall_h": 0.11
  },
  "cdq-e05v2-ld1": {
-  "alias": "k10",
+  "alias": "k06",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
@@ -282,16 +282,17 @@
    "k09": 1,
    "k03": 1,
    "k07": 1,
-   "k12": 1
+   "k12": 1,
+   "k10": 1
   },
   "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797082529.5982137,
+  "pushed_at": 1797086190.064459,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld1",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 5
+  "tries": 6
  },
  "cdq-e05v2-ld10": {
   "alias": "k11",
@@ -315,11 +316,12 @@
   "wall_h": 0.16
  },
  "cdq-e05v2-ld3": {
-  "alias": "k13",
+  "alias": "k08",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
   "misses": {
+   "k13": 1,
    "k04": 1,
    "k07": 1,
    "k12": 1,
@@ -327,19 +329,20 @@
   },
   "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797082533.5612862,
+  "pushed_at": 1797086194.137432,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld3",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 5
+  "tries": 6
  },
  "cdq-e05v2-pw": {
-  "alias": "k08",
+  "alias": "k09",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
   "misses": {
+   "k08": 1,
    "k06": 1,
    "k03": 1,
    "k07": 1,
@@ -347,12 +350,12 @@
   },
   "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797082525.5354068,
+  "pushed_at": 1797086185.808634,
   "shape": "rtx",
   "slug": "cdq-e05v2-pw",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 5
+  "tries": 6
  },
  "req-r01": {
   "code_sha": "9830d3483cea-99c7a92b9a56",
@@ -383,7 +386,7 @@
   "wall_h": 0.17
  },
  "req-r02-q": {
-  "alias": "k11",
+  "alias": "k13",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 0.9,
   "kind": "gpu",
@@ -391,6 +394,7 @@
    "k08": 1,
    "k09": 1,
    "k05": 1,
+   "k11": 1,
    "k06": 4,
    "k03": 1,
    "k04": 1,
@@ -400,12 +404,12 @@
   },
   "needs_codecheck": true,
   "node": "R02_Q",
-  "pushed_at": 1797082537.5251172,
+  "pushed_at": 1797086198.2085512,
   "shape": "rtx",
   "slug": "req-r02-q",
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 13
+  "tries": 14
  },
  "req-r03-o-s17": {
   "alias": "k05",
@@ -430,7 +434,7 @@
   "wall_h": 0.19
  },
  "req-r03-o-s29": {
-  "alias": "k07",
+  "alias": "k10",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797045228.3886075,
@@ -439,21 +443,22 @@
   "misses": {
    "k11": 1,
    "k03": 1,
-   "k04": 1
+   "k04": 1,
+   "k07": 1
   },
   "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797083003.032503,
+  "pushed_at": 1797086635.2654037,
   "shape": "rtx",
   "slug": "req-r03-o-s29",
   "started_at": 1797044289.07691,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 5,
+  "tries": 6,
   "wall_h": 0.26
  },
  "req-r03-o-s43": {
-  "alias": "k12",
+  "alias": "k07",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797045136.1939805,
@@ -462,17 +467,18 @@
   "misses": {
    "k05": 1,
    "k03": 1,
-   "k04": 1
+   "k04": 1,
+   "k12": 1
   },
   "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797083007.327724,
+  "pushed_at": 1797086639.2301643,
   "shape": "rtx",
   "slug": "req-r03-o-s43",
   "started_at": 1797044366.9773793,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 5,
+  "tries": 6,
   "wall_h": 0.21
  }
 }

@@ -1,0 +1,396 @@
+{
+ "track": "CDQ",
+ "job_id": "E04_L",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "PASS",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e04l/meta.json": "40e3f80feb94f44884e8bbcf60b792dfe46e4f1a57294ce63046f261760e2591",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e04l/out/meta.json"
+ ],
+ "metric_summary": {
+  "criteria": {
+   "legal": true,
+   "null_rms_matched": true,
+   "restored_blocks": true,
+   "pair_shuffled_null": true,
+   "n_primary": true,
+   "finite": true
+  },
+  "probe": [
+   {
+    "intervention": "gptq_w3",
+    "split": "dev",
+    "DNR": 0.5035456113555432,
+    "R_cov": 1.090374108280484,
+    "retention": 0.5759493670886076,
+    "dir_retention": 0.9208860759493672,
+    "margin_rmse": 4.239759792008593,
+    "n_primary": 316,
+    "text_kl": 1.3935300293378532,
+    "kind": "reference",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": NaN
+   },
+   {
+    "intervention": "gptq_w3",
+    "split": "mech",
+    "DNR": 0.5450644649904633,
+    "R_cov": 1.0517940038262592,
+    "retention": 0.525,
+    "dir_retention": 0.8678571428571429,
+    "margin_rmse": 4.296689222393427,
+    "n_primary": 1120,
+    "text_kl": 1.3935300293378532,
+    "kind": "reference",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": NaN
+   },
+   {
+    "intervention": "gptq_w3_pairshuf",
+    "split": "dev",
+    "DNR": 0.5786533721004669,
+    "R_cov": 0.7996243101482499,
+    "retention": 0.6214511041009464,
+    "dir_retention": 0.7854889589905363,
+    "margin_rmse": 4.239759792008593,
+    "n_primary": 317,
+    "text_kl": NaN,
+    "kind": "pair_shuffled_null",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": NaN
+   },
+   {
+    "intervention": "gptq_w3_pairshuf",
+    "split": "mech",
+    "DNR": 0.6532079264059181,
+    "R_cov": 0.8984296034972699,
+    "retention": 0.5882352941176471,
+    "dir_retention": 0.7023705004389815,
+    "margin_rmse": 4.296689222393427,
+    "n_primary": 1139,
+    "text_kl": NaN,
+    "kind": "pair_shuffled_null",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": NaN
+   },
+   {
+    "intervention": "null0_w3",
+    "split": "dev",
+    "DNR": 0.8010386976299182,
+    "R_cov": 1.078475317240143,
+    "retention": 0.1518987341772152,
+    "dir_retention": 0.7658227848101266,
+    "margin_rmse": 6.533278135582557,
+    "n_primary": 316,
+    "text_kl": 1.4650661908090117,
+    "kind": "matched_rms_code_null",
+    "rms_ratio_median": 0.9985315799713136,
+    "rms_ratio_min": 0.9960084557533264,
+    "rms_ratio_max": 1.0000503063201904,
+    "layer": NaN
+   },
+   {
+    "intervention": "null0_w3",
+    "split": "mech",
+    "DNR": 0.9438335571081032,
+    "R_cov": 1.0703265601341792,
+    "retention": 0.0366071428571428,
+    "dir_retention": 0.5928571428571429,
+    "margin_rmse": 7.096182442107238,
+    "n_primary": 1120,
+    "text_kl": 1.4650661908090117,
+    "kind": "matched_rms_code_null",
+    "rms_ratio_median": 0.9985315799713136,
+    "rms_ratio_min": 0.9960084557533264,
+    "rms_ratio_max": 1.0000503063201904,
+    "layer": NaN
+   },
+   {
+    "intervention": "null1_w3",
+    "split": "dev",
+    "DNR": 0.8603602671329248,
+    "R_cov": 1.773262660036375,
+    "retention": 0.1645569620253164,
+    "dir_retention": 0.6139240506329114,
+    "margin_rmse": 5.541229787691758,
+    "n_primary": 316,
+    "text_kl": 1.3126708697527647,
+    "kind": "matched_rms_code_null",
+    "rms_ratio_median": 0.9985557198524476,
+    "rms_ratio_min": 0.9966067671775818,
+    "rms_ratio_max": 0.999606728553772,
+    "layer": NaN
+   },
+   {
+    "intervention": "null1_w3",
+    "split": "mech",
+    "DNR": 0.9367347840704784,
+    "R_cov": 1.7755990865206988,
+    "retention": 0.0883928571428571,
+    "dir_retention": 0.6169642857142857,
+    "margin_rmse": 5.81045300032124,
+    "n_primary": 1120,
+    "text_kl": 1.3126708697527647,
+    "kind": "matched_rms_code_null",
+    "rms_ratio_median": 0.9985557198524476,
+    "rms_ratio_min": 0.9966067671775818,
+    "rms_ratio_max": 0.999606728553772,
+    "layer": NaN
+   },
+   {
+    "intervention": "restore_L0_w3",
+    "split": "dev",
+    "DNR": 0.5130499316439978,
+    "R_cov": 1.1514196368977814,
+    "retention": 0.509493670886076,
+    "dir_retention": 0.939873417721519,
+    "margin_rmse": 4.314805370182253,
+    "n_primary": 316,
+    "text_kl": 1.5244306847453115,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 0.0
+   },
+   {
+    "intervention": "restore_L0_w3",
+    "split": "mech",
+    "DNR": 0.6031726818448456,
+    "R_cov": 1.2355129266618898,
+    "retention": 0.4839285714285714,
+    "dir_retention": 0.9026785714285714,
+    "margin_rmse": 4.430197133042579,
+    "n_primary": 1120,
+    "text_kl": 1.5244306847453115,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 0.0
+   },
+   {
+    "intervention": "restore_L9_w3",
+    "split": "dev",
+    "DNR": 0.4094082072449807,
+    "R_cov": 0.9104411521346568,
+    "retention": 0.6487341772151899,
+    "dir_retention": 0.9272151898734176,
+    "margin_rmse": 3.9887886201171248,
+    "n_primary": 316,
+    "text_kl": 1.3773620310239494,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 9.0
+   },
+   {
+    "intervention": "restore_L9_w3",
+    "split": "mech",
+    "DNR": 0.4457911241654912,
+    "R_cov": 0.9821918684675492,
+    "retention": 0.6517857142857143,
+    "dir_retention": 0.8473214285714286,
+    "margin_rmse": 3.87257063926979,
+    "n_primary": 1120,
+    "text_kl": 1.3773620310239494,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 9.0
+   },
+   {
+    "intervention": "restore_L18_w3",
+    "split": "dev",
+    "DNR": 0.5081972601273838,
+    "R_cov": 1.1432503539243644,
+    "retention": 0.5822784810126582,
+    "dir_retention": 0.939873417721519,
+    "margin_rmse": 4.197445484563446,
+    "n_primary": 316,
+    "text_kl": 1.3815010376274586,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 18.0
+   },
+   {
+    "intervention": "restore_L18_w3",
+    "split": "mech",
+    "DNR": 0.5520880372290858,
+    "R_cov": 1.1468284097537929,
+    "retention": 0.5428571428571428,
+    "dir_retention": 0.8678571428571429,
+    "margin_rmse": 4.232090167621115,
+    "n_primary": 1120,
+    "text_kl": 1.3815010376274586,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 18.0
+   },
+   {
+    "intervention": "restore_L27_w3",
+    "split": "dev",
+    "DNR": 0.4958803252597304,
+    "R_cov": 1.025268241246689,
+    "retention": 0.5474683544303798,
+    "dir_retention": 0.9240506329113924,
+    "margin_rmse": 4.296849193613804,
+    "n_primary": 316,
+    "text_kl": 1.3820225717499852,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 27.0
+   },
+   {
+    "intervention": "restore_L27_w3",
+    "split": "mech",
+    "DNR": 0.5336460019456877,
+    "R_cov": 0.9737055142767598,
+    "retention": 0.5232142857142857,
+    "dir_retention": 0.8696428571428572,
+    "margin_rmse": 4.377227002446529,
+    "n_primary": 1120,
+    "text_kl": 1.3820225717499852,
+    "kind": "block_restoration",
+    "rms_ratio_median": NaN,
+    "rms_ratio_min": NaN,
+    "rms_ratio_max": NaN,
+    "layer": 27.0
+   }
+  ]
+ },
+ "confidence_intervals": {
+  "null0_w3-minus-gptq_w3": {
+   "dDNR": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.3987690921176399,
+    "lo": 0.38065322342284214,
+    "hi": 0.4161389039834952,
+    "p_two": 0.0
+   },
+   "dR_cov": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.018532556307919723,
+    "lo": -0.021640376304420988,
+    "hi": 0.05974014849271884,
+    "p_two": 0.383
+   }
+  },
+  "null1_w3-minus-gptq_w3": {
+   "dDNR": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.39167031908001526,
+    "lo": 0.3766097038214551,
+    "hi": 0.4065001470374232,
+    "p_two": 0.0
+   },
+   "dR_cov": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.7238050826944398,
+    "lo": 0.6799814175358441,
+    "hi": 0.7681196023833387,
+    "p_two": 0.0
+   }
+  },
+  "restore_L0_w3-minus-gptq_w3": {
+   "dDNR": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.05810821685438228,
+    "lo": 0.04939887832326902,
+    "hi": 0.066397214598962,
+    "p_two": 0.0
+   },
+   "dR_cov": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.18371892283563063,
+    "lo": 0.15551450992659474,
+    "hi": 0.21093043750324464,
+    "p_two": 0.0
+   }
+  },
+  "restore_L9_w3-minus-gptq_w3": {
+   "dDNR": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": -0.09927334082497213,
+    "lo": -0.10819563553101037,
+    "hi": -0.09074976064086747,
+    "p_two": 0.0
+   },
+   "dR_cov": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": -0.06960213535871007,
+    "lo": -0.09903643310035723,
+    "hi": -0.04162160219574625,
+    "p_two": 0.0
+   }
+  },
+  "restore_L18_w3-minus-gptq_w3": {
+   "dDNR": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.0070235722386226,
+    "lo": 0.004453452670440899,
+    "hi": 0.009585801379245211,
+    "p_two": 0.0
+   },
+   "dR_cov": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": 0.09503440592753365,
+    "lo": 0.08560494699729786,
+    "hi": 0.10426547936425343,
+    "p_two": 0.0
+   }
+  },
+  "restore_L27_w3-minus-gptq_w3": {
+   "dDNR": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": -0.011418463044775673,
+    "lo": -0.012389255054602033,
+    "hi": -0.010476132004602992,
+    "p_two": 0.0
+   },
+   "dR_cov": {
+    "n_edges": 1120,
+    "n_worlds": 1120,
+    "est": -0.07808848954949943,
+    "lo": -0.08327090363331906,
+    "hi": -0.07309954399972475,
+    "p_two": 0.0
+   }
+  }
+ },
+ "decision_reason": "intervention protocol valid (diagnostic; direction may be negative)",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T22:07:47Z",
+ "code_commit": ""
+}

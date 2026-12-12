@@ -1,0 +1,60 @@
+{
+ "status": "DONE",
+ "node": "E04_L",
+ "job_id": "cdq-e04l",
+ "cfg": {
+  "model": "unsloth/Llama-3.2-3B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "node": "E04_L",
+  "job_id": "cdq-e04l",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.114,
+  "model_load": 54.5,
+  "tokenize": 0.363,
+  "teacher_pairs": 17.044,
+  "text_load": 0.463,
+  "teacher_text": 2.611,
+  "quant_gptq": 73.175,
+  "total_s": 312.3
+ },
+ "wall_s": 318.1,
+ "peak_vram_gb": 23.61,
+ "artifacts": {
+  "block_probe.csv": "7ebe63a406dbfb306ab58d5f037837849c1a7557f976a6b4dcd5abb25fac7cb8",
+  "cells.jsonl": "d48f801269cee26eba16cf755cef0d12ec077a717b115028d80f234454bbdc5d",
+  "e04_summary.json": "bb8e3f1d11733e43b6c2455c29404b1f5aa9539db0f19000192437c8aa7f9e49",
+  "edges_gptq_w3_dev.parquet": "8d379dccbddc30f42624e9134b9beb791ae794801d0c002cd255d10b05d61767",
+  "edges_gptq_w3_mech.parquet": "f49c03be1fa0d76b5893345d1971ff8eca17c3762d2faf628ed5110fc94b38f1",
+  "edges_gptq_w3_pairshuf_dev.parquet": "df0516221ea98e16f6a9206f8bcdeb0ee6e35824e370bb9d3922e369a17c38e4",
+  "edges_gptq_w3_pairshuf_mech.parquet": "056a906405a6155c05c22ca144ff6419aa08e11121d6ab48656dccc6660c6c01",
+  "edges_null0_w3_dev.parquet": "bc8e9751d32be61c2b90c6f74788842f7ad73759c70f48f6f0204f6dcf32fe51",
+  "edges_null0_w3_mech.parquet": "8354ded6acbb14ac38709b707dad7d0c273563340cc2af28b55861608a0700aa",
+  "edges_null1_w3_dev.parquet": "2413171d0485b3020c74b7799acad46a164e307fd831e4a74362c1ff4286f80a",
+  "edges_null1_w3_mech.parquet": "deab3416f5feb765cc4a1ceba24af581f4bf64abc8015275afbe5bd72ecffc7a",
+  "edges_restore_L0_w3_dev.parquet": "ecf56f84f434e70f2480aa333825c9477db7fa70c47ec3e4316887255d2b0d04",
+  "edges_restore_L0_w3_mech.parquet": "c8637b9333f9e40ae5239ee1ab949c051086338bff4f6a411e38261adf1b892f",
+  "edges_restore_L18_w3_dev.parquet": "11eed149682af8609a5212d94c43bd68598585d669908f36cd8aafc63e139448",
+  "edges_restore_L18_w3_mech.parquet": "20ad73146cd8b22358c6b608ff4d159fd5ae7b2447668f4e390027b5276f1558",
+  "edges_restore_L27_w3_dev.parquet": "aa3634bca164f8b1be7619bd1425d6c8f4848846f220b4ecfa727a7b138bdde1",
+  "edges_restore_L27_w3_mech.parquet": "fe27914d5d19609042e1317166899c88e379ffbd90e6b09b0344c6ee71561947",
+  "edges_restore_L9_w3_dev.parquet": "bba7c81015441d13cef34ac15034e32c9227dc30f8f8b392b5ea179d0a67ceee",
+  "edges_restore_L9_w3_mech.parquet": "476c77bf491cfb6c1c5c7e28ef6efa93e792da19a813f26b9c933089d31791ac",
+  "graph.jsonl": "7501c4bde4da30f45ddd141c7e16f8300dac02eed09c01248e3143e21abb4f30",
+  "manifest.json": "8b48177cc4d1c5a78430f6f26576771b016e8c1a051e49e080421f304ed473d2"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T22:06:22Z",
+ "track": "CDQ"
+}

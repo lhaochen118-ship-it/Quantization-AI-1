@@ -1,0 +1,10 @@
+{
+ "status": "COMPLETE",
+ "n_windows": 48,
+ "audit_records": 11520,
+ "audit_violations": 0,
+ "P1_passed": false,
+ "P2_passed": true,
+ "P_fp16_policy": "none",
+ "finished_utc": "2026-12-12T19:12:31Z"
+}

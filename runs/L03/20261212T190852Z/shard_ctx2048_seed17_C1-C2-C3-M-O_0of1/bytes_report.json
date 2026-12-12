@@ -1,0 +1,120 @@
+{
+ "formula": {
+  "k_codes": 1474560,
+  "k_scale": 368640,
+  "k_min": 368640,
+  "v_codes": 1474560,
+  "v_scale": 368640,
+  "v_min": 368640,
+  "res_k": 786432,
+  "res_v": 786432,
+  "total": 5996544,
+  "fp16_uncompressed": 25165824,
+  "n_sealed_blocks": 60,
+  "residual_tokens": 128,
+  "bits_per_element_effective": 3.8125
+ },
+ "P2_dumps": {
+  "C1": {
+   "cluster": "2048_000",
+   "tensor_bytes": 5996544,
+   "file_bytes": 6011536,
+   "container_header_bytes": 14992,
+   "formula_bytes": 5996544,
+   "components_dump": {
+    "k_codes": 1474560,
+    "k_scale": 368640,
+    "k_min": 368640,
+    "v_codes": 1474560,
+    "v_scale": 368640,
+    "v_min": 368640,
+    "res_k": 786432,
+    "res_v": 786432
+   },
+   "dump_sha256": "c4621128b4794c019cfa3826d63ca60ca0ba99cbd74871dc781b5566ccfb63ae",
+   "reload_dequant_bit_exact": true,
+   "passed": true
+  },
+  "C2": {
+   "cluster": "2048_000",
+   "tensor_bytes": 5996544,
+   "file_bytes": 6011536,
+   "container_header_bytes": 14992,
+   "formula_bytes": 5996544,
+   "components_dump": {
+    "k_codes": 1474560,
+    "k_scale": 368640,
+    "k_min": 368640,
+    "v_codes": 1474560,
+    "v_scale": 368640,
+    "v_min": 368640,
+    "res_k": 786432,
+    "res_v": 786432
+   },
+   "dump_sha256": "7ed0caa40175666c9886db658b7a0d34357190cef0d321231d761f4389713f0a",
+   "reload_dequant_bit_exact": true,
+   "passed": true
+  },
+  "C3": {
+   "cluster": "2048_000",
+   "tensor_bytes": 5996544,
+   "file_bytes": 6011536,
+   "container_header_bytes": 14992,
+   "formula_bytes": 5996544,
+   "components_dump": {
+    "k_codes": 1474560,
+    "k_scale": 368640,
+    "k_min": 368640,
+    "v_codes": 1474560,
+    "v_scale": 368640,
+    "v_min": 368640,
+    "res_k": 786432,
+    "res_v": 786432
+   },
+   "dump_sha256": "ee6ae42ae3b916f429aff26e4c5f0eabfa149f2f4275af7eddde0926daca40c1",
+   "reload_dequant_bit_exact": true,
+   "passed": true
+  },
+  "M": {
+   "cluster": "2048_000",
+   "tensor_bytes": 5996544,
+   "file_bytes": 6011536,
+   "container_header_bytes": 14992,
+   "formula_bytes": 5996544,
+   "components_dump": {
+    "k_codes": 1474560,
+    "k_scale": 368640,
+    "k_min": 368640,
+    "v_codes": 1474560,
+    "v_scale": 368640,
+    "v_min": 368640,
+    "res_k": 786432,
+    "res_v": 786432
+   },
+   "dump_sha256": "1f2014912e4d95d9700bacd0bc001578627b26572bd886600667199c7efbd367",
+   "reload_dequant_bit_exact": true,
+   "passed": true
+  },
+  "O": {
+   "cluster": "2048_000",
+   "tensor_bytes": 5996544,
+   "file_bytes": 6011536,
+   "container_header_bytes": 14992,
+   "formula_bytes": 5996544,
+   "components_dump": {
+    "k_codes": 1474560,
+    "k_scale": 368640,
+    "k_min": 368640,
+    "v_codes": 1474560,
+    "v_scale": 368640,
+    "v_min": 368640,
+    "res_k": 786432,
+    "res_v": 786432
+   },
+   "dump_sha256": "970d7341ad1db51ed539dad41deba038dc181ba72953476ceae13da70d520db7",
+   "reload_dequant_bit_exact": true,
+   "passed": true
+  }
+ },
+ "formula_text": "per layer: Hkv*nb*B*d*2/8 (K codes) + Hkv*nb*d*2*2 (K scale+min fp16) + Hkv*nb*B*d*2/8 (V codes) + Hkv*nb*B*(d/G)*2*2 (V scale+min fp16) + Hkv*(P-nb*B)*d*2*2 (fp16 residual K,V); nb=floor((P-R)/B)"
+}

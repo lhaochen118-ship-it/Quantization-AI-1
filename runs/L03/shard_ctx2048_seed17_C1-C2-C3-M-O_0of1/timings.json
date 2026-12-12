@@ -1,0 +1,308 @@
+{
+ "setup": {
+  "setup": 14.79,
+  "preflight_fp16": 1.81
+ },
+ "batches": [
+  {
+   "windows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "arms": {
+    "C1": {
+     "encode_s": 0.06,
+     "eval_s": 0.5,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 0
+    },
+    "C2": {
+     "encode_s": 1.64,
+     "eval_s": 0.45,
+     "peak_workspace_bytes": 2798387712,
+     "accepted_moves": 21750661
+    },
+    "C3": {
+     "encode_s": 19.43,
+     "eval_s": 0.45,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 26240523
+    },
+    "M": {
+     "encode_s": 1.1,
+     "eval_s": 0.44,
+     "peak_workspace_bytes": 2798387712,
+     "accepted_moves": 22605886
+    },
+    "O": {
+     "encode_s": 7.11,
+     "eval_s": 0.44,
+     "peak_workspace_bytes": 3065616896,
+     "accepted_moves": 22060975
+    }
+   },
+   "reference_s": 0.9
+  },
+  {
+   "windows": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "arms": {
+    "C1": {
+     "encode_s": 0.02,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2710045184,
+     "accepted_moves": 0
+    },
+    "C2": {
+     "encode_s": 1.58,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 21761596
+    },
+    "C3": {
+     "encode_s": 19.43,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 26253783
+    },
+    "M": {
+     "encode_s": 1.1,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 22720647
+    },
+    "O": {
+     "encode_s": 7.11,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 3066681856,
+     "accepted_moves": 22369490
+    }
+   },
+   "reference_s": 0.75
+  },
+  {
+   "windows": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "arms": {
+    "C1": {
+     "encode_s": 0.02,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2710045184,
+     "accepted_moves": 0
+    },
+    "C2": {
+     "encode_s": 1.58,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 21768238
+    },
+    "C3": {
+     "encode_s": 19.39,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 26206234
+    },
+    "M": {
+     "encode_s": 1.1,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 22628107
+    },
+    "O": {
+     "encode_s": 7.11,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 3065240064,
+     "accepted_moves": 22246352
+    }
+   },
+   "reference_s": 0.75
+  },
+  {
+   "windows": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "arms": {
+    "C1": {
+     "encode_s": 0.02,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2710045184,
+     "accepted_moves": 0
+    },
+    "C2": {
+     "encode_s": 1.58,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 21668434
+    },
+    "C3": {
+     "encode_s": 19.39,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 26144228
+    },
+    "M": {
+     "encode_s": 1.1,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 22565270
+    },
+    "O": {
+     "encode_s": 7.11,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 3066419712,
+     "accepted_moves": 22405014
+    }
+   },
+   "reference_s": 0.75
+  },
+  {
+   "windows": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "arms": {
+    "C1": {
+     "encode_s": 0.02,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2710045184,
+     "accepted_moves": 0
+    },
+    "C2": {
+     "encode_s": 1.58,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 21768818
+    },
+    "C3": {
+     "encode_s": 19.36,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 26313646
+    },
+    "M": {
+     "encode_s": 1.1,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2798125568,
+     "accepted_moves": 22687277
+    },
+    "O": {
+     "encode_s": 7.11,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 3067845120,
+     "accepted_moves": 22031479
+    }
+   },
+   "reference_s": 0.75
+  },
+  {
+   "windows": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "arms": {
+    "C1": {
+     "encode_s": 0.02,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2709651968,
+     "accepted_moves": 0
+    },
+    "C2": {
+     "encode_s": 1.57,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2797732352,
+     "accepted_moves": 21722765
+    },
+    "C3": {
+     "encode_s": 19.31,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2797732352,
+     "accepted_moves": 26168821
+    },
+    "M": {
+     "encode_s": 1.1,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 2797732352,
+     "accepted_moves": 22630940
+    },
+    "O": {
+     "encode_s": 7.11,
+     "eval_s": 0.41,
+     "peak_workspace_bytes": 3066026496,
+     "accepted_moves": 22307257
+    }
+   },
+   "reference_s": 0.74
+  }
+ ],
+ "analytic_flops": {
+  "C1": {
+   "encoder_flops_per_token": 69120.0,
+   "prefill_flops_per_token": 803776512.0,
+   "ratio": 8.599405303348799e-05,
+   "P": 2048,
+   "n_sealed": 60
+  },
+  "C2": {
+   "encoder_flops_per_token": 49039796.25,
+   "prefill_flops_per_token": 803776512.0,
+   "ratio": 0.06101173089516704,
+   "P": 2048,
+   "n_sealed": 60
+  },
+  "C3": {
+   "encoder_flops_per_token": 152270516.25,
+   "prefill_flops_per_token": 803776512.0,
+   "ratio": 0.18944384910068135,
+   "P": 2048,
+   "n_sealed": 60
+  },
+  "M": {
+   "encoder_flops_per_token": 48394676.25,
+   "prefill_flops_per_token": 803776512.0,
+   "ratio": 0.06020911973352115,
+   "P": 2048,
+   "n_sealed": 60
+  }
+ }
+}

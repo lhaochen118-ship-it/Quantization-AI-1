@@ -196,8 +196,13 @@
    "B01",
    "Z03"
   ],
-  "runs": [],
-  "status": "READY"
+  "runs": [
+   [
+    "runs/B02_SMOKE/20261212T182102Z",
+    "BLOCKED"
+   ]
+  ],
+  "status": "BLOCKED"
  },
  "C02": {
   "job_id": "W2-03",
@@ -268,7 +273,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  },
  "C03": {
   "job_id": "W3-03",

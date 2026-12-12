@@ -1,0 +1,1 @@
+{"returncode": 0, "seconds": 222.67527723312378, "entry": "jobs/L03/run.py", "args": ["--context-length", "2048", "--seed", "17", "--z03-gate", "runs/Z03/20261212T173909Z/gate_evidence.json"], "commit": "68542ec61b672d2cf72645a8a8bb0500a39509fb"}

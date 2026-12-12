@@ -219,9 +219,9 @@
   ],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T19:18:17Z",
-  "state": "QUEUED",
+  "state": "COMPLETE",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l02-1212191815",
-  "checked_utc": "2026-12-12T20:01:52Z"
+  "checked_utc": "2026-12-12T20:32:47Z"
  },
  {
   "job": "B02",
@@ -240,7 +240,30 @@
   ],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T20:02:02Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-b02-1212200159",
+  "checked_utc": "2026-12-12T20:32:47Z"
+ },
+ {
+  "job": "L04",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-l04-1212203302",
+  "kind": "gpu",
+  "commit": "b1f58e8b8ba7c1c4e2f74898139d2b7408eea7e9",
+  "entry": "jobs/L04/run.py",
+  "args": [
+   "all",
+   "--z03",
+   "runs/Z03/20261212T173909Z/gate_evidence.json"
+  ],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-olmoe"
+  ],
+  "datasets": [],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T20:33:04Z",
   "state": "PUSHED",
-  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-b02-1212200159"
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l04-1212203302"
  }
 ]

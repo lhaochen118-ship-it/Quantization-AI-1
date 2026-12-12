@@ -337,3 +337,4 @@
 2026-12-12T09:54:39Z START accounts=13 rtx=13 t4=0 pid=425
 2026-12-12T09:54:49Z QUEUE-TIMEOUT req-r02-q on k07 cancelled (rc=0); miss 1 on this account
 2026-12-12T09:55:03Z PUSH req-r02-q [REQ/R02_Q] -> k08 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T09:55:44Z QUEUE-TIMEOUT akv-k02-m0 on k08 cancelled (rc=0); miss 1 on this account

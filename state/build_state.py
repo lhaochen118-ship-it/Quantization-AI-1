@@ -9,7 +9,9 @@ decision_override = {}  # job_code -> run dir chosen by a documented decision re
 for p in glob.glob(os.path.join(ROOT, "runs/*/*_DECISION.md")):
     pass
 gates = {}
-for p in sorted(glob.glob(os.path.join(ROOT, "runs/*/*/gate_evidence.json"))):
+for p in sorted(glob.glob(os.path.join(ROOT, "runs/*/**/gate_evidence.json"), recursive=True)):
+    if "_SMOKE" in p or "/src/" in p:
+        continue   # smoke runs are never evidence
     g = json.load(open(p))
     gates.setdefault(g["job_id"], []).append((os.path.relpath(os.path.dirname(p), ROOT), g["status"]))
 ledger = json.load(open(os.path.join(ROOT, "state/kaggle_runs.json"))) if os.path.exists(os.path.join(ROOT, "state/kaggle_runs.json")) else []

@@ -180,9 +180,9 @@
   ],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T17:48:12Z",
-  "state": "QUEUED",
+  "state": "COMPLETE",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l03-1212174809",
-  "checked_utc": "2026-12-12T18:50:37Z"
+  "checked_utc": "2026-12-12T19:17:54Z"
  },
  {
   "job": "A02",
@@ -198,8 +198,8 @@
   ],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T17:48:27Z",
-  "state": "QUEUED",
+  "state": "RUNNING",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-a02-1212174824",
-  "checked_utc": "2026-12-12T18:50:37Z"
+  "checked_utc": "2026-12-12T19:17:55Z"
  }
 ]

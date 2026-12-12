@@ -398,10 +398,10 @@
    },
    "review": {
     "by": "orchestrator-agent",
-    "reason": "audited: no bug; exchange frac 0.032 < prereg bar; negative result kept. Owner approved Q family as 2nd H1 test",
-    "utc": "2026-12-12T03:52:10Z"
+    "reason": "INVALID run: race pushed gptq instead of R02-locked rtn (orchestrator bug fixed); gptq run kept as diagnostic; re-run with rtn",
+    "utc": "2026-12-12T10:39:41Z"
    },
-   "status": "FAIL"
+   "status": "PENDING"
   },
   "R03_Q": {
    "status": "PENDING"

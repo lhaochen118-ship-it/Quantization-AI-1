@@ -359,3 +359,14 @@
 2026-12-12T10:04:12Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k13 (rtx) code eb7779f7b51d-99c7a92b9a56
 2026-12-12T10:04:16Z PUSH akv-k03-q-b4 [AKV/K03_Q] -> k09 (rtx) code eb7779f7b51d-99c7a92b9a56
 2026-12-12T10:10:51Z DONE cdq-e05v2-ld10 (COMPLETE, DONE) on k11
+2026-12-12T10:15:26Z API 429: pause 90 s
+2026-12-12T10:16:57Z API 429: pause 90 s
+2026-12-12T10:18:28Z API 429: pause 90 s
+2026-12-12T10:36:22Z API 429: pause 90 s
+2026-12-12T10:39:41Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T10:39:41Z REVIEW REQ/R03_O -> PENDING: INVALID run: race pushed gptq instead of R02-locked rtn (orchestrator bug fixed); gptq run kept as diagnostic; re-run with rtn
+2026-12-12T10:39:42Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T10:39:42Z START accounts=13 rtx=13 t4=0 pid=2743
+2026-12-12T10:40:02Z PUSH req-r03-o-s17 [REQ/R03_O] -> k11 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T10:40:06Z PUSH req-r03-o-s29 [REQ/R03_O] -> k04 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T10:40:10Z PUSH req-r03-o-s43 [REQ/R03_O] -> k05 (rtx) code 2b45de8291fa-99c7a92b9a56

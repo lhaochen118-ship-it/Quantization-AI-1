@@ -1,0 +1,26 @@
+QTRI_START 2026-12-12T16:13:20Z
+QTRI_GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   1%|          | 1/179 [00:01<05:39,  1.91s/it]Loading weights:   2%|▏         | 4/179 [00:31<24:00,  8.23s/it]Loading weights:   3%|▎         | 5/179 [00:32<18:37,  6.42s/it]Loading weights:   8%|▊         | 15/179 [00:57<08:49,  3.23s/it]Loading weights:   9%|▉         | 16/179 [00:59<08:33,  3.15s/it]Loading weights:  15%|█▍        | 26/179 [01:31<08:07,  3.19s/it]Loading weights:  15%|█▌        | 27/179 [01:34<07:57,  3.14s/it]Loading weights:  21%|██        | 37/179 [02:07<07:38,  3.23s/it]Loading weights:  21%|██        | 38/179 [02:09<07:26,  3.17s/it]Loading weights:  27%|██▋       | 48/179 [02:43<07:07,  3.27s/it]Loading weights:  27%|██▋       | 49/179 [02:45<06:59,  3.23s/it]Loading weights:  33%|███▎      | 59/179 [03:19<06:35,  3.29s/it]Loading weights:  34%|███▎      | 60/179 [03:21<06:24,  3.23s/it]Loading weights:  39%|███▉      | 70/179 [03:55<05:59,  3.30s/it]Loading weights:  40%|███▉      | 71/179 [03:58<05:51,  3.26s/it]Loading weights:  45%|████▌     | 81/179 [04:27<05:00,  3.07s/it]Loading weights:  46%|████▌     | 82/179 [04:29<04:52,  3.01s/it]Loading weights:  51%|█████▏    | 92/179 [04:54<04:04,  2.81s/it]Loading weights:  52%|█████▏    | 93/179 [04:56<03:56,  2.75s/it]Loading weights:  58%|█████▊    | 103/179 [05:22<03:20,  2.64s/it]Loading weights:  58%|█████▊    | 104/179 [05:23<03:14,  2.59s/it]Loading weights:  64%|██████▎   | 114/179 [05:49<02:46,  2.56s/it]Loading weights:  64%|██████▍   | 115/179 [05:51<02:41,  2.52s/it]Loading weights:  70%|██████▉   | 125/179 [06:19<02:25,  2.69s/it]Loading weights:  70%|███████   | 126/179 [06:22<02:21,  2.68s/it]Loading weights:  76%|███████▌  | 136/179 [06:47<01:51,  2.59s/it]Loading weights:  77%|███████▋  | 137/179 [06:49<01:47,  2.55s/it]Loading weights:  82%|████████▏ | 147/179 [07:17<01:25,  2.67s/it]Loading weights:  83%|████████▎ | 148/179 [07:19<01:21,  2.64s/it]Loading weights:  88%|████████▊ | 158/179 [07:51<01:00,  2.90s/it]Loading weights:  89%|████████▉ | 159/179 [07:54<00:58,  2.91s/it]Loading weights:  94%|█████████▍| 169/179 [08:26<00:30,  3.06s/it]Loading weights:  95%|█████████▍| 170/179 [08:27<00:26,  2.91s/it]Loading weights: 100%|██████████| 179/179 [08:27<00:00,  2.83s/it]
+QTRI_LOAD allenai/OLMoE-1B-7B-0924 511.6s
+QTRI_PROGRESS quantize 16/16 3
+QTRI_PROGRESS r03_layer 1/12 549
+QTRI_PROGRESS r03_layer 2/12 553
+QTRI_PROGRESS r03_layer 3/12 557
+QTRI_PROGRESS r03_layer 4/12 560
+QTRI_PROGRESS r03_layer 5/12 563
+QTRI_PROGRESS r03_layer 6/12 567
+QTRI_PROGRESS r03_layer 7/12 571
+QTRI_PROGRESS r03_layer 8/12 575
+QTRI_PROGRESS r03_layer 9/12 578
+QTRI_PROGRESS r03_layer 10/12 582
+QTRI_PROGRESS r03_layer 11/12 585
+QTRI_PROGRESS r03_layer 12/12 588
+QTRI_EXIT 0
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 346279 bytes to __results__.html

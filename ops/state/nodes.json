@@ -399,14 +399,14 @@
    "evidence_ref": "tracks/req/state/evidence/R03_O.json",
    "gate_result": {
     "status": "FAIL",
-    "utc": "2026-12-12T03:13:48Z"
+    "utc": "2026-12-12T16:44:37Z"
    },
    "review": {
     "by": "orchestrator-agent",
     "reason": "INVALID run: race pushed gptq instead of R02-locked rtn (orchestrator bug fixed); gptq run kept as diagnostic; re-run with rtn",
     "utc": "2026-12-12T10:39:41Z"
    },
-   "status": "PENDING"
+   "status": "FAIL"
   },
   "R03_Q": {
    "active": true,

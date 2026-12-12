@@ -36,58 +36,61 @@
   "wall_h": 0.12
  },
  "akv-k03-q-b2": {
-  "alias": "k13",
+  "alias": "k11",
   "code_sha": "eb7779f7b51d-99c7a92b9a56",
   "est_h": 0.5,
   "kind": "gpu",
   "misses": {
    "k08": 1,
-   "k06": 1
+   "k06": 1,
+   "k13": 1
   },
   "needs_codecheck": true,
   "node": "K03_Q",
-  "pushed_at": 1797078675.9944496,
+  "pushed_at": 1797082343.3293903,
   "shape": "rtx",
   "slug": "akv-k03-q-b2",
-  "status": "QUEUED",
+  "status": "PUSHED",
   "track": "AKV",
-  "tries": 3
+  "tries": 4
  },
  "akv-k03-q-b3": {
+  "alias": "k05",
+  "code_sha": "eb7779f7b51d-99c7a92b9a56",
+  "est_h": 0.5,
+  "kind": "gpu",
+  "misses": {
+   "k08": 1,
+   "k06": 1,
+   "k13": 1
+  },
+  "needs_codecheck": true,
+  "node": "K03_Q",
+  "pushed_at": 1797082347.3915372,
+  "shape": "rtx",
+  "slug": "akv-k03-q-b3",
+  "status": "PUSHED",
+  "track": "AKV",
+  "tries": 4
+ },
+ "akv-k03-q-b4": {
   "alias": "k06",
   "code_sha": "eb7779f7b51d-99c7a92b9a56",
   "est_h": 0.5,
   "kind": "gpu",
   "misses": {
    "k08": 1,
-   "k13": 1
-  },
-  "needs_codecheck": true,
-  "node": "K03_Q",
-  "pushed_at": 1797078680.1772072,
-  "shape": "rtx",
-  "slug": "akv-k03-q-b3",
-  "status": "QUEUED",
-  "track": "AKV",
-  "tries": 3
- },
- "akv-k03-q-b4": {
-  "alias": "k08",
-  "code_sha": "eb7779f7b51d-99c7a92b9a56",
-  "est_h": 0.5,
-  "kind": "gpu",
-  "misses": {
    "k09": 1,
    "k13": 1
   },
   "needs_codecheck": true,
   "node": "K03_Q",
-  "pushed_at": 1797078684.0399306,
+  "pushed_at": 1797082351.4351919,
   "shape": "rtx",
   "slug": "akv-k03-q-b4",
-  "status": "QUEUED",
+  "status": "PUSHED",
   "track": "AKV",
-  "tries": 3
+  "tries": 4
  },
  "cdq-e01": {
   "code_sha": "a939d80ecb5b-99c7a92b9a56",

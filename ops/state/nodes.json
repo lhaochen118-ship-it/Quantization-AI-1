@@ -210,14 +210,14 @@
    "evidence_ref": "tracks/cdq/state/evidence/E02.json",
    "gate_result": {
     "status": "PASS",
-    "utc": "2026-12-11T17:44:13Z"
+    "utc": "2026-12-12T02:59:27Z"
    },
    "review": {
     "by": "orchestrator-agent",
     "reason": "generator v2 (PREREG v1.2) after E03_Q eligibility FAIL; old run STALE",
     "utc": "2026-12-12T02:38:19Z"
    },
-   "status": "PENDING"
+   "status": "PASS"
   },
   "E03_L": {
    "status": "PENDING"

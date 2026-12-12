@@ -3,10 +3,10 @@
  "job_id": "E02",
  "candidate_version": "cdq-wave1-v1",
  "status": "PASS",
- "threshold_version": "CDQ-PREREG-v1.1-2026-12-11",
+ "threshold_version": "CDQ-PREREG-v1.2-2026-12-12",
  "input_hashes": {
-  "cdq-e02-m0/meta.json": "227e819050b41e3e7114c60f2950f9d20d7ef60bf660e42f7e6b8b04fa524708",
-  "PREREG.md": "a0c03b1affd82cbf909629c1e14061ee41d17c1354742a561bbf820f54166340"
+  "cdq-e02-m0/meta.json": "8f46d0e82e6c4a5b0befe13dae7091a0f596575e1e3cb3671e8848ec096761f0",
+  "PREREG.md": "6a51c129d1c9eab412937a70d44923f2d74bf1cacb9fe67c7099720cba6cc0c2"
  },
  "run_manifest_refs": [
   "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e02-m0/out/meta.json"
@@ -26,11 +26,12 @@
    "dequant": true,
    "roundtrip": true,
    "unique_ids": true,
-   "finite": true
+   "finite": true,
+   "teacher_screen_fit_dev": true
   },
   "teacher_dev": {
-   "eligibility_rel": 0.18181818181818182,
-   "teacher_correct_pair_rate_relevant": 0.3181818181818182,
+   "eligibility_rel": 0.2727272727272727,
+   "teacher_correct_pair_rate_relevant": 0.36363636363636365,
    "per_family": {
     "F1": {
      "DNR": 0.0,
@@ -45,10 +46,10 @@
      "n_primary": 1
     },
     "F3": {
-     "DNR": NaN,
-     "retention": NaN,
-     "eligibility": 0.0,
-     "n_primary": 0
+     "DNR": 0.0,
+     "retention": 1.0,
+     "eligibility": 0.3333333333333333,
+     "n_primary": 2
     },
     "F4": {
      "DNR": NaN,
@@ -58,30 +59,72 @@
     }
    }
   },
-  "edge_sign_agreement_relevant": 0.6818181818181818,
+  "edge_sign_agreement_relevant": 0.8181818181818182,
   "solver_smoke": {
    "code": {
-    "accepted": 64,
-    "seconds": 0.96,
+    "accepted": 256,
+    "seconds": 0.91,
     "grad_evals": 4,
-    "fwd": 8,
+    "fwd": 6,
     "legal": true,
-    "peak_vram_gb": 12.41
+    "peak_vram_gb": 12.78
    },
    "scale": {
     "scale_steps": 2,
     "time_capped": false,
-    "seconds": 1.49,
+    "seconds": 1.54,
     "grad_evals": 8,
     "fwd": 2,
     "legal": true,
-    "peak_vram_gb": 15.61
+    "peak_vram_gb": 16.09
+   }
+  },
+  "teacher_screen": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "fit": {
+     "eligibility_rel": 0.8,
+     "per_family": {
+      "F1": 0.75,
+      "F2": 0.95,
+      "F3": 0.6,
+      "F4": 0.9
+     }
+    },
+    "dev": {
+     "eligibility_rel": 0.83125,
+     "per_family": {
+      "F1": 0.775,
+      "F2": 0.925,
+      "F3": 0.775,
+      "F4": 0.85
+     }
+    }
+   },
+   "unsloth/Llama-3.2-3B-Instruct": {
+    "fit": {
+     "eligibility_rel": 0.88125,
+     "per_family": {
+      "F1": 0.95,
+      "F2": 0.8,
+      "F3": 1.0,
+      "F4": 0.775
+     }
+    },
+    "dev": {
+     "eligibility_rel": 0.91875,
+     "per_family": {
+      "F1": 0.9,
+      "F2": 0.9,
+      "F3": 0.975,
+      "F4": 0.9
+     }
+    }
    }
   }
  },
  "confidence_intervals": {},
  "decision_reason": "all smoke criteria met",
  "reviewer": "gates.py (automated)",
- "timestamp_utc": "2026-12-11T17:44:13Z",
+ "timestamp_utc": "2026-12-12T02:59:27Z",
  "code_commit": ""
 }

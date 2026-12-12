@@ -1,0 +1,5 @@
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 4096, "pred_dL": -34.20871353149414, "actual_dL": 4.324213147163391, "taylor_err": 38.53292667865753, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 2048, "pred_dL": -22.745515823364258, "actual_dL": 4.0541011095047, "taylor_err": 26.799616932868958, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 1024, "pred_dL": -14.770963668823242, "actual_dL": 1.644415259361267, "taylor_err": 16.41537892818451, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 512, "pred_dL": -9.408329010009766, "actual_dL": 0.6097877025604248, "taylor_err": 10.01811671257019, "accepted": false}
+{"event": "proposal", "sweep": 0, "layer": 0, "prop": 0, "k": 256, "pred_dL": -5.849237442016602, "actual_dL": -0.27849650382995605, "taylor_err": 5.5707409381866455, "accepted": true}

@@ -1,0 +1,61 @@
+{
+ "status": "DONE",
+ "node": "E02",
+ "job_id": "cdq-e02-m0",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "seed": 17,
+  "screen_models": [
+   "Qwen/Qwen2.5-1.5B-Instruct",
+   "unsloth/Llama-3.2-3B-Instruct"
+  ],
+  "node": "E02",
+  "job_id": "cdq-e02-m0",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.006,
+  "model_load": 16.9,
+  "tokenize": 0.025,
+  "teacher_pairs": 1.204,
+  "text_load": 0.212,
+  "teacher_text": 0.319,
+  "determinism": 0.041,
+  "quant_bf16": 0.0,
+  "quant_rtn": 0.053,
+  "pack_rtn": 9.686,
+  "quant_gptq": 18.809,
+  "pack_gptq": 9.817,
+  "screen_Qwen/Qwen2.5-1.5B-Instruct": 32.013,
+  "screen_unsloth/Llama-3.2-3B-Instruct": 54.025,
+  "total_s": 181.5
+ },
+ "wall_s": 187.4,
+ "peak_vram_gb": 16.09,
+ "artifacts": {
+  "cells.jsonl": "ba7ae7fdd3904e90db05438c1143adab791ce7c91c603d121e9276e7006f2e39",
+  "e02_progress.jsonl": "348bca4ffc6a73e49b3e5d0f1176ec15a898abe5bae9d16b233195fa1ae502f9",
+  "edges_bf16_dev.parquet": "b7d367cfbc571cc9a2592a0e45d67c48acabd72b80a1114db3fc637c0cfc6cab",
+  "edges_gptq_w3_dev.parquet": "a23e641eccae66fb4c1fd4870f5901158ec4473fe0e406a485dabf36dccbeddb",
+  "edges_rtn_w3_dev.parquet": "255ce5b84c0daf1246e6e654097442f38300fed5eae2bf9b8c7c1dbd55718195",
+  "environment.lock": "2545f2123b419693fbc631c6a8281a151818b9a6bc6a9d3c2a93e27054801a9a",
+  "export_checks.json": "076d7ae8a66fa3cd1b9ea4611df50ef933f42d06af5b4030423772d8aa4eb502",
+  "graph.jsonl": "77543972c6503228764b3c1e61663339d2960991d6ff78048713999e634b9734",
+  "manifest.json": "d0fc4ae51ce8967e00ee3fe29e1d5297a823d7cb0b65677296db328d5697db8d",
+  "smoke.json": "c17d75da1f597a28e650d7c2ee222bd2d58ceccc77ee18a78b6654c8d72ab98b",
+  "solver_smoke_code.jsonl": "55d98d9a57681369775267122a24ed5446b533f91667de2c0a8229a89b92f5a4",
+  "solver_smoke_scale.jsonl": "e682ca7970950881a43dd2059a63e97d93f9ded65d91bd26c67789b8da85d780"
+ },
+ "code_sha": "78f46922b98d-99c7a92b9a56",
+ "utc": "2026-12-12T02:58:34Z",
+ "track": "CDQ"
+}

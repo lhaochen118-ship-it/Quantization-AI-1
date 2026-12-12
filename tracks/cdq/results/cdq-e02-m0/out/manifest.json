@@ -1,0 +1,92 @@
+{
+ "graph_sha": "cf47cbc59879ad55",
+ "n_nodes": 176,
+ "n_edges": 132,
+ "counts": {
+  "fit/F1/relevant": 8,
+  "fit/F1/nuisance": 8,
+  "fit/F1/paraphrase": 8,
+  "fit/F2/relevant": 6,
+  "fit/F2/nuisance": 6,
+  "fit/F2/paraphrase": 6,
+  "fit/F3/relevant": 4,
+  "fit/F3/nuisance": 4,
+  "fit/F3/paraphrase": 4,
+  "fit/F4/relevant": 4,
+  "fit/F4/nuisance": 4,
+  "fit/F4/paraphrase": 4,
+  "dev/F1/relevant": 6,
+  "dev/F1/nuisance": 6,
+  "dev/F1/paraphrase": 6,
+  "dev/F2/relevant": 6,
+  "dev/F2/nuisance": 6,
+  "dev/F2/paraphrase": 6,
+  "dev/F3/relevant": 6,
+  "dev/F3/nuisance": 6,
+  "dev/F3/paraphrase": 6,
+  "dev/F4/relevant": 4,
+  "dev/F4/nuisance": 4,
+  "dev/F4/paraphrase": 4
+ },
+ "templates": {
+  "fit": [
+   "F1-T2",
+   "F1-T3",
+   "F1-T6",
+   "F1-T7",
+   "F2-T0",
+   "F2-T2",
+   "F2-T3",
+   "F2-T7",
+   "F3-T0",
+   "F3-T3",
+   "F3-T4",
+   "F3-T6",
+   "F4-T0",
+   "F4-T4",
+   "F4-T5",
+   "F4-T6"
+  ],
+  "dev": [
+   "F1-T1",
+   "F1-T5",
+   "F2-T1",
+   "F2-T5",
+   "F3-T1",
+   "F3-T8",
+   "F4-T1",
+   "F4-T8"
+  ]
+ },
+ "split_check": {
+  "duplicate_ids": 0,
+  "cross_split": 0,
+  "n_worlds": 44,
+  "n_nodes": 176,
+  "ok": true
+ },
+ "graph_jsonl_sha256": "77543972c6503228764b3c1e61663339d2960991d6ff78048713999e634b9734",
+ "dropped_worlds": {
+  "fit": 0,
+  "dev": 0
+ },
+ "invalid_label_nodes": {
+  "fit": 0,
+  "dev": 0
+ },
+ "realized": {
+  "fit": {
+   "nodes": 88,
+   "edges": 66,
+   "tokens": 8404
+  },
+  "dev": {
+   "nodes": 88,
+   "edges": 66,
+   "tokens": 8173
+  }
+ },
+ "seed": 17,
+ "final_test_generated": false,
+ "generator_version": "v2-2026-12-12"
+}

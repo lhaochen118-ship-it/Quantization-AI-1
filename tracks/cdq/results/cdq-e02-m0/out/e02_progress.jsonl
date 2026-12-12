@@ -1,0 +1,3 @@
+{"method": "bf16", "done": true}
+{"method": "rtn", "done": true}
+{"method": "gptq", "done": true}

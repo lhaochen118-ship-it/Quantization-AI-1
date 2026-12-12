@@ -1,0 +1,31 @@
+{
+ "bf16": {},
+ "rtn": {
+  "legal": true,
+  "pack_roundtrip_ok": true,
+  "packed_bytes": 140824320,
+  "bytes": {
+   "quant_payload_bytes": 140824320,
+   "n_quant_weights": 357826560,
+   "eff_bits_per_qweight": 3.1484375,
+   "nonquant_bytes_bf16": 272412416,
+   "checkpoint_bytes": 413236736
+  },
+  "codes_sha": "e93b936951f2b17a",
+  "dequant_logit_margin_max_abs_diff": 0.0
+ },
+ "gptq": {
+  "legal": true,
+  "pack_roundtrip_ok": true,
+  "packed_bytes": 140824320,
+  "bytes": {
+   "quant_payload_bytes": 140824320,
+   "n_quant_weights": 357826560,
+   "eff_bits_per_qweight": 3.1484375,
+   "nonquant_bytes_bf16": 272412416,
+   "checkpoint_bytes": 413236736
+  },
+  "codes_sha": "e9f17c97ad9a3df2",
+  "dequant_logit_margin_max_abs_diff": 0.0
+ }
+}

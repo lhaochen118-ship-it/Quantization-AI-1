@@ -1,0 +1,2 @@
+{"event": "scale_step", "step": 0, "train_loss": 1.3185193538665771, "reg": 1.8442703384658133e-14, "monitor_loss": 0.5595759153366089}
+{"event": "scale_step", "step": 1, "train_loss": 0.850606381893158, "reg": 9.833192932538475e-07, "monitor_loss": 0.7462886571884155}

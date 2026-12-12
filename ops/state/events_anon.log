@@ -319,3 +319,7 @@
 2026-12-12T07:30:09Z DONE cdq-e05-ld01 (COMPLETE, DONE) on k04
 2026-12-12T07:30:18Z DONE cdq-e05-ld1 (COMPLETE, DONE) on k05
 2026-12-12T07:30:22Z GATE CDQ/E05 -> FAIL
+2026-12-12T07:54:01Z QUEUE-TIMEOUT req-r02-q on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T07:54:05Z PUSH req-r02-q [REQ/R02_Q] -> k05 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T07:54:41Z QUEUE-TIMEOUT akv-k02-m0 on k07 cancelled (rc=0); miss 1 on this account
+2026-12-12T07:54:48Z PUSH akv-k02-m0 [AKV/K02] -> k04 (rtx) code eb7779f7b51d-99c7a92b9a56

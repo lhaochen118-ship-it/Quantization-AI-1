@@ -338,3 +338,17 @@
 2026-12-12T09:54:49Z QUEUE-TIMEOUT req-r02-q on k07 cancelled (rc=0); miss 1 on this account
 2026-12-12T09:55:03Z PUSH req-r02-q [REQ/R02_Q] -> k08 (rtx) code 2b45de8291fa-99c7a92b9a56
 2026-12-12T09:55:44Z QUEUE-TIMEOUT akv-k02-m0 on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T09:56:00Z PUSH akv-k02-m0 [AKV/K02] -> k09 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T09:56:31Z RUNNING akv-k02-m0 on k09 (queued 0 min)
+2026-12-12T09:58:43Z API 429: pause 90 s
+2026-12-12T09:59:33Z SPREAD-MOVE cdq-e05v2-pw on k03 cancelled (rc=0); miss 1 on this account
+2026-12-12T09:59:39Z SPREAD-MOVE cdq-e05v2-ld1 on k03 cancelled (rc=0); miss 1 on this account
+2026-12-12T09:59:44Z SPREAD-MOVE cdq-e05v2-ld3 on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T09:59:50Z SPREAD-MOVE cdq-e05v2-ld10 on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T09:59:56Z SPREAD-MOVE req-r02-q on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T09:59:56Z START accounts=13 rtx=13 t4=0 pid=724
+2026-12-12T10:00:00Z PUSH cdq-e05v2-pw [CDQ/E05] -> k06 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T10:00:05Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k07 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T10:00:09Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k10 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T10:00:13Z PUSH cdq-e05v2-ld10 [CDQ/E05] -> k11 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T10:00:17Z PUSH req-r02-q [REQ/R02_Q] -> k12 (rtx) code 2b45de8291fa-99c7a92b9a56

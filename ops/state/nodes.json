@@ -259,7 +259,12 @@
   },
   "E04_Q": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/cdq/state/evidence/E04_Q.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-12T21:50:06Z"
+   },
+   "status": "PASS"
   },
   "E05": {
    "active": true,

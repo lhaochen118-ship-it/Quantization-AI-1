@@ -1,0 +1,60 @@
+{
+ "status": "DONE",
+ "node": "E04_Q",
+ "job_id": "cdq-e04q",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "node": "E04_Q",
+  "job_id": "cdq-e04q",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.114,
+  "model_load": 34.9,
+  "tokenize": 0.565,
+  "teacher_pairs": 8.911,
+  "text_load": 0.269,
+  "teacher_text": 1.72,
+  "quant_gptq": 66.528,
+  "total_s": 199.5
+ },
+ "wall_s": 204.9,
+ "peak_vram_gb": 11.32,
+ "artifacts": {
+  "block_probe.csv": "f16d436686cde9b1def69d618b43cbb7ef29899dc6fbaf479b77e281c0f59c9f",
+  "cells.jsonl": "629fc36079cebd2861144f966f2d37492b57fc2e4b7202a2fc57f396f87a98ed",
+  "e04_summary.json": "8f41db19512777628d11d35582fabcd1bf9d1c6eac19ee82f0fe9610cfafc3d3",
+  "edges_gptq_w3_dev.parquet": "f5a138c5ca064b3adc0f7c02bb95be35c8c438ad010470b441bafc3fe94166bd",
+  "edges_gptq_w3_mech.parquet": "bc7e73cae29ab813c7eab003065dfee0c961571f4f4fbaa216631648828ec6e2",
+  "edges_gptq_w3_pairshuf_dev.parquet": "3126df158e3cf3f78676304b4857a44315240cf265bdeb1c13cf6e0536ec3a89",
+  "edges_gptq_w3_pairshuf_mech.parquet": "b68252d9d0bd458a8592a730569ee2338ce6cd65bfbc79978fb99d0bc4bb0250",
+  "edges_null0_w3_dev.parquet": "e5d48465046dc873379a708761458a892fe90932a7313cdf640551324551244e",
+  "edges_null0_w3_mech.parquet": "dfb3e42c4e23feec5a880117bf83081d7e6c58dc124be50fa980f4e05577ef49",
+  "edges_null1_w3_dev.parquet": "95d69e473d0018de4b48f99ae71b6d347bc7af03c4aa4bc563b006bbcaaea477",
+  "edges_null1_w3_mech.parquet": "131475a3ababd42763e506c8b1c6b583c6023eba2c35b6186a451cf05ab23b76",
+  "edges_restore_L0_w3_dev.parquet": "c71e3a8af71836d79b2c6d16b60c63409c0c79fb650e464c55ac07ff1ebe06c4",
+  "edges_restore_L0_w3_mech.parquet": "2c7f082375ff1e0d527555c2f4c6984d5d6cd86f6f4a0b744f34bcb1c1f6e227",
+  "edges_restore_L18_w3_dev.parquet": "3266e48547a20bba0a492581b744620141ca3decbde704861ffb3f584d8cb7da",
+  "edges_restore_L18_w3_mech.parquet": "506250c0c201bcb542a05330de5761cc74300e3a47e13601223c3e6aae54508a",
+  "edges_restore_L27_w3_dev.parquet": "d693170feb1c1e062f33b628004446c6025be33d2ec92d9e2e4f335c9e010e88",
+  "edges_restore_L27_w3_mech.parquet": "78b7c68c81aa44c1e8972e803812a1a7358c6e2315bb09cc4b92deaba20b5ae5",
+  "edges_restore_L9_w3_dev.parquet": "7b4e3ed0da1d6391eed8bd2acd17ba249343e343403b50bec9f42a06deb94a63",
+  "edges_restore_L9_w3_mech.parquet": "e9dd0cdaf0952d906a47dcb1a07b3ba73a5e6b2bb6873fce8ad9027f443d9711",
+  "graph.jsonl": "6720b25871a9e768928903112488a583c5f2943c03145f6ad3d991edab849c4c",
+  "manifest.json": "2a2c85c8538940b4fad0168d08111492e4867b75e4404e1086e0b51eecb0af48"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T21:48:40Z",
+ "track": "CDQ"
+}

@@ -1,0 +1,9 @@
+20:19:09 Qwen__Qwen2.5-0.5B-Instruct P1 True {'passed': True, 'labels_single_token': True, 'label_ids': [32, 33], 'prompts_failing_prefix_check': 0, 'cross_split_overlap': {'world_id': {'fit&dev': 0, 'fit&heldout': 0, 'dev&heldout': 0}, 'template_id': {'fit&dev': 0, 'fit&heldout': 0, 'dev&heldout': 0}, 'node_id': {'fit&dev': 0, 'fit&heldout': 0, 'dev&heldout': 0}}, 'cross_split_text_overlap': 0, 'duplicate_node_ids': 0}
+20:19:15 Qwen__Qwen2.5-0.5B-Instruct P-fp16 {'dtype': 'torch.float16', 'all_finite': True, 'offending': [], 'policy': 'none', 'passed': True}
+20:19:18 teacher cache: 4444 endpoints, 32768 ordinary tokens
+20:19:18 Qwen__Qwen2.5-0.5B-Instruct P2 False 32 []
+20:19:20 Qwen__Qwen2.5-1.5B-Instruct P1 True {'passed': True, 'labels_single_token': True, 'label_ids': [32, 33], 'prompts_failing_prefix_check': 0, 'cross_split_overlap': {'world_id': {'fit&dev': 0, 'fit&heldout': 0, 'dev&heldout': 0}, 'template_id': {'fit&dev': 0, 'fit&heldout': 0, 'dev&heldout': 0}, 'node_id': {'fit&dev': 0, 'fit&heldout': 0, 'dev&heldout': 0}}, 'cross_split_text_overlap': 0, 'duplicate_node_ids': 0}
+20:28:14 Qwen__Qwen2.5-1.5B-Instruct P-fp16 {'dtype': 'torch.float16', 'all_finite': False, 'offending': [('model.layers.0.self_attn', 'Qwen2Attention')], 'policy': 'upcast_attention', 'after_policy_all_finite': True, 'after_policy_offending': [], 'passed': True}
+20:28:23 teacher cache: 4444 endpoints, 32768 ordinary tokens
+20:28:23 Qwen__Qwen2.5-1.5B-Instruct P2 False 224 ['F1', 'F2']
+20:28:23 SHARD BLOCKED P2 failed on primary and fallback model (generator revision needed -> new spec version)

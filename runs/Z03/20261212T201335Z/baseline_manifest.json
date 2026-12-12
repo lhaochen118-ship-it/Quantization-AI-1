@@ -1,0 +1,36 @@
+{
+ "model": "Qwen__Qwen2.5-0.5B-Instruct",
+ "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+ "harness_commit": "6974f3b60883e9cf0cd123082c5d3830a29d4dac",
+ "fp_wikitext_ppl": 14.242507662769984,
+ "baselines": {
+  "rtn_w4g128": {
+   "wikitext_ppl": 17.059002416279125,
+   "c4_ppl": 25.79348678492266,
+   "n_linears": 168,
+   "quant_seconds": 25.0,
+   "checkpoint_sha256": "efb7a6ce5275fa0d82e97350a33780e710c294c1effa558441a643cf9a9df29d"
+  },
+  "gptq_w4g128": {
+   "wikitext_ppl": 15.7233122359151,
+   "c4_ppl": 23.31646644176694,
+   "n_linears": 168,
+   "quant_seconds": 47.2,
+   "checkpoint_sha256": "3efe267ffe4045fee2a9739aca0643e7a995b072f34346c99292ccb59899dbd6"
+  },
+  "rtn_w3g128": {
+   "wikitext_ppl": 66.29195476099437,
+   "c4_ppl": 87.23993538143117,
+   "n_linears": 168,
+   "quant_seconds": 24.9,
+   "checkpoint_sha256": "c9cafe45d26d819f67744dbc1075ddd7fb03030df7ba99aea00ab62355bdc334"
+  },
+  "gptq_w3g128": {
+   "wikitext_ppl": 23.882934598484987,
+   "c4_ppl": 32.456927505512205,
+   "n_linears": 168,
+   "quant_seconds": 47.0,
+   "checkpoint_sha256": "8c206c6cc714df299a03465332454b493418146db4931d23ef2ddc466dd20d26"
+  }
+ }
+}

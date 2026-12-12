@@ -1,0 +1,12 @@
+{
+ "shards": {
+  "/kaggle/working/src/runs/L02/shard_s17": {
+   "state": "BLOCKED",
+   "reason": "P2 failed on primary and fallback model (generator revision needed -> new spec version)",
+   "seed": 17,
+   "arms_complete": []
+  }
+ },
+ "arm_seed_records": [],
+ "notes": []
+}

@@ -1,0 +1,97 @@
+{
+ "job_id": "L02",
+ "gate": "L-CDQ-1 \u2014 CDQ matched-pair vs shuffled-pair falsification",
+ "status": "BLOCKED",
+ "criteria": [
+  {
+   "id": "P1",
+   "desc": "single-token labels; no world/template/node id shared across splits",
+   "passed": false,
+   "blocked_shards": [
+    [
+     "/kaggle/working/src/runs/L02/shard_s17",
+     "P2 failed on primary and fallback model (generator revision needed -> new spec version)"
+    ]
+   ]
+  },
+  {
+   "id": "P2",
+   "desc": "teacher eligibility >=30% of relevant pairs in >=3/4 families and >=300 eligible held-out relevant pairs",
+   "passed": false,
+   "measured": null,
+   "model": null
+  },
+  {
+   "id": "P-fp16",
+   "desc": "all hidden states finite on 32 fixed sequences (teacher, fixed policy for all arms) and A0 finite",
+   "passed": false,
+   "policy": []
+  },
+  {
+   "id": "P3",
+   "desc": "A0 reproduces Z03 GPTQ W3 bytes (checkpoint sha256) and outputs (FP32 wikitext-2 test ppl)",
+   "passed": false,
+   "measured": null
+  },
+  {
+   "id": "V-consistent",
+   "desc": "all shards: same model, dataset hash, GPTQ init codes, fp16 policy, config, eligible set",
+   "passed": false,
+   "measured": {
+    "model": [],
+    "dataset_tokens_sha256": [],
+    "init_codes_sha256": [],
+    "fp16_policy": [],
+    "science_config_hash": [],
+    "eligible_sets_distinct": 0
+   }
+  },
+  {
+   "id": "V-budget",
+   "desc": "forward/backward pass counts match across refined arms within +-1% (per seed)",
+   "passed": false,
+   "measured": {}
+  },
+  {
+   "id": "V-complete",
+   "desc": "A0 and A1-A4 x seeds 17/29/43 all present and complete",
+   "passed": false,
+   "missing": [
+    "A1/s17",
+    "A1/s29",
+    "A1/s43",
+    "A2/s17",
+    "A2/s29",
+    "A2/s43",
+    "A3/s17",
+    "A3/s29",
+    "A3/s43",
+    "A4/s17",
+    "A4/s29",
+    "A4/s43",
+    "A0"
+   ]
+  }
+ ],
+ "measured": {
+  "shards": {
+   "/kaggle/working/src/runs/L02/shard_s17": {
+    "state": "BLOCKED",
+    "reason": "P2 failed on primary and fallback model (generator revision needed -> new spec version)",
+    "seed": 17,
+    "arms_complete": []
+   }
+  },
+  "arm_seed_records": [],
+  "notes": []
+ },
+ "rationale": "no shard passed preflight: P2 failed on primary and fallback model (generator revision needed -> new spec version). Gate computed only from recorded shard measurements (paired cluster bootstrap, 10k resamples, seed 12345; intersection-union over C1-C5). Preflight failures are BLOCKED, never FAIL. Spec L01-SPEC-1.0 sha256 52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06.",
+ "artifact_sha256": {
+  "aggregate_metrics.json": "52ed4d648aecc9ec1a97d1ae97f14b599cc58bf2ef888a49aab8533ea882939d",
+  "job_manifest.json": "1757eaba5513bd1649755d0379929fd0d8a3538bd077bb1cf724ce961a8f553f"
+ },
+ "source_commit": "6974f3b60883e9cf0cd123082c5d3830a29d4dac",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T20:28:26Z",
+ "preregistration_sha256": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06"
+}

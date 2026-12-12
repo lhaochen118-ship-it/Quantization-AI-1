@@ -1,0 +1,260 @@
+{
+ "status": "BLOCKED",
+ "seed": 17,
+ "arms": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "smoke": false,
+ "attempts": [
+  {
+   "model": "Qwen__Qwen2.5-0.5B-Instruct",
+   "path": "/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct",
+   "dataset": {
+    "dataset_text_sha256": "250d54a231877697e60ab7f9697356b83e4b0cfe275bc50467f470682294d9ed",
+    "dataset_tokens_sha256": "ce5943d9d5ab8798ac166ca20581410ff5f4524557769aa0e9dd71267916a13a",
+    "generator_source_sha256": "ff00a1ed193596522394a3d74ce08134fb4474dcb75586af3aa635de4347e3cc"
+   },
+   "P1": {
+    "passed": true,
+    "labels_single_token": true,
+    "label_ids": [
+     32,
+     33
+    ],
+    "prompts_failing_prefix_check": 0,
+    "cross_split_overlap": {
+     "world_id": {
+      "fit&dev": 0,
+      "fit&heldout": 0,
+      "dev&heldout": 0
+     },
+     "template_id": {
+      "fit&dev": 0,
+      "fit&heldout": 0,
+      "dev&heldout": 0
+     },
+     "node_id": {
+      "fit&dev": 0,
+      "fit&heldout": 0,
+      "dev&heldout": 0
+     }
+    },
+    "cross_split_text_overlap": 0,
+    "duplicate_node_ids": 0
+   },
+   "P-fp16": {
+    "dtype": "torch.float16",
+    "all_finite": true,
+    "offending": [],
+    "policy": "none",
+    "passed": true
+   },
+   "P2": {
+    "population": "held-out relevant pairs (teacher only)",
+    "by_split": {
+     "fit": {
+      "F1": {
+       "n": 128,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F2": {
+       "n": 128,
+       "eligible": 43,
+       "rate": 0.3359375
+      },
+      "F3": {
+       "n": 128,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F4": {
+       "n": 128,
+       "eligible": 0,
+       "rate": 0.0
+      }
+     },
+     "dev": {
+      "F1": {
+       "n": 32,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F2": {
+       "n": 32,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F3": {
+       "n": 32,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F4": {
+       "n": 32,
+       "eligible": 0,
+       "rate": 0.0
+      }
+     },
+     "heldout": {
+      "F1": {
+       "n": 125,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F2": {
+       "n": 125,
+       "eligible": 32,
+       "rate": 0.256
+      },
+      "F3": {
+       "n": 125,
+       "eligible": 0,
+       "rate": 0.0
+      },
+      "F4": {
+       "n": 125,
+       "eligible": 0,
+       "rate": 0.0
+      }
+     }
+    },
+    "families_ge_rate": [],
+    "n_heldout_eligible": 32,
+    "passed": false
+   }
+  },
+  {
+   "model": "Qwen__Qwen2.5-1.5B-Instruct",
+   "path": "/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct",
+   "dataset": {
+    "dataset_text_sha256": "250d54a231877697e60ab7f9697356b83e4b0cfe275bc50467f470682294d9ed",
+    "dataset_tokens_sha256": "ce5943d9d5ab8798ac166ca20581410ff5f4524557769aa0e9dd71267916a13a",
+    "generator_source_sha256": "ff00a1ed193596522394a3d74ce08134fb4474dcb75586af3aa635de4347e3cc"
+   },
+   "P1": {
+    "passed": true,
+    "labels_single_token": true,
+    "label_ids": [
+     32,
+     33
+    ],
+    "prompts_failing_prefix_check": 0,
+    "cross_split_overlap": {
+     "world_id": {
+      "fit&dev": 0,
+      "fit&heldout": 0,
+      "dev&heldout": 0
+     },
+     "template_id": {
+      "fit&dev": 0,
+      "fit&heldout": 0,
+      "dev&heldout": 0
+     },
+     "node_id": {
+      "fit&dev": 0,
+      "fit&heldout": 0,
+      "dev&heldout": 0
+     }
+    },
+    "cross_split_text_overlap": 0,
+    "duplicate_node_ids": 0
+   },
+   "P-fp16": {
+    "dtype": "torch.float16",
+    "all_finite": false,
+    "offending": [
+     [
+      "model.layers.0.self_attn",
+      "Qwen2Attention"
+     ]
+    ],
+    "policy": "upcast_attention",
+    "after_policy_all_finite": true,
+    "after_policy_offending": [],
+    "passed": true
+   },
+   "P2": {
+    "population": "held-out relevant pairs (teacher only)",
+    "by_split": {
+     "fit": {
+      "F1": {
+       "n": 128,
+       "eligible": 128,
+       "rate": 1.0
+      },
+      "F2": {
+       "n": 128,
+       "eligible": 73,
+       "rate": 0.5703125
+      },
+      "F3": {
+       "n": 128,
+       "eligible": 36,
+       "rate": 0.28125
+      },
+      "F4": {
+       "n": 128,
+       "eligible": 20,
+       "rate": 0.15625
+      }
+     },
+     "dev": {
+      "F1": {
+       "n": 32,
+       "eligible": 32,
+       "rate": 1.0
+      },
+      "F2": {
+       "n": 32,
+       "eligible": 3,
+       "rate": 0.09375
+      },
+      "F3": {
+       "n": 32,
+       "eligible": 14,
+       "rate": 0.4375
+      },
+      "F4": {
+       "n": 32,
+       "eligible": 11,
+       "rate": 0.34375
+      }
+     },
+     "heldout": {
+      "F1": {
+       "n": 125,
+       "eligible": 125,
+       "rate": 1.0
+      },
+      "F2": {
+       "n": 125,
+       "eligible": 64,
+       "rate": 0.512
+      },
+      "F3": {
+       "n": 125,
+       "eligible": 13,
+       "rate": 0.104
+      },
+      "F4": {
+       "n": 125,
+       "eligible": 22,
+       "rate": 0.176
+      }
+     }
+    },
+    "families_ge_rate": [
+     "F1",
+     "F2"
+    ],
+    "n_heldout_eligible": 224,
+    "passed": false
+   }
+  }
+ ]
+}

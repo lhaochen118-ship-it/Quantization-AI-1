@@ -92,6 +92,10 @@
     "PASS"
    ],
    [
+    "runs/Z03/20261212T201335Z",
+    "PASS"
+   ],
+   [
     "runs/Z03",
     "PASS"
    ]
@@ -206,7 +210,7 @@
    "Z03"
   ],
   "runs": [],
-  "status": "READY"
+  "status": "RUNNING"
  },
  "C02": {
   "job_id": "W2-03",
@@ -228,8 +232,13 @@
    "Z03",
    "Z04"
   ],
-  "runs": [],
-  "status": "RUNNING"
+  "runs": [
+   [
+    "runs/L02/20261212T201335Z_rtx/20261212T202825Z_aggregate",
+    "BLOCKED"
+   ]
+  ],
+  "status": "BLOCKED"
  },
  "L03": {
   "job_id": "W2-05",
@@ -306,7 +315,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  },
  "L06": {
   "job_id": "W3-05",

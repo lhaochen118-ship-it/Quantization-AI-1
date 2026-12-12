@@ -1,0 +1,2 @@
+20:28:26 shards: ['/kaggle/working/src/runs/L02/shard_s17']
+20:28:26 GATE BLOCKED no shard passed preflight: P2 failed on primary and fallback model (generator revision needed -> new spec version) -> /kaggle/working/src/runs/L02/20261212T202825Z_aggregate

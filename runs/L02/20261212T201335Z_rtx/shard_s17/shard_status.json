@@ -1,0 +1,14 @@
+{
+ "seed": 17,
+ "arms": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "state": "BLOCKED",
+ "reason": "P2 failed on primary and fallback model (generator revision needed -> new spec version)",
+ "timings_s": {},
+ "updated_utc": "2026-12-12T20:28:23Z"
+}

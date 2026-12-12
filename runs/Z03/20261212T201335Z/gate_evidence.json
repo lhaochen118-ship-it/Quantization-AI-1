@@ -1,0 +1,113 @@
+{
+ "job_id": "Z03",
+ "gate": "G2 \u2014 baseline parity",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-Z03-01",
+   "desc": "environment lock + model/tokenizer/data hashes emitted",
+   "passed": true
+  },
+  {
+   "id": "TC-Z03-02",
+   "desc": "FP32 reference reproducible: max|dlogit|<=0.0001 and identical ppl",
+   "passed": true
+  },
+  {
+   "id": "TC-Z03-03",
+   "desc": "RTN+GPTQ quantize all linears via intended path; GPTQ W4 ppl < RTN W4 ppl; GPTQ proxy<=RTN on >=95% linears; FP ppl in sanity range; GPTQ W4 wikitext degradation <25%",
+   "passed": true
+  },
+  {
+   "id": "TC-Z03-04",
+   "desc": "serialized bytes = sum(components)+header; codes bytes = formula; reload dequant bit-equal; logits identical pre/post save",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "data": {
+   "wikitext_test": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+   "c4_val": "7838bd5f9bdaf2ae9bb06307242fadd66679b995cd4320deb344e3a4a4871f9a",
+   "c4_train": "de0723fdb55d5b9a5e4e3f1cd7683bac68f8f235314ae423adb1f87ab5926d16",
+   "wikitext_tokens_sha256": "8ffcee84dd4b684ec631cb52845e18c9c181ce6fdb8b26d65a4ffdc3d35fbda3",
+   "n_wikitext_tokens": 299078,
+   "calib_shape": [
+    128,
+    2048
+   ]
+  },
+  "fp": {
+   "wikitext_ppl_run1": 14.242507662769984,
+   "wikitext_ppl_run2": 14.242507662769984,
+   "c4_ppl": 21.551522021088946,
+   "max_abs_logit_diff": 0.0
+  },
+  "quant": {
+   "rtn_w4g128": {
+    "wikitext_ppl": 17.059002416279125,
+    "c4_ppl": 25.79348678492266,
+    "n_linears": 168,
+    "quant_seconds": 25.0,
+    "checkpoint_sha256": "efb7a6ce5275fa0d82e97350a33780e710c294c1effa558441a643cf9a9df29d"
+   },
+   "gptq_w4g128": {
+    "wikitext_ppl": 15.7233122359151,
+    "c4_ppl": 23.31646644176694,
+    "n_linears": 168,
+    "quant_seconds": 47.2,
+    "checkpoint_sha256": "3efe267ffe4045fee2a9739aca0643e7a995b072f34346c99292ccb59899dbd6"
+   },
+   "rtn_w3g128": {
+    "wikitext_ppl": 66.29195476099437,
+    "c4_ppl": 87.23993538143117,
+    "n_linears": 168,
+    "quant_seconds": 24.9,
+    "checkpoint_sha256": "c9cafe45d26d819f67744dbc1075ddd7fb03030df7ba99aea00ab62355bdc334"
+   },
+   "gptq_w3g128": {
+    "wikitext_ppl": 23.882934598484987,
+    "c4_ppl": 32.456927505512205,
+    "n_linears": 168,
+    "quant_seconds": 47.0,
+    "checkpoint_sha256": "8c206c6cc714df299a03465332454b493418146db4931d23ef2ddc466dd20d26"
+   }
+  },
+  "gptq_proxy_le_rtn_frac_w4": 1.0,
+  "bytes": {
+   "checkpoint_file_bytes": 185963528,
+   "tensor_bytes": 185903424,
+   "safetensors_header_bytes": 60104,
+   "codes_bytes": 178913280,
+   "scales_bytes": 5591040,
+   "zeros_bytes": 1397760,
+   "shape_metadata_bytes": 1344,
+   "unquantized_params_fp16_bytes": 272412416,
+   "unquantized_param_count": 136206208,
+   "padding_bytes": 0,
+   "residual_bytes": 0,
+   "checkpoint_sha256": "e06cb8fce2aa6760cd34d9e885df1bbc84866dcb2293a8222899f509030d075b",
+   "reload_bit_equal_linears": 168,
+   "reload_max_abs_logit_diff": 0.0
+  },
+  "timings_s": {
+   "setup": 26.03,
+   "fp_eval_x2": 35.06,
+   "rtn_w4g128": 47.53,
+   "gptq_w4g128": 69.71,
+   "rtn_w3g128": 47.44,
+   "gptq_w3g128": 69.51,
+   "bytes_reload": 10.52
+  }
+ },
+ "rationale": "FP32 reference (T4 lacks BF16; declared deviation). RTN and own GPTQ implementation (unit-tested against a naive scalar reference and the H=I==RTN identity). Physical bytes counted from the serialized safetensors.",
+ "artifact_sha256": {
+  "baseline_manifest.json": "075a6c234937a33f164f925a8ed367e18e089108dc940af891307f3933c5811e",
+  "environment.lock": "31a09a84d98ae7d48217bc4593e6f99eedeeca7436e02c3b0ed6595097bf6c6e",
+  "baseline_metrics.json": "fd0ebca47a54870aa921fb677159d8da6efdde2b404475e9b781d32d64a15f2e",
+  "byte_audit.csv": "98310c051c682e30e2589bbf1c5a211add89f8c2281f2cf80c98418a144bb1c6",
+  "per_linear_proxy_error.json": "5d0a67f20e5f1f85ded16a6fcf76386052bf68ff4293b810a219d0524f6d06e1"
+ },
+ "source_commit": "6974f3b60883e9cf0cd123082c5d3830a29d4dac",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T20:19:01Z"
+}

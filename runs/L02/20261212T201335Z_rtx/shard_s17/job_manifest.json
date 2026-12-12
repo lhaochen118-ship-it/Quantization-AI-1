@@ -1,0 +1,194 @@
+{
+ "job_id": "L02",
+ "dependencies": [
+  "L01 (L0 PASS)",
+  "Z03 (G2 PASS)",
+  "Z04 (G3 PASS)"
+ ],
+ "source_commit": "6974f3b60883e9cf0cd123082c5d3830a29d4dac",
+ "config": {
+  "spec": "L01-SPEC-1.0 section L02 (gate L-CDQ-1)",
+  "spec_sha256": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+  "model_primary": "Qwen__Qwen2.5-0.5B-Instruct",
+  "model_fallback": "Qwen__Qwen2.5-1.5B-Instruct",
+  "precision": "teacher+student fp16 weights/activations on CUDA, logits & losses fp32 (CPU smoke: fp32)",
+  "quant": {
+   "bits": 3,
+   "group": 128,
+   "asymmetric": true,
+   "scope": "all 7 linears in every block; embeddings/lm_head fp16",
+   "init": "Z03 GPTQ harness: qv02.lm.quantize_model('gptq') in fp32, damp 0.01, blocksize 128, no act-order",
+   "calib": {
+    "source": "c4 train shard 0",
+    "n": 128,
+    "seqlen": 2048,
+    "seed": 0
+   },
+   "frozen": "scales and zero-points frozen; only integer codes change"
+  },
+  "z03_reference_eval": {
+   "split": "wikitext-2 test",
+   "seqlen": 2048,
+   "dtype": "float32",
+   "max_windows": null
+  },
+  "p3_ppl_rel_tol": 1e-06,
+  "lam": {
+   "K": 1.0,
+   "A": 0.25,
+   "D_A2_A3_A4": 0.3,
+   "D_A1": 0.0,
+   "M": 0.0
+  },
+  "huber_delta": 1.0,
+  "diff_normaliser": "max(1, |D_teacher|)",
+  "arms": {
+   "A0": {
+    "objective": "none (GPTQ init reference)",
+    "edges": null
+   },
+   "A1": {
+    "objective": "KL + 0.25 anchor (lamD=0)",
+    "edges": "true",
+    "lamD": 0.0
+   },
+   "A2": {
+    "objective": "KL + 0.25 anchor + 0.3 diff",
+    "edges": "true",
+    "lamD": 0.3
+   },
+   "A3": {
+    "objective": "KL + 0.25 anchor + 0.3 diff",
+    "edges": "shuffled",
+    "lamD": 0.3
+   },
+   "A4": {
+    "objective": "KL + 0.25 anchor + 0.3 diff",
+    "edges": "random_edit",
+    "lamD": 0.3
+   }
+  },
+  "solver": {
+   "name": "V3.1 Solver A",
+   "sweeps": 2,
+   "proposals": 4,
+   "K_max": 4096,
+   "K_frac": 0.001,
+   "mb_pairs": 16,
+   "mb_ord_windows": 8,
+   "accept_pairs": 64,
+   "accept_ord_windows": 8,
+   "accept_rule": "L_trial <= L_current (true loss, arm objective, rotating accept subset of fit)",
+   "K_on_reject": "halve for the next proposal batch of the same block visit (reset to K0 per visit)",
+   "gn_diag": "1 Rademacher/MC-Fisher probe per proposal: E[P^2]=diag Gauss-Newton (KL term: softmax Fisher)",
+   "move": "+-1 code, score g*d + 0.5*h*d^2 with d=+-scale; K most negative, distinct coordinates",
+   "loss_scale": 1024.0,
+   "ep_chunk": 16,
+   "ord_chunk": 2
+  },
+  "data": {
+   "fit_pairs": 1024,
+   "dev_pairs": 256,
+   "heldout_pairs": 1000,
+   "fit_subset": 900,
+   "ordinary": {
+    "source": "wikitext-2-raw-v1 train",
+    "n": 64,
+    "seqlen": 512,
+    "selection": "evenly spaced non-overlapping windows over the tokenized split"
+   },
+   "nll": {
+    "source": "wikitext-2-raw-v1 validation",
+    "seqlen": 512,
+    "max_windows": null
+   }
+  },
+  "kl": {
+   "pairs": "answer position of every endpoint",
+   "ordinary": "all positions",
+   "approx": "teacher top-64 + residual-mass bucket",
+   "topk": 64,
+   "pooling": "mean over all KL positions"
+  },
+  "eligibility": {
+   "teacher_correct_both": true,
+   "min_abs_margin_both": 0.5
+  },
+  "p2": {
+   "family_rate": 0.3,
+   "min_families": 3,
+   "min_heldout_eligible": 300,
+   "population": "held-out relevant pairs (teacher only)"
+  },
+  "p_fp16": {
+   "n_seq": 32,
+   "seqlen": 512,
+   "source": "first 32 ordinary windows",
+   "batch": 4
+  },
+  "seeds": [
+   17,
+   29,
+   43
+  ],
+  "seed_controls": [
+   "fit subset (900/1024) and its visiting order",
+   "A3 permutation",
+   "accept-subset rotation",
+   "GN probe randomness"
+  ],
+  "bootstrap": {
+   "B": 10000,
+   "seed": 12345,
+   "ci": "percentile 95%",
+   "cluster": "world_id (pairs); 512-token window (NLL)"
+  },
+  "gate": {
+   "R_min": 0.1,
+   "nll_ci_hi_max": 0.01980262729617973,
+   "acc_ci_lo_min_pp": -1.0,
+   "budget_tol": 0.01
+  },
+  "eval_batch": 32,
+  "smoke": false
+ },
+ "config_hash": "fac2173fae5d6e85b4a7758393daa175c829f1baa2d6e7e90eb0ab19838d8ccb",
+ "environment": {
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.16.3",
+  "cuda": "13.0",
+  "gpus": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ]
+ },
+ "created_utc": "2026-12-12T20:19:07Z",
+ "mode": "shard",
+ "seed": 17,
+ "arms": [
+  "A0",
+  "A1",
+  "A2",
+  "A3",
+  "A4"
+ ],
+ "science_config_hash": "fac2173fae5d6e85b4a7758393daa175c829f1baa2d6e7e90eb0ab19838d8ccb",
+ "spec_sha256_on_disk": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+ "spec_sha256_expected": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+ "argv": [
+  "jobs/L02/run.py",
+  "--seed",
+  "17",
+  "--arms",
+  "A0,A1,A2,A3,A4",
+  "--out",
+  "/kaggle/working/src/runs/L02/shard_s17",
+  "--z03-metrics",
+  "/kaggle/working/src/runs/Z03/20261212T201335Z/baseline_metrics.json"
+ ],
+ "smoke": false,
+ "not_evidence": false
+}

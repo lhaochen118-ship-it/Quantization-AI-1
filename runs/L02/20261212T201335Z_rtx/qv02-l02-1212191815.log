@@ -1,0 +1,140 @@
+[{"stream_name":"stdout","time":0.654875265,"data":"QV02_START\n"}
+,{"stream_name":"stdout","time":1.14608148,"data":"/kaggle/input\n"}
+,{"stream_name":"stdout","time":1.1460919999999999,"data":"/kaggle/input/datasets\n"}
+,{"stream_name":"stdout","time":1.14609358,"data":"/kaggle/input/datasets/dangnguyenngoc\n"}
+,{"stream_name":"stdout","time":1.1460946,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets\n"}
+,{"stream_name":"stdout","time":1.14609553,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.14609632,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.14609718,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.14609809,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.14609896,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.14609972,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.14610057,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.14610134,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.14610236,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.14610311,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.14610397,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/wheels\n"}
+,{"stream_name":"stdout","time":1.14610472,"data":"/kaggle/input/datasets/dangnguyenngoc/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\n"}
+,{"stream_name":"stdout","time":1.14610551,"data":"/kaggle/input/competitions\n"}
+,{"stream_name":"stdout","time":1.14610624,"data":"/kaggle/input/competitions/generalist-gaming-agent\n"}
+,{"stream_name":"stdout","time":1.14610699,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets\n"}
+,{"stream_name":"stdout","time":1.14610773,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Racing\n"}
+,{"stream_name":"stdout","time":1.14610848,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Racing/off-line\n"}
+,{"stream_name":"stdout","time":1.14610923,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Adventure\n"}
+,{"stream_name":"stdout","time":1.14610997,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Adventure/blarglike\n"}
+,{"stream_name":"stdout","time":1.14611091,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Strategy\n"}
+,{"stream_name":"stdout","time":1.14611168,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Strategy/cavebots\n"}
+,{"stream_name":"stdout","time":1.14611243,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Action\n"}
+,{"stream_name":"stdout","time":1.14611318,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Action/asteroid-capitalist\n"}
+,{"stream_name":"stdout","time":1.14611395,"data":"/kaggle/input/competitions/generalist-gaming-agent/submission\n"}
+,{"stream_name":"stdout","time":1.14611473,"data":"/kaggle/input/competitions/generalist-gaming-agent/submission/agent.py\n"}
+,{"stream_name":"stdout","time":1.14612096,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit\n"}
+,{"stream_name":"stdout","time":1.146122,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers\n"}
+,{"stream_name":"stdout","time":1.14612278,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers/chromium_headless_shell-1223\n"}
+,{"stream_name":"stdout","time":1.14612357,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers/chromium-1223\n"}
+,{"stream_name":"stdout","time":1.14612431,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers/ffmpeg-1011\n"}
+,{"stream_name":"stdout","time":1.14612508,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs\n"}
+,{"stream_name":"stdout","time":1.14612584,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libnss3_2%3a3.98-1ubuntu0.3_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14612662,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libx11-6_2%3a1.8.7-1ubuntu0.1_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14612739,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/xfonts-scalable_1%3a1.0.3-1.3_all.deb\n"}
+,{"stream_name":"stdout","time":1.14612816,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-freefont-ttf_20211204+svn4273-2_all.deb\n"}
+,{"stream_name":"stdout","time":1.14612892,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-ipafont-gothic_00303-21ubuntu1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14612969,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libatk1.0-0t64_2.52.0-1build1_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14613046,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libx11-data_2%3a1.8.7-1ubuntu0.1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613123,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libxcomposite1_1%3a0.4.5-1build3_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14613199,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-unifont_1%3a15.1.01-1build1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613275,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/at-spi2-common_2.52.0-1build1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613352,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613432,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-wqy-zenhei_0.9.45-8_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613507,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libx11-dev_2%3a1.8.7-1ubuntu0.1_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14613583,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libatspi2.0-0t64_2.52.0-1build1_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.1461366100000001,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-noto-color-emoji_2.047-0ubuntu0.24.04.1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613741,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb\n"}
+,{"stream_name":"stdout","time":1.14613833,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libx11-xcb1_2%3a1.8.7-1ubuntu0.1_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14613913,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libatk-bridge2.0-0t64_2.52.0-1build1_amd64.deb\n"}
+,{"stream_name":"stdout","time":1.14613992,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels\n"}
+,{"stream_name":"stdout","time":1.14614198,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels/greenlet-3.5.6-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":1.14614284,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels/loguru-0.8.0-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":1.14614363,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels/typing_extensions-4.16.0-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":1.1461444,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels/playwright-1.60.0-py3-none-manylinux1_x86_64.whl\n"}
+,{"stream_name":"stdout","time":1.14614517,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels/compressed_tensors-0.19.0-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":1.14614595,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/wheels/pyee-13.0.1-py3-none-any.whl\n"}
+,{"stream_name":"stdout","time":1.14614671,"data":"/kaggle/input/competitions/generalist-gaming-agent/dataset_provenance.json\n"}
+,{"stream_name":"stdout","time":1.14614747,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga\n"}
+,{"stream_name":"stdout","time":1.14614822,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/assets.py\n"}
+,{"stream_name":"stdout","time":1.14614895,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/client.py\n"}
+,{"stream_name":"stdout","time":1.14614969,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/readers\n"}
+,{"stream_name":"stdout","time":1.14615044,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/readers/__init__.py\n"}
+,{"stream_name":"stdout","time":1.14615118,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/gateway.py\n"}
+,{"stream_name":"stdout","time":1.14615193,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/inputs.py\n"}
+,{"stream_name":"stdout","time":1.14615266,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/runner.py\n"}
+,{"stream_name":"stdout","time":1.1461533799999999,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/protocol.py\n"}
+,{"stream_name":"stdout","time":1.14615414,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/spec.py\n"}
+,{"stream_name":"stdout","time":1.14615489,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/game.py\n"}
+,{"stream_name":"stdout","time":1.14615563,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/agent_worker.py\n"}
+,{"stream_name":"stdout","time":1.14615638,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/state.py\n"}
+,{"stream_name":"stdout","time":1.14615711,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/browser.py\n"}
+,{"stream_name":"stdout","time":1.14615786,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/replay.py\n"}
+,{"stream_name":"stdout","time":1.14615859,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/lockstep.py\n"}
+,{"stream_name":"stdout","time":1.14615949,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/__init__.py\n"}
+,{"stream_name":"stdout","time":1.1461603,"data":"/kaggle/input/competitions/generalist-gaming-agent/gga/scoring.py\n"}
+,{"stream_name":"stdout","time":1.14616106,"data":"/kaggle/input/competitions/generalist-gaming-agent/games.json\n"}
+,{"stream_name":"stdout","time":1.14616184,"data":"\n"}
+,{"stream_name":"stdout","time":6.336294792,"data":"QV02_GPU True NVIDIA RTX PRO 6000 Blackwell Server Edition 2.11.0+cu130\n"}
+,{"stream_name":"stderr","time":6.337085062,"data":"/kaggle/src/script.py:26: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":6.337106122,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(B64)), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stdout","time":6.405895444,"data":"20:13:34 CHAIN jobs/Z03/run.py Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stderr","time":14.986299482,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":14.986325332,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":24.951323324,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":26.012905694,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4292.71it/s]\n"}
+,{"stream_name":"stderr","time":27.394991567,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 \u003e 131072). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":71.07643447,"data":"20:14:39 FP {'wikitext_ppl_run1': 14.242507662769984, 'wikitext_ppl_run2': 14.242507662769984, 'c4_ppl': 21.551522021088946, 'max_abs_logit_diff': 0.0}\n"}
+,{"stream_name":"stderr","time":71.372800622,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4667.60it/s]\n"}
+,{"stream_name":"stdout","time":123.567362492,"data":"20:15:32 rtn_w4g128 {'wikitext_ppl': 17.059002416279125, 'c4_ppl': 25.79348678492266, 'n_linears': 168, 'quant_seconds': 25.0, 'checkpoint_sha256': 'efb7a6ce5275fa0d82e97350a33780e710c294c1effa558441a643cf9a9df29d'}\n"}
+,{"stream_name":"stderr","time":123.809307128,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 5030.29it/s]\n"}
+,{"stream_name":"stdout","time":198.237181248,"data":"20:16:46 gptq_w4g128 {'wikitext_ppl': 15.7233122359151, 'c4_ppl': 23.31646644176694, 'n_linears': 168, 'quant_seconds': 47.2, 'checkpoint_sha256': '3efe267ffe4045fee2a9739aca0643e7a995b072f34346c99292ccb59899dbd6'}\n"}
+,{"stream_name":"stderr","time":198.461968408,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4787.75it/s]\n"}
+,{"stream_name":"stdout","time":249.585748729,"data":"20:17:38 rtn_w3g128 {'wikitext_ppl': 66.29195476099437, 'c4_ppl': 87.23993538143117, 'n_linears': 168, 'quant_seconds': 24.9, 'checkpoint_sha256': 'c9cafe45d26d819f67744dbc1075ddd7fb03030df7ba99aea00ab62355bdc334'}\n"}
+,{"stream_name":"stderr","time":249.830552951,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4816.15it/s]\n"}
+,{"stream_name":"stdout","time":322.948242732,"data":"20:18:51 gptq_w3g128 {'wikitext_ppl': 23.882934598484987, 'c4_ppl': 32.456927505512205, 'n_linears': 168, 'quant_seconds': 47.0, 'checkpoint_sha256': '8c206c6cc714df299a03465332454b493418146db4931d23ef2ddc466dd20d26'}\n"}
+,{"stream_name":"stderr","time":327.894729571,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4534.25it/s]\n"}
+,{"stream_name":"stderr","time":333.494760333,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":333.494797383,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":333.495115413,"data":"20:19:01 GATE PASS\n"}
+,{"stream_name":"stdout","time":336.203756818,"data":"20:19:04 CHAIN rc 0\n"}
+,{"stream_name":"stdout","time":336.203836438,"data":"CHAIN z03 instruct metrics: /kaggle/working/src/runs/Z03/20261212T201335Z/baseline_metrics.json\n"}
+,{"stream_name":"stdout","time":336.203847128,"data":"20:19:04 CHAIN jobs/L02/run.py --seed 17 --arms A0,A1,A2,A3,A4 --out /kaggle/working/src/runs/L02/shard_s17 --z03-metrics /kaggle/working/src/runs/Z03/20261212T201335Z/baseline_metrics.json\n"}
+,{"stream_name":"stderr","time":337.32430802,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":337.32431911,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":340.688009128,"data":"20:19:09 Qwen__Qwen2.5-0.5B-Instruct P1 True {'passed': True, 'labels_single_token': True, 'label_ids': [32, 33], 'prompts_failing_prefix_check': 0, 'cross_split_overlap': {'world_id': {'fit\u0026dev': 0, 'fit\u0026heldout': 0, 'dev\u0026heldout': 0}, 'template_id': {'fit\u0026dev': 0, 'fit\u0026heldout': 0, 'dev\u0026heldout': 0}, 'node_id': {'fit\u0026dev': 0, 'fit\u0026heldout': 0, 'dev\u0026heldout': 0}}, 'cross_split_text_overlap': 0, 'duplicate_node_ids': 0}\n"}
+,{"stream_name":"stderr","time":345.345373298,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 \u003e 131072). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":346.282278869,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":346.568575157,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 7882.04it/s]\n"}
+,{"stream_name":"stdout","time":347.07897246,"data":"20:19:15 Qwen__Qwen2.5-0.5B-Instruct P-fp16 {'dtype': 'torch.float16', 'all_finite': True, 'offending': [], 'policy': 'none', 'passed': True}\n"}
+,{"stream_name":"stdout","time":350.398910305,"data":"20:19:18 teacher cache: 4444 endpoints, 32768 ordinary tokens\n"}
+,{"stream_name":"stdout","time":350.400652345,"data":"20:19:18 Qwen__Qwen2.5-0.5B-Instruct P2 False 32 []\n"}
+,{"stream_name":"stdout","time":351.895380351,"data":"20:19:20 Qwen__Qwen2.5-1.5B-Instruct P1 True {'passed': True, 'labels_single_token': True, 'label_ids': [32, 33], 'prompts_failing_prefix_check': 0, 'cross_split_overlap': {'world_id': {'fit\u0026dev': 0, 'fit\u0026heldout': 0, 'dev\u0026heldout': 0}, 'template_id': {'fit\u0026dev': 0, 'fit\u0026heldout': 0, 'dev\u0026heldout': 0}, 'node_id': {'fit\u0026dev': 0, 'fit\u0026heldout': 0, 'dev\u0026heldout': 0}}, 'cross_split_text_overlap': 0, 'duplicate_node_ids': 0}\n"}
+,{"stream_name":"stderr","time":356.241596112,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 \u003e 131072). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stderr","time":885.270759785,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [02:40\u003c15:03:07, 160.79s/it]\rLoading weights:  19%|█▊        | 63/338 [02:42\u003c08:21,  1.82s/it]   \rLoading weights:  20%|█▉        | 67/338 [02:44\u003c07:44,  1.72s/it]\rLoading weights:  20%|██        | 69/338 [02:46\u003c07:27,  1.66s/it]\rLoading weights:  21%|██        | 71/338 [02:48\u003c07:09,  1.61s/it]\rLoading weights:  22%|██▏       | 75/338 [02:59\u003c08:02,  1.83s/it]\rLoading weights:  22%|██▏       | 76/338 [03:03\u003c08:34,  1.96s/it]\rLoading weights:  25%|██▍       | 83/338 [03:04\u003c05:27,  1.28s/it]\rLoading weights:  26%|██▌       | 87/338 [03:14\u003c06:31,  1.56s/it]\rLoading weights:  26%|██▌       | 88/338 [03:20\u003c07:49,  1.88s/it]\rLoading weights:  28%|██▊       | 95/338 [03:21\u003c04:44,  1.17s/it]\rLoading weights:  29%|██▉       | 99/338 [03:31\u003c05:57,  1.50s/it]\rLoading weights:  30%|██▉       | 100/338 [03:33\u003c06:06,  1.54s/it]\rLoading weights:  30%|██▉       | 101/338 [03:37\u003c07:11,  1.82s/it]\rLoading weights:  33%|███▎      | 111/338 [03:47\u003c04:55,  1.30s/it]\rLoading weights:  33%|███▎      | 112/338 [03:54\u003c06:30,  1.73s/it]\rLoading weights:  36%|███▋      | 123/338 [04:03\u003c04:32,  1.27s/it]\rLoading weights:  37%|███▋      | 124/338 [04:08\u003c05:19,  1.49s/it]\rLoading weights:  39%|███▉      | 133/338 [04:09\u003c02:53,  1.18it/s]\rLoading weights:  40%|███▉      | 135/338 [04:19\u003c04:42,  1.39s/it]\rLoading weights:  40%|████      | 136/338 [04:23\u003c05:26,  1.62s/it]\rLoading weights:  43%|████▎     | 147/338 [04:37\u003c04:25,  1.39s/it]\rLoading weights:  44%|████▍     | 148/338 [04:38\u003c04:27,  1.41s/it]\rLoading weights:  44%|████▍     | 149/338 [04:39\u003c04:09,  1.32s/it]\rLoading weights:  46%|████▌     | 155/338 [04:41\u003c02:42,  1.12it/s]\rLoading weights:  47%|████▋     | 159/338 [04:54\u003c04:43,  1.59s/it]\rLoading weights:  47%|████▋     | 160/338 [04:57\u003c05:14,  1.76s/it]\rLoading weights:  49%|████▉     | 167/338 [04:58\u003c02:45,  1.04it/s]\rLoading weights:  51%|█████     | 171/338 [05:09\u003c04:09,  1.49s/it]\rLoading weights:  51%|█████     | 172/338 [05:15\u003c05:13,  1.89s/it]\rLoading weights:  54%|█████▍    | 183/338 [05:25\u003c03:21,  1.30s/it]\rLoading weights:  54%|█████▍    | 184/338 [05:28\u003c03:41,  1.44s/it]\rLoading weights:  58%|█████▊    | 195/338 [05:45\u003c03:30,  1.47s/it]\rLoading weights:  61%|██████    | 206/338 [05:45\u003c01:51,  1.18it/s]\rLoading weights:  62%|██████▏   | 210/338 [06:01\u003c03:04,  1.44s/it]\rLoading weights:  64%|██████▎   | 215/338 [06:02\u003c02:15,  1.10s/it]\rLoading weights:  64%|██████▎   | 215/338 [06:12\u003c02:15,  1.10s/it]\rLoading weights:  65%|██████▍   | 219/338 [06:17\u003c03:21,  1.69s/it]\rLoading weights:  65%|██████▌   | 220/338 [06:17\u003c03:09,  1.60s/it]\rLoading weights:  66%|██████▌   | 223/338 [06:17\u003c02:21,  1.23s/it]\rLoading weights:  66%|██████▌   | 223/338 [06:32\u003c02:21,  1.23s/it]\rLoading weights:  68%|██████▊   | 231/338 [06:33\u003c02:48,  1.57s/it]\rLoading weights:  69%|██████▊   | 232/338 [06:33\u003c02:34,  1.46s/it]\rLoading weights:  69%|██████▉   | 234/338 [06:34\u003c02:14,  1.29s/it]\rLoading weights:  71%|███████   | 239/338 [06:36\u003c01:30,  1.09it/s]\rLoading weights:  72%|███████▏  | 243/338 [06:46\u003c02:15,  1.42s/it]\rLoading weights:  72%|███████▏  | 244/338 [06:50\u003c02:41,  1.72s/it]\rLoading weights:  75%|███████▍  | 253/338 [06:51\u003c01:09,  1.23it/s]\rLoading weights:  75%|███████▌  | 255/338 [07:05\u003c02:19,  1.68s/it]\rLoading weights:  76%|███████▌  | 256/338 [07:06\u003c02:19,  1.70s/it]\rLoading weights:  76%|███████▌  | 257/338 [07:08\u003c02:14,  1.66s/it]\rLoading weights:  78%|███████▊  | 263/338 [07:10\u003c01:12,  1.04it/s]\rLoading weights:  79%|███████▉  | 267/338 [07:19\u003c01:42,  1.44s/it]\rLoading weights:  79%|███████▉  | 268/338 [07:25\u003c02:13,  1.91s/it]\rLoading weights:  83%|████████▎ | 279/338 [07:37\u003c01:22,  1.40s/it]\rLoading weights:  83%|████████▎ | 280/338 [07:40\u003c01:27,  1.51s/it]\rLoading weights:  83%|████████▎ | 281/338 [07:40\u003c01:20,  1.41s/it]\rLoading weights:  86%|████████▌ | 291/338 [07:56\u003c01:11,  1.52s/it]\rLoading weights:  88%|████████▊ | 299/338 [07:57\u003c00:37,  1.04it/s]\rLoading weights:  89%|████████▉ | 301/338 [07:58\u003c00:33,  1.11it/s]\rLoading weights:  90%|████████▉ | 303/338 [08:11\u003c01:01,  1.75s/it]\rLoading weights:  90%|████████▉ | 304/338 [08:12\u003c00:57,  1.68s/it]\rLoading weights:  90%|█████████ | 305/338 [08:13\u003c00:50,  1.53s/it]\rLoading weights:  92%|█████████▏| 311/338 [08:15\u003c00:24,  1.11it/s]\rLoading weights:  93%|█████████▎| 313/338 [08:16\u003c00:22,  1.12it/s]\rLoading weights:  93%|█████████▎| 315/338 [08:27\u003c00:43,  1.90s/it]\rLoading weights:  93%|█████████▎| 316/338 [08:29\u003c00:39,  1.80s/it]\rLoading weights:  94%|█████████▍| 317/338 [08:32\u003c00:43,  2.08s/it]\rLoading weights:  97%|█████████▋| 327/338 [08:42\u003c00:14,  1.32s/it]\rLoading weights:  97%|█████████▋| 328/338 [08:45\u003c00:15,  1.50s/it]\rLoading weights: 100%|██████████| 338/338 [08:45\u003c00:00,  1.56s/it]\n"}
+,{"stream_name":"stdout","time":886.252171627,"data":"20:28:14 Qwen__Qwen2.5-1.5B-Instruct P-fp16 {'dtype': 'torch.float16', 'all_finite': False, 'offending': [('model.layers.0.self_attn', 'Qwen2Attention')], 'policy': 'upcast_attention', 'after_policy_all_finite': True, 'after_policy_offending': [], 'passed': True}\n"}
+,{"stream_name":"stdout","time":895.144454005,"data":"20:28:23 teacher cache: 4444 endpoints, 32768 ordinary tokens\n"}
+,{"stream_name":"stdout","time":895.146250525,"data":"20:28:23 Qwen__Qwen2.5-1.5B-Instruct P2 False 224 ['F1', 'F2']\n"}
+,{"stream_name":"stdout","time":895.170689337,"data":"20:28:23 SHARD BLOCKED P2 failed on primary and fallback model (generator revision needed -\u003e new spec version)\n"}
+,{"stream_name":"stdout","time":896.116012841,"data":"20:28:24 CHAIN rc 0\n"}
+,{"stream_name":"stdout","time":896.116032181,"data":"20:28:24 CHAIN jobs/L02/run.py --aggregate /kaggle/working/src/runs/L02/shard_s17 --z03-metrics /kaggle/working/src/runs/Z03/20261212T201335Z/baseline_metrics.json\n"}
+,{"stream_name":"stderr","time":896.815301399,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":896.815312169,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":898.067923624,"data":"20:28:26 shards: ['/kaggle/working/src/runs/L02/shard_s17']\n"}
+,{"stream_name":"stderr","time":898.068682104,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":898.068689154,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":898.069062264,"data":"20:28:26 GATE BLOCKED no shard passed preflight: P2 failed on primary and fallback model (generator revision needed -\u003e new spec version) -\u003e /kaggle/working/src/runs/L02/20261212T202825Z_aggregate\n"}
+,{"stream_name":"stdout","time":898.337693362,"data":"20:28:26 CHAIN rc 0\n"}
+,{"stream_name":"stdout","time":898.347008343,"data":"QV02_EXIT 0\n"}
+,{"stream_name":"stderr","time":899.62755434,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":899.62757075,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":899.764017789,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":899.764034179,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":900.199745028,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":900.763403687,"data":"[NbConvertApp] Writing 771326 bytes to __results__.html\n"}
+]

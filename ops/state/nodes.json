@@ -40,7 +40,12 @@
   },
   "K04_Q": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/akv/state/evidence/K04_Q.json",
+   "gate_result": {
+    "status": "FAIL",
+    "utc": "2026-12-12T21:15:16Z"
+   },
+   "status": "FAIL"
   },
   "K05_L": {
    "status": "PENDING"

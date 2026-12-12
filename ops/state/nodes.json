@@ -238,7 +238,12 @@
   },
   "E03_L": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/cdq/state/evidence/E03_L.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-12T21:55:00Z"
+   },
+   "status": "PASS"
   },
   "E03_Q": {
    "active": true,
@@ -255,6 +260,7 @@
    "status": "PASS"
   },
   "E04_L": {
+   "active": true,
    "status": "PENDING"
   },
   "E04_Q": {
@@ -299,6 +305,7 @@
    "status": "PASS"
   },
   "E08_L": {
+   "active": true,
    "status": "PENDING"
   },
   "E08_Q": {
@@ -324,6 +331,7 @@
    "status": "PENDING"
   },
   "E12_L": {
+   "active": true,
    "status": "PENDING"
   },
   "E12_Q": {
@@ -343,6 +351,7 @@
    "status": "PENDING"
   },
   "E14_L": {
+   "active": true,
    "status": "PENDING"
   },
   "E14_Q": {
@@ -350,6 +359,7 @@
    "status": "PENDING"
   },
   "E15_L": {
+   "active": true,
    "status": "PENDING"
   },
   "E15_Q": {

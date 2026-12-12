@@ -401,7 +401,12 @@
   },
   "E15_L": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/cdq/state/evidence/E15_L.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-12T22:37:36Z"
+   },
+   "status": "PASS"
   },
   "E15_Q": {
    "active": true,

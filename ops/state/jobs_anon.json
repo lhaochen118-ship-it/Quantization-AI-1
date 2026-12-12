@@ -275,12 +275,13 @@
   "wall_h": 0.11
  },
  "cdq-e05v2-ld1": {
-  "alias": "k06",
+  "alias": "k08",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
   "misses": {
    "k09": 1,
+   "k06": 1,
    "k03": 1,
    "k07": 1,
    "k12": 1,
@@ -288,12 +289,12 @@
   },
   "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797086190.064459,
+  "pushed_at": 1797089944.686726,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld1",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 6
+  "tries": 7
  },
  "cdq-e05v2-ld10": {
   "alias": "k11",
@@ -317,11 +318,12 @@
   "wall_h": 0.16
  },
  "cdq-e05v2-ld3": {
-  "alias": "k08",
+  "alias": "k06",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
   "misses": {
+   "k08": 1,
    "k13": 1,
    "k04": 1,
    "k07": 1,
@@ -330,21 +332,22 @@
   },
   "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797086194.137432,
+  "pushed_at": 1797089948.9340837,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld3",
   "status": "QUEUED",
   "track": "CDQ",
-  "tries": 6,
+  "tries": 7,
   "unknown": 1
  },
  "cdq-e05v2-pw": {
-  "alias": "k09",
+  "alias": "k04",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
   "kind": "gpu",
   "misses": {
    "k08": 1,
+   "k09": 1,
    "k06": 1,
    "k03": 1,
    "k07": 1,
@@ -352,12 +355,13 @@
   },
   "needs_codecheck": true,
   "node": "E05",
-  "pushed_at": 1797086185.808634,
+  "pushed_at": 1797089940.6785889,
   "shape": "rtx",
   "slug": "cdq-e05v2-pw",
-  "status": "QUEUED",
+  "started_at": 1797089992.2698023,
+  "status": "RUNNING",
   "track": "CDQ",
-  "tries": 6
+  "tries": 7
  },
  "req-r01": {
   "code_sha": "9830d3483cea-99c7a92b9a56",
@@ -388,7 +392,7 @@
   "wall_h": 0.17
  },
  "req-r02-q": {
-  "alias": "k13",
+  "alias": "k03",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 0.9,
   "kind": "gpu",
@@ -398,6 +402,7 @@
    "k05": 1,
    "k11": 1,
    "k06": 4,
+   "k13": 1,
    "k03": 1,
    "k04": 1,
    "k07": 1,
@@ -406,12 +411,13 @@
   },
   "needs_codecheck": true,
   "node": "R02_Q",
-  "pushed_at": 1797086198.2085512,
+  "pushed_at": 1797089953.1703603,
   "shape": "rtx",
   "slug": "req-r02-q",
-  "status": "QUEUED",
+  "started_at": 1797089989.4948907,
+  "status": "RUNNING",
   "track": "REQ",
-  "tries": 14
+  "tries": 15
  },
  "req-r03-o-s17": {
   "alias": "k05",

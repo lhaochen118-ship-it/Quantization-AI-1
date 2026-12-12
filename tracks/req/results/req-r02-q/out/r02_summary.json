@@ -1,0 +1,91 @@
+{
+ "hook_parity_max_rel": 0.0,
+ "hook_calls": 24,
+ "block_rel_err_max": 0.004151689819991589,
+ "block_rel_err": [
+  0.002403844613581896,
+  0.0032696377020329237,
+  0.0022087511606514454,
+  0.002693300135433674,
+  0.0028320515993982553,
+  0.0015595590230077505,
+  0.004151689819991589,
+  0.0024682783987373114,
+  0.0024202149361371994,
+  0.0023813394363969564,
+  0.0026122545823454857,
+  0.002644844353199005,
+  0.002627348992973566,
+  0.00265035149641335,
+  0.0026326014194637537,
+  0.0025800573639571667,
+  0.002589848358184099,
+  0.0015378372045233846,
+  0.00235787034034729,
+  0.00252599292434752,
+  0.002523949835449457,
+  0.002388098742812872,
+  0.0022027683444321156,
+  0.0009921358432620764
+ ],
+ "route_agree_excl_ties": 1.0,
+ "route_ties": 621,
+ "logits_rel_err_req_vs_native": 0.04364669322967529,
+ "fp_nll": 2.500434637069702,
+ "fp_acc": 0.4638287425041199,
+ "quant": {
+  "rtn": {
+   "dev_nll": 2.650770664215088,
+   "dev_acc": 0.4443897604942322,
+   "code_sha256": "11f912184a7c0f6fb6608cbe622e39ef882c38a27cfe27306e26939a0722bbf9",
+   "deterministic": true,
+   "quant_s": 5.4,
+   "bytes": {
+    "non_expert_bytes": 3717402624,
+    "expert_native_bytes": 24914165760,
+    "expert_packed_bytes": 4902543360,
+    "total_quant_bytes": 8619945984,
+    "total_native_bytes": 28631568384,
+    "compression": 3.3215
+   },
+   "min_tokens_per_expert": null
+  },
+  "gptq": {
+   "dev_nll": 2.6131882667541504,
+   "dev_acc": 0.4453740119934082,
+   "code_sha256": "65f1348f88bdd9879c4f97497875bb5dbadd2b61b1148942dd3a1d046b4fe810",
+   "deterministic": true,
+   "quant_s": 32.9,
+   "bytes": {
+    "non_expert_bytes": 3717402624,
+    "expert_native_bytes": 24914165760,
+    "expert_packed_bytes": 4902543360,
+    "total_quant_bytes": 8619945984,
+    "total_native_bytes": 28631568384,
+    "compression": 3.3215
+   },
+   "min_tokens_per_expert": 118.0
+  }
+ },
+ "primary_quant": "gptq",
+ "student_without_fp_weights_ok": true,
+ "student_nll_recheck_equal": true,
+ "oracle_s_per_1k_tokens": 0.33,
+ "oracle_violations": 0,
+ "all_finite": true,
+ "moe": {
+  "n_moe": 24,
+  "E": 60,
+  "k": 4,
+  "norm_topk_prob": false,
+  "layout": "fused",
+  "H": 2048,
+  "I": 1408,
+  "shared_expert": true,
+  "block_class": "Qwen2MoeSparseMoeBlock",
+  "router_class": "Qwen2MoeTopKRouter",
+  "experts_class": "Qwen2MoeExperts",
+  "returns_tuple": false
+ },
+ "peak_vram_gb": 78.26
+}

@@ -465,3 +465,27 @@
 2026-12-12T15:33:46Z QUEUE-TIMEOUT akv-k03-q-b3 on k04 cancelled (rc=0); miss 1 on this account
 2026-12-12T15:33:50Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k12 (rtx) code eb7779f7b51d-99c7a92b9a56
 2026-12-12T15:36:45Z API 429: pause 90 s
+2026-12-12T15:38:28Z QUEUE-TIMEOUT req-r02-q on k13 cancelled (rc=0); miss 1 on this account
+2026-12-12T15:38:36Z QUEUE-TIMEOUT cdq-e05v2-pw on k09 cancelled (rc=0); miss 1 on this account
+2026-12-12T15:38:45Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T15:38:53Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T15:39:00Z PUSH cdq-e05v2-pw [CDQ/E05] -> k04 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T15:39:04Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k08 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T15:39:08Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k06 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T15:39:13Z PUSH req-r02-q [REQ/R02_Q] -> k03 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T15:39:49Z RUNNING req-r02-q on k03 (queued 0 min)
+2026-12-12T15:39:52Z RUNNING cdq-e05v2-pw on k04 (queued 0 min)
+2026-12-12T16:16:11Z START accounts=18 rtx=18 t4=0 pid=446
+2026-12-12T16:16:14Z RUNNING req-r03-o-s29 on k10 (queued 92 min)
+2026-12-12T16:16:17Z RUNNING req-r03-o-s43 on k07 (queued 92 min)
+2026-12-12T16:16:24Z DONE req-r02-q (COMPLETE, DONE) on k03
+2026-12-12T16:16:34Z DONE cdq-e05v2-pw (COMPLETE, DONE) on k04
+2026-12-12T16:16:42Z GATE REQ/R02_Q -> PASS
+2026-12-12T16:16:48Z ASSET-PUSH k14/qtri-asset-data ok
+2026-12-12T16:16:55Z ASSET-PUSH k14/qtri-asset-llama32-3b ok
+2026-12-12T16:17:01Z ASSET-PUSH k14/qtri-asset-olmoe ok
+2026-12-12T16:17:07Z ASSET-PUSH k14/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:17:13Z ASSET-PUSH k14/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:17:19Z ASSET-PUSH k14/qtri-asset-qwen-small FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:17:26Z ASSET-PUSH k15/qtri-asset-data ok
+2026-12-12T16:17:32Z ASSET-PUSH k15/qtri-asset-llama32-3b ok

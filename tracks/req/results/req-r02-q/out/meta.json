@@ -1,0 +1,54 @@
+{
+ "status": "DONE",
+ "node": "R02_Q",
+ "job_id": "req-r02-q",
+ "cfg": {
+  "node": "R02_Q",
+  "seed": 17,
+  "out": "/kaggle/working/out",
+  "job_id": "req-r02-q",
+  "family": "Q",
+  "n_docs": {
+   "cal": 32,
+   "dev": 32,
+   "mech": 32
+  },
+  "seq_len": 128
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 809.28,
+  "data_s": 2.91,
+  "fp_eval_s": 1.63,
+  "quant_rtn_s": 5.38,
+  "quant_gptq_s": 32.85,
+  "total_s": 936.1
+ },
+ "wall_s": 936.1,
+ "peak_vram_gb": 78.26,
+ "artifacts": {
+  "arch.json": "c6d9ed28860d8d09d75ce19d1fb74351960ff8c671547f4091d8de9c3e2d92f3",
+  "r02_summary.json": "825fea0b18d992b5d856ac866a4998ddd4c7cf30d43e7b2238110d5b9d035946",
+  "results.jsonl": "a1dfea0a4b0e658de33068e0336c9c843acb1912ed6a74dc369d5ce6b9194e88",
+  "splits.json": "366e02084bf5ebb9a6526146981c6b27eceaebd1ce029b58ee4618f74d6d9a2a"
+ },
+ "code_sha": "2b45de8291fa-99c7a92b9a56",
+ "utc": "2026-12-12T15:57:01Z",
+ "prov": {
+  "repo": "Qwen/Qwen1.5-MoE-A2.7B",
+  "src": "asset",
+  "revision": "1a758c50ecb6350748b9ce0a99d2352fd9fc11c9",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 794.2,
+  "config_sha": "f023507588767dfd"
+ }
+}

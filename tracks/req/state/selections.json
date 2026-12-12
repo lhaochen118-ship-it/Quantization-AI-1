@@ -1,3 +1,4 @@
 {
- "R02_O.quant": "rtn"
+ "R02_O.quant": "rtn",
+ "R02_Q.quant": "gptq"
 }

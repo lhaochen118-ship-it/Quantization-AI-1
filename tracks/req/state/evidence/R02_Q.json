@@ -1,0 +1,67 @@
+{
+ "track": "REQ",
+ "job_id": "R02_Q",
+ "candidate_version": "REQ-v1.0",
+ "status": "PASS",
+ "gate_status": "PASS",
+ "threshold_version": "REQ-PREREG-v1",
+ "input_hashes": {
+  "req-r02-q": "931d448081d0d162e8f19f3b3bb093e9562f50112131ddc7db590dd1ded6c531"
+ },
+ "run_manifest_refs": [
+  "req-r02-q/out"
+ ],
+ "metric_summary": {
+  "hook_parity_max_rel": 0.0,
+  "block_rel_err_max": 0.004151689819991589,
+  "route_agree_excl_ties": 1.0,
+  "fp_nll": 2.500434637069702,
+  "logits_rel_err_req_vs_native": 0.04364669322967529,
+  "oracle_s_per_1k_tokens": 0.33,
+  "peak_vram_gb": 78.26,
+  "checks": {
+   "hook_parity": true,
+   "req_block_parity": true,
+   "routes_same_except_ties": true,
+   "finite": true,
+   "code_deterministic": true,
+   "no_teacher_dependency": true,
+   "byte_accounting": true,
+   "valid_splits": true
+  },
+  "quant": {
+   "rtn": {
+    "dev_nll": 2.650770664215088,
+    "code_sha256": "11f912184a7c0f6fb6608cbe622e39ef882c38a27cfe27306e26939a0722bbf9",
+    "deterministic": true,
+    "bytes": {
+     "non_expert_bytes": 3717402624,
+     "expert_native_bytes": 24914165760,
+     "expert_packed_bytes": 4902543360,
+     "total_quant_bytes": 8619945984,
+     "total_native_bytes": 28631568384,
+     "compression": 3.3215
+    }
+   },
+   "gptq": {
+    "dev_nll": 2.6131882667541504,
+    "code_sha256": "65f1348f88bdd9879c4f97497875bb5dbadd2b61b1148942dd3a1d046b4fe810",
+    "deterministic": true,
+    "bytes": {
+     "non_expert_bytes": 3717402624,
+     "expert_native_bytes": 24914165760,
+     "expert_packed_bytes": 4902543360,
+     "total_quant_bytes": 8619945984,
+     "total_native_bytes": 28631568384,
+     "compression": 3.3215
+    }
+   }
+  },
+  "primary_quant": "gptq"
+ },
+ "confidence_intervals": {},
+ "decision_reason": "all smoke checks pass",
+ "reviewer": "gates.py (automatic; NEEDS_REVIEW -> orchestrator)",
+ "timestamp_utc": "2026-12-12T16:16:42Z",
+ "code_commit": "uncommitted"
+}

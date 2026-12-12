@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":0.608210963,"data":"QTRI_START 2026-12-12T12:42:37Z\n"}
+,{"stream_name":"stdout","time":0.626591398,"data":"QTRI_GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB\n"}
+,{"stream_name":"stderr","time":0.633041356,"data":"/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.633052216,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stderr","time":600.179286046,"data":"\rLoading weights:   0%|          | 0/179 [00:00\u003c?, ?it/s]\rLoading weights:   1%|          | 1/179 [00:01\u003c05:00,  1.69s/it]\rLoading weights:   2%|▏         | 4/179 [00:34\u003c26:41,  9.15s/it]\rLoading weights:   3%|▎         | 5/179 [00:36\u003c21:00,  7.25s/it]\rLoading weights:   8%|▊         | 15/179 [01:11\u003c11:28,  4.20s/it]\rLoading weights:   9%|▉         | 16/179 [01:14\u003c11:05,  4.08s/it]\rLoading weights:  15%|█▍        | 26/179 [01:50\u003c09:40,  3.79s/it]\rLoading weights:  15%|█▌        | 27/179 [01:52\u003c09:23,  3.71s/it]\rLoading weights:  21%|██        | 37/179 [02:22\u003c07:50,  3.31s/it]\rLoading weights:  21%|██        | 38/179 [02:24\u003c07:38,  3.25s/it]\rLoading weights:  27%|██▋       | 48/179 [02:56\u003c06:57,  3.19s/it]\rLoading weights:  27%|██▋       | 49/179 [02:58\u003c06:48,  3.14s/it]\rLoading weights:  28%|██▊       | 50/179 [02:58\u003c06:11,  2.88s/it]\rLoading weights:  33%|███▎      | 59/179 [03:33\u003c06:44,  3.37s/it]\rLoading weights:  34%|███▎      | 60/179 [03:35\u003c06:35,  3.33s/it]\rLoading weights:  39%|███▉      | 70/179 [04:10\u003c06:10,  3.40s/it]\rLoading weights:  40%|███▉      | 71/179 [04:13\u003c06:02,  3.35s/it]\rLoading weights:  45%|████▌     | 81/179 [04:47\u003c05:30,  3.37s/it]\rLoading weights:  46%|████▌     | 82/179 [04:49\u003c05:21,  3.32s/it]\rLoading weights:  51%|█████▏    | 92/179 [05:23\u003c04:50,  3.34s/it]\rLoading weights:  52%|█████▏    | 93/179 [05:25\u003c04:41,  3.28s/it]\rLoading weights:  58%|█████▊    | 103/179 [05:58\u003c04:07,  3.26s/it]\rLoading weights:  58%|█████▊    | 104/179 [06:00\u003c03:58,  3.18s/it]\rLoading weights:  64%|██████▎   | 114/179 [06:33\u003c03:32,  3.26s/it]\rLoading weights:  64%|██████▍   | 115/179 [06:36\u003c03:25,  3.22s/it]\rLoading weights:  70%|██████▉   | 125/179 [07:07\u003c02:52,  3.20s/it]\rLoading weights:  70%|███████   | 126/179 [07:10\u003c02:48,  3.18s/it]\rLoading weights:  76%|███████▌  | 136/179 [07:45\u003c02:23,  3.34s/it]\rLoading weights:  77%|███████▋  | 137/179 [07:48\u003c02:19,  3.32s/it]\rLoading weights:  82%|████████▏ | 147/179 [08:23\u003c01:47,  3.37s/it]\rLoading weights:  83%|████████▎ | 148/179 [08:25\u003c01:42,  3.32s/it]\rLoading weights:  88%|████████▊ | 158/179 [09:02\u003c01:12,  3.47s/it]\rLoading weights:  89%|████████▉ | 159/179 [09:04\u003c01:08,  3.41s/it]\rLoading weights:  94%|█████████▍| 169/179 [09:36\u003c00:32,  3.28s/it]\rLoading weights:  95%|█████████▍| 170/179 [09:37\u003c00:28,  3.14s/it]\rLoading weights: 100%|██████████| 179/179 [09:37\u003c00:00,  3.22s/it]\n"}
+,{"stream_name":"stdout","time":600.813866225,"data":"QTRI_LOAD allenai/OLMoE-1B-7B-0924 580.6s\n"}
+,{"stream_name":"stdout","time":607.955867256,"data":"QTRI_PROGRESS quantize 16/16 3\n"}
+,{"stream_name":"stdout","time":617.326056487,"data":"QTRI_PROGRESS r03_layer 1/12 617\n"}
+,{"stream_name":"stdout","time":620.51380414,"data":"QTRI_PROGRESS r03_layer 2/12 620\n"}
+,{"stream_name":"stdout","time":624.431748497,"data":"QTRI_PROGRESS r03_layer 3/12 624\n"}
+,{"stream_name":"stdout","time":627.511046078,"data":"QTRI_PROGRESS r03_layer 4/12 627\n"}
+,{"stream_name":"stdout","time":631.067134198,"data":"QTRI_PROGRESS r03_layer 5/12 630\n"}
+,{"stream_name":"stdout","time":634.781478166,"data":"QTRI_PROGRESS r03_layer 6/12 634\n"}
+,{"stream_name":"stdout","time":638.820062182,"data":"QTRI_PROGRESS r03_layer 7/12 638\n"}
+,{"stream_name":"stdout","time":642.480413424,"data":"QTRI_PROGRESS r03_layer 8/12 642\n"}
+,{"stream_name":"stdout","time":645.779610339,"data":"QTRI_PROGRESS r03_layer 9/12 645\n"}
+,{"stream_name":"stdout","time":648.756111567,"data":"QTRI_PROGRESS r03_layer 10/12 648\n"}
+,{"stream_name":"stdout","time":652.005637355,"data":"QTRI_PROGRESS r03_layer 11/12 651\n"}
+,{"stream_name":"stdout","time":655.336473172,"data":"QTRI_PROGRESS r03_layer 12/12 655\n"}
+,{"stream_name":"stdout","time":657.937254196,"data":"QTRI_EXIT 0\n"}
+,{"stream_name":"stderr","time":659.038753973,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":659.038769283,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":659.174942479,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":659.174956009,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":659.584430354,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":660.126697005,"data":"[NbConvertApp] Writing 346279 bytes to __results__.html\n"}
+]

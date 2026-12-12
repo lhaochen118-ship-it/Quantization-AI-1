@@ -276,7 +276,7 @@
   "pushed_at": 1797078769.5181835,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld1",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 4
  },
@@ -316,7 +316,7 @@
   "pushed_at": 1797078773.4286792,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld3",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 4
  },
@@ -335,7 +335,7 @@
   "pushed_at": 1797078765.6015983,
   "shape": "rtx",
   "slug": "cdq-e05v2-pw",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 4
  },
@@ -387,71 +387,74 @@
   "pushed_at": 1797078777.5727146,
   "shape": "rtx",
   "slug": "req-r02-q",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "REQ",
   "tries": 12
  },
  "req-r03-o-s17": {
-  "alias": "k04",
+  "alias": "k05",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
-  "finished_at": 1797044898.3940315,
+  "finished_at": 1797080056.7195969,
   "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {
-   "k11": 1
+   "k11": 1,
+   "k04": 1
   },
   "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797075691.4115365,
+  "pushed_at": 1797079347.3326247,
   "shape": "rtx",
   "slug": "req-r03-o-s17",
-  "started_at": 1797044286.4632297,
-  "status": "QUEUED",
+  "started_at": 1797079386.1861842,
+  "status": "DONE",
   "track": "REQ",
-  "tries": 3,
-  "wall_h": 0.17
+  "tries": 4,
+  "wall_h": 0.19
  },
  "req-r03-o-s29": {
-  "alias": "k11",
+  "alias": "k03",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797045228.3886075,
   "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {
+   "k11": 1,
    "k04": 1
   },
   "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797075695.5627074,
+  "pushed_at": 1797079351.2527308,
   "shape": "rtx",
   "slug": "req-r03-o-s29",
   "started_at": 1797044289.07691,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 3,
+  "tries": 4,
   "wall_h": 0.26
  },
  "req-r03-o-s43": {
-  "alias": "k03",
+  "alias": "k04",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797045136.1939805,
   "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {
-   "k05": 1
+   "k05": 1,
+   "k03": 1
   },
   "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797075699.5915449,
+  "pushed_at": 1797079355.1601996,
   "shape": "rtx",
   "slug": "req-r03-o-s43",
   "started_at": 1797044366.9773793,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 3,
+  "tries": 4,
   "wall_h": 0.21
  }
 }

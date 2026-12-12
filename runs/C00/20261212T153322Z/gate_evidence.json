@@ -1,0 +1,242 @@
+{
+ "job_id": "C00",
+ "gate": "C-G0 \u2014 sound derivation",
+ "status": "FAIL",
+ "criteria": [
+  {
+   "id": "C-G0-1",
+   "desc": "0 violations in-domain (random + adversarial incl. supplementary), tol rel 1e-9 abs 1e-12",
+   "passed": true
+  },
+  {
+   "id": "C-G0-2",
+   "desc": "100% of out-of-domain probes NOT_CERTIFIED",
+   "passed": true
+  },
+  {
+   "id": "C-G0-3",
+   "desc": ">=2000 random cases per component/block/composed (ITT), >=100 effective (>=2 evaluations) composed and >=50 per-component adversarial searches",
+   "passed": true
+  },
+  {
+   "id": "C-G0-4",
+   "desc": "median ratio < 1e2 for each single component",
+   "passed": true
+  },
+  {
+   "id": "C-G0-5",
+   "desc": "median composed ratio < 1e3 (ITT: NOT_CERTIFIED = +inf; addendum_1)",
+   "passed": false
+  },
+  {
+   "id": "C-G0-6",
+   "desc": "all lemma IDs referenced by code are defined in proof_notes.md",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "component_median_ratio": {
+   "linear": 1.1195659139379632,
+   "rmsnorm": 2.1229966102829203,
+   "softmax_lemma": 2.048491068373906,
+   "attention": 2.58766041723582,
+   "swiglu": 1.234619697001115
+  },
+  "component_ratio": {
+   "linear": {
+    "n": 2000,
+    "median": 1.1195659139379632,
+    "p10": 1.0,
+    "p90": 2.3431821114834763,
+    "max": 6.982891161655966,
+    "min": 0.9999999999999775
+   },
+   "rmsnorm": {
+    "n": 2000,
+    "median": 2.1229966102829203,
+    "p10": 1.3980167508008294,
+    "p90": 3.886546248657175,
+    "max": 7.6609274856671385,
+    "min": 0.9999999999999348
+   },
+   "softmax_lemma": {
+    "n": 2000,
+    "median": 2.048491068373906,
+    "p10": 1.0556107901663538,
+    "p90": 6.578088111047508,
+    "max": 45912.730064732,
+    "min": 0.9999995949844754
+   },
+   "attention": {
+    "n": 32000,
+    "median": 2.58766041723582,
+    "p10": 1.0,
+    "p90": 39.20899347750609,
+    "max": 305.57267594357893,
+    "min": 1.0
+   },
+   "swiglu": {
+    "n": 32000,
+    "median": 1.234619697001115,
+    "p10": 1.0,
+    "p90": 10.607574416148546,
+    "max": 131.57924819061276,
+    "min": 1.0
+   }
+  },
+  "composed_ratio_itt": {
+   "n": 32000,
+   "n_inf": 30800,
+   "median": Infinity,
+   "p10": Infinity,
+   "p90": Infinity,
+   "max": Infinity,
+   "min": 2.4841599739582603
+  },
+  "composed_ratio_certified_only": {
+   "n": 1200,
+   "median": 31.102995350169508,
+   "p10": 10.574528584001309,
+   "p90": 81.81196939720193,
+   "max": 191.94496995992603,
+   "min": 2.4841599739582603
+  },
+  "composed_coverage": 0.0375,
+  "composed_oracle_coverage_ceiling": 0.7825,
+  "composed_naive_coverage": 0.0,
+  "block_coverage": 0.527,
+  "block_ratio_itt": {
+   "n": 32000,
+   "n_inf": 15136,
+   "median": 7.222616566776627,
+   "p10": 1.0,
+   "p90": Infinity,
+   "max": Infinity,
+   "min": 1.0
+  },
+  "block_ratio_certified_only": {
+   "n": 16864,
+   "median": 1.0,
+   "p10": 1.0,
+   "p90": 4.901801379946371,
+   "max": 63.1622909361919,
+   "min": 1.0
+  },
+  "llm_like_coverage": 0.132,
+  "llm_like_ratio_itt": {
+   "n": 8000,
+   "n_inf": 6944,
+   "median": Infinity,
+   "p10": 19.420836488310204,
+   "p90": Infinity,
+   "max": Infinity,
+   "min": 1.8239204191325762
+  },
+  "llm_like_ratio_certified_only": {
+   "n": 1056,
+   "median": 8.065682939329129,
+   "p10": 3.7033901524293578,
+   "p90": 40.24536088377961,
+   "max": 343.79593156352666,
+   "min": 1.8239204191325762
+  },
+  "random_violations": 0,
+  "adversarial_violations": 0,
+  "adversarial_max_err_over_bound": {
+   "linear": 0.9999337571671054,
+   "rmsnorm": 0.7353608473285378,
+   "softmax_lemma": 0.9999983267563624,
+   "attention": 0.9998293158692338,
+   "swiglu": 0.9999450962551475,
+   "composed": 0.5274246945155723
+  },
+  "out_of_domain": {
+   "n": 600,
+   "correctly_rejected": 600
+  },
+  "lemma_ids_in_code": [
+   "L1",
+   "L10",
+   "L11",
+   "L12",
+   "L1r",
+   "L2",
+   "L2b",
+   "L2c",
+   "L3",
+   "L3c",
+   "L4",
+   "L5",
+   "L6",
+   "L6b",
+   "L7",
+   "L7c",
+   "L7d",
+   "L8",
+   "L8b",
+   "L9",
+   "R0",
+   "T1"
+  ],
+  "lemma_ids_missing": [],
+  "softmax_box_form_extremal_ratio": 0.9088637733514164,
+  "softmax_L6_exact_osc_attainment": 0.9999999999991809,
+  "composed_adversarial_effective_searches": {
+   "main_input_mode": 60,
+   "supplementary_weights": 50,
+   "total": 110,
+   "main_weights_mode_degenerate": 60
+  },
+  "composed_weights_supplementary": {
+   "n_searches": 50,
+   "n_effective": 50,
+   "mean_accepted_steps": 10.04,
+   "max_err_over_bound": 0.4365759736561402,
+   "violations": 0,
+   "by_stratum": {
+    "prereg": {
+     "n": 25,
+     "max_err_over_bound": 0.4179087788150417
+    },
+    "llm_like": {
+     "n": 25,
+     "max_err_over_bound": 0.4365759736561402
+    }
+   }
+  }
+ },
+ "rationale": "FAIL on ['C-G0-5']. Soundness: 0 random and 0 adversarial violations. Single components are non-vacuous (medians linear 1.12, rmsnorm 2.12, softmax_lemma 2.05, attention 2.59, swiglu 1.23), but the composed 2-block certificate certifies only 3.8% of the pre-registered toy cases (oracle ceiling 78.2%); ITT median ratio = inf; certified-only median = 31.1. Norm-interface composition through attention/SwiGLU is sound but vacuous on the toy distribution.",
+ "artifact_sha256": {
+  "C00_GATE.md": "75db43ab5eb72322fd7eb05075545088435d537fa4a6076f5496f7f71f62fe58",
+  "CQS_THEORY.md": "26d06ba9dbcfa52a8dba4e7ee2e1fd5814806d1a5014fa06c37b2a59b44c71da",
+  "PREREGISTRATION.json": "f43c69af8477bc633c5bfecc0319ebe10853f2d24b97f615339fe3fea20fa830",
+  "cqs_cert.py": "889d7484b124823a5e859c5166430e0f39a6bc1366dae7acc7159712bc501144",
+  "job_manifest.json": "d4bcf7882c8bd89dc4532c5371919e108385a3330b8b312c9ce76de986d6053f",
+  "proof_notes.md": "f41c3d1580f27ec074c8335d87d81749e5a917be1eb6dbf8ba883139ce9200da",
+  "raw_adversarial.csv": "fd83eba19ab465aa660d8dececbd678710cbb99ada75da5e2099223c0804931e",
+  "raw_adversarial_composed_weights_supp.csv": "4968d007913bbb73fb1d963566473de910d48c8a5ca83ae327629a4cc2bb2f16",
+  "raw_attention.csv": "3feed164d8729aebbe995370e1e2b588b830f9a2be45bf29659f8360592c6a9a",
+  "raw_block.csv": "12fcda0786eb0b2fc5f7f682ab5bc8a4638c63b6cf6b8533f00e41016879ca1c",
+  "raw_block_cases.csv": "d8b8b6bc267b5f2c458fdcffbcb2a73201dbb46cd7edb472d251dcc889ab18e5",
+  "raw_composed.csv": "60d3a045e2d322f084e6fa0b6e40aa07953843bf7d5f26268fe260d26f9d75ed",
+  "raw_composed_cases.csv": "d3eb41572ca863ee5e0e74273480d99528e5f74f47bd0db643904cb80d97f4cc",
+  "raw_composed_llm_like.csv": "9ac703231faf0d5b7085cab77ff4a0c4b32bbdfc932a78dda95b157aaaf2b756",
+  "raw_composed_llm_like_cases.csv": "743dc7199c5a648701e6f3d3f7086fd9c8d46e021dd6a4d453c2350e22ddf123",
+  "raw_linear.csv": "3a0d14fe8b47962c158034321d78d9e4f9c350e13b32aa031d8cf38c5736c5d8",
+  "raw_out_of_domain.csv": "ebd97743fc8433fbef753164d24a7d72062a93a1263410f8810324ef99526230",
+  "raw_rmsnorm.csv": "485c5173f1c66a0464583ab6e504e717f5f2308c5c09c369c5a908d304c4be81",
+  "raw_softmax_lemma.csv": "2f4bcbbc6e804a6888c05c86c6dfa673424c24c7e1304d2a43de7af00702c51b",
+  "raw_swiglu.csv": "63e0a529463c26abec23383888de25c63d876f0c28d7d8a3bc92bdf0b6f0d560",
+  "report.md": "d8df2b11d79c5024da8caa7def82fbb2d1115e2c35b0c94aad62a4edbe8229ce",
+  "results.json": "52fcacefeb78e3ad3e8310340a81b5631021f8dff1f31289ec48c9714318514f",
+  "run.py": "c38d7987e917e9075299b143b1609c048c3ffdddccc2fe96e3a5aeb481fcb9f0",
+  "stdout.log": "6a4c9de2e2e0072c29406c88bda1a6f985e959a76929421e95089b19de21009c",
+  "supplementary_checks.py": "d05c98c86ad252959d3bf314240a50b8c841bf96fbd452be5351ec5bcdd4ef4f",
+  "supplementary_results.json": "8b1883af7befc310e74567be9598e2471ff9ea690fa9ad0c5ee3f095488d7113",
+  "timing.json": "5cebeff2738f47bb240d96a568df12893b3bdc025f29e441113da9d14a3ff25b",
+  "toy_certificate_tests.py": "17542422502e8f78d67d7664f4a8dcdd3b6194135280a95f8c8acc65dff1e749"
+ },
+ "source_commit": "83fe6975f02d9364d6455f3a03b85b0c435e60ba",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T17:04:12Z"
+}

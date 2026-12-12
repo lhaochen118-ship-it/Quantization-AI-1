@@ -1,0 +1,23 @@
+{
+ "seed": 20261213,
+ "l6_exact_osc_attainment_max": 0.9999999999991809,
+ "l6_attainment_min": 0.9999997222496296,
+ "composed_weights_supp": {
+  "n_searches": 50,
+  "n_effective": 50,
+  "mean_accepted_steps": 10.04,
+  "max_err_over_bound": 0.4365759736561402,
+  "violations": 0,
+  "by_stratum": {
+   "prereg": {
+    "n": 25,
+    "max_err_over_bound": 0.4179087788150417
+   },
+   "llm_like": {
+    "n": 25,
+    "max_err_over_bound": 0.4365759736561402
+   }
+  }
+ },
+ "runtime_s": 2228.0603535175323
+}

@@ -1,7 +1,7 @@
 {
  "job_id": "C00",
  "dependencies": [],
- "source_commit": "ba07e00d431c557ddd183706fa7697bbbe94a394",
+ "source_commit": "83fe6975f02d9364d6455f3a03b85b0c435e60ba",
  "config": {
   "seed": 20261212,
   "n_random": 2000,
@@ -71,7 +71,37 @@
   "transformers": "5.27.1",
   "scipy": "1.18.1"
  },
- "created_utc": "2026-12-12T15:33:24Z",
- "phase": "tests_started",
+ "created_utc": "2026-12-12T17:04:12Z",
+ "phase": "finalized",
+ "artifacts": [
+  "C00_GATE.md",
+  "CQS_THEORY.md",
+  "PREREGISTRATION.json",
+  "cqs_cert.py",
+  "job_manifest.json",
+  "proof_notes.md",
+  "raw_adversarial.csv",
+  "raw_adversarial_composed_weights_supp.csv",
+  "raw_attention.csv",
+  "raw_block.csv",
+  "raw_block_cases.csv",
+  "raw_composed.csv",
+  "raw_composed_cases.csv",
+  "raw_composed_llm_like.csv",
+  "raw_composed_llm_like_cases.csv",
+  "raw_linear.csv",
+  "raw_out_of_domain.csv",
+  "raw_rmsnorm.csv",
+  "raw_softmax_lemma.csv",
+  "raw_swiglu.csv",
+  "report.md",
+  "results.json",
+  "run.py",
+  "stdout.log",
+  "supplementary_checks.py",
+  "supplementary_results.json",
+  "timing.json",
+  "toy_certificate_tests.py"
+ ],
  "prereg_sha256": "f43c69af8477bc633c5bfecc0319ebe10853f2d24b97f615339fe3fea20fa830"
 }

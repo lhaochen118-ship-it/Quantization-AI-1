@@ -56,8 +56,13 @@
   "wave": 0,
   "track": "CQS",
   "deps": [],
-  "runs": [],
-  "status": "READY"
+  "runs": [
+   [
+    "runs/C00/20261212T153322Z",
+    "FAIL"
+   ]
+  ],
+  "status": "FAIL"
  },
  "Z02": {
   "job_id": "W1-01",
@@ -149,7 +154,7 @@
    "C00"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  },
  "L01": {
   "job_id": "W1-07",
@@ -198,7 +203,7 @@
    "Z03"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  },
  "L02": {
   "job_id": "W2-04",
@@ -270,7 +275,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  },
  "L05": {
   "job_id": "W3-04",

@@ -1,0 +1,143 @@
+{
+ "track": "CDQ",
+ "job_id": "E14_Q",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "PASS",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e14q-pw/meta.json": "4e13cce3190afb7280f4f852ee77a0e0180183c8f61773c06e8826d1b94818fe",
+  "cdq-e14q-comb/meta.json": "e38ebf72486d97136507f7cd621da8914adac382cb7f11bcdfa25a54cac6e0a3",
+  "cdq-e14q-a0/meta.json": "6330ad1a7a0164a52fb716a890929a52a14e68c82e389fffc5df4fa35b1d922a",
+  "cdq-e14q-m01/meta.json": "c797a20883802ecec9a3b71c4a5fac2a46399849ea6fad48e5b4b27caaa150ff",
+  "cdq-e14q-pwm01/meta.json": "2073e18b9ded17ef0496a78adb0e1998b3784bba2575fa79bfbacb4d4effe17d",
+  "cdq-e14q-rel/meta.json": "6406b4d90fe8f69ac7e461d26cb3a015d5248c6946bb5f14759d9ae33743b1ad",
+  "cdq-e14q-nui/meta.json": "418a8e20eeb8ac703ba6730f580b58c08d93cdea84321c4d5b2cf13b99ca0399",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-pw/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-comb/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-a0/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-m01/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-pwm01/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-rel/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14q-nui/out/meta.json"
+ ],
+ "metric_summary": {
+  "missing": []
+ },
+ "confidence_intervals": {
+  "pointwise": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.026456105754439824,
+    "lo": 0.011972226617322477,
+    "hi": 0.042340120592582124,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.0766550522648084,
+    "lo": -0.10801393728222997,
+    "hi": -0.04529616724738672,
+    "p_two": 0.0
+   }
+  },
+  "anchor0": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.002619438096149035,
+    "lo": -0.002935093601064921,
+    "hi": 0.0076631541142963095,
+    "p_two": 0.3528
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.0034843205574912606,
+    "lo": -0.010452961672473893,
+    "hi": 0.0,
+    "p_two": 0.7558
+   }
+  },
+  "margin01": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 9.653309931723086e-05,
+    "lo": -0.0030571543397273416,
+    "hi": 0.003222739231706296,
+    "p_two": 0.955
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p_two": 1.0
+   }
+  },
+  "pointwise_margin01": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.004489074260665665,
+    "lo": -0.01359057661320336,
+    "hi": 0.023643511972928077,
+    "p_two": 0.6528
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.05226480836236935,
+    "lo": -0.08013937282229966,
+    "hi": -0.027874564459930307,
+    "p_two": 0.0
+   }
+  },
+  "relevant_only": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.014860729070632794,
+    "lo": -0.024260487433940978,
+    "hi": -0.004774755280113862,
+    "p_two": 0.004
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.006968641114982632,
+    "lo": -0.017421602787456414,
+    "hi": 0.0,
+    "p_two": 0.28
+   }
+  },
+  "nuisance_only": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.31232641081811674,
+    "lo": 0.27544849067446675,
+    "hi": 0.3523377261676857,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.20557491289198604,
+    "lo": -0.25435540069686413,
+    "hi": -0.16027874564459932,
+    "p_two": 0.0
+   }
+  }
+ },
+ "decision_reason": "factorial valid (diagnostic)",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T22:00:39Z",
+ "code_commit": ""
+}

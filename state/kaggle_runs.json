@@ -14,7 +14,9 @@
   "pushed_utc": "2026-12-12T14:36:49Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212143647",
-  "checked_utc": "2026-12-12T14:41:42Z"
+  "checked_utc": "2026-12-12T15:22:07Z",
+  "note": "ERROR was a misparsed 429 rate-limit reply; restored",
+  "status_api_error_utc": "2026-12-12T15:17:05Z"
  },
  {
   "job": "PROBE",
@@ -31,6 +33,8 @@
   "pushed_utc": "2026-12-12T14:41:27Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/internswe/qv02-probe-1212144125",
-  "checked_utc": "2026-12-12T14:41:43Z"
+  "checked_utc": "2026-12-12T15:22:08Z",
+  "note": "ERROR was a misparsed 429 rate-limit reply; restored",
+  "status_api_error_utc": "2026-12-12T15:17:06Z"
  }
 ]

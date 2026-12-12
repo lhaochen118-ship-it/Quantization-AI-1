@@ -9,7 +9,7 @@ import torch
 from qv02 import lm
 from qv02.evidence import run_dir, write_manifest, write_gate, sha256_file
 
-MODEL = os.environ.get("Z03_MODEL", "Qwen__Qwen2.5-0.5B")
+MODEL = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("Z03_MODEL", "Qwen__Qwen2.5-0.5B")
 CFG = {"model": MODEL, "ref_dtype": "float32", "seqlen": 2048, "calib": {"source": "c4 train shard 0", "n": 128, "seed": 0},
        "eval": {"wikitext2_test": "all non-overlapping 2048 windows", "c4_val": "first 128x2048 tokens of validation shard 0"},
        "quant": [{"method": m, "bits": b, "group": 128} for b in (4, 3) for m in ("rtn", "gptq")],
@@ -21,6 +21,19 @@ SMOKE = os.environ.get("QV02_SMOKE") == "1"  # tiny local CPU code-path test onl
 
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def packed_sha256(packed, bits):
+    """sha256 over the packed codes/scales/zeros of every linear in a fixed order (format-identifying checksum)."""
+    import hashlib
+    h = hashlib.sha256()
+    for name in sorted(packed, key=lambda k: (int(k.split(".")[0]), k)):
+        Q, S, Z = packed[name]
+        p = lm.pack_layer(Q, S, Z, bits)
+        h.update(name.encode())
+        for k in ("codes", "scales", "zeros", "shape"):
+            h.update(p[k].contiguous().numpy().tobytes())
+    return h.hexdigest()
 
 
 def tick(k, t0):
@@ -89,7 +102,8 @@ def main():
         pw = lm.perplexity(model, wt)
         pc = lm.perplexity(model, c4v)
         tick(tag, t0)
-        M["quant"][tag] = {"wikitext_ppl": pw, "c4_ppl": pc, "n_linears": len(packed), "quant_seconds": round(tq, 1)}
+        M["quant"][tag] = {"wikitext_ppl": pw, "c4_ppl": pc, "n_linears": len(packed), "quant_seconds": round(tq, 1),
+                           "checkpoint_sha256": packed_sha256(packed, q["bits"])}
         errs_all[tag] = errs
         log(tag, M["quant"][tag])
         if tag == "gptq_w4g128":

@@ -47,11 +47,12 @@ def save_ledger(L):
 
 
 def status_of(user, ref):
+    import re
     s = kaggle(user, "kernels", "status", ref, check=False)
-    for k in ("COMPLETE", "ERROR", "RUNNING", "QUEUED", "CANCEL"):
-        if k in s.upper():
-            return k
-    return "UNKNOWN:" + s.strip()[-120:]
+    m = re.search(r"KernelWorkerStatus\.([A-Z_]+)", s)
+    if m:
+        return m.group(1)
+    return None  # API error (e.g. 429 rate limit): keep previous state
 
 
 def active(user, kind):
@@ -120,7 +121,11 @@ def refresh():
     L = load_ledger()
     for r in L:
         if r.get("state") in ("PUSHED", "RUNNING", "QUEUED"):
-            r["state"] = status_of(r["user"], r["ref"])
+            st = status_of(r["user"], r["ref"])
+            if st:
+                r["state"] = st
+            else:
+                r["status_api_error_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             r["checked_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     save_ledger(L)
     for r in L:

@@ -462,3 +462,5 @@
 2026-12-12T15:16:35Z API 429: pause 90 s
 2026-12-12T15:18:48Z API 429: pause 90 s
 2026-12-12T15:31:14Z API 429: pause 90 s
+2026-12-12T15:33:46Z QUEUE-TIMEOUT akv-k03-q-b3 on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T15:33:50Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k12 (rtx) code eb7779f7b51d-99c7a92b9a56

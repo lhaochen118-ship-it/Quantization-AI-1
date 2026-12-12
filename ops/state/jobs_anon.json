@@ -58,7 +58,7 @@
   "wall_h": 0.05
  },
  "akv-k03-q-b3": {
-  "alias": "k04",
+  "alias": "k12",
   "code_sha": "eb7779f7b51d-99c7a92b9a56",
   "est_h": 0.5,
   "kind": "gpu",
@@ -66,16 +66,17 @@
    "k08": 1,
    "k05": 1,
    "k06": 1,
-   "k13": 1
+   "k13": 1,
+   "k04": 1
   },
   "needs_codecheck": true,
   "node": "K03_Q",
-  "pushed_at": 1797085997.8484354,
+  "pushed_at": 1797089630.8251905,
   "shape": "rtx",
   "slug": "akv-k03-q-b3",
   "status": "QUEUED",
   "track": "AKV",
-  "tries": 5
+  "tries": 6
  },
  "akv-k03-q-b4": {
   "alias": "k05",

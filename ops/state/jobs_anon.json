@@ -10,7 +10,7 @@
   "tries": 1
  },
  "akv-k02-m0": {
-  "alias": "k06",
+  "alias": "k07",
   "code_sha": "eb7779f7b51d-99c7a92b9a56",
   "est_h": 0.6,
   "finished_at": 1797043672.7392192,
@@ -18,17 +18,18 @@
   "kind": "gpu",
   "misses": {
    "k05": 1,
+   "k06": 1,
    "k03": 3
   },
   "needs_codecheck": true,
   "node": "K02",
-  "pushed_at": 1797056293.876483,
+  "pushed_at": 1797058458.3728333,
   "shape": "rtx",
   "slug": "akv-k02-m0",
   "started_at": 1797043175.3493145,
-  "status": "QUEUED",
+  "status": "PUSHED",
   "track": "AKV",
-  "tries": 9,
+  "tries": 10,
   "wall_h": 0.14
  },
  "cdq-e01": {
@@ -233,7 +234,7 @@
   "pushed_at": 1797058407.5979147,
   "shape": "rtx",
   "slug": "req-r02-q",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "REQ",
   "tries": 6
  },

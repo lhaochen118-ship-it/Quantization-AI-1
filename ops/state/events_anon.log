@@ -309,3 +309,5 @@
 2026-12-12T06:29:48Z PUSH cdq-e05-ld1 [CDQ/E05] -> k05 (rtx) code 78f46922b98d-99c7a92b9a56
 2026-12-12T06:53:23Z QUEUE-TIMEOUT req-r02-q on k03 cancelled (rc=0); miss 1 on this account
 2026-12-12T06:53:27Z PUSH req-r02-q [REQ/R02_Q] -> k04 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T06:54:04Z QUEUE-TIMEOUT akv-k02-m0 on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T06:54:18Z PUSH akv-k02-m0 [AKV/K02] -> k07 (rtx) code eb7779f7b51d-99c7a92b9a56

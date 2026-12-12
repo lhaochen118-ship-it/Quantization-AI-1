@@ -471,7 +471,7 @@ def push_job(st, accs, job, code_sha):
     shape = ("t4" if a.get("t4") else "rtx") if kind == "gpu" else "cpu"
     d = build_kernel(job, a["user"], shape, code_sha, st)
     rc, out = kg(a["token"], "kernels", "push", "-p", d, timeout=900)
-    s = st["jobs"].setdefault(job["id"], {"track": job["track"], "node": job["node"], "kind": kind, "tries": 0, "misses": {}})
+    s = st["jobs"].setdefault(job["id"], {"track": job["track"], "node": job["node"], "kind": kind, "tries": 0, "misses": {}, "status": "TODO"})
     if rc != 0 or "successfully" not in out.lower():
         msg = out.strip()[-240:]
         ev(f"PUSHFAIL {job['id']} {a['alias']} {anon(msg)}")

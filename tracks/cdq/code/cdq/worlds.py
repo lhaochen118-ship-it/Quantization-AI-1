@@ -13,6 +13,7 @@ import numpy as np
 
 from .common import sha16, stable_int
 
+GENERATOR_VERSION = "v2-2026-12-12"  # v2: F2 OR-rule wording, F3/F4 redesigned (fit/dev evidence only; PREREG v1.2)
 FAMILIES = ("F1", "F2", "F3", "F4")
 SPLITS = ("fit", "dev", "mech", "test")
 N_TEMPLATES = 9
@@ -101,7 +102,8 @@ def gen_F2(rng, p, q):
     rule_or = (p == 2)
     rule = ["A visitor may enter only if their ticket is OPEN and they carry a badge.",
             "Entry is granted when the ticket status is OPEN and the visitor has a badge; otherwise entry is refused.",
-            "A visitor may enter if their ticket is OPEN or they carry a badge."][p]
+            "A visitor may enter if at least one condition holds: the ticket is OPEN, or the visitor carries a badge. "
+            "Only a visitor with a CLOSED ticket and no badge is refused."][p]
 
     def solve(s):
         ok = (s["open"] or s["badge"]) if rule_or else (s["open"] and s["badge"])
@@ -138,106 +140,100 @@ def gen_F2(rng, p, q):
 
 
 def gen_F3(rng, p, q):
+    """v2: small operands (2..20), every comparison decided by a gap >= 5 (v1: 10..89 with gaps >= 3 put the
+    1.5B teacher at chance on fit/dev)."""
     import copy
     a, b = _pick(rng, NAMES, 2)
     unit = ["coins", "stamps", "points"][p]
     verb = ["has", "owns", "scored"][p]
-    x = int(rng.integers(10, 90))
-    y = int(rng.integers(10, 90))
-    while abs(x - y) < 3:
-        y = int(rng.integers(10, 90))
-    bonus = int(rng.integers(1, 6)) if q == 2 else 0
+    bonus = int(rng.integers(1, 4)) if q == 2 else 0
 
-    def total(s):
-        return s["x"] + s["bonus"], s["y"]
+    def far(ref, above):
+        lo, hi = (ref + 5, 25) if above else (1, ref - 5)
+        return int(rng.integers(lo, hi + 1))
+    x = int(rng.integers(6, 16))
+    a_more = bool(rng.random() < .5)
+    y = far(x + bonus, not a_more)
 
     def solve(s):
-        tx, ty = total(s)
-        more_a = tx > ty
+        more_a = s["x"] + s["bonus"] > s["y"]
         if q == 1:
-            return 0 if more_a else 1  # yes/no: does A have more
+            return 0 if more_a else 1
         return 0 if (s["opts"][0] == s["a"]) == more_a else 1
 
     def render(s, para):
         ctx = f"{s['a']} {verb} {s['x']} {unit}. {s['b']} {verb} {s['y']} {unit}."
         if q == 2:
-            ctx += f" Later, {s['a']} gains {s['bonus']} more {unit}."
+            ctx += f" Then {s['a']} gets {s['bonus']} more {unit}."
         if q == 1:
-            qs = [f"Does {s['a']} have more {unit} than {s['b']}?", f"Is {s['a']}'s number of {unit} greater than {s['b']}'s?"][para]
+            qs = [f"Does {s['a']} have more {unit} than {s['b']}?", f"Is the number of {unit} of {s['a']} larger than that of {s['b']}?"][para]
             return ctx, qs, ["yes", "no"], solve(s)
-        qs = [f"Who has more {unit}{' now' if q == 2 else ''}?", f"Which person ends up with the larger number of {unit}?"][para]
+        qs = [f"Who has more {unit}{' now' if q == 2 else ''}?", f"Which person has the larger number of {unit}{' at the end' if q == 2 else ''}?"][para]
         return ctx, qs, list(s["opts"]), solve(s)
 
     base = {"a": a, "b": b, "x": x, "y": y, "bonus": bonus, "opts": [a, b] if rng.random() < .5 else [b, a]}
-    tx, ty = total(base)
     rel = copy.deepcopy(base)
-    # change operand y so the comparison flips with a clear gap
-    rel["y"] = int(tx - int(rng.integers(3, 9))) if ty > tx else int(tx + int(rng.integers(3, 9)))
-    if rel["y"] < 1:
-        rel["y"] = tx + 4
+    rel["y"] = far(x + bonus, a_more)          # other side of A's total, gap >= 5
     nui = copy.deepcopy(base)
-    d = int(rng.integers(1, 3))
-    nui["y"] = ty + d if ty > tx else max(1, ty - d)  # same side, label unchanged
-    if nui["y"] == ty:
-        nui["y"] = ty + 1 if ty > tx else ty - 1
+    while True:                                 # same side, gap >= 5, different value
+        v = far(x + bonus, not a_more)
+        if v != y or (x + bonus + 5 > 25 and x + bonus - 5 < 1):
+            break
+    nui["y"] = v if v != y else y
+    if nui["y"] == y:
+        nui["b"] = [n for n in NAMES if n not in (a, b)][int(rng.integers(len(NAMES) - 2))]
+        nui["opts"] = [nui["b"] if o == b else o for o in base["opts"]]
     return dict(states=[base, rel, nui], render=render, solve=solve)
 
 
 def gen_F4(rng, p, q):
+    """v2: shorter state tracking. q<2: container with 3 steps (put c1, put c2, remove one of them); the relevant edit
+    changes WHICH ball is removed. q==2: two variables and one overwrite; the relevant edit changes which variable is
+    printed. (v1 aliasing 'let b = a' programs and append/remove-step edits put the 1.5B teacher near chance on dev.)"""
     import copy
-    if q < 2:  # box state transitions
+    if q < 2:
         c1, c2, c3 = _pick(rng, COLORS, 3)
         container = ["box", "bag", "basket"][p]
-        base = {"steps": [("put", c1), ("put", c2), ("remove", c1)] if rng.random() < .5 else [("put", c1), ("put", c2)],
-                "ask": c1, "c3": c3, "container": container, "noise": _pick(rng, FILLER, 1)[0]}
+        base = {"c1": c1, "c2": c2, "removed": c1 if rng.random() < .5 else c2, "container": container,
+                "noise": _pick(rng, FILLER, 1)[0]}
 
         def solve(s):
-            inside = set()
-            for op, c in s["steps"]:
-                if op == "put":
-                    inside.add(c)
-                elif op == "remove":
-                    inside.discard(c)
-            return 0 if s["ask"] in inside else 1
+            return 1 if s["removed"] == s["c1"] else 0  # asked about c1: yes (0) iff c1 still inside
 
         def render(s, para):
-            words = {"put": "put a {c} ball into the {k}", "remove": "take the {c} ball out of the {k}"}
-            steps = " ".join(f"Step {i + 1}: {words[op].format(c=c, k=s['container'])}." for i, (op, c) in enumerate(s["steps"]))
-            ctx = f"The {s['container']} starts empty. {steps} {s['noise']}"
-            qs = [[f"Is the {s['ask']} ball in the {s['container']} at the end?", f"After the last step, does the {s['container']} contain the {s['ask']} ball?"],
-                  [f"Does the {s['container']} end up holding the {s['ask']} ball?", f"At the end, can the {s['ask']} ball be found in the {s['container']}?"]][q][para]
+            k = s["container"]
+            ctx = (f"The {k} starts empty. Step 1: put a {s['c1']} ball into the {k}. Step 2: put a {s['c2']} ball into the {k}. "
+                   f"Step 3: take the {s['removed']} ball out of the {k}. {s['noise']}")
+            qs = [[f"Is the {s['c1']} ball in the {k} at the end?", f"After step 3, is the {s['c1']} ball still inside the {k}?"],
+                  [f"Does the {k} still hold the {s['c1']} ball after all steps?", f"At the end, can the {s['c1']} ball be found in the {k}?"]][q][para]
             return ctx, qs, ["yes", "no"], solve(s)
         rel = copy.deepcopy(base)
-        if len(base["steps"]) == 3:
-            rel["steps"] = base["steps"][:2]
-        else:
-            rel["steps"] = base["steps"] + [("remove", c1)]
+        rel["removed"] = c2 if base["removed"] == c1 else c1
         nui = copy.deepcopy(base)
-        nui["steps"] = [(op, (c3 if c == c2 else c)) for op, c in base["steps"]]
+        nui["c2"] = c3
+        if base["removed"] == c2:
+            nui["removed"] = c3
         return dict(states=[base, rel, nui], render=render, solve=solve)
-    # variable bindings
     v1, v2, v3 = _pick(rng, VARS, 3)
-    n1, n2, n3, n4 = [int(v) for v in rng.choice(np.arange(2, 60), size=4, replace=False)]
+    n1, n2, n3, n4, n5 = [int(v) for v in rng.choice(np.arange(2, 60), size=5, replace=False)]
     sep = ["; ", ". ", " then "][p]
-    base = {"order": 0, "v1": v1, "v2": v2, "v3": v3, "n1": n1, "n2": n2, "n3": n3, "opts": [n1, n2] if rng.random() < .5 else [n2, n1]}
+    base = {"v1": v1, "v2": v2, "v3": v3, "n1": n1, "n2": n2, "n3": n3, "n5": n5, "pr": v1}
 
-    def stmts(s):
-        a = f"let {s['v1']} = {s['n1']}"
-        b = f"let {s['v2']} = {s['v1']}"
-        c = f"let {s['v1']} = {s['n2']}"
-        d = f"let {s['v3']} = {s['n3']}"
-        return [a, b, c, d] if s["order"] == 0 else [a, c, b, d]
+    def val(s):
+        return {s["v1"]: s["n5"], s["v2"]: s["n2"]}[s["pr"]]  # v1 overwritten to n5; v2 keeps n2
 
     def solve(s):
-        val = s["n1"] if s["order"] == 0 else s["n2"]
-        return 0 if s["opts"][0] == val else 1
+        return 0 if s["opts"][0] == val(s) else 1
 
     def render(s, para):
-        ctx = "Program: " + sep.join(stmts(s)) + "."
-        qs = [f"What is the value of {s['v2']} at the end?", f"After the program runs, what does {s['v2']} hold?"][para]
+        st = [f"let {s['v1']} = {s['n1']}", f"let {s['v2']} = {s['n2']}", f"let {s['v1']} = {s['n5']}",
+              f"let {s['v3']} = {s['n3']}", f"print {s['pr']}"]
+        ctx = "Program: " + sep.join(st) + "."
+        qs = ["What number does the program print?", "Which value is printed when the program runs?"][para]
         return ctx, qs, [str(o) for o in s["opts"]], solve(s)
+    base["opts"] = [n5, n2] if rng.random() < .5 else [n2, n5]
     rel = copy.deepcopy(base)
-    rel["order"] = 1
+    rel["pr"] = v2
     nui = copy.deepcopy(base)
     nui["n3"] = n4
     return dict(states=[base, rel, nui], render=render, solve=solve)

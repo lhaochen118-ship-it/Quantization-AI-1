@@ -11,9 +11,9 @@
   "PREREG.md": "a0c03b1affd82cbf909629c1e14061ee41d17c1354742a561bbf820f54166340"
  },
  "run_manifest_refs": [
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e03q-w2/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e03q-w3/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e03q-w4/out/meta.json"
+  "tracks/cdq/results/cdq-e03q-w2/out/meta.json",
+  "tracks/cdq/results/cdq-e03q-w3/out/meta.json",
+  "tracks/cdq/results/cdq-e03q-w4/out/meta.json"
  ],
  "metric_summary": {
   "teacher": {
@@ -493,6 +493,6 @@
  },
  "decision_reason": "teacher eligibility < 0.3 in {'dev': {'F3': 0.047619047619047616, 'F4': 0.11904761904761904}, 'mech': {'F2': 0.0, 'F3': 0.0, 'F4': 0.24836601307189543}}: revise generator on fit/dev, re-register",
  "reviewer": "gates.py (automated)",
- "timestamp_utc": "2026-12-12T02:07:11Z",
+ "timestamp_utc": "2026-12-12T02:12:44Z",
  "code_commit": ""
 }

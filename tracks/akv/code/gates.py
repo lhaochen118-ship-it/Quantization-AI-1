@@ -101,11 +101,12 @@ def g_k02(dirs):
     inc_bytes = all(x["inc_bytes"] == x["formula_bytes"] for x in inc)
     gen_cons = sum(x["sim_consistency"] for x in gen) / len(gen)
     gen_ok = all(x["parity_max"] <= th["parity_max"] and x["resid_max"] <= x["resid_limit"] for x in gen if x["codec"] != "fp")
-    fp = {(x["doc"], x["T"]): x["nll"] for x in tf if x["codec"] == "fp"}
+    q = [x for x in tf if x.get("mode") == "sim"]  # quality rows (deployment precision); parity rows are fp32
+    fp = {(x["doc"], x["T"]): x["nll"] for x in q if x["codec"] == "fp"}
     summ = {}
-    for cname in sorted({x["codec"] for x in tf} - {"sdpa_native"}):
-        for T in sorted({x["T"] for x in tf}):
-            v = [math.exp(x["nll"] - fp[(x["doc"], T)]) - 1 for x in tf if x["codec"] == cname and x["T"] == T]
+    for cname in sorted({x["codec"] for x in q}):
+        for T in sorted({x["T"] for x in q}):
+            v = [math.exp(x["nll"] - fp[(x["doc"], T)]) - 1 for x in q if x["codec"] == cname and x["T"] == T]
             summ[f"{cname}@{T}_ppl_rise"] = sum(v) / len(v)
     k4 = max(v for k, v in summ.items() if k.startswith("kivi4@"))
     checks = {"ref_top1": ref_top1 >= th["ref_top1"], "ref_rel_ppl": ref_ppl <= th["ref_rel_ppl"],

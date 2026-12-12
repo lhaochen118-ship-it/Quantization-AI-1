@@ -10,7 +10,7 @@ import torch
 from . import data as D
 from .model_io import load, run_tf, generate, CTL, logits_stats, forward_hidden
 from .quant import Codec, payload_bytes
-from .nodes import P, MODELS, TraceRunner, static_calibration, _clean, _sync, lmio
+from .nodes import P, MODELS, TraceRunner, static_calibration, _clean, _sync, _tf32, lmio
 from .stream import simulate, evaluate
 from .stats import rel_gain
 
@@ -143,6 +143,9 @@ def run_k07(cfg, out):
     timings["eval_s"] = round(time.time() - t0, 1)
     # packed payload parity (true incremental cache vs one-pass simulation) + leak check
     t1 = time.time()
+    # parity in fp32 / TF32 off (bf16 GEMMs differ with chunk shape and flip 2-bit codes; see K02 note)
+    model.float()
+    _tf32(False)
     prec = os.path.join(out, f"k07_parity_T{T}.jsonl")
     pdocs = [d for k, d in tasks if k == "ppl"][: P(cfg, "n_parity", 2, 1)]
     for d in pdocs:
@@ -163,7 +166,7 @@ def run_k07(cfg, out):
                 par = max(cc.parity_max for cc in caches.values())
                 del caches
             fb = payload_bytes(c, len(ids), Hkv, hd, L, probe_queries=probe_count(c, len(ids)), n_q=H)
-            lmio.append_jsonl(prec, {"doc": d["id"], "arm": name, "T": len(ids),
+            lmio.append_jsonl(prec, {"doc": d["id"], "arm": name, "T": len(ids), "precision": "fp32",
                                      "rel_dppl": float(torch.exp(nll_i.mean() - nll_s.mean()) - 1),
                                      "top1_agree": float((am_i == am_s).float().mean()), "parity_max": par,
                                      "resid_max": resid, "resid_limit": c.R + c.B, "bytes": pb, "formula_bytes": fb["total"],

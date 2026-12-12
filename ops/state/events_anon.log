@@ -166,3 +166,21 @@
 2026-12-12T02:09:50Z ASSET k13/qtri-asset-qmoe-p0 COMPLETE
 2026-12-12T02:09:53Z ASSET k13/qtri-asset-qmoe-p1 COMPLETE
 2026-12-12T02:09:57Z PUSH req-r02-o [REQ/R02_O] -> k01 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T02:10:33Z ASSET k01/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:10:36Z ASSET k03/qtri-asset-qmoe-p0 QUEUED
+2026-12-12T02:10:38Z ASSET k03/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:10:41Z ASSET k04/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:10:44Z ASSET k05/qtri-asset-qmoe-p0 QUEUED
+2026-12-12T02:10:46Z ASSET k05/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:10:49Z ASSET k07/qtri-asset-qmoe-p0 QUEUED
+2026-12-12T02:10:52Z ASSET k07/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:10:54Z ASSET k08/qtri-asset-qmoe-p0 QUEUED
+2026-12-12T02:10:57Z ASSET k08/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:10:59Z ASSET k09/qtri-asset-qmoe-p0 QUEUED
+2026-12-12T02:11:02Z ASSET k09/qtri-asset-qmoe-p1 QUEUED
+2026-12-12T02:16:33Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T02:16:33Z REVIEW AKV/K02 -> PENDING: bf16 parity noise; parity moved to fp32 (code fix, thresholds unchanged); re-run
+2026-12-12T02:16:33Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T02:16:39Z START accounts=13 rtx=12 t4=1 pid=1366
+2026-12-12T02:17:04Z START accounts=13 rtx=12 t4=1 pid=1453
+2026-12-12T02:17:38Z PUSH akv-k02-m0 [AKV/K02] -> k03 (rtx) code 6b2e55bd10f5-99c7a92b9a56

@@ -42,6 +42,45 @@ def _set_impl(model, name):
 
 
 # ================================================================================================ K02 (A02)
+def _tf32(on):
+    if torch.cuda.is_available():
+        torch.backends.cuda.matmul.allow_tf32 = on
+        torch.backends.cudnn.allow_tf32 = on
+    torch.set_float32_matmul_precision("high" if on else "highest")
+
+
+@torch.no_grad()
+def run_parity(model, docs, ctxs, codecs, cfg, rec, dev, n_kv, hd, nl, R, n_parity):
+    from .model_io import logits_stats
+    for di, d in enumerate(docs):
+        for T in ctxs:
+            ids = d["ids"][: T + 1]
+            _set_impl(model, "sdpa")
+            x = torch.as_tensor(ids, device=dev).view(1, -1)
+            h = model.model(input_ids=x, use_cache=False).last_hidden_state[0]
+            nll_sdpa, am_sdpa = logits_stats(model, h, x[0, 1:])
+            use_akv(model)
+            nll_ref, am_ref, _ = run_tf(model, ids, "ref")
+            lmio.append_jsonl(rec, {"doc": d["id"], "src": d["src"], "T": T, "codec": "sdpa_native", "precision": "fp32",
+                                    "nll": float(nll_sdpa.mean()), "nll_ref_akv": float(nll_ref.mean()),
+                                    "top1_agree_ref": float((am_sdpa == am_ref).float().mean())})
+            if di >= n_parity:
+                continue
+            for name, c in codecs:
+                if name not in ("kivi2", "rtn2", "kivi4"):
+                    continue
+                nll, am, _ = run_tf(model, ids, "sim", c)
+                nll_i, am_i, caches = run_tf(model, ids, "inc", c, chunk=P(cfg, "inc_chunk", 96, 40))
+                lmio.append_jsonl(rec, {"doc": d["id"], "src": d["src"], "T": T, "codec": name, "mode": "parity",
+                                        "precision": "fp32", "nll": float(nll.mean()), "inc_nll": float(nll_i.mean()),
+                                        "inc_top1_agree_sim": float((am_i == am).float().mean()),
+                                        "inc_max_abs_dnll": float((nll_i - nll).abs().max()),
+                                        "inc_resid_max": max(cc.fp_tokens() for cc in caches.values()),
+                                        "inc_parity_max": max(cc.parity_max for cc in caches.values()),
+                                        "inc_bytes": sum(cc.persistent_bytes() for cc in caches.values()),
+                                        "formula_bytes": payload_bytes(c, len(ids), n_kv, hd, nl)["total"],
+                                        "resid_limit": R + 32})
+        lmio.progress("k02_parity_fp32", di + 1, len(docs))
 def run_k02(cfg, out):
     smoke = bool(cfg.get("smoke"))
     repo = MODELS[cfg.get("model", "M0")]
@@ -63,41 +102,33 @@ def run_k02(cfg, out):
     t0 = time.time()
     tot = len(docs) * len(ctxs)
     k = 0
-    for di, d in enumerate(docs):
+    for di, d in enumerate(docs):  # phase A: quality numbers in the deployment precision (bf16 weights)
         for T in ctxs:
             ids = d["ids"][: T + 1]
-            # native sdpa reference vs our fp32 reference attention (numerics parity)
-            _set_impl(model, "sdpa")
-            x = torch.as_tensor(ids, device=dev).view(1, -1)
-            with torch.no_grad():
-                h = model.model(input_ids=x, use_cache=False).last_hidden_state[0]
-            from .model_io import logits_stats
-            nll_sdpa, am_sdpa = logits_stats(model, h, x[0, 1:])
-            use_akv(model)
             nll_ref, am_ref, _ = run_tf(model, ids, "ref")
-            r = {"doc": d["id"], "src": d["src"], "T": T, "codec": "sdpa_native", "nll": float(nll_sdpa.mean()),
-                 "nll_ref_akv": float(nll_ref.mean()), "top1_agree_ref": float((am_sdpa == am_ref).float().mean())}
-            lmio.append_jsonl(rec, r)
             for name, c in codecs:
                 ts = time.time()
                 nll, am, _ = run_tf(model, ids, "sim", c) if c.mode != "fp" else (nll_ref, am_ref, None)
                 _sync()
-                rr = {"doc": d["id"], "src": d["src"], "T": T, "codec": name, "mode": "sim", "nll": float(nll.mean()),
-                      "top1_agree_fp": float((am == am_ref).float().mean()), "s": round(time.time() - ts, 3),
-                      "bytes": payload_bytes(c, T, n_kv, hd, nl), "resid_limit": R + 32}
-                if di < n_parity and name in ("kivi2", "rtn2", "kivi4"):
-                    nll_i, am_i, caches = run_tf(model, ids, "inc", c, chunk=P(cfg, "inc_chunk", 96, 40))
-                    pb = sum(cc.persistent_bytes() for cc in caches.values())
-                    rr.update({"inc_nll": float(nll_i.mean()), "inc_top1_agree_sim": float((am_i == am).float().mean()),
-                               "inc_max_abs_dnll": float((nll_i - nll).abs().max()),
-                               "inc_resid_max": max(cc.fp_tokens() for cc in caches.values()),
-                               "inc_parity_max": max(cc.parity_max for cc in caches.values()),
-                               "inc_bytes": pb, "formula_bytes": payload_bytes(c, len(ids), n_kv, hd, nl)["total"]})
-                lmio.append_jsonl(rec, rr)
+                lmio.append_jsonl(rec, {"doc": d["id"], "src": d["src"], "T": T, "codec": name, "mode": "sim",
+                                        "precision": str(next(model.parameters()).dtype), "nll": float(nll.mean()),
+                                        "top1_agree_fp": float((am == am_ref).float().mean()),
+                                        "s": round(time.time() - ts, 3), "bytes": payload_bytes(c, T, n_kv, hd, nl),
+                                        "resid_limit": R + 32})
             k += 1
             lmio.progress("k02_tf", k, tot)
     timings["tf_s"] = round(time.time() - t0, 1)
-    # generation through the true incremental cache + consistency with the one-pass simulation
+    # phase B: numerics parity in fp32 (A02 'matched baseline numerics'). In bf16 the q/k/v projections of a 96-token
+    # chunk and of the full sequence differ in the last bits (GEMM shape-dependent), flipping 2-bit codes and
+    # near-tie argmaxes (first real run: even codec-free fp generation disagreed 6% between the two paths).
+    # Parity is a property of the codec path, so it is measured with fp32 weights/activations, TF32 off, so both
+    # paths see the same inputs; quality numbers above stay bf16.
+    t1 = time.time()
+    model.float()
+    _tf32(False)
+    prev = run_parity(model, docs, ctxs, codecs, cfg, rec, dev, n_kv, hd, nl, R, n_parity)
+    timings["parity_s"] = round(time.time() - t1, 1)
+    # generation through the true incremental cache + consistency with the one-pass simulation (fp32, see above)
     t1 = time.time()
     grec = _jsonl(out, "k02_gen.jsonl")
     for di, d in enumerate(docs[:n_parity]):
@@ -113,7 +144,8 @@ def run_k02(cfg, out):
                 seq = prompt + g
                 _, am_sim, _ = run_tf(model, seq, "sim", c) if c.mode != "fp" else run_tf(model, seq, "ref")
                 pred = am_sim[len(prompt) - 1: len(prompt) - 1 + len(g)].tolist()
-                lmio.append_jsonl(grec, {"doc": d["id"], "T": T, "codec": name, "gen_s": round(time.time() - ts, 3),
+                lmio.append_jsonl(grec, {"doc": d["id"], "T": T, "codec": name, "precision": "fp32",
+                                         "gen_s": round(time.time() - ts, 3),
                                          "tok_per_s": len(g) / max(time.time() - ts, 1e-9),
                                          "sim_consistency": sum(int(a == b) for a, b in zip(pred, g)) / len(g),
                                          "agree_fp": sum(int(a == b) for a, b in zip(g, gens.get("fp", g))) / len(g),

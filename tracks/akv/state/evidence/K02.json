@@ -23,7 +23,7 @@
   "akv-k02-m0/k02_tf.jsonl": "6a192bf0af45f8ed1731dda7d737f9bbb5f8328663b5e6c6d4b73667f880284d"
  },
  "run_manifest_refs": [
-  "/home/user/Quantization-AI-1/tracks/akv/results/akv-k02-m0/out/meta.json"
+  "tracks/akv/results/akv-k02-m0/out/meta.json"
  ],
  "metric_summary": {
   "fp@512_ppl_rise": 0.0,
@@ -65,5 +65,5 @@
  "confidence_intervals": {},
  "decision_reason": "A02 failed: ['ref_top1', 'inc_top1', 'inc_rel_ppl', 'gen_consistency']",
  "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
- "timestamp_utc": "2026-12-12T02:07:11Z"
+ "timestamp_utc": "2026-12-12T02:12:44Z"
 }

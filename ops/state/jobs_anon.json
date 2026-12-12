@@ -270,6 +270,8 @@
   "alias": "k11",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 1.5,
+  "finished_at": 1797070251.73094,
+  "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {
    "k04": 1
@@ -280,9 +282,10 @@
   "shape": "rtx",
   "slug": "cdq-e05v2-ld10",
   "started_at": 1797069663.3101664,
-  "status": "RUNNING",
+  "status": "DONE",
   "track": "CDQ",
-  "tries": 2
+  "tries": 2,
+  "wall_h": 0.16
  },
  "cdq-e05v2-ld3": {
   "alias": "k10",

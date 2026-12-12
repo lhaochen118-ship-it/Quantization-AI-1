@@ -166,7 +166,7 @@
   "pushed_at": 1797111403.948076,
   "shape": "rtx",
   "slug": "cdq-e03l-w2",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -180,7 +180,7 @@
   "pushed_at": 1797111411.2752774,
   "shape": "rtx",
   "slug": "cdq-e03l-w3",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -194,7 +194,7 @@
   "pushed_at": 1797111415.2265167,
   "shape": "rtx",
   "slug": "cdq-e03l-w4",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -262,7 +262,7 @@
   "pushed_at": 1797111399.9141457,
   "shape": "rtx",
   "slug": "cdq-e04q",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -690,7 +690,7 @@
   "pushed_at": 1797111395.858575,
   "shape": "rtx",
   "slug": "cdq-e08q-s17",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -704,7 +704,7 @@
   "pushed_at": 1797111387.84447,
   "shape": "rtx",
   "slug": "cdq-e08q-s29",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -718,7 +718,7 @@
   "pushed_at": 1797111391.9179294,
   "shape": "rtx",
   "slug": "cdq-e08q-s43",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -732,7 +732,7 @@
   "pushed_at": 1797111419.3240933,
   "shape": "rtx",
   "slug": "cdq-e12q-w2",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -746,7 +746,8 @@
   "pushed_at": 1797111423.3208227,
   "shape": "rtx",
   "slug": "cdq-e12q-w4",
-  "status": "PUSHED",
+  "started_at": 1797111522.0615993,
+  "status": "RUNNING",
   "track": "CDQ",
   "tries": 1
  },
@@ -760,7 +761,7 @@
   "pushed_at": 1797111435.4893863,
   "shape": "rtx",
   "slug": "cdq-e14q-a0",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -774,7 +775,7 @@
   "pushed_at": 1797111431.354162,
   "shape": "rtx",
   "slug": "cdq-e14q-comb",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -788,7 +789,7 @@
   "pushed_at": 1797111439.5498915,
   "shape": "rtx",
   "slug": "cdq-e14q-m01",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -802,7 +803,7 @@
   "pushed_at": 1797111451.5821586,
   "shape": "rtx",
   "slug": "cdq-e14q-nui",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -816,7 +817,7 @@
   "pushed_at": 1797111427.1854727,
   "shape": "rtx",
   "slug": "cdq-e14q-pw",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -830,7 +831,8 @@
   "pushed_at": 1797111443.611316,
   "shape": "rtx",
   "slug": "cdq-e14q-pwm01",
-  "status": "PUSHED",
+  "started_at": 1797111535.260903,
+  "status": "RUNNING",
   "track": "CDQ",
   "tries": 1
  },
@@ -844,7 +846,7 @@
   "pushed_at": 1797111447.566985,
   "shape": "rtx",
   "slug": "cdq-e14q-rel",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -858,7 +860,7 @@
   "pushed_at": 1797111463.6328523,
   "shape": "rtx",
   "slug": "cdq-e15q-n1024",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -872,7 +874,8 @@
   "pushed_at": 1797111467.5843463,
   "shape": "rtx",
   "slug": "cdq-e15q-n2048",
-  "status": "PUSHED",
+  "started_at": 1797111550.6213825,
+  "status": "RUNNING",
   "track": "CDQ",
   "tries": 1
  },
@@ -886,7 +889,7 @@
   "pushed_at": 1797111455.57755,
   "shape": "rtx",
   "slug": "cdq-e15q-n256",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -900,7 +903,7 @@
   "pushed_at": 1797111459.5931242,
   "shape": "rtx",
   "slug": "cdq-e15q-n512",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },

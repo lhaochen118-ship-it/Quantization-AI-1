@@ -240,9 +240,9 @@
   ],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T20:02:02Z",
-  "state": "QUEUED",
+  "state": "COMPLETE",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-b02-1212200159",
-  "checked_utc": "2026-12-12T20:32:47Z"
+  "checked_utc": "2026-12-12T21:13:38Z"
  },
  {
   "job": "L04",
@@ -263,7 +263,28 @@
   "datasets": [],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T20:33:04Z",
+  "state": "COMPLETE",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l04-1212203302",
+  "checked_utc": "2026-12-12T21:13:39Z"
+ },
+ {
+  "job": "B03",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-b03-1212211405",
+  "kind": "gpu",
+  "commit": "e1305555846279fb5ca67440f3cdd5326e208e9b",
+  "entry": "jobs/B03/run.py",
+  "args": [],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-qwen-small"
+  ],
+  "datasets": [
+   "qv02-assets"
+  ],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T21:14:08Z",
   "state": "PUSHED",
-  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l04-1212203302"
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-b03-1212211405"
  }
 ]

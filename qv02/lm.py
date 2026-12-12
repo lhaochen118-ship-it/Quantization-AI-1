@@ -8,13 +8,65 @@ import glob, json, os, random, time
 import torch
 import torch.nn as nn
 
-ASSET_ROOTS = ["/kaggle/input", os.environ.get("QV02_ASSETS", "/nonexistent")]
+HF_CACHE_ROOT = os.environ.get("QV02_HF_ROOT", "/tmp/qv02_assets")
+ASSET_ROOTS = ["/kaggle/input", os.environ.get("QV02_ASSETS", "/nonexistent"), HF_CACHE_ROOT]
+DATA_REPOS = {"wikitext-2-raw-v1/": "Salesforce/wikitext", "en/c4-": "allenai/c4"}
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
 # ---------------------------------------------------------------- assets
-def find_dir(name, must_contain="config.json"):
-    """Find a staged asset dir like 'Qwen__Qwen2.5-0.5B' under kernel-source mounts."""
+def _record(repo, rev, kind, files):
+    os.makedirs(HF_CACHE_ROOT, exist_ok=True)
+    mp = os.path.join(HF_CACHE_ROOT, "qtri_assets_manifest.json")
+    man = json.load(open(mp)) if os.path.exists(mp) else {}
+    ent = man.setdefault(repo, {"kind": kind, "revision": rev, "files": {}, "source": "huggingface (downloaded in-kernel)"})
+    ent["files"].update(files)
+    json.dump(man, open(mp, "w"), indent=1)
+
+
+def hf_model(name):
+    """Download a public model (e.g. 'Qwen__Qwen2.5-0.5B' -> Qwen/Qwen2.5-0.5B) at its current main revision."""
+    from huggingface_hub import snapshot_download, HfApi
+    repo = name.replace("__", "/", 1)
+    rev = HfApi().model_info(repo).sha
+    d = os.path.join(HF_CACHE_ROOT, "m", name)
+    snapshot_download(repo, revision=rev, local_dir=d, max_workers=8,
+                      allow_patterns=["*.json", "*.txt", "*.model", "*.jinja", "*.tiktoken", "*.py", "*.safetensors"])
+    open(os.path.join(d, "REVISION"), "w").write(rev)
+    _record(repo, rev, "model", {})
+    return d
+
+
+def hf_data(rel):
+    import gzip, shutil
+    from huggingface_hub import hf_hub_download, HfApi
+    repo = next(r for k, r in DATA_REPOS.items() if rel.startswith(k))
+    rev = HfApi().dataset_info(repo).sha
+    d = os.path.join(HF_CACHE_ROOT, "d", repo.replace("/", "__"))
+    if repo == "allenai/c4":
+        p = hf_hub_download(repo, rel + ".gz", repo_type="dataset", revision=rev, local_dir=d)
+        q = p[:-3]
+        with gzip.open(p, "rb") as fi, open(q, "wb") as fo:
+            shutil.copyfileobj(fi, fo, 1 << 24)
+        os.remove(p)
+        p = q
+    else:
+        p = hf_hub_download(repo, rel, repo_type="dataset", revision=rev, local_dir=d)
+    _record(repo, rev, "data", {rel: None})
+    return p
+
+
+def find_dir(name, must_contain="config.json", download=True):
+    """Find a staged asset dir like 'Qwen__Qwen2.5-0.5B' under kernel-source mounts; else download from HF."""
+    try:
+        return _find_dir(name, must_contain)
+    except FileNotFoundError:
+        if not download:
+            raise
+        return hf_model(name)
+
+
+def _find_dir(name, must_contain="config.json"):
     for root in ASSET_ROOTS:
         for depth in range(1, 6):
             for p in glob.glob(os.path.join(root, *(["*"] * depth))):
@@ -24,11 +76,13 @@ def find_dir(name, must_contain="config.json"):
     raise FileNotFoundError(name)
 
 
-def find_file(rel):
+def find_file(rel, download=True):
     for root in ASSET_ROOTS:
         for depth in range(1, 6):
             for p in glob.glob(os.path.join(root, *(["*"] * depth), rel)):
                 return p
+    if download:
+        return hf_data(rel)
     raise FileNotFoundError(rel)
 
 

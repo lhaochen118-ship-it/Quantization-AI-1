@@ -12,10 +12,10 @@
    "qtri-asset-data"
   ],
   "pushed_utc": "2026-12-12T14:36:49Z",
-  "state": "QUEUED",
+  "state": "CANCELLED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212143647",
-  "checked_utc": "2026-12-12T15:22:07Z",
-  "note": "ERROR was a misparsed 429 rate-limit reply; restored",
+  "checked_utc": "2026-12-12T15:27:08Z",
+  "note": "stuck QUEUED >45 min mounting large kernel_sources; cancelled via API (user request)",
   "status_api_error_utc": "2026-12-12T15:17:05Z"
  },
  {
@@ -31,10 +31,23 @@
    "qtri-asset-data"
   ],
   "pushed_utc": "2026-12-12T14:41:27Z",
-  "state": "QUEUED",
+  "state": "CANCELLED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/internswe/qv02-probe-1212144125",
-  "checked_utc": "2026-12-12T15:22:08Z",
-  "note": "ERROR was a misparsed 429 rate-limit reply; restored",
+  "checked_utc": "2026-12-12T15:27:09Z",
+  "note": "stuck QUEUED >45 min mounting large kernel_sources; cancelled via API (user request)",
   "status_api_error_utc": "2026-12-12T15:17:06Z"
+ },
+ {
+  "job": "PROBE0",
+  "user": "nhtnguyn1234",
+  "ref": "nhtnguyn1234/qv02-probe0-1212152815",
+  "kind": "cpu",
+  "commit": "18edc1899bad3becab5399788f3c183594053264",
+  "entry": "jobs/PROBE/run.py",
+  "args": [],
+  "sources": [],
+  "pushed_utc": "2026-12-12T15:28:17Z",
+  "state": "COMPLETE",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-probe0-1212152815"
  }
 ]

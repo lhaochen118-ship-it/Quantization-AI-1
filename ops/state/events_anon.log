@@ -184,3 +184,10 @@
 2026-12-12T02:16:39Z START accounts=13 rtx=12 t4=1 pid=1366
 2026-12-12T02:17:04Z START accounts=13 rtx=12 t4=1 pid=1453
 2026-12-12T02:17:38Z PUSH akv-k02-m0 [AKV/K02] -> k03 (rtx) code 6b2e55bd10f5-99c7a92b9a56
+2026-12-12T02:31:51Z RUNNING req-r02-o on k01 (queued 21 min)
+2026-12-12T02:38:19Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T02:38:19Z REVIEW CDQ/E02 -> PENDING: generator v2 (PREREG v1.2) after E03_Q eligibility FAIL; old run STALE
+2026-12-12T02:38:19Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T02:38:19Z REVIEW CDQ/E03_Q -> PENDING: generator v2 (PREREG v1.2); old run STALE negative result
+2026-12-12T02:38:19Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T02:38:26Z START accounts=13 rtx=12 t4=1 pid=3590

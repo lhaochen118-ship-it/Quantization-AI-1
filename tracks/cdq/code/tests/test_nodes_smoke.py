@@ -42,6 +42,7 @@ def test_outputs_present(results):
     assert os.path.exists(results / "cdq-e02-m0" / "out" / "smoke.json")
     sm = json.load(open(results / "cdq-e02-m0" / "out" / "smoke.json"))
     assert all(v for k, v in sm["checks"].items() if k in ("finite_losses", "codes_roundtrip", "unique_split_ids"))
+    assert set(sm["teacher_screen"]) == {"Qwen/Qwen2.5-1.5B-Instruct", "unsloth/Llama-3.2-3B-Instruct"}
     assert sm["checks"]["dequant_logit_max_abs_diff"] <= 1e-3
     arms = [json.loads(l)["arm"] for l in open(results / "e06all" / "out" / "arms.jsonl")]
     assert {"true", "shuffled", "random_edit", "endpoint_only", "diag_matched", "dense_allpairs", "nuisance_zero_target",
@@ -73,7 +74,10 @@ def test_gates_on_smoke(results, tmp_path):
     (tr / "state").mkdir(parents=True)
     shutil.copy(os.path.join(os.path.dirname(CODE), "state", "PREREG.md"), tr / "state" / "PREREG.md")
     (tr / "state" / "selections.json").write_text(json.dumps({"E05.lambda_D": 0.3}))
-    assert _gate("E02", results, tr)["status"] == "PASS"
+    e2 = _gate("E02", results, tr)
+    crit = e2["evidence"]["metric_summary"]["criteria"]
+    assert "teacher_screen_fit_dev" in crit  # tiny random teacher cannot be eligible -> screen criterion False
+    assert all(v for k, v in crit.items() if k != "teacher_screen_fit_dev")
     assert _gate("E03_Q", results, tr)["status"] in ("FAIL", "BLOCKED")  # missing w2/w4 shards -> BLOCKED
     assert _gate("E05", results, tr)["status"] == "BLOCKED"  # ld01/ld1 shards missing
     assert _gate("CN", results, tr)["status"] == "NEEDS_REVIEW"

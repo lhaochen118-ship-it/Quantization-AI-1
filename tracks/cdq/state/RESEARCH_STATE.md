@@ -38,6 +38,14 @@ measured LLM result / negative / blocked. **No LLM experiment has been run yet. 
 - Not coded: E10/E11 (no Qwen2.5-7B / Llama-3.1-8B asset), E13B/E13 (OmniQuant/EfficientQAT/QuIP#/AQLM/QDPO,
   Jacobian-matching control), E16 OOD generator, E17, E18/E19 (conditional), E20 kernel benchmark.
 
+## Measured LLM results (negative, kept)
+- E03_Q v1 (generator v1, Qwen2.5-1.5B-Instruct, W2/3/4 × RTN/GPTQ/AWQ): FAIL on preregistered validity — teacher
+  eligibility < 0.30 (dev F3 0.048, F4 0.119; mech F2/F3/F4 also low); method-vs-method R_cov CIs on mech all straddle
+  0 with n = 162 primary edges. Outputs marked STALE (old generator); retained as negative evidence.
+- Response (PREREG v1.2, fit/dev evidence only): generator v2 for F2/F3/F4; local fit/dev screen eligibility
+  fit .72/.95/.58/.89, dev .83/.95/.76/.82 (F1..F4); dev/mech enlarged to 1024/4000 pairs; E02 now gates on a
+  fit/dev teacher screen.
+
 ## Open risks / observations
 - Smoke (tiny random model): Solver A rejected all proposals on the independent accept microbatch (Taylor sign verified
   correct; rejection = poor generalization of moves chosen on tiny data). Real-model acceptance rate is unknown; E02

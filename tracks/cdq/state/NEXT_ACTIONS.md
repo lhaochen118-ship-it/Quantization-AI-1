@@ -1,5 +1,7 @@
 # CDQ — Next actions
 
+0. RE-RELEASE code (generator v2, PREREG v1.2). Mark cdq-e02-m0 and cdq-e03q-w2/-w3/-w4 outputs STALE; re-run cdq-e02-m0
+   (now also needs qtri-asset-llama32-3b for the screen), then cdq-e03q-w2/-w3/-w4. E01 stays valid.
 1. Wave 1 dispatch (orchestrator): E01 → E02 → E03_Q (w2/w3/w4 in parallel) → E05 (4 shards) → E06 (9) ∥ E07 (3).
    Check `cdq-e02-m0/out/smoke.json → cells.gptq.solver_smoke` first (time, VRAM, acceptance) and re-estimate est_h.
 2. After E05.lambda_D and E07.solver are locked: E08_Q (s29, s43; s17 reused from E05 if solver = code), E08_L

@@ -99,11 +99,10 @@ def gen_F2(rng, p, q):
     import copy
     name, other = _pick(rng, NAMES, 2)
     color = _pick(rng, COLORS, 1)[0]
-    rule_or = (p == 2)
+    rule_or = False  # v2: all rules have AND semantics (fit: OR-rule template eligibility 0.0-0.2 for the 1.5B teacher)
     rule = ["A visitor may enter only if their ticket is OPEN and they carry a badge.",
             "Entry is granted when the ticket status is OPEN and the visitor has a badge; otherwise entry is refused.",
-            "A visitor may enter if at least one condition holds: the ticket is OPEN, or the visitor carries a badge. "
-            "Only a visitor with a CLOSED ticket and no badge is refused."][p]
+            "A visitor is refused if their ticket is CLOSED or if they do not carry a badge; every other visitor may enter."][p]
 
     def solve(s):
         ok = (s["open"] or s["badge"]) if rule_or else (s["open"] and s["badge"])
@@ -140,79 +139,80 @@ def gen_F2(rng, p, q):
 
 
 def gen_F3(rng, p, q):
-    """v2: small operands (2..20), every comparison decided by a gap >= 5 (v1: 10..89 with gaps >= 3 put the
-    1.5B teacher at chance on fit/dev)."""
+    """v2: small operands, every comparison decided by a gap >= 5, 'more' questions only (fit/dev and a synthetic
+    probe: v1 two-digit operands, yes/no, 'fewer', three-person and names-only forms gave a position-biased teacher).
+    q=0: options 'Name (N unit)'; q=1: options 'Name, with N unit'; q=2: options are the two counts
+    ('how many does the person with more have')."""
     import copy
     a, b = _pick(rng, NAMES, 2)
     unit = ["coins", "stamps", "points"][p]
     verb = ["has", "owns", "scored"][p]
-    bonus = int(rng.integers(1, 4)) if q == 2 else 0
 
     def far(ref, above):
         lo, hi = (ref + 5, 25) if above else (1, ref - 5)
         return int(rng.integers(lo, hi + 1))
-    x = int(rng.integers(6, 16))
+    x = int(rng.integers(8, 14))  # >= 3 values on each side at gap >= 5 within [1, 25]
     a_more = bool(rng.random() < .5)
-    y = far(x + bonus, not a_more)
+    first_a = bool(rng.random() < .5)
+
+    def opts(s):
+        names = [s["a"], s["b"]] if first_a else [s["b"], s["a"]]
+        cnt = {s["a"]: s["x"], s["b"]: s["y"]}
+        if q == 0:
+            return [f"{n} ({cnt[n]} {unit})" for n in names], cnt
+        if q == 1:
+            return [f"{n}, with {cnt[n]} {unit}" for n in names], cnt
+        return [str(cnt[n]) for n in names], cnt
 
     def solve(s):
-        more_a = s["x"] + s["bonus"] > s["y"]
-        if q == 1:
-            return 0 if more_a else 1
-        return 0 if (s["opts"][0] == s["a"]) == more_a else 1
+        win_first = (s["x"] > s["y"]) == first_a
+        return 0 if win_first else 1
 
     def render(s, para):
         ctx = f"{s['a']} {verb} {s['x']} {unit}. {s['b']} {verb} {s['y']} {unit}."
         if q == 2:
-            ctx += f" Then {s['a']} gets {s['bonus']} more {unit}."
-        if q == 1:
-            qs = [f"Does {s['a']} have more {unit} than {s['b']}?", f"Is the number of {unit} of {s['a']} larger than that of {s['b']}?"][para]
-            return ctx, qs, ["yes", "no"], solve(s)
-        qs = [f"Who has more {unit}{' now' if q == 2 else ''}?", f"Which person has the larger number of {unit}{' at the end' if q == 2 else ''}?"][para]
-        return ctx, qs, list(s["opts"]), solve(s)
+            qs = [f"How many {unit} does the person with more {unit} have?", f"What is the larger of the two numbers of {unit}?"][para]
+        else:
+            qs = [f"Who has more {unit}, {s['a']} or {s['b']}?", f"Which of {s['a']} and {s['b']} has the larger number of {unit}?"][para]
+        return ctx, qs, opts(s)[0], solve(s)
 
-    base = {"a": a, "b": b, "x": x, "y": y, "bonus": bonus, "opts": [a, b] if rng.random() < .5 else [b, a]}
+    base = {"a": a, "b": b, "x": x, "y": far(x, not a_more)}
     rel = copy.deepcopy(base)
-    rel["y"] = far(x + bonus, a_more)          # other side of A's total, gap >= 5
+    rel["y"] = far(x, a_more)
     nui = copy.deepcopy(base)
-    while True:                                 # same side, gap >= 5, different value
-        v = far(x + bonus, not a_more)
-        if v != y or (x + bonus + 5 > 25 and x + bonus - 5 < 1):
-            break
-    nui["y"] = v if v != y else y
-    if nui["y"] == y:
-        nui["b"] = [n for n in NAMES if n not in (a, b)][int(rng.integers(len(NAMES) - 2))]
-        nui["opts"] = [nui["b"] if o == b else o for o in base["opts"]]
+    v = base["y"]
+    while v == base["y"]:
+        v = far(x, not a_more)
+    nui["y"] = v
     return dict(states=[base, rel, nui], render=render, solve=solve)
 
 
 def gen_F4(rng, p, q):
-    """v2: shorter state tracking. q<2: container with 3 steps (put c1, put c2, remove one of them); the relevant edit
-    changes WHICH ball is removed. q==2: two variables and one overwrite; the relevant edit changes which variable is
+    """v2: shorter state tracking, option-choice questions. q<2: container with 3 steps (put c1, put c2, remove one);
+    question asks which ball remains; the relevant edit changes WHICH ball is removed; nuisance changes a filler sentence. q==2: two variables and one overwrite; the relevant edit changes which variable is
     printed. (v1 aliasing 'let b = a' programs and append/remove-step edits put the 1.5B teacher near chance on dev.)"""
     import copy
     if q < 2:
         c1, c2, c3 = _pick(rng, COLORS, 3)
         container = ["box", "bag", "basket"][p]
         base = {"c1": c1, "c2": c2, "removed": c1 if rng.random() < .5 else c2, "container": container,
-                "noise": _pick(rng, FILLER, 1)[0]}
+                "noise": _pick(rng, FILLER, 1)[0], "opts": [c1, c2] if rng.random() < .5 else [c2, c1]}
 
         def solve(s):
-            return 1 if s["removed"] == s["c1"] else 0  # asked about c1: yes (0) iff c1 still inside
+            left = s["c2"] if s["removed"] == s["c1"] else s["c1"]
+            return 0 if s["opts"][0] == left else 1
 
         def render(s, para):
             k = s["container"]
             ctx = (f"The {k} starts empty. Step 1: put a {s['c1']} ball into the {k}. Step 2: put a {s['c2']} ball into the {k}. "
                    f"Step 3: take the {s['removed']} ball out of the {k}. {s['noise']}")
-            qs = [[f"Is the {s['c1']} ball in the {k} at the end?", f"After step 3, is the {s['c1']} ball still inside the {k}?"],
-                  [f"Does the {k} still hold the {s['c1']} ball after all steps?", f"At the end, can the {s['c1']} ball be found in the {k}?"]][q][para]
-            return ctx, qs, ["yes", "no"], solve(s)
+            qs = [[f"Which ball is in the {k} at the end?", f"After step 3, which ball is still inside the {k}?"],
+                  [f"What color is the ball left in the {k}?", f"Which ball remains in the {k} after all steps?"]][q][para]
+            return ctx, qs, [f"the {o} ball" for o in s["opts"]], solve(s)
         rel = copy.deepcopy(base)
         rel["removed"] = c2 if base["removed"] == c1 else c1
         nui = copy.deepcopy(base)
-        nui["c2"] = c3
-        if base["removed"] == c2:
-            nui["removed"] = c3
+        nui["noise"] = [f_ for f_ in FILLER if f_ != base["noise"]][int(rng.integers(len(FILLER) - 1))]
         return dict(states=[base, rel, nui], render=render, solve=solve)
     v1, v2, v3 = _pick(rng, VARS, 3)
     n1, n2, n3, n4, n5 = [int(v) for v in rng.choice(np.arange(2, 60), size=5, replace=False)]

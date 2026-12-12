@@ -212,7 +212,12 @@
     "status": "PASS",
     "utc": "2026-12-11T17:44:13Z"
    },
-   "status": "PASS"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "generator v2 (PREREG v1.2) after E03_Q eligibility FAIL; old run STALE",
+    "utc": "2026-12-12T02:38:19Z"
+   },
+   "status": "PENDING"
   },
   "E03_L": {
    "status": "PENDING"
@@ -224,7 +229,12 @@
     "status": "FAIL",
     "utc": "2026-12-12T02:07:11Z"
    },
-   "status": "FAIL"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "generator v2 (PREREG v1.2); old run STALE negative result",
+    "utc": "2026-12-12T02:38:19Z"
+   },
+   "status": "PENDING"
   },
   "E04_L": {
    "status": "PENDING"

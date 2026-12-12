@@ -36,12 +36,13 @@ No threshold may be changed after seeing the result it governs.
 
 ```json
 {
- "threshold_version": "CDQ-PREREG-v1.1-2026-12-11",
+ "threshold_version": "CDQ-PREREG-v1.2-2026-12-12",
  "common": {
   "elig_margin": 0.5,
   "n_boot": 10000,
   "ci": 0.95,
-  "min_family_eligibility": 0.3
+  "min_family_eligibility": 0.3,
+  "generator_version": "v2-2026-12-12"
  },
  "E01": {
   "identity_atol": 1e-08,
@@ -53,7 +54,8 @@ No threshold may be changed after seeing the result it governs.
   "max_dequant_margin_diff": 0.001,
   "require_roundtrip": true,
   "require_unique_ids": true,
-  "require_finite": true
+  "require_finite": true,
+  "screen_gate_model": "Qwen/Qwen2.5-1.5B-Instruct"
  },
  "E03_Q": {
   "primary_split": "mech",
@@ -211,7 +213,32 @@ No threshold may be changed after seeing the result it governs.
   reduction, ≥ 2 pp retention gain with 95% CI lower bound > 0) AND E09 criteria. CG_ALL: both CG proposed PASS and
   pooled (Q+L, E08 mech) ΔDNR CI upper < 0 and Δretention CI lower > 0.
 
+## v1.2 addendum (2026-12-12): generator revision after E03_Q eligibility FAIL. Registered BEFORE any re-run.
+Trigger: E03_Q (generator v1) FAILED its preregistered validity rule (teacher primary eligibility < 0.30: dev F3 0.048,
+F4 0.119; the gate also reported mech F2/F3/F4 values; mech values were NOT inspected or used for the revision beyond the
+gate's FAIL line). Per this PREREG, the generator was revised using fit/dev evidence only:
+- Evidence used: (a) per-template dev teacher accuracy from the E03 run's graph.jsonl (dev rows only); (b) a local CPU
+  screen of the public Qwen2.5-1.5B-Instruct (bf16, same prompt/scoring code) on fit/dev splits; (c) a synthetic probe
+  of F3 phrasings on items outside every split. Findings: F3 v1 teacher was at chance with a strong second-option bias
+  (it ignored the numbers); yes/no forms, 'fewer', three-person and names-only forms were weakest; F4 v1 (aliasing
+  bindings, step add/remove edits) near chance; F2 OR-rule template had fit eligibility 0.0.
+- Changes (generator v2, `worlds.GENERATOR_VERSION`): F1 unchanged. F2: every rule has AND semantics; the p=2 phrasing
+  is now a refusal rule ("refused if CLOSED or no badge"). F3: operands 1–25, every comparison decided by a gap ≥ 5,
+  'more' questions only, options carry the counts (q0 "Name (N unit)", q1 "Name, with N unit", q2 numeric options).
+  F4: box items have 3 steps (put c1, put c2, remove one), question "which ball remains", relevant edit = which ball is
+  removed, nuisance = filler sentence; bindings = two variables + one overwrite + print, relevant edit = printed
+  variable. Template ids, split assignment by hash, seeds, checker invariants and edge semantics are unchanged.
+- Fit/dev screen of v2 (local CPU, Qwen2.5-1.5B-Instruct, primary relevant-edge eligibility): fit F1 .716, F2 .95,
+  F3 .575, F4 .886; dev F1 .829, F2 .95, F3 .762, F4 .821 (n ≈ 80/160 relevant edges per family). Screening evidence
+  only, not a gate result.
+- Power: FULL sizes now dev = 1024 pairs, mech = 4000 pairs (were 512 / 2000; E03 v1 had only 162 primary mech edges).
+  E03 thresholds unchanged (|ΔR_cov| ≥ 0.05, CI excludes 0, dev sign replication, ≥ 100 primary mech edges).
+- E02 now also screens teacher eligibility on fit+dev (480 pairs each) for Qwen2.5-1.5B-Instruct (gating: every family
+  ≥ 0.30 on both splits) and Llama-3.2-3B-Instruct (reported; E03_L keeps its own validity rule). Stricter only.
+- No other threshold changed. All v1 E02/E03 outputs are STALE (old generator); they are kept as negative evidence.
+
 ## Change log
+- v1.2 (2026-12-12): generator v2 (F2/F3/F4), dev 1024 / mech 4000 pairs, E02 fit/dev teacher screen gate.
 - v1.1 (2026-12-11): adds thresholds for E04/E08/E09/E12/E14/E15/CG_ALL (no existing threshold changed).
 - v1.0 (2026-12-11): initial registration. E06 gate includes the diag-matched control requested by the CN audit
   (tightening only).

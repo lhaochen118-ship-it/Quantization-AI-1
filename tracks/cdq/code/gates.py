@@ -92,11 +92,18 @@ def g_e02(outs, th):
             "teacher_rescore": c["teacher_rescore_max_abs_diff"] <= t["max_teacher_rescore_diff"],
             "dequant": c["dequant_logit_max_abs_diff"] <= t["max_dequant_margin_diff"],
             "roundtrip": bool(c["codes_roundtrip"]), "unique_ids": bool(c["unique_split_ids"]), "finite": bool(c["finite_losses"])}
+    if "screen_gate_model" in t:  # v1.2: fit/dev teacher eligibility of the primary screen model (never mech/test)
+        scr = s.get("teacher_screen", {}).get(t["screen_gate_model"])
+        if not scr or "fit" not in scr:
+            crit["teacher_screen_present"] = False
+        else:
+            crit["teacher_screen_fit_dev"] = all(v >= th["common"]["min_family_eligibility"]
+                                                 for sp in ("fit", "dev") for v in scr[sp]["per_family"].values())
     ok = all(crit.values())
     summ = {"checks": c, "criteria": crit, "teacher_dev": {k: s["teacher_summary_dev"].get(k) for k in
                                                          ("eligibility_rel", "teacher_correct_pair_rate_relevant", "per_family")},
             "edge_sign_agreement_relevant": s.get("edge_sign_agreement_relevant"),
-            "solver_smoke": s["cells"].get("gptq", {}).get("solver_smoke")}
+            "solver_smoke": s["cells"].get("gptq", {}).get("solver_smoke"), "teacher_screen": s.get("teacher_screen")}
     return ("PASS" if ok else "FAIL"), summ, {}, "all smoke criteria met" if ok else f"failed: {[k for k, v in crit.items() if not v]}"
 
 

@@ -4,7 +4,7 @@ import time
 import numpy as np
 import torch
 
-from . import mathcore, quant, scoring, metrics, pipeline
+from . import mathcore, quant, scoring, metrics, pipeline, worlds, common
 from .common import lmio, Timer, append_jsonl, write_json, env_lock, sha16
 from .solver import Lam, run_solver
 
@@ -137,6 +137,38 @@ def run_e02(cfg, out):
         "label_valid_frac": smoke["label_valid_frac"],
         "teacher_rescore_max_abs_diff": smoke["teacher_rescore_max_abs_diff"],
     }
+    # v1.2: teacher eligibility screen on FIT+DEV only (never mech/test) for the Wave-1 screen models, so a generator
+    # the teacher cannot solve is caught here instead of after the E03 GPU runs.
+    smoke["teacher_screen"] = {}
+    scr = cfg.get("screen_models") or []
+    if scr:
+        g = worlds.build_graph(c.seed, {"fit": int(cfg.get("screen_pairs", 480)), "dev": int(cfg.get("screen_pairs", 480))})
+        del c.model
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        for repo in scr:
+            with t(f"screen_{repo}"):
+                if cfg.get("smoke"):
+                    mdl, tk = common.tiny_model("qwen", len(c.tok)), c.tok
+                else:
+                    if lmio.find_model(repo) is None:
+                        smoke["teacher_screen"][repo] = {"status": "missing_asset"}
+                        continue
+                    mdl, tk, _ = lmio.load_model(repo, dtype="bfloat16", device=c.device, attn="sdpa")
+                    if tk.pad_token_id is None:
+                        tk.pad_token = tk.eos_token
+                res = {}
+                for sp in ("fit", "dev"):
+                    P = pipeline.PairSet(sp, g[sp], tk, 1024)
+                    sc = scoring.score_nodes(mdl, P.enc, scoring.label_ids(tk), tk.pad_token_id, c.device, S["score_tokens"])
+                    df = metrics.edges_frame(P.edges, P.index, sc["m"].numpy(), sc["m"].numpy())
+                    sm = metrics.summarize(df)
+                    res[sp] = {"eligibility_rel": sm["eligibility_rel"],
+                               "per_family": {f: v["eligibility"] for f, v in sm["per_family"].items()}}
+                smoke["teacher_screen"][repo] = res
+                del mdl
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
     write_json(os.path.join(out, "smoke.json"), smoke)
     with open(os.path.join(out, "environment.lock"), "w") as f:
         f.write("\n".join(env_lock()) + "\n")

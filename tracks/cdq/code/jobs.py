@@ -57,10 +57,11 @@ def jobs(sel=None):
     lam = sel.get("E05.lambda_D")
     solver = sel.get("E07.solver")
     J = [_job("cdq-e01", "E01", "local", {}, [], 0.02),
-         _job("cdq-e02-m0", "E02", "gpu", {"model": M0, "seed": SEED}, A_QWEN, 0.6)]
+         _job("cdq-e02-m0", "E02", "gpu", {"model": M0, "seed": SEED, "screen_models": [M1, M3]},
+              ["qtri-asset-data", "qtri-asset-qwen-small", "qtri-asset-llama32-3b"], 0.7)]
     for b in (2, 3, 4):  # E03_Q: one shard per bit-width; RTN/GPTQ/AWQ share one model load + teacher cache
         J.append(_job(f"cdq-e03q-w{b}", "E03_Q", "gpu", {"model": M1, "seed": SEED, "bits": [b], "methods": ["rtn", "gptq", "awq"]},
-                      A_QWEN, 1.2))
+                      A_QWEN, 1.4))
     for k, a in E05_ARMS.items():
         J.append(_job(f"cdq-e05-{k}", "E05", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": [a]}, A_QWEN, 1.5))
     for k, arms in E06_ARMS.items():

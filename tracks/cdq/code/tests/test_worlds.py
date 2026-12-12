@@ -37,3 +37,16 @@ def test_label_balance():
     nodes, _ = W.graph_rows(W.build_graph(17, {"fit": 600}))
     a = sum(n["label"] == "A" for n in nodes) / len(nodes)
     assert 0.4 < a < 0.6
+
+
+def test_generator_v2_properties():
+    import re
+    assert W.GENERATOR_VERSION.startswith("v2")
+    for t in range(W.N_TEMPLATES):
+        for i in range(40):
+            w = W.make_world(17, "F3", t, "fit", i)
+            for n in w["nodes"]:
+                xs = [int(v) for v in re.findall(r"\b(\d+)\b", n["context"])]
+                assert len(xs) == 2 and abs(xs[0] - xs[1]) >= 5 and max(xs) <= 25
+            w2 = W.make_world(17, "F2", t, "fit", i)
+            assert " or they carry a badge." not in w2["nodes"][0]["context"]  # v1 OR-rule wording retired

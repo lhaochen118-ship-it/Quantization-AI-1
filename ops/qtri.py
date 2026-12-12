@@ -177,7 +177,7 @@ def save_state(st):
     os.makedirs(os.path.dirname(NODE_STATE), exist_ok=True)
     json.dump(nodes, open(NODE_STATE + ".tmp", "w"), indent=1, sort_keys=True)
     os.replace(NODE_STATE + ".tmp", NODE_STATE)
-    anon_jobs = {j: {k: (anon(v) if isinstance(v, str) else v) for k, v in s.items() if k not in ("log_tail",)}
+    anon_jobs = {j: {k: (anon(v) if isinstance(v, str) else v) for k, v in s.items() if k not in ("log_tail", "owner")}
                  for j, s in st["jobs"].items()}
     json.dump(anon_jobs, open(ANON_STATE + ".tmp", "w"), indent=1, sort_keys=True)
     os.replace(ANON_STATE + ".tmp", ANON_STATE)
@@ -818,7 +818,10 @@ def main():
         quiet = tuple(x for x in os.environ.get("QTRI_QUIET", "").split(",") if x)
         loud = {k: v for k, v in st["attn"].items() if not (quiet and k.startswith(quiet))}
         old = [k for k in old if k in loud]
-        if loud and (old or not gpu_live):
+        # Never stop while any job is live or dispatchable work exists (lost 8 h on 2026-12-11):
+        # attention is logged to WORK/attention.json for the agent; exit only when stuck.
+        json.dump(st["attn"], open(os.path.join(WORK, "attention.json"), "w"), indent=1)
+        if loud and old and not live(st):
             ev(f"EXIT for attention: {sorted(st['attn'])}")
             git_sync("qtri: state before attention exit")
             sys.exit(10)

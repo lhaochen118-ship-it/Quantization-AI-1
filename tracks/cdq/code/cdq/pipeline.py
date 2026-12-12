@@ -10,7 +10,8 @@ from . import worlds, scoring, metrics, quant
 from .common import lmio, Timer, append_jsonl, write_json, load_lm, device_of, sha16, stable_int
 from .solver import MB, Objective, Lam
 
-FULL = dict(fit=2048, dev=512, mech=2000, text_fit=128, text_dev=32, seq_len=512, gs=128, mb_worlds=16, text_per_mb=4,
+FULL = dict(fit=2048, dev=1024, mech=4000,  # v1.2: dev/mech doubled for power (E03 v1: 162 primary mech edges)
+            text_fit=128, text_dev=32, seq_len=512, gs=128, mb_worlds=16, text_per_mb=4,
             G=4, A=2, P=4, passes=2, K=None, score_tokens=32768, calib_bs=8)
 SMOKE = dict(fit=48, dev=24, mech=24, text_fit=8, text_dev=4, seq_len=64, gs=32, mb_worlds=4, text_per_mb=2,
              G=2, P=1, passes=1, K=None, score_tokens=4096, calib_bs=4)
@@ -130,7 +131,7 @@ def write_graph(c, splits):
                invalid_label_nodes={s: c.P[s].n_invalid_nodes for s in splits},
                realized={s: {"nodes": len(c.P[s].nodes), "edges": len(c.P[s].edges),
                              "tokens": int(sum(len(e) for e in c.P[s].enc))} for s in splits},
-               seed=c.seed, final_test_generated=False)
+               seed=c.seed, final_test_generated=False, generator_version=worlds.GENERATOR_VERSION)
     write_json(os.path.join(c.out, "manifest.json"), man)
 
 

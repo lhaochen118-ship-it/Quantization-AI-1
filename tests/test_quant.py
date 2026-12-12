@@ -68,3 +68,23 @@ if __name__ == "__main__":
     for k, v in list(globals().items()):
         if k.startswith("test_"):
             v(); print("ok", k)
+
+
+def test_actorder_static_matches_layout():
+    from qv02.lm import gptq_actorder
+    torch.manual_seed(4)
+    X = torch.randn(1024, 256) * torch.linspace(0.1, 3, 256)
+    H = 2 * X.t() @ X / 1024
+    W = torch.randn(32, 256)
+    Wq, Q, S, Z = gptq_actorder(W, H, 4, 128, static=True)
+    assert torch.equal(Wq, dequant_groups(Q, S, Z, 128))
+    Wq2, gidx = gptq_actorder(W, H, 4, 128, static=False)
+    assert gidx.min() == 0 and gidx.max() == 1 and int((gidx == 0).sum()) == 128
+    def err(Wx):
+        D = W - Wx
+        return float(torch.sum((D @ H) * D))
+    assert err(Wq) < err(dequant_groups(*rtn(W, 4, 128), 128))
+
+
+if __name__ == "__main__":
+    test_actorder_static_matches_layout(); print("ok actorder")

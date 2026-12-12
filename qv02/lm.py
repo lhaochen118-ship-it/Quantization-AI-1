@@ -346,3 +346,58 @@ def quantize_model(model, calib, method, bits, group, device=DEVICE, log=print, 
         inps = [_layer_out(layer, x, kw) for x in inps]
         log(f"layer {li} done")
     return packed, errs
+
+
+def gptq_actorder(W, H, bits, group, static=True, damp=0.01, blocksize=128):
+    """GPTQ with act-order (columns processed by descending diag(H)).
+    static=True : groups are the stored-order groups, params fixed from the original W (same bytes as plain GPTQ).
+                  Returns dequantized W (original column order), Q, S, Z in original layout.
+    static=False: groups follow the act order (needs an int32 g_idx per column = extra metadata bytes).
+                  Returns dequantized W and g_idx."""
+    W = W.clone().float()
+    H = H.clone().float()
+    out, n = W.shape
+    dead = torch.diag(H) == 0
+    H[dead, dead] = 1
+    W[:, dead] = 0
+    if static:
+        S0 = torch.empty(out, n // group, device=W.device)
+        Z0 = torch.empty_like(S0)
+        for g in range(n // group):
+            S0[:, g], Z0[:, g] = group_params(W[:, g * group:(g + 1) * group], bits)
+    perm = torch.argsort(torch.diag(H), descending=True)
+    invp = torch.argsort(perm)
+    W = W[:, perm]
+    H = H[perm][:, perm]
+    H += damp * torch.mean(torch.diag(H)) * torch.eye(n, device=W.device)
+    Hinv = torch.linalg.cholesky(torch.cholesky_inverse(torch.linalg.cholesky(H)), upper=True)
+    Q = torch.zeros_like(W)
+    Wq = torch.zeros_like(W)
+    gidx = torch.empty(n, dtype=torch.int32, device=W.device)
+    for i1 in range(0, n, blocksize):
+        i2 = min(i1 + blocksize, n)
+        W1 = W[:, i1:i2].clone()
+        Err1 = torch.zeros_like(W1)
+        Hinv1 = Hinv[i1:i2, i1:i2]
+        for i in range(i2 - i1):
+            col = i1 + i
+            if static:
+                g = int(perm[col]) // group
+                s, z = S0[:, g], Z0[:, g]
+            elif col % group == 0:
+                s, z = group_params(W1[:, i:i + group], bits)
+            if not static:
+                gidx[perm[col]] = col // group
+            w = W1[:, i]
+            q = quant_codes(w.unsqueeze(1), s, z, bits).squeeze(1)
+            Q[:, col] = q
+            wq = s * (q - z)
+            Wq[:, col] = wq
+            err = (w - wq) / Hinv1[i, i]
+            W1[:, i:] -= err.unsqueeze(1) @ Hinv1[i, i:].unsqueeze(0)
+            Err1[:, i] = err
+        W[:, i2:] -= Err1 @ Hinv[i1:i2, i2:]
+    Wq = Wq[:, invp]
+    if static:
+        return Wq, Q[:, invp], S0, Z0
+    return Wq, gidx

@@ -27,7 +27,7 @@
   "shape": "rtx",
   "slug": "akv-k02-m0",
   "started_at": 1797043175.3493145,
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 10,
   "wall_h": 0.14

@@ -1,0 +1,32 @@
+21:11:48 B03 start SMOKE (non-evidence) /home/user/Quantization-AI-1/runs/B03_SMOKE/20261212T211148Z
+21:11:49 pip install rc 0
+21:11:51 env {"cuda_available": false, "torch": "2.15.0+cu132", "torch_cuda": "13.2", "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]", "bnb_version": "0.51.0", "native": "bitsandbytes 0.51.0 cpu backend"}
+21:11:54 cpu tests {'returncode': 0, 'tail': ['11 passed in 2.36s']}
+21:11:57 assets {"model": "Qwen__Qwen2.5-0.5B-Instruct (SMOKE FALLBACK)", "model_dir": "/tmp/qv02_assets/m/Qwen__Qwen2.5-0.5B-Instruct", "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775", "model_safetensors_sha256": {"model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"}, "wikitext": "SYNTHETIC random tokens (SMOKE FALLBACK)", "c4_val": "SYNTHETIC random tokens (SMOKE FALLBACK)", "calibration": "SYNTHETIC random tokens (SMOKE FALLBACK)", "wikitext2_tokens_sha256": "cdd99eee3285f15207dd8f23057edf27a795a4367bdf700a7ae89b81cbbb6fc2", "wikitext2_windows": 4, "c4_tokens_sha256": "60fdda8fa68d7f083deafb24d5cdf266fe6859de8132bb61e72acb69d97d2c56", "c4_windows": 4, "calib_shape": [4, 128], "calib_sha256": "f381080b98ac74bae90dad8d04d07df49215875e5563c0f2493d0af133f4e499"}
+21:11:58 FP bf16 ppl {'wikitext2': 1382246.0, 'c4': 1383901.25}
+21:11:59 H captured 4 groups 0.9 s
+21:12:19 K0 quantized 168 linears; emulator(RN) code mismatches 0 ; native-table bit mismatches 0 19.7 s
+21:12:22 refine K1 layer 0 done (3.6 s)
+21:12:22 refine K1 layer 6 done (3.6 s)
+21:12:22 refine K1 layer 12 done (3.6 s)
+21:12:22 refine K1 layer 18 done (3.6 s)
+21:12:22 refine K1 layer 23 done (3.6 s)
+21:12:26 refine K2 layer 0 done (3.5 s)
+21:12:26 refine K2 layer 6 done (3.5 s)
+21:12:26 refine K2 layer 12 done (3.5 s)
+21:12:26 refine K2 layer 18 done (3.5 s)
+21:12:26 refine K2 layer 23 done (3.5 s)
+21:12:29 refine K1n layer 0 done (3.4 s)
+21:12:29 refine K1n layer 6 done (3.4 s)
+21:12:29 refine K1n layer 12 done (3.4 s)
+21:12:29 refine K1n layer 18 done (3.4 s)
+21:12:29 refine K1n layer 23 done (3.4 s)
+21:12:39 TC-01 {'packed_len_equal': True, 'qs_identical': True, 'k0_repack_equal': True, 'per_arm_packed_bytes': {'K0': 178913280, 'K1': 178913280, 'K2': 178913280, 'K1n': 178913280}} TC-03a {'K0': {'linears': 168, 'bit_mismatch': 0}, 'K1': {'linears': 168, 'bit_mismatch': 0}, 'K2': {'linears': 168, 'bit_mismatch': 0}, 'K1n': {'linears': 168, 'bit_mismatch': 0}}
+21:12:42 TC-03b {'cases': 56, 'outputs': 202752, 'bit_mismatch': 104774, 'examples': ['0.self_attn.q_proj:K0:M1:135', '0.self_attn.q_proj:K0:M3:439', '0.self_attn.q_proj:K1:M1:138', '0.self_attn.q_proj:K1:M3:445', '0.self_attn.q_proj:K2:M1:142', '0.self_attn.q_proj:K2:M3:444', '0.self_attn.q_proj:K1n:M1:147', '0.self_attn.q_proj:K1n:M3:469', '0.self_attn.k_proj:K0:M1:17', '0.self_attn.k_proj:K0:M3:50']}
+21:12:50 TC-03c {'K0': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}, 'K1': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}, 'K2': {'bitwise_equal': True, 'max_abs_logit_diff': 0.0}}
+21:12:51 eval K0 {'wikitext2': 1421617.625, 'c4': 1406111.5}
+21:12:53 eval K1 {'wikitext2': 1355659.625, 'c4': 1373405.375}
+21:12:55 eval K2 {'wikitext2': 1359314.25, 'c4': 1361021.25}
+21:12:56 eval K1n {'wikitext2': 1351477.125, 'c4': 1359669.5}
+21:13:08 deploy {'K0': {'prefill_mean_s': 0.1841204333334948, 'decode_mean_s_per_token': 0.10134331125027529}, 'K1': {'prefill_mean_s': 0.19302528899910007, 'decode_mean_s_per_token': 0.09710286562540205}, 'K2': {'prefill_mean_s': 0.17678905366725908, 'decode_mean_s_per_token': 0.09810638575027042}, 'K1n': {'prefill_mean_s': 0.18043543300154852, 'decode_mean_s_per_token': 0.0954574750003303}}
+21:13:08 GATE BLOCKED | SMOKE_NON_EVIDENCE | total s 79.6

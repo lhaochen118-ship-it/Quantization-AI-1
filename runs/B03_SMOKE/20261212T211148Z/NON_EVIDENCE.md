@@ -1,0 +1,1 @@
+SMOKE RUN — NOT EVIDENCE. CPU harness check of jobs/B03/run.py at tiny sizes. 'native' = bitsandbytes CPU backend (not the CUDA kernel) or the emulator itself; model/data may be fallbacks. Do not cite.

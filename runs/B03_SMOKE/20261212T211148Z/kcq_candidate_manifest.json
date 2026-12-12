@@ -1,0 +1,126 @@
+{
+ "job": "B03",
+ "smoke_non_evidence": true,
+ "format": {
+  "quant_type": "nf4",
+  "blocksize": 64,
+  "compress_statistics": true,
+  "state2_blocksize": 256,
+  "quant_storage": "uint8",
+  "compute_dtype": "bfloat16"
+ },
+ "arms": {
+  "K0": "bnb native quantize_4bit (RTN wrt fp32 absmax)",
+  "K1": "CD refinement, fake-quant table fp32(lut_f32[c]*s_unfused[b]) (control)",
+  "K2": "CD refinement, native table RN_bf16(FMUL.FTZ(lut_f32[c], s_unfused[b])) (treatment)",
+  "K1n": "CD refinement, naive fake-quant table fp32(lut_f32[c]*absmax_fp32[b]) (secondary, non-gating)"
+ },
+ "refinement": {
+  "method": "cyclic coordinate descent, all 16 codes per element, accept iff fp64 delta < 0, exact per-sweep recompute with row revert",
+  "column_block": 128,
+  "objective": "sum_rows (T[C]-W) H (T[C]-W)^T, H = (1/T) sum x x^T of bf16 FP-model inputs, no damping"
+ },
+ "sweeps": 1,
+ "budget_proposals": 238551040,
+ "proposals_used": {
+  "K1": 238551040,
+  "K2": 238551040,
+  "K1n": 238551040
+ },
+ "refine_layers": [
+  0
+ ],
+ "calibration": {
+  "calib_shape": [
+   4,
+   128
+  ],
+  "calib_sha256": "f381080b98ac74bae90dad8d04d07df49215875e5563c0f2493d0af133f4e499",
+  "c4_train_file_sha256": null
+ },
+ "hessians": {
+  "groups": 4,
+  "tokens_per_group": [
+   512
+  ],
+  "sha256_all_H_fp64": "0187c550503f6ced977534d86e762f9fca0dc2ac6600f1ea19283635e34ef10c",
+  "note": "one H set, computed once and passed to every refinement arm"
+ },
+ "candidates": {
+  "K0": {
+   "description": "bnb native quantize_4bit (RTN wrt fp32 absmax)",
+   "packed_sha256": "1d6a25d6c89f74d9f3b527448c305a460a11f474bc27a2e2890269bbcdd38ceb",
+   "physical_bytes": {
+    "packed_code_bytes": 178913280,
+    "quant_state_bytes": 5861856,
+    "other_bf16_bytes": 272412672,
+    "total_bytes": 457187808
+   },
+   "codes_changed_vs_K0": 0,
+   "native_objective_total": 17.679400858031983,
+   "own_objective_total": null,
+   "own_objective_total_K0": null,
+   "refine_objective_by_sweep_total": null,
+   "reverted_rows": null
+  },
+  "K1": {
+   "description": "CD refinement, fake-quant table fp32(lut_f32[c]*s_unfused[b]) (control)",
+   "packed_sha256": "0860f4540fe33990b0015ec80131809ae38a8268c168befa23329c98dc307493",
+   "physical_bytes": {
+    "packed_code_bytes": 178913280,
+    "quant_state_bytes": 5861856,
+    "other_bf16_bytes": 272412672,
+    "total_bytes": 457187808
+   },
+   "codes_changed_vs_K0": 3394393,
+   "native_objective_total": 5.583335054324097,
+   "own_objective_total": 5.577273758430208,
+   "own_objective_total_K0": 17.67628863711056,
+   "refine_objective_by_sweep_total": [
+    17.676288637110563,
+    5.577273758430208
+   ],
+   "reverted_rows": 0
+  },
+  "K2": {
+   "description": "CD refinement, native table RN_bf16(FMUL.FTZ(lut_f32[c], s_unfused[b])) (treatment)",
+   "packed_sha256": "f02897ad0b5f5cb26ed7ecca9669aef45b5b61a1d0b5721b1c84f9bd39c93bf3",
+   "physical_bytes": {
+    "packed_code_bytes": 178913280,
+    "quant_state_bytes": 5861856,
+    "other_bf16_bytes": 272412672,
+    "total_bytes": 457187808
+   },
+   "codes_changed_vs_K0": 3397307,
+   "native_objective_total": 5.577213301711282,
+   "own_objective_total": 5.577213301711282,
+   "own_objective_total_K0": 17.679400858031983,
+   "refine_objective_by_sweep_total": [
+    17.679400858031983,
+    5.577213301711283
+   ],
+   "reverted_rows": 0
+  },
+  "K1n": {
+   "description": "CD refinement, naive fake-quant table fp32(lut_f32[c]*absmax_fp32[b]) (secondary, non-gating)",
+   "packed_sha256": "8d50d07223bc4586a9de87e2d67874f063ea2f24f63b71bac808f6dcb6308724",
+   "physical_bytes": {
+    "packed_code_bytes": 178913280,
+    "quant_state_bytes": 5861856,
+    "other_bf16_bytes": 272412672,
+    "total_bytes": 457187808
+   },
+   "codes_changed_vs_K0": 3386261,
+   "native_objective_total": 5.623745414882501,
+   "own_objective_total": 5.571424720830491,
+   "own_objective_total_K0": 17.621455605901566,
+   "refine_objective_by_sweep_total": [
+    17.621455605901566,
+    5.571424720830489
+   ],
+   "reverted_rows": 0
+  }
+ },
+ "wHw_total": 4185.600248920779,
+ "K2_vs_K1_codes_differ": 2194034
+}

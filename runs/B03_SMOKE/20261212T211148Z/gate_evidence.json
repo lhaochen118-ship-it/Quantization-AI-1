@@ -1,0 +1,363 @@
+{
+ "job_id": "B03_SMOKE",
+ "gate": "B3",
+ "status": "BLOCKED",
+ "criteria": [
+  {
+   "id": "ENV",
+   "desc": "CUDA GPU + bitsandbytes 0.51.0 CUDA backend + model/data assets present; B02 prerequisite PASS (CONTINUE) recorded",
+   "passed": false
+  },
+  {
+   "id": "TC-B03-01",
+   "desc": "matched baselines: every arm's packed bytes == K0, quant_state bit-identical, total physical bytes equal; one H set + one calibration tensor for all arms",
+   "passed": true
+  },
+  {
+   "id": "TC-B03-02",
+   "desc": "bounded refinement: proposals == preregistered budget for K1/K2/K1n; exact own objective non-increasing per sweep and final <= K0 per linear; K2 table == native dequant for every (block, code); every final candidate re-scored with the emulator's native objective",
+   "passed": true
+  },
+  {
+   "id": "TC-B03-03",
+   "desc": "native execution confirmation (tolerance 0): native dequantize_4bit of every serialized linear == emulator; native SIMT gemm_4bit == emulator on the sample; native-model logits == emulated-weight-model logits",
+   "passed": false
+  },
+  {
+   "id": "TC-B03-04",
+   "desc": "model quality measured with the native kernel (ppl/NLL + top-1 accuracy, wikitext-2 + C4) for all arms, paired bootstrap CIs computed",
+   "passed": true
+  },
+  {
+   "id": "TC-B03-05",
+   "desc": "deployment measured on the same device: bytes, peak memory, prefill/decode latency, throughput for all arms",
+   "passed": false
+  },
+  {
+   "id": "CPU_TESTS",
+   "desc": "jobs/B03/test_b03.py passes",
+   "passed": true
+  },
+  {
+   "id": "B3_NATIVE_BENEFIT",
+   "desc": "QUALITY_GAIN (K2 beats K1 and K0 on native NLL, CI95 excludes 0, both datasets, task metric not significantly worse) OR PARETO_GAIN",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "criteria_measured": {
+   "ENV": {
+    "blocked": null,
+    "device": null,
+    "bnb": "0.51.0",
+    "dependency": {
+     "prereg_recorded": {
+      "path": "runs/B02/20261212T204939Z/gate_evidence.json",
+      "sha256": "a6fc85170cfacd173f3029bbeef95f4c712df810d718d49052ec91a2d517e7ea",
+      "status": "PASS",
+      "kcq_method_claim": "CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED)"
+     },
+     "file_present": true,
+     "sha256": "a6fc85170cfacd173f3029bbeef95f4c712df810d718d49052ec91a2d517e7ea",
+     "status": "PASS",
+     "kcq": "CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED)",
+     "ok": true,
+     "emulator_sha256_ok": true
+    }
+   },
+   "TC-B03-01": {
+    "packed_bytes": {
+     "K0": 178913280,
+     "K1": 178913280,
+     "K2": 178913280,
+     "K1n": 178913280
+    },
+    "total_bytes": {
+     "K0": 457187808,
+     "K1": 457187808,
+     "K2": 457187808,
+     "K1n": 457187808
+    },
+    "qs_identical": true,
+    "hessians": {
+     "groups": 4,
+     "tokens_per_group": [
+      512
+     ],
+     "sha256_all_H_fp64": "0187c550503f6ced977534d86e762f9fca0dc2ac6600f1ea19283635e34ef10c",
+     "note": "one H set, computed once and passed to every refinement arm"
+    },
+    "calib_sha256": "f381080b98ac74bae90dad8d04d07df49215875e5563c0f2493d0af133f4e499"
+   },
+   "TC-B03-02": {
+    "proposals": {
+     "K1": 238551040,
+     "K2": 238551040,
+     "K1n": 238551040
+    },
+    "budget": 238551040,
+    "monotone": {
+     "K1": {
+      "objective_non_increasing_every_group": true,
+      "final_le_K0_every_linear": true,
+      "reverted_rows": 0
+     },
+     "K2": {
+      "objective_non_increasing_every_group": true,
+      "final_le_K0_every_linear": true,
+      "reverted_rows": 0
+     },
+     "K1n": {
+      "objective_non_increasing_every_group": true,
+      "final_le_K0_every_linear": true,
+      "reverted_rows": 0
+     }
+    },
+    "table_bit_mismatch_total": 0
+   },
+   "TC-B03-03": {
+    "dequant": {
+     "K0": {
+      "linears": 168,
+      "bit_mismatch": 0
+     },
+     "K1": {
+      "linears": 168,
+      "bit_mismatch": 0
+     },
+     "K2": {
+      "linears": 168,
+      "bit_mismatch": 0
+     },
+     "K1n": {
+      "linears": 168,
+      "bit_mismatch": 0
+     }
+    },
+    "simt": {
+     "cases": 56,
+     "outputs": 202752,
+     "bit_mismatch": 104774,
+     "examples": [
+      "0.self_attn.q_proj:K0:M1:135",
+      "0.self_attn.q_proj:K0:M3:439",
+      "0.self_attn.q_proj:K1:M1:138",
+      "0.self_attn.q_proj:K1:M3:445",
+      "0.self_attn.q_proj:K2:M1:142",
+      "0.self_attn.q_proj:K2:M3:444",
+      "0.self_attn.q_proj:K1n:M1:147",
+      "0.self_attn.q_proj:K1n:M3:469",
+      "0.self_attn.k_proj:K0:M1:17",
+      "0.self_attn.k_proj:K0:M3:50"
+     ]
+    },
+    "e2e_logits": {
+     "K0": {
+      "bitwise_equal": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "K1": {
+      "bitwise_equal": true,
+      "max_abs_logit_diff": 0.0
+     },
+     "K2": {
+      "bitwise_equal": true,
+      "max_abs_logit_diff": 0.0
+     }
+    }
+   },
+   "TC-B03-04": {
+    "K2-K1:wikitext2:nll": {
+     "mean": 0.0026925755298039533,
+     "ci95": [
+      -0.014457467972763816,
+      0.016635628197136487
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K1:wikitext2:acc": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K1:c4:nll": {
+     "mean": -0.009057827821866926,
+     "ci95": [
+      -0.04010739101199601,
+      0.01298968059810024
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K1:c4:acc": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K0:wikitext2:nll": {
+     "mean": -0.04481460353520905,
+     "ci95": [
+      -0.07000048841078485,
+      -0.019712575777308672
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K0:wikitext2:acc": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K0:c4:nll": {
+     "mean": -0.03259313575864775,
+     "ci95": [
+      -0.06909944311840346,
+      0.003712826826441251
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    },
+    "K2-K0:c4:acc": {
+     "mean": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "B": 1000,
+     "seed": 20261214
+    }
+   },
+   "TC-B03-05": {
+    "K0": {
+     "bytes": {
+      "packed_code_bytes": 178913280,
+      "quant_state_bytes": 5861856,
+      "other_bf16_bytes": 272412672,
+      "total_bytes": 457187808
+     },
+     "serialized_state_dict_bytes": 457586029,
+     "peak_mem_above_resident_bytes": null,
+     "prefill_mean_s": 0.1841204333334948,
+     "decode_mean_s_per_token": 0.10134331125027529,
+     "prefill_tokens_per_s": 695.1971472289301,
+     "decode_tokens_per_s": 9.867449441536612
+    },
+    "K1": {
+     "bytes": {
+      "packed_code_bytes": 178913280,
+      "quant_state_bytes": 5861856,
+      "other_bf16_bytes": 272412672,
+      "total_bytes": 457187808
+     },
+     "serialized_state_dict_bytes": 457586029,
+     "peak_mem_above_resident_bytes": null,
+     "prefill_mean_s": 0.19302528899910007,
+     "decode_mean_s_per_token": 0.09710286562540205,
+     "prefill_tokens_per_s": 663.1255451745329,
+     "decode_tokens_per_s": 10.298357247846253
+    },
+    "K2": {
+     "bytes": {
+      "packed_code_bytes": 178913280,
+      "quant_state_bytes": 5861856,
+      "other_bf16_bytes": 272412672,
+      "total_bytes": 457187808
+     },
+     "serialized_state_dict_bytes": 457586029,
+     "peak_mem_above_resident_bytes": null,
+     "prefill_mean_s": 0.17678905366725908,
+     "decode_mean_s_per_token": 0.09810638575027042,
+     "prefill_tokens_per_s": 724.0267275875198,
+     "decode_tokens_per_s": 10.193016411240526
+    },
+    "K1n": {
+     "bytes": {
+      "packed_code_bytes": 178913280,
+      "quant_state_bytes": 5861856,
+      "other_bf16_bytes": 272412672,
+      "total_bytes": 457187808
+     },
+     "serialized_state_dict_bytes": 457586029,
+     "peak_mem_above_resident_bytes": null,
+     "prefill_mean_s": 0.18043543300154852,
+     "decode_mean_s_per_token": 0.0954574750003303,
+     "prefill_tokens_per_s": 709.3950332854051,
+     "decode_tokens_per_s": 10.475868966747127
+    }
+   },
+   "CPU_TESTS": {
+    "returncode": 0,
+    "tail": [
+     "11 passed in 2.36s"
+    ]
+   },
+   "B3_NATIVE_BENEFIT": {
+    "quality_gain": false,
+    "quality_detail": {
+     "K2-K1:wikitext2": false,
+     "K2-K1:c4": false,
+     "K2-K0:wikitext2": true,
+     "K2-K0:c4": false
+    },
+    "pareto_gain": true,
+    "pareto_detail": {
+     "K1": {
+      "bytes_ok": true,
+      "latency_gain": true,
+      "quality_not_worse": true
+     },
+     "K0": {
+      "bytes_ok": true,
+      "latency_gain": true,
+      "quality_not_worse": true
+     }
+    }
+   }
+  },
+  "classification": "SMOKE_NON_EVIDENCE",
+  "blocked_reason": null,
+  "smoke_non_evidence": true
+ },
+ "rationale": "SMOKE RUN \u2014 NON-EVIDENCE. CPU harness check only; no statement about KCQ.",
+ "artifact_sha256": {
+  "kcq_candidate_manifest.json": "bbcc8f34fc7fcdf930362cbb1172139b1654a48a2eca4c2222f6faddad733b52",
+  "native_model_metrics.csv": "02cb51d25c02d4013678355c8955882f7e68e3e9a325b264bd1afbf614de015a",
+  "B03_GATE.md": "3132e03186b669813353d39a048c473a16843918821285e1c777673deebf48ba",
+  "report.md": "4e6d1996437ee6f00088ac961c25c6125ae2f8abff90751e89216f340466e499",
+  "b03_results.json": "8bf34ec3aa022e20c7f6a585cdaf0e5bb9dd9f8440fcf6ab3d090136bdaea37e",
+  "per_window_metrics.csv": "34fbfa400ee79ebe51cfe219c5291f2b87174de2e7493dfb4d25ed4731ca1cb9",
+  "layer_objectives.csv": "997ead17c7051563001f07e514b857b85a55ae0e186992c1211bbb899eed14bd",
+  "run_log.txt": "332af6fb0ac2026cc1434a0a4450229dbbd0c77c26372a29d0d7f61b73ee7dfa",
+  "job_manifest.json": "aadc5c7caa950f38bacd0270e976aa79cc53a20d1d196ecb515b45fc61748e36",
+  "test_junit.xml": "d035feb120ee12799d64e416d5d39b4c5df2b69df29374d2375147af481f7cb2",
+  "test_log.txt": "84cd74655882fc4d89edad103c51bb0100673ec1fddc46ece066b80b4a362cbf",
+  "src/b03_lib.py": "d37705cc806a0ec5db4ded0b65d23cae83f75f994ac67dca523d039d753f8e17",
+  "src/PREREG_B03.md": "b814e6ba10adac1a7f854febe827d3aa10f234464cce303a7b49ce00b943a516",
+  "src/test_b03.py": "4195fb49870bf18b7847045f54392e7000cb95c3d048ff5b0caf5a9544908bb8",
+  "src/run.py": "865d5f95bba0517a1cd92466890a0ad9259ae9761a332a62c0cbdaf6117b1cdd"
+ },
+ "source_commit": "23c12d281f1e68915163048231f90d44c5b09d5b",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T21:13:08Z"
+}

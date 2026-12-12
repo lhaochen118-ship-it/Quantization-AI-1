@@ -385,57 +385,66 @@
   "tries": 11
  },
  "req-r03-o-s17": {
-  "alias": "k11",
+  "alias": "k04",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797044898.3940315,
   "kaggle_state": "COMPLETE",
   "kind": "gpu",
-  "misses": {},
+  "misses": {
+   "k11": 1
+  },
+  "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797072002.8027449,
+  "pushed_at": 1797075691.4115365,
   "shape": "rtx",
   "slug": "req-r03-o-s17",
   "started_at": 1797044286.4632297,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 2,
+  "tries": 3,
   "wall_h": 0.17
  },
  "req-r03-o-s29": {
-  "alias": "k04",
+  "alias": "k11",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797045228.3886075,
   "kaggle_state": "COMPLETE",
   "kind": "gpu",
-  "misses": {},
+  "misses": {
+   "k04": 1
+  },
+  "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797072006.7830577,
+  "pushed_at": 1797075695.5627074,
   "shape": "rtx",
   "slug": "req-r03-o-s29",
   "started_at": 1797044289.07691,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 2,
+  "tries": 3,
   "wall_h": 0.26
  },
  "req-r03-o-s43": {
-  "alias": "k05",
+  "alias": "k03",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 1.2,
   "finished_at": 1797045136.1939805,
   "kaggle_state": "COMPLETE",
   "kind": "gpu",
-  "misses": {},
+  "misses": {
+   "k05": 1
+  },
+  "needs_codecheck": true,
   "node": "R03_O",
-  "pushed_at": 1797072010.7755017,
+  "pushed_at": 1797075699.5915449,
   "shape": "rtx",
   "slug": "req-r03-o-s43",
   "started_at": 1797044366.9773793,
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 2,
+  "tries": 3,
   "wall_h": 0.21
  }
 }

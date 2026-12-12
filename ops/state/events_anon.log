@@ -702,3 +702,6 @@
 2026-12-12T21:38:42Z RUNNING cdq-e12q-w4 on k09 (queued 1 min)
 2026-12-12T21:38:55Z RUNNING cdq-e14q-pwm01 on k14 (queued 1 min)
 2026-12-12T21:39:10Z RUNNING cdq-e15q-n2048 on k18 (queued 1 min)
+2026-12-12T21:43:07Z WARN accounts without username (token invalid?): ['k01']
+2026-12-12T21:43:07Z REVIEW AKV/K04_Q -> PENDING: single preregistered solver rescue (PREREG addendum 2026-12-12 b), akv-v2-regsolver
+2026-12-12T21:43:15Z START accounts=18 rtx=18 t4=0 pid=3624

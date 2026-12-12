@@ -32,3 +32,27 @@ The primary contrast is coupled vs the strongest same-grid control. Every second
 ## Addendum 2026-12-12 — A02/A07 parity reference (protocol clarification; thresholds unchanged)
 Evidence: on the first two K02 GPU runs, the incremental cache was compared with the one-pass simulation. The one-pass run computes q/k/v projections for the whole sequence; the incremental path computes them in 96-token chunks. The GEMM results differ in the last bits, in bf16 and also in fp32 with TF32 off. At low bits these tiny differences flip codes and spread through the layers. Run 2, fp32: rtn2 (NLL ≈ 7, functionally broken model) top-1 0.16–0.32; kivi2 top-1 0.977–1.0, |ΔPPL| ≤ 0.12%; kivi4 top-1 ≥ 0.999. Codec-free sdpa vs reference: top-1 1.0. This measures how sensitive a quantized model is to input perturbation. It says nothing about whether the two code paths implement the same codec. In fp64/fp32 on CPU, the same code paths agree bit-for-bit (K01 and the unit tests).
 Clarification: A02 "matched baseline numerics" and the A07 packed-parity check compare the true incremental cache (packed sealed blocks + FP residual) with the **reference semantics run on the identical chunk schedule** (`simc`). `simc` keeps the full original history and applies the one-pass seal-mask formula (`simulate` for AKV arms), so both paths receive bit-identical q/k/v. The generation-consistency check replays the identical schedule: prefill chunks, then 1-token steps. All thresholds are unchanged and still apply to every codec, including rtn2 (top-1 ≥ 0.99, |ΔPPL| ≤ 0.5%, consistency ≥ 0.95). The parity phase runs in fp32 with TF32 off. The one-pass comparison is still recorded (`onepass_*`) as a sensitivity diagnostic and does not gate. Nothing that tests the AKV method changes. Flagged to the coordinator.
+
+## Addendum 2026-12-12 (b) — single bounded solver rescue (plan §09); candidate `akv-v2-regsolver`; thresholds unchanged
+Written before any rescue run, after K04_Q v1 FAILED A04 (`audit_K04_Q.md`). **This is the only solver rescue for AKV. If K04_Q fails A04 under this protocol, the Q-family main claim stops.** Diagnostics already allowed by the graph and a negative-results report remain allowed. No new rescue, λ or solver variant will be opened.
+
+**Rescue arm (fixed).** The same exact discrete coordinate solver, fixed grids and causal probes as v1, with the plan §02 regularizer: L = ‖E‖²/‖Y‖² + λ‖V'−V‖²/‖V‖². The grid is pre-declared as **λ ∈ {0.01, 0.1}**, the two non-zero values listed in plan §02 and among the K05 arms. λ = 0 is excluded because v1 failed with it.
+
+**Why regularize:** the justification uses only K04_Q v1 anchor-side diagnostics, not held-out numbers:
+- the probe matrices P'_B are near rank-deficient (effective rank 2.8 / 3.3 / 4.0 of 32; median condition number 7284 / 1303 / 576 at m = 8 / 16 / 32);
+- the λ=0 solver made about one accepted move per coordinate (≈ 6.5M per doc);
+- that is an ill-posed fit dominated by near-null directions, which plan §01 warns about ("report damping").
+
+**Same λ for every discrete same-grid arm.** separate (OptR-style), original-key, shuffled placebo and the ridge→nearest→polish step all use the same λ. The decisive controls therefore get identical regularization and compute.
+
+**Selection rule (dev only, pre-declared).** The K04_Q rescue shard (`akv-k04-q-b2-r1`) uses the same 64 dev docs as v1, split by position within the doc list into halves:
+- even index = **select**, odd index = **eval**. The split is stratified: both the C4 stratum (48) and the synth stratum (16) are split in half.
+- For each m, λ* = argmax over λ ∈ {0.01, 0.1} of the coupled-vs-RTN held-out gain on the **select** half. A tie goes to the larger λ.
+- A04 is evaluated **on the eval half only**, with that λ*, using the unchanged A04 thresholds: ridge(λ_rel = 1e-2) ≥ 10% and discrete coupled(λ*) ≥ 5% vs RTN, both with CI lo > 0, for some m. m is selected as in v1.
+- Selections written: `K04_F.m`, `K04_F.lam`, `K04_F.candidate`.
+- Every downstream node runs with that (m, λ*) on its own unchanged docs and gates: K05/K06/K07/K09R/K09T and Wave-2. The A05/A06 primary contrasts become coupled(λ*) vs the strongest same-λ control.
+- The L family uses the identical protocol, with λ* selected on its own K04_L select half.
+
+**Interpretation of the ridge half of A04 (caveat from the audit).** The v1 ridge bound is centred on the unquantized V. As λ grows it approaches V itself, so its gain mixes removal of V quantization error with key-error compensation. It is therefore read only as a *continuous output-aware upper bound* and cannot by itself certify useful capacity. The binding A04 evidence is the discrete half: a legal same-grid codec at identical bytes. A compensation-only bound centred on the RTN grid point (`ridge_rtn`) is added as a reported diagnostic and is not gating. Its threshold numbers are unchanged.
+
+**Versioning.** The v1 shard `akv-k04-q-b2` is kept on disk. `gates.py` evaluates only the newest candidate's shards and lists the others as `stale_shards_excluded`.

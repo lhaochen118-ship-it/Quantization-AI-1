@@ -45,7 +45,12 @@
     "status": "FAIL",
     "utc": "2026-12-12T21:15:16Z"
    },
-   "status": "FAIL"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "single preregistered solver rescue (PREREG addendum 2026-12-12 b), akv-v2-regsolver",
+    "utc": "2026-12-12T21:43:07Z"
+   },
+   "status": "PENDING"
   },
   "K05_L": {
    "status": "PENDING"

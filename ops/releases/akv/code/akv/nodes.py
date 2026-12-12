@@ -9,7 +9,7 @@ from . import data as D
 from .attn import group_q, mixed_attention
 from .model_io import (load, run_tf, generate, capture, use_akv, CTL, quantize_seq, _shared_dir, chunk_schedule)
 from .quant import Codec, payload_bytes
-from .stream import simulate, evaluate, metrics_from
+from .stream import simulate, evaluate, metrics_from, DISCRETE
 
 sys.path.insert(0, _shared_dir())
 import lmio  # noqa: E402
@@ -200,6 +200,7 @@ class TraceRunner:
         self.G = cfg.get("group", 32)
         self.m = P(cfg, "m", 16, 8)
         self.joint_steps = P(cfg, "joint_steps", 32, 4)
+        self.lam = float(cfg.get("lam", 0.0))
         self.timings = {"model_load_s": self.prov["load_s"], "capture_s": 0.0, "sim_s": 0.0, "eval_s": 0.0}
 
     def codec(self, bits):
@@ -218,6 +219,9 @@ class TraceRunner:
         return group_q(Q, K.shape[1]), K, V
 
     def sim(self, *a, **k):
+        """All discrete same-grid arms get the candidate's lambda (cfg 'lam', selected by K04 rescue) unless given."""
+        if len(a) > 4 and a[4] in DISCRETE and "lam" not in k:
+            k["lam"] = self.lam
         t = time.time()
         r = simulate(*a, **k)
         _sync()
@@ -285,6 +289,7 @@ def run_k04(cfg, out):
     bits = int(cfg.get("bits", 2))
     ms = P(cfg, "ms", [8, 16, 32], [4, 8])
     lams = P(cfg, "ridge_lams", [1e-3, 1e-2, 1e-1], [1e-2])
+    rescue = cfg.get("rescue_lams")  # PREREG addendum 2026-12-12: [0.01, 0.1]
     docs = tr.docset("dev", P(cfg, "n_dev", 48, 2)) + tr.docset("synth", P(cfg, "n_synth", 16, 1))
     tr.write_docs(docs)
     c = tr.codec(bits)
@@ -293,15 +298,23 @@ def run_k04(cfg, out):
         Qg, K, V = tr.traces(d)
         s0 = tr.sim(Qg, K, V, c, "rtn", m=ms[0])
         m0, y, yk = tr.ev(Qg, K, V, s0)
-        lmio.append_jsonl(rec, {"doc": d["id"], "src": d["src"], "arm": "rtn", "m": 0, "bits": bits, **_clean(m0)})
+        lmio.append_jsonl(rec, {"doc": d["id"], "src": d["src"], "arm": "rtn", "m": 0, "bits": bits,
+                                "split": "select" if i % 2 == 0 else "eval", **_clean(m0)})
+        split = "select" if i % 2 == 0 else "eval"  # rescue: dev-only lambda selection half / A04 evaluation half
         for m in ms:
-            runs = [("coupled", {}), ("separate", {})] + [("ridge", {"ridge_lam": l}) for l in lams] + \
-                   [("ridgepolish", {"ridge_lam": 1e-2})]
+            if rescue:
+                runs = [(a, {"lam": l}) for l in rescue for a in ("coupled", "separate")] + \
+                       [("ridge", {"ridge_lam": l}) for l in lams] + \
+                       [("ridgepolish", {"ridge_lam": 1e-2, "lam": l}) for l in rescue] + [("ridge_rtn", {"ridge_lam": 1e-2})]
+            else:
+                runs = [("coupled", {}), ("separate", {})] + [("ridge", {"ridge_lam": l}) for l in lams] + \
+                       [("ridgepolish", {"ridge_lam": 1e-2})]
             for arm, kw in runs:
                 s = tr.sim(Qg, K, V, c, arm, m=m, want_spectrum=(arm == "coupled"), **kw)
                 mt, _, _ = tr.ev(Qg, K, V, s, y_ref=y, yk_cache=yk)
                 an = s["anchor"]
-                r = {"doc": d["id"], "src": d["src"], "arm": arm, "m": m, "bits": bits, **kw, **_clean(mt),
+                r = {"doc": d["id"], "src": d["src"], "arm": arm, "m": m, "bits": bits, "split": split,
+                     "candidate": cfg.get("candidate", "akv-v1"), **kw, **_clean(mt),
                      "anchor_obj_rtn": sum(x["obj_rtn"] for x in an) / len(an),
                      "anchor_obj_final": sum(x["obj_final"] for x in an) / len(an), "moves": s["moves"],
                      "encode_s": round(s["encode_s"], 3)}

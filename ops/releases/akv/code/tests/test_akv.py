@@ -17,6 +17,8 @@ SMOKE = [("akv-k01", {"node": "K01"}),
          ("akv-k03-q-b2", {"node": "K03_Q", "model": "M1", "bits": 2}),
          ("akv-k03-l-b3", {"node": "K03_L", "model": "M2", "bits": 3}),
          ("akv-k04-q-b2", {"node": "K04_Q", "model": "M1", "bits": 2}),
+         ("akv-k04-q-b2-r1", {"node": "K04_Q", "model": "M1", "bits": 2, "candidate": "akv-v2-regsolver",
+                              "rescue_lams": [0.01, 0.1], "n_dev": 3, "n_synth": 1}),
          ("akv-k05-q-b2", {"node": "K05_Q", "model": "M1", "bits": 2, "m": 8}),
          ("akv-k06-q-mech", {"node": "K06_Q", "model": "M1", "bits": 2, "m": 8, "part": "mech"}),
          ("akv-k06-q-shift", {"node": "K06_Q", "model": "M1", "bits": 2, "m": 8, "part": "shift"}),
@@ -93,6 +95,12 @@ def test_gates_emit_valid_evidence(results, node, tmp_path, monkeypatch, capsys)
         assert d["status"] == "PASS"
     if node == "K07_Q":
         assert d["evidence"]["metric_summary"]["checks"]["parity"], d["evidence"]["metric_summary"]
+    if node == "K04_Q":  # rescue shard supersedes v1 shard (immutable candidates)
+        ev = d["evidence"]
+        assert ev["stale_shards_excluded"] == ["akv-k04-q-b2"] and ev["candidate_version"].startswith("akv-v2")
+        assert ev["metric_summary"]["protocol"] == "rescue-v2"
+        if d["status"] == "PASS":
+            assert {"K04_Q.m", "K04_Q.lam"} <= set(d["selections"])
     if node in ("K01", "K02"):
         assert d["status"] == "PASS", d["evidence"]["decision_reason"]
     if node != "K08":
@@ -153,3 +161,22 @@ def test_akv_incremental_codec_matches_simulation():
             assert cc.fp_q.shape[-2] <= c.m + 2  # ~m probe queries retained, not the whole window
     c0 = Codec("kivi", 2, B=32, R=64, group=16)
     assert run_tf(m, ids, "sim", c0)[0].mean() != n1.mean()
+
+
+def test_lambda_regularises_solver_and_propagates():
+    sys.path.insert(0, CODE)
+    from akv.k01 import _rand_traces
+    from akv.quant import Codec
+    from akv.stream import simulate
+    from jobs import jobs
+    c = Codec("kivi", 2, B=16, R=32, group=8)
+    Qg, K, V = _rand_traces(3)
+    m0 = simulate(Qg, K, V, c, "coupled", m=8, lam=0.0)["moves"]
+    m1 = simulate(Qg, K, V, c, "coupled", m=8, lam=0.1)["moves"]
+    assert m1 < m0
+    s = simulate(Qg, K, V, c, "ridge_rtn", m=8)
+    assert s["Vw"].isfinite().all()
+    J = {j["id"]: j for j in jobs({"K04_Q.m": 16, "K04_Q.lam": 0.1})}
+    assert "akv-k04-q-b2" not in J and J["akv-k04-q-b2-r1"]["cfg"]["rescue_lams"] == [0.01, 0.1]
+    for jid in ("akv-k05-q-b2", "akv-k06-q-mech", "akv-k07-q-2k", "akv-k09r-q-s17", "akv-k14-q-b2"):
+        assert J[jid]["cfg"]["lam"] == 0.1 and "K04_Q.lam" in J[jid]["needs"]

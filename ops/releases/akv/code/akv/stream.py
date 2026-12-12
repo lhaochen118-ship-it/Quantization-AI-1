@@ -18,7 +18,8 @@ from .attn import mixed_attention
 from .quant import Codec, encode, decode, k_channel_params, token_group_params, tg_view
 from .solver import coord_descent, ridge_delta, spectrum, ste_round
 
-ARMS = ("rtn", "separate", "origkey", "coupled", "shuffled", "joint", "ridge", "ridgepolish")
+ARMS = ("rtn", "separate", "origkey", "coupled", "shuffled", "joint", "ridge", "ridgepolish", "ridge_rtn")
+DISCRETE = ("separate", "origkey", "coupled", "shuffled", "ridgepolish")  # share the candidate's lambda
 
 
 def blocks_for(T, B, R):
@@ -147,6 +148,8 @@ def seal_block(Qp, ppos, Kc, Vc, st, en, codec, arm, bi=0, lam=0.0, sweeps=3, ri
                                      lam=lam, ynorm=ynorm)
         vnew = cN * scl + zz
         moves_tot += int(mv.sum().item())
+    elif arm == "ridge_rtn":  # continuous correction centred on the RTN grid point (compensation-only bound)
+        vnew = vq0N + ridge_delta(A, E_c0, ridge_lam)
     elif arm == "ridge":
         dV = ridge_delta(A, torch.bmm(A, vbN - vbN) + a_key, ridge_lam)  # residual at original V is a_key
         vnew = vbN + dV

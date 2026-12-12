@@ -80,6 +80,7 @@ def probe_count(c, T):
 
 def arms_for(cfg, bits, R, G, m):
     names = cfg.get("arms", ["fp", "kivi", "separate", "coupled"])
+    lam = float(cfg.get("lam", 0.0))
     out = []
     for n in names:
         if n == "fp":
@@ -87,9 +88,9 @@ def arms_for(cfg, bits, R, G, m):
         elif n == "kivi":
             out.append((n, Codec("kivi", bits, R=R, group=G)))
         elif n == "coupled_iso":
-            out.append((n, Codec("kivi", bits, R=R, group=G, arm="coupled", m=m, isolated=True)))
+            out.append((n, Codec("kivi", bits, R=R, group=G, arm="coupled", m=m, isolated=True, lam=lam)))
         else:
-            out.append((n, Codec("kivi", bits, R=R, group=G, arm=n, m=m)))
+            out.append((n, Codec("kivi", bits, R=R, group=G, arm=n, m=m, lam=lam)))
     return out
 
 
@@ -218,7 +219,7 @@ def run_k09r(cfg, out):
     R, G = tr.R, tr.G
     for i, it in enumerate(items):
         ids = it["prompt"] + it["answer"]
-        for name, cc in arms_for({"arms": ["kivi", "separate", "coupled"]}, bits, R, G, m):
+        for name, cc in arms_for({"arms": ["kivi", "separate", "coupled"], "lam": tr.lam}, bits, R, G, m):
             _, am, _ = run_tf(tr.model, ids, "sim", cc)
             pl, al = len(it["prompt"]), len(it["answer"])
             lmio.append_jsonl(rec, {"part": "ret", "doc": it["id"], "src": it["src"], "arm": name, "seed": seed,
@@ -238,7 +239,7 @@ def run_k09t(cfg, out):
     Ts = P(cfg, "Ts", [2048, 8192], [128, 256])
     n_dec = P(cfg, "n_decode", 64, 8)
     reps = P(cfg, "reps", 3, 1)
-    arms = arms_for({"arms": ["fp", "kivi", "coupled"]}, bits, R, G, m)
+    arms = arms_for({"arms": ["fp", "kivi", "coupled"], "lam": cfg.get("lam", 0.0)}, bits, R, G, m)
     L, H, Hkv, hd = _model_dims(model)
     rec = os.path.join(out, "k09t.jsonl")
     src = wiki_windows(tok, max(Ts), 1, smoke)[0]["ids"]

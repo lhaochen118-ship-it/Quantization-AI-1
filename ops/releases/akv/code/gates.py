@@ -160,9 +160,56 @@ def g_k03(dirs):
     return ("PASS" if ok else "FAIL"), ms, ci, why, {}
 
 
+def g_k04_rescue(rs, th):
+    """PREREG addendum 2026-12-12 (candidate akv-v2-regsolver): per m, lambda* = argmax over {0.01, 0.1} of the
+    coupled-vs-RTN gain on the SELECT half (ties -> larger lambda); A04 evaluated on the EVAL half only."""
+    ms, ci, best, sel_l = {"protocol": "rescue-v2"}, {}, None, {}
+    ev = [x for x in rs if x.get("split") == "eval"]
+    se = [x for x in rs if x.get("split") == "select"]
+    lam_grid = sorted({x["lam"] for x in rs if x["arm"] == "coupled" and "lam" in x})
+    for m in sorted({x["m"] for x in rs if x["m"]}):
+        def sub(part, arm, lam=None, rl=None):
+            return [dict(x, arm=arm + ("" if lam is None else f"@{lam}")) for x in part
+                    if (x["arm"] == arm and x["m"] == m and (lam is None or x.get("lam") == lam)
+                        and (rl is None or x.get("ridge_lam") == rl))]
+        rt_s = [x for x in se if x["arm"] == "rtn"]
+        rt_e = [x for x in ev if x["arm"] == "rtn"]
+        gains = {l: paired(rt_s + sub(se, "coupled", l), "rtn", f"coupled@{l}").get("gain", -9) for l in lam_grid}
+        lstar = max(lam_grid, key=lambda l: (round(gains[l], 12), l))
+        sel_l[m] = lstar
+        ms[f"m{m}_select_gains"] = gains
+        ms[f"m{m}_lambda_star"] = lstar
+        r = paired(rt_e + sub(ev, "ridge", rl=th["ridge_lam"]), "rtn", "ridge")
+        dsc = paired(rt_e + sub(ev, "coupled", lstar), "rtn", f"coupled@{lstar}")
+        ci[f"m{m}_eval_ridge{th['ridge_lam']}_vs_rtn"] = r
+        ci[f"m{m}_eval_coupled@{lstar}_vs_rtn"] = dsc
+        ci[f"m{m}_eval_coupled_vs_separate@{lstar}"] = paired(sub(ev, "separate", lstar) + sub(ev, "coupled", lstar),
+                                                              f"separate@{lstar}", f"coupled@{lstar}")
+        ci[f"m{m}_eval_ridge_rtn_vs_rtn"] = paired(rt_e + sub(ev, "ridge_rtn"), "rtn", "ridge_rtn")
+        ci[f"m{m}_eval_ridgepolish@{lstar}_vs_rtn"] = paired(rt_e + sub(ev, "ridgepolish", lstar), "rtn", f"ridgepolish@{lstar}")
+        cp = [x for x in ev if x["arm"] == "coupled" and x["m"] == m and x.get("lam") == lstar and "erank_mean" in x]
+        if cp:
+            ms[f"m{m}_erank_mean"] = sum(x["erank_mean"] for x in cp) / len(cp)
+        rr, dd = r.get("gain", -1), dsc.get("gain", -1)
+        ms[f"m{m}_oracle_gap"] = rr - dd
+        passes = bool(r) and rr >= th["ridge_gain"] and r.get("lo", -1) > 0 and dd >= th["discrete_gain"] and dsc.get("lo", -1) > 0
+        ms[f"m{m}_pass"] = passes
+        if passes and (best is None or dd > best[1]):
+            best = (m, dd)
+    sel = {}
+    fam = "Q" if "_Q" in NODE else "L"
+    if best:
+        sel = {f"K04_{fam}.m": best[0], f"K04_{fam}.lam": sel_l[best[0]], f"K04_{fam}.candidate": "akv-v2-regsolver"}
+    why = (f"rescue v2: best m={best[0]} lambda*={sel_l[best[0]]} eval-half discrete gain {best[1]:.3f}" if best else
+           "rescue v2: no m meets ridge>=10% & discrete(lambda*)>=5% with CI>0 on the eval half -> Q main claim stops (PREREG addendum)")
+    return ("PASS" if best else "FAIL"), ms, ci, why, sel
+
+
 def g_k04(dirs):
     th = TH["A04"]
     rs = [x for x in rows(dirs, "k04_b*.jsonl") if x["bits"] == th["bits"]]
+    if any(x.get("split") and x.get("lam") is not None for x in rs):
+        return g_k04_rescue(rs, th)
     ms, ci, best = {}, {}, None
     for m in sorted({x["m"] for x in rs if x["m"]}):
         sub = [x for x in rs if x["m"] in (0, m)]
@@ -471,6 +518,12 @@ def main(node, root):
     global NODE
     NODE = node
     sh = shards(node, root)
+    cands = sorted({m.get("cfg", {}).get("candidate", "akv-v1") for _, m in sh})
+    stale = []
+    if len(cands) > 1:  # immutable versions: evaluate only the newest candidate's shards, keep the rest as STALE
+        newest = cands[-1]
+        stale = [m.get("job_id") for _, m in sh if m.get("cfg", {}).get("candidate", "akv-v1") != newest]
+        sh = [(d, m) for d, m in sh if m.get("cfg", {}).get("candidate", "akv-v1") == newest]
     refs = [os.path.join(d, "meta.json") for d, _ in sh]
     hashes = {}
     for d, meta in sh:
@@ -489,8 +542,9 @@ def main(node, root):
             status, ms, ci, why, sel = "BLOCKED", {}, {}, f"evidence incomplete/unreadable: {type(e).__name__}: {e}", {}
     prereg = os.path.join(track_root(), "state", "PREREG.md")
     prereg_ok = os.path.exists(prereg) and THRESHOLD_VERSION in open(prereg).read()
+    cand = sh[0][1].get("cfg", {}).get("candidate", "akv-v1") if sh else "akv-v1"
     ev = {"track": "AKV", "job_id": ",".join(sorted(m.get("job_id") or "" for _, m in sh)) or node, "node": node,
-          "candidate_version": "akv-v1-causal-conditional-vcode", "status": status, "threshold_version": THRESHOLD_VERSION,
+          "candidate_version": f"{cand}-causal-conditional-vcode", "stale_shards_excluded": stale, "status": status, "threshold_version": THRESHOLD_VERSION,
           "prereg_found": prereg_ok, "thresholds": TH.get({"K01": "A01", "K02": "A02", "K03": "A03", "K04": "A04", "K05": "A05", "K06": "A06", "K07": "A07",
                                  "K09R": "A10", "K09T": "A09"}.get(node.split("_")[0], ""), {}),
           "input_hashes": hashes, "run_manifest_refs": refs, "metric_summary": ms, "confidence_intervals": ci,

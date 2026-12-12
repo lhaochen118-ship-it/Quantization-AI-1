@@ -220,21 +220,22 @@
   "wall_h": 0.17
  },
  "req-r02-q": {
-  "alias": "k03",
+  "alias": "k04",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 0.9,
   "kind": "gpu",
   "misses": {
-   "k06": 4
+   "k06": 4,
+   "k03": 1
   },
   "needs_codecheck": true,
   "node": "R02_Q",
-  "pushed_at": 1797056297.7277718,
+  "pushed_at": 1797058407.5979147,
   "shape": "rtx",
   "slug": "req-r02-q",
-  "status": "QUEUED",
+  "status": "PUSHED",
   "track": "REQ",
-  "tries": 5
+  "tries": 6
  },
  "req-r03-o-s17": {
   "alias": "k04",

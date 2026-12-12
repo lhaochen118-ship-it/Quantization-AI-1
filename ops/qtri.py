@@ -440,8 +440,16 @@ def pick_account(st, accs, kind, job):
         cands = t4 + [a for a in cands if a["rtx"] and st["acc"].get(a["user"], {}).get("rtx_cool_until", 0) < now()]
     if len(avoid) < len(cands):            # only go back to avoided accounts when all are avoided (rule update 4)
         cands = [a for a in cands if a["user"] not in avoid]
-    miss = js.get("misses", {})            # after a queue timeout try a fresh account first (stable: keeps fill order)
-    cands = sorted(cands, key=lambda a: miss.get(a["user"], 0))
+    miss = js.get("misses", {})
+    if kind == "gpu":   # SPREAD (owner 2026-12-12): Kaggle queues heavily-used accounts for 50-60+ min while
+        # fresh accounts start at once -> fewest misses, then fewest live GPU jobs, then fewest pushes in 12 h
+        recent = {}
+        for s in st["jobs"].values():
+            if s.get("owner") and now() - s.get("pushed_at", 0) < 43200:
+                recent[s["owner"]] = recent.get(s["owner"], 0) + 1
+        cands = sorted(cands, key=lambda a: (miss.get(a["user"], 0), gpu_used(st, a), recent.get(a["user"], 0)))
+    else:
+        cands = sorted(cands, key=lambda a: miss.get(a["user"], 0))
     for a in cands:
         acc = st["acc"].get(a["user"], {})
         if acc.get("cool_until", 0) > now():

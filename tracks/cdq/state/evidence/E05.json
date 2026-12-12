@@ -1,0 +1,126 @@
+{
+ "track": "CDQ",
+ "job_id": "E05",
+ "candidate_version": "cdq-wave1-v1",
+ "status": "FAIL",
+ "threshold_version": "CDQ-PREREG-v1.2-2026-12-12",
+ "input_hashes": {
+  "cdq-e05-pw/meta.json": "e9531ef4b64e934a027336a9cbe80b8c05983f142715ca14d2dbf04234183fe5",
+  "cdq-e05-ld01/meta.json": "cc7ac9ba4f5c01fcc711550973ad5be89b9f123c8d75e58cea3a017cb14d74b5",
+  "cdq-e05-ld03/meta.json": "01ad4dfaf04432c53618e4e18edf9540179c76377158491334a867230012ec8e",
+  "cdq-e05-ld1/meta.json": "7e1d1e2d2cfd59c3dab92c780abbb416f36158b2733de9ab97b8dfee5b463900",
+  "PREREG.md": "6a51c129d1c9eab412937a70d44923f2d74bf1cacb9fe67c7099720cba6cc0c2"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-pw/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-ld01/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-ld03/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-ld1/out/meta.json"
+ ],
+ "metric_summary": {
+  "pointwise": {
+   "lamD": 0.0,
+   "DNR": 0.3580757170584659,
+   "retention": 0.8013937282229965,
+   "kl_text": 0.583480509929359,
+   "ppl": 38.47808882462755,
+   "accepted": 12096,
+   "grad_evals": 344,
+   "init_sha": "74404fb9af4922e3"
+  },
+  "cdq_ld0.1": {
+   "lamD": 0.1,
+   "DNR": 0.5025578761250429,
+   "retention": 0.7177700348432056,
+   "kl_text": 0.5857592727988958,
+   "ppl": 39.03229807320133,
+   "accepted": 9664,
+   "grad_evals": 420,
+   "init_sha": "74404fb9af4922e3",
+   "viable": false
+  },
+  "cdq_ld0.3": {
+   "lamD": 0.3,
+   "DNR": 0.4345409684044767,
+   "retention": 0.759581881533101,
+   "kl_text": 0.6811193265020847,
+   "ppl": 42.48891979706332,
+   "accepted": 28416,
+   "grad_evals": 448,
+   "init_sha": "74404fb9af4922e3",
+   "viable": false
+  },
+  "cdq_ld1": {
+   "lamD": 1.0,
+   "DNR": 0.37742875595780456,
+   "retention": 0.8989547038327527,
+   "kl_text": 0.5680013382807374,
+   "ppl": 37.495463147826044,
+   "accepted": 12928,
+   "grad_evals": 412,
+   "init_sha": "74404fb9af4922e3",
+   "viable": false
+  },
+  "_same_init_codes": true
+ },
+ "confidence_intervals": {
+  "cdq_ld0.1": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.14448215906657713,
+    "lo": 0.11404870510544171,
+    "hi": 0.1761285832168883,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.08362369337979092,
+    "lo": -0.1359756097560975,
+    "hi": -0.027874564459930307,
+    "p_two": 0.0044
+   }
+  },
+  "cdq_ld0.3": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.0764652513460109,
+    "lo": 0.04895797140022784,
+    "hi": 0.10493045168640056,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": -0.04181184668989546,
+    "lo": -0.09059233449477355,
+    "hi": 0.006968641114982521,
+    "p_two": 0.1006
+   }
+  },
+  "cdq_ld1": {
+   "dDNR": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.019353038899338815,
+    "lo": -0.009053124227250468,
+    "hi": 0.048059278991981855,
+    "p_two": 0.1774
+   },
+   "dRetention": {
+    "n_edges": 287,
+    "n_worlds": 287,
+    "est": 0.09756097560975618,
+    "lo": 0.04878048780487798,
+    "hi": 0.14634146341463417,
+    "p_two": 0.0002
+   }
+  }
+ },
+ "decision_reason": "no viable same-budget differential objective on dev",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T07:30:22Z",
+ "code_commit": ""
+}

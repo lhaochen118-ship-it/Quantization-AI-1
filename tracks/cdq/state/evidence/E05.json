@@ -12,10 +12,10 @@
   "PREREG.md": "6a51c129d1c9eab412937a70d44923f2d74bf1cacb9fe67c7099720cba6cc0c2"
  },
  "run_manifest_refs": [
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-pw/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-ld01/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-ld03/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e05-ld1/out/meta.json"
+  "tracks/cdq/results/cdq-e05-pw/out/meta.json",
+  "tracks/cdq/results/cdq-e05-ld01/out/meta.json",
+  "tracks/cdq/results/cdq-e05-ld03/out/meta.json",
+  "tracks/cdq/results/cdq-e05-ld1/out/meta.json"
  ],
  "metric_summary": {
   "pointwise": {
@@ -121,6 +121,6 @@
  },
  "decision_reason": "no viable same-budget differential objective on dev",
  "reviewer": "gates.py (automated)",
- "timestamp_utc": "2026-12-12T07:30:22Z",
+ "timestamp_utc": "2026-12-12T08:09:00Z",
  "code_commit": ""
 }

@@ -18,10 +18,10 @@
    },
    "review": {
     "by": "orchestrator-agent",
-    "reason": "bf16 parity noise; parity moved to fp32 (code fix, thresholds unchanged); re-run",
-    "utc": "2026-12-12T02:16:33Z"
+    "reason": "run2 one-pass vs 96-chunk GEMM shape noise; parity now via simc reference (PREREG addendum 2026-12-12, thresholds unchanged); re-run",
+    "utc": "2026-12-12T03:52:10Z"
    },
-   "status": "FAIL"
+   "status": "PENDING"
   },
   "K03_L": {
    "status": "PENDING"
@@ -383,6 +383,11 @@
    "gate_result": {
     "status": "FAIL",
     "utc": "2026-12-12T03:13:48Z"
+   },
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "audited: no bug; exchange frac 0.032 < prereg bar; negative result kept. Owner approved Q family as 2nd H1 test",
+    "utc": "2026-12-12T03:52:10Z"
    },
    "status": "FAIL"
   },

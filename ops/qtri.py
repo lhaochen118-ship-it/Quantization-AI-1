@@ -397,10 +397,14 @@ def node_status(st, tr, n):
 def dispatchable_nodes(st):
     """[(type, track, node)] READY per scientific DAG + V3.1 priority overlay."""
     out = []
+    force = set(os.environ.get("QTRI_FORCE", "").split())   # owner-approved overlay overrides "TR/NODE"
     for tr in TRACKS:
         g, p = PS.validate_policy(tr)
         for i in g:
-            v, _ = PS.dispatch(tr, g, p, st["nodes"][tr], i)
+            if f"{tr}/{i}" in force:   # scientific DAG only (priority overlay waived by owner decision)
+                v, _ = PS.check_node(g, st["nodes"][tr], i)
+            else:
+                v, _ = PS.dispatch(tr, g, p, st["nodes"][tr], i)
             if v in ("READY", "READY_REVIEW"):
                 out.append((int(p[i]["priority_type"]), tr, i, v))
     return out

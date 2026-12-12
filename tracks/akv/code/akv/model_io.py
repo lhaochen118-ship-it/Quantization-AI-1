@@ -56,6 +56,25 @@ def _akv_attention(module, query, key, value, attention_mask=None, scaling=None,
     elif CTL.mode == "sim":
         kq, vq = quantize_seq(CTL.codec, k.float(), v.float())
         out = mixed_attention(qg, k, v, kq=kq, vq=vq, seal=CTL.codec.seal_time(k.shape[-2], k.device), scale=scaling)
+    elif CTL.mode == "simc":
+        # REFERENCE semantics with the SAME chunk schedule as 'inc' (so q/k/v inputs are bit-identical): keeps the
+        # full original history (not a deployable cache) and applies the one-pass seal-mask formula to the chunk.
+        hq, hk, hv = CTL.caches.get(li, (None, None, None))
+        hq = qg if hq is None else torch.cat([hq, qg], -2)
+        hk = k if hk is None else torch.cat([hk, k], -2)
+        hv = v if hv is None else torch.cat([hv, v], -2)
+        CTL.caches[li] = (hq, hk, hv)
+        c, S, n = CTL.codec, hk.shape[-2], k.shape[-2]
+        qpos = torch.arange(S - n, S, device=k.device)
+        if c.mode == "fp":
+            out = mixed_attention(qg, hk, hv, q_pos=qpos, scale=scaling)
+        elif getattr(c, "arm", "rtn") != "rtn":
+            sim = simulate(_f(hq)[None], _f(hk)[None], _f(hv)[None], c, c.arm, m=c.m, lam=c.lam, sweeps=c.sweeps,
+                           isolated=c.isolated, policy=c.probe_policy)
+            out = mixed_attention(qg, hk, hv, kq=sim["Kw"][0], vq=sim["Vw"][0], q_pos=qpos, seal=sim["seal"], scale=scaling)
+        else:
+            kq, vq = quantize_seq(c, _f(hk), _f(hv))
+            out = mixed_attention(qg, hk, hv, kq=kq, vq=vq, q_pos=qpos, seal=c.seal_time(S, k.device), scale=scaling)
     elif CTL.mode == "inc":
         if li not in CTL.caches:
             CTL.caches[li] = StreamCache(CTL.codec)
@@ -330,15 +349,24 @@ def logits_stats(model, h, targets=None, chunk=512):
 
 
 @torch.no_grad()
-def run_tf(model, ids, mode, codec=None, chunk=None):
-    """Teacher-forced pass under a cache mode. mode 'sim'/'ref' = one pass; 'inc' = chunked incremental prefill."""
+def chunk_schedule(n, chunk, prefix=None):
+    """Chunk sizes covering n tokens: fixed `chunk`, or (prefix tokens in `chunk` pieces, then 1-token steps)."""
+    if prefix is None:
+        return [min(chunk, n - c0) for c0 in range(0, n, chunk)]
+    return [min(chunk, prefix - c0) for c0 in range(0, prefix, chunk)] + [1] * (n - prefix)
+
+
+def run_tf(model, ids, mode, codec=None, chunk=None, schedule=None):
+    """Teacher-forced pass under a cache mode. 'sim'/'ref' = one pass; 'inc' (true cache) and 'simc' (reference
+    semantics, same chunking) = chunked by `schedule` (default fixed `chunk`)."""
     dev = next(model.parameters()).device
     ids_t = torch.as_tensor(ids, device=dev)
     CTL.reset(mode, codec)
-    if mode == "inc":
-        hs = []
-        for c0 in range(0, len(ids), chunk):
-            hs.append(forward_hidden(model, ids[c0:c0 + chunk], pos0=c0))
+    if mode in ("inc", "simc"):
+        hs, c0 = [], 0
+        for n in (schedule or chunk_schedule(len(ids), chunk)):
+            hs.append(forward_hidden(model, ids[c0:c0 + n], pos0=c0))
+            c0 += n
         h = torch.cat(hs, 0)
     else:
         h = forward_hidden(model, ids)

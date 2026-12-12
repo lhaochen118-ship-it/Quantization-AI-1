@@ -11,9 +11,9 @@
   "PREREG.md": "6a51c129d1c9eab412937a70d44923f2d74bf1cacb9fe67c7099720cba6cc0c2"
  },
  "run_manifest_refs": [
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e03q-w2/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e03q-w3/out/meta.json",
-  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e03q-w4/out/meta.json"
+  "tracks/cdq/results/cdq-e03q-w2/out/meta.json",
+  "tracks/cdq/results/cdq-e03q-w3/out/meta.json",
+  "tracks/cdq/results/cdq-e03q-w4/out/meta.json"
  ],
  "metric_summary": {
   "teacher": {
@@ -498,6 +498,6 @@
  },
  "decision_reason": "conditional contrast spread beyond matched endpoint error: ['awq_w2-vs-gptq_w2', 'gptq_w2-vs-rtn_w2', 'awq_w3-vs-gptq_w3', 'awq_w3-vs-rtn_w3', 'gptq_w3-vs-rtn_w3', 'awq_w4-vs-gptq_w4', 'awq_w4-vs-rtn_w4', 'gptq_w4-vs-rtn_w4']",
  "reviewer": "gates.py (automated)",
- "timestamp_utc": "2026-12-12T03:25:21Z",
+ "timestamp_utc": "2026-12-12T03:48:47Z",
  "code_commit": ""
 }

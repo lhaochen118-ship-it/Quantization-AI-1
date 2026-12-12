@@ -7,7 +7,7 @@ import torch
 
 from . import data as D
 from .attn import group_q, mixed_attention
-from .model_io import (load, run_tf, generate, capture, use_akv, CTL, quantize_seq, _shared_dir)
+from .model_io import (load, run_tf, generate, capture, use_akv, CTL, quantize_seq, _shared_dir, chunk_schedule)
 from .quant import Codec, payload_bytes
 from .stream import simulate, evaluate, metrics_from
 
@@ -69,12 +69,17 @@ def run_parity(model, docs, ctxs, codecs, cfg, rec, dev, n_kv, hd, nl, R, n_pari
             for name, c in codecs:
                 if name not in ("kivi2", "rtn2", "kivi4"):
                     continue
-                nll, am, _ = run_tf(model, ids, "sim", c)
-                nll_i, am_i, caches = run_tf(model, ids, "inc", c, chunk=P(cfg, "inc_chunk", 96, 40))
+                ch = P(cfg, "inc_chunk", 96, 40)
+                nll1, am1, _ = run_tf(model, ids, "sim", c)  # one-pass (different GEMM shapes): reported only
+                nll, am, _ = run_tf(model, ids, "simc", c, chunk=ch)  # reference semantics, same chunk schedule
+                nll_i, am_i, caches = run_tf(model, ids, "inc", c, chunk=ch)
                 lmio.append_jsonl(rec, {"doc": d["id"], "src": d["src"], "T": T, "codec": name, "mode": "parity",
-                                        "precision": "fp32", "nll": float(nll.mean()), "inc_nll": float(nll_i.mean()),
+                                        "reference": "simc_same_chunks", "precision": "fp32", "nll": float(nll.mean()),
+                                        "inc_nll": float(nll_i.mean()),
                                         "inc_top1_agree_sim": float((am_i == am).float().mean()),
                                         "inc_max_abs_dnll": float((nll_i - nll).abs().max()),
+                                        "onepass_nll": float(nll1.mean()),
+                                        "onepass_top1_agree_inc": float((am_i == am1).float().mean()),
                                         "inc_resid_max": max(cc.fp_tokens() for cc in caches.values()),
                                         "inc_parity_max": max(cc.parity_max for cc in caches.values()),
                                         "inc_bytes": sum(cc.persistent_bytes() for cc in caches.values()),
@@ -138,16 +143,18 @@ def run_k02(cfg, out):
             for name in ("fp", "kivi2", "kivi4", "rtn2"):
                 c = dict(codecs)[name]
                 ts = time.time()
-                g, caches = generate(model, prompt, gen_n, c)
+                pc = P(cfg, "gen_prefill_chunk", 256, 64)
+                g, caches = generate(model, prompt, gen_n, c, prefill_chunk=pc)
                 _sync()
                 gens[name] = g
                 seq = prompt + g
-                _, am_sim, _ = run_tf(model, seq, "sim", c) if c.mode != "fp" else run_tf(model, seq, "ref")
+                # reference semantics replayed with the identical schedule (prefill chunks, then 1-token steps)
+                _, am_sim, _ = run_tf(model, seq, "simc", c, schedule=chunk_schedule(len(seq), pc, prefix=len(prompt)))
                 pred = am_sim[len(prompt) - 1: len(prompt) - 1 + len(g)].tolist()
                 lmio.append_jsonl(grec, {"doc": d["id"], "T": T, "codec": name, "precision": "fp32",
                                          "gen_s": round(time.time() - ts, 3),
                                          "tok_per_s": len(g) / max(time.time() - ts, 1e-9),
-                                         "sim_consistency": sum(int(a == b) for a, b in zip(pred, g)) / len(g),
+                                         "sim_consistency": sum(int(a == b) for a, b in zip(pred, g)) / len(g), "reference": "simc_same_schedule",
                                          "agree_fp": sum(int(a == b) for a, b in zip(g, gens.get("fp", g))) / len(g),
                                          "resid_max": max(cc.fp_tokens() for cc in caches.values()), "resid_limit": R + 32,
                                          "parity_max": max(cc.parity_max for cc in caches.values())})

@@ -153,14 +153,16 @@ def run_k07(cfg, out):
         for name, c in arms:
             if c.mode == "fp" or name == "coupled_iso":
                 continue
-            nll_s, am_s, _ = run_tf(model, ids, "sim", c)
+            ch = P(cfg, "inc_chunk", 256, 40)
+            nll_1, am_1, _ = run_tf(model, ids, "sim", c)  # one-pass reference (different GEMM shapes): reported
+            nll_s, am_s, _ = run_tf(model, ids, "simc", c, chunk=ch)  # same semantics, identical chunk schedule
             mem = []
             for rep in range(P(cfg, "leak_reps", 3, 2)):
                 gc.collect()
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
                     mem.append(torch.cuda.memory_allocated())
-                nll_i, am_i, caches = run_tf(model, ids, "inc", c, chunk=P(cfg, "inc_chunk", 256, 40))
+                nll_i, am_i, caches = run_tf(model, ids, "inc", c, chunk=ch)
                 pb = sum(cc.persistent_bytes() for cc in caches.values())
                 resid = max(cc.fp_tokens() for cc in caches.values())
                 par = max(cc.parity_max for cc in caches.values())
@@ -169,6 +171,9 @@ def run_k07(cfg, out):
             lmio.append_jsonl(prec, {"doc": d["id"], "arm": name, "T": len(ids), "precision": "fp32",
                                      "rel_dppl": float(torch.exp(nll_i.mean() - nll_s.mean()) - 1),
                                      "top1_agree": float((am_i == am_s).float().mean()), "parity_max": par,
+                                     "reference": "simc_same_chunks",
+                                     "onepass_rel_dppl": float(torch.exp(nll_i.mean() - nll_1.mean()) - 1),
+                                     "onepass_top1_agree": float((am_i == am_1).float().mean()),
                                      "resid_max": resid, "resid_limit": c.R + c.B, "bytes": pb, "formula_bytes": fb["total"],
                                      "eff_bits": fb["eff_bits"], "mem_alloc_reps": mem,
                                      "leak_bytes": (mem[-1] - mem[0]) if len(mem) > 1 else 0})

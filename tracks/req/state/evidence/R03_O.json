@@ -202,6 +202,6 @@
  },
  "decision_reason": "H1 not met: aggregate_ge_thr",
  "reviewer": "gates.py (automatic; NEEDS_REVIEW -> orchestrator)",
- "timestamp_utc": "2026-12-12T03:13:48Z",
+ "timestamp_utc": "2026-12-12T03:48:39Z",
  "code_commit": "uncommitted"
 }

@@ -154,9 +154,12 @@ def softmax_case(gen):
 
 
 def softmax_eval(z, dz):
-    err = (torch.softmax(z + dz, -1) - torch.softmax(z, -1)).abs().sum()
+    """Box form used by the certificate: only |dz_s| <= beta_s := |dz_s| is assumed (L6, L6b)."""
+    P = torch.softmax(z, -1)
+    err = (torch.softmax(z + dz, -1) - P).abs().sum()
     osc = dz.max() - dz.min()
-    return err, cc.softmax_l1_bound(osc), osc
+    B = 2.0 * cc.softmax_box(P, dz.abs())["tv"]
+    return err, B, osc
 
 
 def test_softmax(N, gen):
@@ -164,9 +167,12 @@ def test_softmax(N, gen):
     for i in range(N):
         z, dz = softmax_case(gen)
         err, B, osc = softmax_eval(z, dz)
-        cand = min(2.0, math.expm1(float(osc)))
-        rows.append(dict(case=i, S=z.numel(), osc=float(osc), err=float(err), bound=float(B), ratio=float(B / err),
-                         ratio_candidate_expm1=float(cand / float(err)), violation=bool(viol(err, B))))
+        cand = min(2.0, math.expm1(2 * float(dz.abs().max())))          # brief's e^R - 1 with R = 2 max|dz|
+        exact_osc = float(cc.softmax_l1_bound(osc))                      # L6 with the exact oscillation
+        rows.append(dict(case=i, S=z.numel(), osc=float(osc), pmax=float(torch.softmax(z, -1).max()), err=float(err),
+                         bound=float(B), ratio=float(B / err), ratio_candidate_expm1=float(cand / float(err)),
+                         ratio_tanh_exact_osc=exact_osc / float(err),
+                         violation=bool(viol(err, B) or viol(err, torch.tensor(exact_osc, dtype=DT)))))
     return rows
 
 
@@ -187,7 +193,7 @@ def attn_eval(cfg, pc, pq, n, dn, en, variant="full"):
     out, aa = cc.attention(pc, n, cfg)
     outq, _ = cc.attention(pq, n + dn, cfg)
     err = (outq - out).norm(dim=-1)
-    B, _ = cc.attention_bound(pc, pq, n, en, aa, cfg, variant)                       # L4-L8
+    B = cc.attention_sublayer_bound(pc, pq, n, en, aa, cfg, variant)                 # L2b + L4-L8
     return err, B
 
 
@@ -195,7 +201,7 @@ def mlp_eval(pc, pq, n, dn, en, variant="full"):
     out, ma = cc.mlp(pc, n)
     outq, _ = cc.mlp(pq, n + dn)
     err = (outq - out).norm(dim=-1)
-    B, _ = cc.mlp_bound(pc, pq, n, en, ma, variant)                                  # L9-L10
+    B = cc.mlp_sublayer_bound(pc, pq, n, en, ma, variant)                            # L2b + L9-L10
     return err, B
 
 
@@ -220,12 +226,14 @@ def test_layer(N, gen, which):
 
 
 # =============================================================================== block / composed
-def model_case(gen, L):
+def model_case(gen, L, stratum="prereg"):
+    """stratum 'prereg': the pre-registered toy distribution (gating).  'llm_like' (diagnostic only, added after dev
+    runs, never gating): clean residual input scaled x4 so block outputs are ~1/4 of the residual stream norm."""
     cfg = base_cfg(gen, L)
     sp = case_spec(gen)
     params = cc.make_model(cfg, gen, sp["dist"], sp["qk_temp"], sp["bias"])
     qp = cc.quantize_params(params, sp["bits"], sp["group"], sp["bias_noise"], sp["gamma_bits"], gen)
-    X = cc.make_input(cfg["T"], cfg["d"], gen, sp["outlier"])
+    X = cc.make_input(cfg["T"], cfg["d"], gen, sp["outlier"]) * (4.0 if stratum == "llm_like" else 1.0)
     frac = pick(gen, [0.0, 1e-3, 1e-2])
     rho = frac * X.norm(dim=-1)
     return cfg, sp, params, qp, X, rho, frac
@@ -233,34 +241,66 @@ def model_case(gen, L):
 
 def model_eval(cfg, params, qp, X, delta, rho, variant="full"):
     cert = cc.certify(params, qp, X, rho, cfg, variant)                              # Theorem T1
-    yq, _, xLq = cc.forward(qp, X + delta, cfg, keep=True)
-    y, _, xL = cc.forward(params, X, cfg, keep=True)
+    yq, aq, xLq = cc.forward(qp, X + delta, cfg, keep=True)
+    y, ac, xL = cc.forward(params, X, cfg, keep=True)
+    # oracle domain ceiling: realised errors at every RMSNorm site vs the declared domain e <= (1-kappa)||x||.
+    # Any sound certificate bound is >= the realised error, so if this fails no sound certificate can certify.
+    worst = 0.0
+    for a, b in zip(ac, aq):
+        for key in ("x", "xm"):
+            worst = max(worst, float(((b[key] - a[key]).norm(dim=-1) / a[key].norm(dim=-1)).max()))
+    worst = max(worst, float(((xLq - xL).norm(dim=-1) / xL.norm(dim=-1)).max()))
+    cert["oracle_domain_ok"] = worst <= 1 - cc.KAPPA
+    cert["max_site_rel_err"] = worst
     return cert, (yq - y).norm(dim=-1), (xLq - xL).norm(dim=-1), y
 
 
-def test_model(N, gen, L, tag):
+def test_model(N, gen, L, tag, stratum="prereg"):
+    """N attempted cases, all inside the stated input domain (any X, any W~, ||delta_t|| <= rho_t).
+    NOT_CERTIFIED cases are kept as rows with bound = ratio = +inf (intent-to-treat, see PREREGISTRATION addendum)."""
     rows, cases = [], []
-    i = 0
-    while len(cases) < N:
-        cfg, sp, params, qp, X, rho, frac = model_case(gen, L)
+    pool = []
+    for i in range(N):
+        cfg, sp, params, qp, X, rho, frac = model_case(gen, L, stratum)
         delta = cc.rand_sphere(X.shape, rho, gen)
-        cert, err, err_res, y = model_eval(cfg, params, qp, X, delta, rho)
-        certn = cc.certify(params, qp, X, rho, cfg, "naive")
-        i += 1
-        if not cert["certified"]:
-            cases.append(dict(case=i, certified=False))
-            continue
-        B, Bres = cert["B"], cert["e_resid"]
-        cases.append(dict(case=i, certified=True))
+        with torch.no_grad():
+            cert, err, err_res, y = model_eval(cfg, params, qp, X, delta, rho)
+            certn = cc.certify(params, qp, X, rho, cfg, "naive")
+        meta = dict(case=i, bits=sp["bits"], rho_frac=frac, dist=sp["dist"], qk_temp=sp["qk_temp"], group=sp["group"],
+                    max_rel_err_out=float((err / y.norm(dim=-1)).max()),
+                    max_rel_err_resid=float((err_res / X.norm(dim=-1)).max()), naive_certified=certn["certified"],
+                    oracle_domain_ok=cert["oracle_domain_ok"], max_site_rel_err=cert["max_site_rel_err"])
+        cases.append(dict(certified=cert["certified"], **meta))
+        if cert["certified"] and len(pool) < 400:
+            pool.append((cfg, sp, params, qp, X, rho, frac, stratum))
         for t in range(cfg["T"]):
-            target_err, target_B = (err[t], B[t]) if tag == "composed" else (err_res[t], Bres[t])
-            rows.append(dict(case=i, token=t, H=cfg["H"], Hkv=cfg["Hkv"], eps=cfg["eps"], **{k: str(v) for k, v in sp.items()},
-                             rho_frac=frac, err=float(target_err), bound=float(target_B), ratio=float(target_B / target_err),
-                             ratio_naive=float((certn["B"][t] if tag == "composed" else certn["e_resid"][t]) / target_err),
-                             err_resid=float(err_res[t]), bound_resid=float(Bres[t]),
-                             rel_bound=float(B[t] / y[t].norm()), rel_err=float(err[t] / y[t].norm()),
-                             violation=bool(viol(target_err, target_B) or viol(err_res[t], Bres[t]))))
-    return rows, cases
+            target_err = err[t] if tag == "composed" else err_res[t]
+            if cert["certified"]:
+                target_B = cert["B"][t] if tag == "composed" else cert["e_resid"][t]
+                Bn = (certn["B"][t] if tag == "composed" else certn["e_resid"][t]) if certn["certified"] else float("inf")
+                rows.append(dict(case=i, token=t, certified=True, H=cfg["H"], Hkv=cfg["Hkv"], eps=cfg["eps"],
+                                 **{k: str(v) for k, v in sp.items()}, rho_frac=frac, err=float(target_err),
+                                 bound=float(target_B), ratio=float(target_B / target_err), ratio_naive=float(Bn / target_err),
+                                 err_resid=float(err_res[t]), bound_resid=float(cert["e_resid"][t]),
+                                 rel_bound=float(cert["B"][t] / y[t].norm()), rel_err=float(err[t] / y[t].norm()),
+                                 violation=bool(viol(target_err, target_B) or viol(err_res[t], cert["e_resid"][t]))))
+            else:
+                rows.append(dict(case=i, token=t, certified=False, H=cfg["H"], Hkv=cfg["Hkv"], eps=cfg["eps"],
+                                 **{k: str(v) for k, v in sp.items()}, rho_frac=frac, err=float(target_err),
+                                 bound=float("inf"), ratio=float("inf"), ratio_naive=float("inf"),
+                                 err_resid=float(err_res[t]), bound_resid=float("inf"),
+                                 rel_bound=float("inf"), rel_err=float(err[t] / y[t].norm()), violation=False))
+    return rows, cases, pool
+
+
+def stats_itt(r):
+    """Quantiles that keep +inf (NOT_CERTIFIED) entries; no interpolation across inf."""
+    r = np.asarray(r, dtype=float)
+    if r.size == 0:
+        return dict(n=0)
+    q = lambda p: float(np.quantile(r, p, method="higher"))
+    return dict(n=int(r.size), n_inf=int(np.isinf(r).sum()), median=q(0.5), p10=q(0.1), p90=q(0.9), max=float(r.max()),
+                min=float(r.min()))
 
 
 def model_out_of_domain(N, gen):
@@ -289,7 +329,7 @@ def project_ball(d, r):
     return d * torch.clamp(r[..., None] / torch.clamp(nrm, min=1e-300), max=1.0)
 
 
-def adv_search(kind, gen, steps=80):
+def adv_search(kind, gen, steps=80, pool=()):
     """Returns a log row: max err/bound found (must be <= 1 within tolerance)."""
     best, n_eval, mode = 0.0, 0, None
     if kind == "linear":
@@ -303,7 +343,7 @@ def adv_search(kind, gen, steps=80):
         for _ in range(steps):
             err, B = linear_eval(c, d, Wq)
             r = err / B
-            best = max(best, float(r)); n_eval += 1
+            best = max(best, float(r.detach())); n_eval += 1
             opt.zero_grad(); (-r).backward(); opt.step()
             with torch.no_grad():
                 d.copy_(project_ball(d, c["e"]))
@@ -353,11 +393,14 @@ def adv_search(kind, gen, steps=80):
                 dn.copy_(project_ball(dn, en))
         return dict(component=kind, mode=mode, max_err_over_bound=best, evals=n_eval, in_domain=True)
     if kind in ("composed", "composed_weights"):
-        cfg, sp, params, qp, X, rho, frac = model_case(gen, 2)
         mode = "input" if kind == "composed" else "input+weights"
-        if mode == "input":
-            while frac == 0:
-                cfg, sp, params, qp, X, rho, frac = model_case(gen, 2)
+        # base case: a CERTIFIED case drawn from the random-test pools (prereg first, llm_like if needed)
+        cands = [c for c in pool if (mode == "input+weights" or c[6] > 0)]
+        pre = [c for c in cands if c[7] == "prereg"]
+        src_ = pre if (pre and (mode == "input+weights" or len(pre) >= 5)) else cands
+        cfg, sp, params, qp, X, rho, frac, stratum = src_[int(torch.randint(len(src_), (1,), generator=gen))]
+        qp = {"blocks": [dict(b) for b in qp["blocks"]], "gf": qp["gf"]}
+        tries = 1
         delta = cc.rand_sphere(X.shape, rho, gen).requires_grad_(frac > 0)
         if mode == "input+weights":
             for b in qp["blocks"]:
@@ -373,25 +416,31 @@ def adv_search(kind, gen, steps=80):
             with torch.no_grad():
                 cert = cc.certify(params, qp, X, rho, cfg)
             Bfix = cert["B"]
-        in_dom = True
+        left_domain = False
         for _ in range(steps):
             if mode == "input":
                 B = Bfix
             else:
                 cert = cc.certify(params, qp, X, rho, cfg)
                 if not cert["certified"]:
-                    in_dom = False
+                    left_domain = True
                     break
                 B = cert["B"]
             err = (cc.forward(qp, X + delta, cfg) - y).norm(dim=-1)
             r = err / B
             best = max(best, float(r.max())); n_eval += 1
-            opt.zero_grad(); (-(r.max() + r.mean())).backward(); opt.step()
+            opt.zero_grad(); (-(r.max() + r.mean())).backward()
+            for g_ in opt.param_groups:
+                for p_ in g_["params"]:
+                    if p_.grad is not None:
+                        p_.grad.nan_to_num_(0.0, 0.0, 0.0)
+            opt.step()
             if frac > 0:
                 with torch.no_grad():
                     delta.copy_(project_ball(delta, rho))
-        return dict(component="composed", mode=mode, max_err_over_bound=best, evals=n_eval, in_domain=in_dom,
-                    bits=sp["bits"], rho_frac=frac)
+        return dict(component="composed", mode=mode, max_err_over_bound=best, evals=n_eval, in_domain=n_eval > 0,
+                    left_domain_during_search=left_domain,
+                    bits=sp["bits"], rho_frac=frac, stratum=stratum)
     raise ValueError(kind)
 
 
@@ -411,16 +460,23 @@ def softmax_extremal_check(gen, N=200):
 
 
 # =============================================================================== driver
-def run_all(out_dir, seed, n_random=2000, n_adv_comp=60, n_adv_composed=120, n_ood=300, steps=80, log=print):
+def run_all(out_dir, seed, n_random=2000, n_adv_comp=60, n_adv_composed=120, n_ood=300, steps=80, n_llm=500,
+            steps_composed=40, log=print):
+    torch.set_num_threads(1)
     gen = torch.Generator().manual_seed(seed)
     torch.manual_seed(seed)
     res, raw = {}, {}
+    pool = []
     t0 = time.time()
     for name, fn in [("linear", lambda: test_linear(n_random, gen)), ("rmsnorm", lambda: test_rmsnorm(n_random, gen)),
                      ("softmax_lemma", lambda: test_softmax(n_random, gen))]:
         rows = fn(); raw[name] = rows
         res[name] = dict(ratio=stats([r["ratio"] for r in rows]), n_cases=len(rows),
                          violations=int(sum(r["violation"] for r in rows)))
+        if name == "linear":
+            res[name]["ratio_e_gt0"] = stats([r["ratio"] for r in rows if r["e"] > 0])
+        if name == "rmsnorm":
+            res[name]["ratio_gamma_unquantized"] = stats([r["ratio"] for r in rows if not r["gamma_quant"]])
         alt = [k for k in rows[0] if k.startswith("ratio_") ]
         for k in alt:
             res[name][k] = stats([r[k] for r in rows])
@@ -429,28 +485,47 @@ def run_all(out_dir, seed, n_random=2000, n_adv_comp=60, n_adv_composed=120, n_o
         rows = test_layer(n_random, gen, name); raw[name] = rows
         res[name] = dict(ratio=stats([r["ratio"] for r in rows]), ratio_naive=stats([r["ratio_naive"] for r in rows]),
                          n_cases=n_random, n_pairs=len(rows), violations=int(sum(r["violation"] for r in rows)))
+        for f in (0.0, 1e-3, 1e-2, 1e-1):   # input-error stratum (frac = 0: local split makes the bound exact)
+            res[name][f"ratio_frac{f}"] = stats([r["ratio"] for r in rows if r["frac"] == f])
+        res[name]["ratio_frac_gt0"] = stats([r["ratio"] for r in rows if r["frac"] > 0])
+        for qt in (1.0, 2.5):
+            res[name][f"ratio_qk{qt}"] = stats([r["ratio"] for r in rows if r["qk_temp"] == qt])
         log(f"{name}: {res[name]['ratio']} viol={res[name]['violations']} t={time.time()-t0:.0f}s")
-    for name, L in (("block", 1), ("composed", 2)):
-        rows, cases = test_model(n_random, gen, L, name); raw[name] = rows
+    for name, L, strat, N in (("block", 1, "prereg", n_random), ("composed", 2, "prereg", n_random),
+                              ("composed_llm_like", 2, "llm_like", n_llm)):
+        rows, cases, pool_ = test_model(N, gen, L, "block" if name == "block" else "composed", strat)
+        if name != "block":
+            pool += pool_
+        raw[name] = rows; raw[name + "_cases"] = cases
+        cert_rows = [r for r in rows if r["certified"]]
         ncert = sum(c["certified"] for c in cases)
-        res[name] = dict(ratio=stats([r["ratio"] for r in rows]), ratio_naive=stats([r["ratio_naive"] for r in rows]),
-                         n_cases_certified=ncert, n_cases_attempted=len(cases), n_pairs=len(rows),
-                         violations=int(sum(r["violation"] for r in rows)))
-        if name == "composed":
-            res[name]["rel_bound_over_output_norm"] = stats([r["rel_bound"] for r in rows])
-            res[name]["rel_err_over_output_norm"] = stats([r["rel_err"] for r in rows])
-            res[name]["residual_stream_ratio"] = stats([r["bound_resid"] / r["err_resid"] for r in rows])
-            for b in ("3", "4", "8"):
-                sub = [r for r in rows if r["bits"] == b]
-                res[name][f"ratio_bits{b}"] = stats([r["ratio"] for r in sub])
-                res[name][f"rel_bound_bits{b}"] = stats([r["rel_bound"] for r in sub])
-            for f in (0.0, 0.001, 0.01):
-                res[name][f"ratio_rho{f}"] = stats([r["ratio"] for r in rows if r["rho_frac"] == f])
-            per_case = {}
-            for r in rows:
-                per_case.setdefault(r["case"], []).append(r["ratio"])
-            res[name]["per_case_median_ratio"] = stats([float(np.median(v)) for v in per_case.values()])
-        log(f"{name}: {res[name]['ratio']} viol={res[name]['violations']} cert={ncert}/{len(cases)} t={time.time()-t0:.0f}s")
+        res[name] = dict(stratum=strat, n_cases_attempted=len(cases), n_cases_certified=ncert, coverage=ncert / len(cases),
+                         naive_coverage=sum(c["naive_certified"] for c in cases) / len(cases),
+                         oracle_coverage_ceiling=sum(c["oracle_domain_ok"] for c in cases) / len(cases),
+                         ratio_itt=stats_itt([r["ratio"] for r in rows]),
+                         ratio_certified_only=stats([r["ratio"] for r in cert_rows]),
+                         ratio_naive_itt=stats_itt([r["ratio_naive"] for r in rows]),
+                         n_pairs=len(rows), violations=int(sum(r["violation"] for r in rows)))
+        res[name]["rel_bound_over_output_norm_certified"] = stats([r["rel_bound"] for r in cert_rows])
+        res[name]["rel_err_over_output_norm"] = stats([r["rel_err"] for r in rows])
+        res[name]["true_max_rel_resid_err_by_bits"] = {b: stats([c["max_rel_err_resid"] for c in cases if c["bits"] == b]) for b in (3, 4, 8)}
+        for b in (3, 4, 8):
+            sub = [c for c in cases if c["bits"] == b]
+            res[name][f"coverage_bits{b}"] = sum(c["certified"] for c in sub) / max(1, len(sub))
+            res[name][f"oracle_ceiling_bits{b}"] = sum(c["oracle_domain_ok"] for c in sub) / max(1, len(sub))
+            res[name][f"ratio_itt_bits{b}"] = stats_itt([r["ratio"] for r in rows if r["bits"] == str(b)])
+            res[name][f"ratio_certified_bits{b}"] = stats([r["ratio"] for r in cert_rows if r["bits"] == str(b)])
+        for f in (0.0, 0.001, 0.01):
+            sub = [c for c in cases if c["rho_frac"] == f]
+            res[name][f"coverage_rho{f}"] = sum(c["certified"] for c in sub) / max(1, len(sub))
+            res[name][f"ratio_certified_rho{f}"] = stats([r["ratio"] for r in cert_rows if r["rho_frac"] == f])
+        for qt in (1.0, 2.5):
+            sub = [c for c in cases if c["qk_temp"] == qt]
+            res[name][f"coverage_qk{qt}"] = sum(c["certified"] for c in sub) / max(1, len(sub))
+        if cert_rows:
+            res[name]["residual_stream_ratio_certified"] = stats([r["bound_resid"] / r["err_resid"] for r in cert_rows])
+        log(f"{name}: cov={ncert}/{len(cases)} itt={res[name]['ratio_itt']} cert-only={res[name]['ratio_certified_only']} "
+            f"viol={res[name]['violations']} t={time.time()-t0:.0f}s")
     # out-of-domain
     ood = rms_out_of_domain(n_ood, gen) + model_out_of_domain(n_ood, gen)
     raw["out_of_domain"] = ood
@@ -461,7 +536,7 @@ def run_all(out_dir, seed, n_random=2000, n_adv_comp=60, n_adv_composed=120, n_o
     for kind, n in [("linear", n_adv_comp), ("rmsnorm", n_adv_comp), ("softmax", n_adv_comp), ("attention", n_adv_comp),
                     ("swiglu", n_adv_comp), ("composed", n_adv_composed // 2), ("composed_weights", n_adv_composed - n_adv_composed // 2)]:
         for j in range(n):
-            r = adv_search(kind, gen, steps)
+            r = adv_search(kind, gen, steps_composed if kind.startswith("composed") else steps, pool)
             r["search_id"] = len(adv)
             r["violation"] = bool(r["in_domain"] and r["max_err_over_bound"] > 1 + REL_TOL + 1e-9)
             adv.append(r)
@@ -486,4 +561,4 @@ if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(out, exist_ok=True)
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 50
-    run_all(out, 0, n_random=n, n_adv_comp=5, n_adv_composed=6, n_ood=20, steps=20)
+    run_all(out, 0, n_random=n, n_adv_comp=5, n_adv_composed=6, n_ood=20, steps=20, n_llm=n, steps_composed=10)

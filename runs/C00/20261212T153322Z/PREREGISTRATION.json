@@ -1,0 +1,50 @@
+{
+ "job_id": "C00",
+ "gate": "C-G0 - sound derivation",
+ "written_before_any_test_run": true,
+ "written_utc": "2026-12-12T15:05:00Z",
+ "unit_of_analysis": "component tests: one ratio per (case) for linear/rmsnorm/softmax-lemma, one ratio per (case, token) for attention/swiglu/block/composed; ratio = certificate bound / exact float64 error",
+ "violation_definition": "err > bound * (1 + 1e-9) + 1e-12 on any certified (in-domain) case, random or adversarial",
+ "domain": "RMSNorm sites: error ball must satisfy e <= (1 - kappa) * ||x_clean||, kappa = 0.5, and s_min > 0; otherwise the whole downstream certificate returns NOT_CERTIFIED. Exact (real/float64) arithmetic; no fp16/bf16 kernel rounding covered.",
+ "evaluation_protocol": "Development runs (seed base 0, small counts, scratch dir, not evidence) may be used to debug code/proofs. The gate is decided ONLY on the final run with seed base 20261212 written to runs/C00/<stamp>/. Thresholds below are fixed and will not be changed after any result is seen.",
+ "criteria": [
+  {
+   "id": "C-G0-1",
+   "desc": "Soundness: 0 violations among all in-domain cases (random >= 2000 per component and composed, plus adversarial search)"
+  },
+  {
+   "id": "C-G0-2",
+   "desc": "Domain rejection: 100% of constructed out-of-domain RMSNorm/composed inputs (tiny-norm tokens, error ball reaching the origin, non-finite) return NOT_CERTIFIED"
+  },
+  {
+   "id": "C-G0-3",
+   "desc": "Coverage of test protocol: >= 2000 random in-domain cases for each of linear, rmsnorm, softmax-lemma, attention, swiglu, block, composed; >= 100 adversarial searches for composed and >= 50 for each component"
+  },
+  {
+   "id": "C-G0-4",
+   "desc": "Non-vacuity per component: median bound/error ratio < 1e2 for each single component (linear, rmsnorm, softmax-lemma, attention, swiglu)"
+  },
+  {
+   "id": "C-G0-5",
+   "desc": "Non-vacuity composed: median bound/error ratio < 1e3 for the end-to-end 2-block + final-norm certificate"
+  },
+  {
+   "id": "C-G0-6",
+   "desc": "Traceability: every inequality used by the certificate code references a lemma in proof_notes.md (all lemma IDs referenced in code exist in proof_notes.md)"
+  }
+ ],
+ "threshold_justification": "C-G0 asks only for 'not trivially vacuous' on toy cases (usefulness is gated later at C-G2 on real activations). A single-layer certificate looser than 100x the realised error, or a depth-2 composition looser than 1000x, would already extrapolate to astronomically loose bounds at 24-80 blocks and could not discriminate quantization configurations; below these thresholds the bound is at least a candidate for C01/C02. p90/max ratios and bound relative to output norm are reported as non-gating diagnostics.",
+ "addendum_1": {
+  "written_utc": "2026-12-12T15:33:15Z",
+  "written_before_final_run": true,
+  "reason": "Development runs (seed 0, scratch dir) showed that the RMSNorm domain condition is evaluated on the certificate's OWN propagated bound, so a loose certificate shrinks its own domain and 'NOT_CERTIFIED' outcomes on cases inside the stated INPUT domain (any X, any W~, ||delta_t|| <= rho_t) would be silently excluded by a certified-only median. That would hide vacuity.",
+  "changes": [
+   "C-G0-3 and C-G0-5 are evaluated intent-to-treat (ITT): every attempted random case inside the stated input domain counts; a NOT_CERTIFIED case contributes ratio = +inf for all its tokens. Certified-only statistics are reported as secondary.",
+   "C-G0-3 'random in-domain cases' for block/composed = attempted cases inside the stated input domain (2000 each).",
+   "Adversarial composed searches: >= 100 total (input-only + input+weights), run on certified base cases drawn from the random-test pools; steps reduced to 40 (input) / 40 (weights) for CPU budget.",
+   "Diagnostic-only additions, never gating: (a) stratum 'llm_like' (clean residual input x4; 500 cases); (b) 'oracle coverage ceiling' = fraction of cases whose REALISED errors already satisfy the domain at every RMSNorm site (no sound certificate can exceed it); (c) per-stratum medians.",
+   "Numeric thresholds (1e2 per component, 1e3 composed), tolerance and kappa are unchanged."
+  ],
+  "direction": "strictly more conservative than the original reading (ITT can only make C-G0-5 harder to pass)."
+ }
+}

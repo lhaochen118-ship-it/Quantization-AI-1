@@ -1,0 +1,151 @@
+[{"stream_name":"stdout","time":0.624373902,"data":"QV02_START\n"}
+,{"stream_name":"stdout","time":1.338633118,"data":"/kaggle/input\n"}
+,{"stream_name":"stdout","time":1.3386407280000001,"data":"/kaggle/input/notebooks\n"}
+,{"stream_name":"stdout","time":1.338642208,"data":"/kaggle/input/notebooks/nhtnguyn1234\n"}
+,{"stream_name":"stdout","time":1.3386431779999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data\n"}
+,{"stream_name":"stdout","time":1.338644118,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/EleutherAI__lambada_openai\n"}
+,{"stream_name":"stdout","time":1.338645048,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/EleutherAI__lambada_openai/default\n"}
+,{"stream_name":"stdout","time":1.338645918,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/Rowan__hellaswag\n"}
+,{"stream_name":"stdout","time":1.338646708,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/Rowan__hellaswag/data\n"}
+,{"stream_name":"stdout","time":1.3386474879999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/Salesforce__wikitext\n"}
+,{"stream_name":"stdout","time":1.338648248,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/Salesforce__wikitext/wikitext-2-raw-v1\n"}
+,{"stream_name":"stdout","time":1.3386490580000001,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/__output__.json\n"}
+,{"stream_name":"stdout","time":1.338649818,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/__results__.html\n"}
+,{"stream_name":"stdout","time":1.338650598,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":1.338651348,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/__script__.py\n"}
+,{"stream_name":"stdout","time":1.338652108,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__ai2_arc\n"}
+,{"stream_name":"stdout","time":1.338652878,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__ai2_arc/ARC-Challenge\n"}
+,{"stream_name":"stdout","time":1.3386536279999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__ai2_arc/ARC-Easy\n"}
+,{"stream_name":"stdout","time":1.338654388,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__c4\n"}
+,{"stream_name":"stdout","time":1.338655178,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__c4/en\n"}
+,{"stream_name":"stdout","time":1.338655938,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__winogrande\n"}
+,{"stream_name":"stdout","time":1.3386566979999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__winogrande/winogrande_debiased\n"}
+,{"stream_name":"stdout","time":1.338657498,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/allenai__winogrande/winogrande_xl\n"}
+,{"stream_name":"stdout","time":1.338658298,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/baber__piqa\n"}
+,{"stream_name":"stdout","time":1.338659048,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/baber__piqa/piqa_validation.parquet\n"}
+,{"stream_name":"stdout","time":1.338659848,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/cais__mmlu\n"}
+,{"stream_name":"stdout","time":1.338660608,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/cais__mmlu/all\n"}
+,{"stream_name":"stdout","time":1.338661368,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/custom.css\n"}
+,{"stream_name":"stdout","time":1.338662108,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/openai__gsm8k\n"}
+,{"stream_name":"stdout","time":1.338662878,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/openai__gsm8k/main\n"}
+,{"stream_name":"stdout","time":1.338667448,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.338668408,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/wikimedia__wikipedia\n"}
+,{"stream_name":"stdout","time":1.338669178,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/wikimedia__wikipedia/20231101.de\n"}
+,{"stream_name":"stdout","time":1.338669978,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-data/wikimedia__wikipedia/20231101.vi\n"}
+,{"stream_name":"stdout","time":1.338670768,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small\n"}
+,{"stream_name":"stdout","time":1.338671508,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B\n"}
+,{"stream_name":"stdout","time":1.338672278,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/LICENSE\n"}
+,{"stream_name":"stdout","time":1.338673038,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/config.json\n"}
+,{"stream_name":"stdout","time":1.3386738280000001,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.338674618,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/merges.txt\n"}
+,{"stream_name":"stdout","time":1.338675398,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.338676188,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.338676978,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.338677768,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/vocab.json\n"}
+,{"stream_name":"stdout","time":1.338678548,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.338679328,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.338680118,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.338680918,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.338681728,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.338682518,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.338683338,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.338684128,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.338685038,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.338685868,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B\n"}
+,{"stream_name":"stdout","time":1.3386866579999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/LICENSE\n"}
+,{"stream_name":"stdout","time":1.3386874579999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/config.json\n"}
+,{"stream_name":"stdout","time":1.3386893579999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.338690198,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/merges.txt\n"}
+,{"stream_name":"stdout","time":1.338690978,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.338691748,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.338692698,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.338693508,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/vocab.json\n"}
+,{"stream_name":"stdout","time":1.3386942880000001,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.3386950579999999,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.338695858,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.338696658,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.338697478,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.338698288,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.338699068,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.338699908,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.338700688,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.338701478,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/__output__.json\n"}
+,{"stream_name":"stdout","time":1.338702258,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/__results__.html\n"}
+,{"stream_name":"stdout","time":1.338703038,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":1.3387037880000001,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/__script__.py\n"}
+,{"stream_name":"stdout","time":1.338704718,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/custom.css\n"}
+,{"stream_name":"stdout","time":1.338705528,"data":"/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.338706348,"data":"/kaggle/input/datasets\n"}
+,{"stream_name":"stdout","time":1.338707108,"data":"/kaggle/input/datasets/nhtnguyn1234\n"}
+,{"stream_name":"stdout","time":1.338707858,"data":"/kaggle/input/datasets/nhtnguyn1234/qv02-assets\n"}
+,{"stream_name":"stdout","time":1.338708668,"data":"/kaggle/input/datasets/nhtnguyn1234/qv02-assets/Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.338709478,"data":"\n"}
+,{"stream_name":"stdout","time":6.412156678,"data":"QV02_GPU True NVIDIA RTX PRO 6000 Blackwell Server Edition 2.11.0+cu130\n"}
+,{"stream_name":"stderr","time":6.412940368,"data":"/kaggle/src/script.py:26: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":6.412951898,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(B64)), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stdout","time":7.157443329,"data":"B02 start FULL /kaggle/working/src/runs/B02/20261212T204939Z\n"}
+,{"stream_name":"stdout","time":10.101230641,"data":"pip install rc 0\n"}
+,{"stream_name":"stdout","time":16.2163182,"data":"env {\"cuda_available\": true, \"torch\": \"2.11.0+cu130\", \"torch_cuda\": \"13.0\", \"python\": \"3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\", \"device\": \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"capability\": \"sm_120\", \"total_mem_gb\": 95.0, \"sms\": 188, \"driver\": \"580.178.04\", \"native\": \"bitsandbytes 0.51.0 cuda backend\", \"loaded_libs\": {\"/usr/local/lib/python3.13/dist-packages/bitsandbytes/libbitsandbytes_cuda130.so\": \"14bc8f6a1475d49eaa1adb0d8dd677100b45f0d4dd30298279d9c334ada5978a\"}, \"sm_code_in_wheel_B01_static\": {\"libbitsandbytes_cuda130.so\": [true, [\"sm_100\", \"sm_120\", \"sm_75\", \"sm_80\", \"sm_86\", \"sm_89\", \"sm_90\"]]}, \"sm_code_runtime_cuobjdump\": {\"libbitsandbytes_cuda130.so\": [[\"sm_100\", \"sm_120\", \"sm_75\", \"sm_80\", \"sm_86\", \"sm_89\", \"sm_90\"], \"cuobjdump\"]}, \"sm120_code_kind\": \"SASS (cubin for this arch ships in the loaded lib; no PTX JIT needed)\", \"hw_rcp_oracle\": \"triton 3.6.0 inline_asm rcp.approx.ftz.f32\", \"hw_rcp_error\": null}\n"}
+,{"stream_name":"stdout","time":16.21635062,"data":"bnb {\"wheel_candidates\": [\"/kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\"], \"wheel\": \"/kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\", \"wheel_sha256\": \"9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4\", \"pip_cmd\": \"/usr/bin/python3 -m pip install --no-index --no-deps --disable-pip-version-check /kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\", \"pip_rc\": 0, \"pip_tail\": \"Processing /kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\\nInstalling collected packages: bitsandbytes\\nSuccessfully installed bitsandbytes-0.51.0\\n\", \"how\": \"insta\n"}
+,{"stream_name":"stdout","time":21.055864911,"data":"cpu tests {'returncode': 0, 'tail': ['18 passed in 1.64s']}\n"}
+,{"stream_name":"stdout","time":21.071910923,"data":"GT-ENV passed 0.02 s\n"}
+,{"stream_name":"stdout","time":23.001767849,"data":"GT-Q4 passed 1.93 s\n"}
+,{"stream_name":"stdout","time":23.00792384,"data":"GT-RCP passed 0.01 s\n"}
+,{"stream_name":"stdout","time":24.745743024,"data":"GT-DQ4 passed 1.74 s\n"}
+,{"stream_name":"stdout","time":25.232504543,"data":"GT-NEST passed 0.49 s\n"}
+,{"stream_name":"stdout","time":28.712694142,"data":"GT-SIMT passed 3.48 s\n"}
+,{"stream_name":"stdout","time":30.974821572,"data":"GT-PATH passed 2.26 s\n"}
+,{"stream_name":"stdout","time":30.979574613,"data":"GT-SPECIAL passed 0.0 s\n"}
+,{"stream_name":"stdout","time":33.221493269,"data":"TC-01 quant float16 done\n"}
+,{"stream_name":"stdout","time":35.449564153,"data":"TC-01 quant bfloat16 done\n"}
+,{"stream_name":"stdout","time":37.677995037,"data":"TC-01 quant float32 done\n"}
+,{"stream_name":"stdout","time":38.06248787,"data":"TC-01 gemm 896 896 done\n"}
+,{"stream_name":"stdout","time":38.153654725,"data":"TC-01 gemm 128 896 done\n"}
+,{"stream_name":"stdout","time":40.013991159,"data":"TC-01 gemm 4864 896 done\n"}
+,{"stream_name":"stdout","time":42.134475786,"data":"TC-01 gemm 896 4864 done\n"}
+,{"stream_name":"stdout","time":42.136064156,"data":"TC-B02-01 done 11.2 s unexplained 0 summary {'EXPLAINED': 14690}\n"}
+,{"stream_name":"stdout","time":42.201011717,"data":"TC-B02-02 done 0.1 s unexplained 0 summary {'EXPLAINED': 72}\n"}
+,{"stream_name":"stdout","time":42.218001588999996,"data":"TC-B02-03 done 0.0 s unexplained 0 summary {}\n"}
+,{"stream_name":"stderr","time":42.448890587,"data":"gemm_4bit: inner dimension K=32 of weight shape (5, 32) is not a multiple of blocksize=64, falling back to slower implementation.\n"}
+,{"stream_name":"stderr","time":42.477619842,"data":"gemm_4bit: inner dimension K=96 of weight shape (5, 96) is not a multiple of blocksize=64, falling back to slower implementation.\n"}
+,{"stream_name":"stdout","time":42.661574742,"data":"TC-B02-04 done 0.4 s unexplained 0 summary {}\n"}
+,{"stream_name":"stderr","time":52.375281086,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":218.313400202,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/290 [00:59\u003c4:45:19, 59.24s/it]\rLoading weights:  21%|██        | 61/290 [01:01\u003c02:44,  1.39it/s] \rLoading weights:  22%|██▏       | 64/290 [01:04\u003c02:46,  1.35it/s]\rLoading weights:  24%|██▍       | 71/290 [01:04\u003c02:13,  1.64it/s]\rLoading weights:  26%|██▌       | 75/290 [01:09\u003c02:26,  1.47it/s]\rLoading weights:  27%|██▋       | 77/290 [01:09\u003c02:15,  1.57it/s]\rLoading weights:  29%|██▉       | 85/290 [01:10\u003c01:39,  2.06it/s]\rLoading weights:  30%|███       | 87/290 [01:14\u003c02:05,  1.62it/s]\rLoading weights:  30%|███       | 88/290 [01:14\u003c01:58,  1.70it/s]\rLoading weights:  31%|███       | 89/290 [01:15\u003c02:03,  1.62it/s]\rLoading weights:  33%|███▎      | 95/290 [01:17\u003c01:40,  1.94it/s]\rLoading weights:  34%|███▍      | 99/290 [01:20\u003c01:39,  1.92it/s]\rLoading weights:  35%|███▍      | 101/290 [01:20\u003c01:30,  2.08it/s]\rLoading weights:  38%|███▊      | 111/290 [01:27\u003c01:43,  1.73it/s]\rLoading weights:  42%|████▏     | 121/290 [01:27\u003c00:55,  3.05it/s]\rLoading weights:  43%|████▎     | 125/290 [01:33\u003c01:36,  1.70it/s]\rLoading weights:  47%|████▋     | 135/290 [01:35\u003c01:07,  2.29it/s]\rLoading weights:  47%|████▋     | 137/290 [01:37\u003c01:11,  2.15it/s]\rLoading weights:  50%|█████     | 145/290 [01:39\u003c00:58,  2.49it/s]\rLoading weights:  51%|█████     | 147/290 [01:42\u003c01:14,  1.92it/s]\rLoading weights:  51%|█████▏    | 149/290 [01:44\u003c01:22,  1.71it/s]\rLoading weights:  55%|█████▍    | 159/290 [01:47\u003c00:59,  2.21it/s]\rLoading weights:  55%|█████▌    | 160/290 [01:50\u003c01:16,  1.70it/s]\rLoading weights:  59%|█████▉    | 171/290 [01:53\u003c00:52,  2.28it/s]\rLoading weights:  59%|█████▉    | 172/290 [01:54\u003c00:55,  2.14it/s]\rLoading weights:  63%|██████▎   | 183/290 [01:58\u003c00:46,  2.32it/s]\rLoading weights:  63%|██████▎   | 184/290 [01:59\u003c00:46,  2.27it/s]\rLoading weights:  64%|██████▍   | 185/290 [02:00\u003c00:55,  1.88it/s]\rLoading weights:  67%|██████▋   | 195/290 [02:03\u003c00:35,  2.65it/s]\rLoading weights:  68%|██████▊   | 196/290 [02:04\u003c00:42,  2.19it/s]\rLoading weights:  68%|██████▊   | 197/290 [02:06\u003c00:56,  1.65it/s]\rLoading weights:  71%|███████▏  | 207/290 [02:08\u003c00:29,  2.83it/s]\rLoading weights:  72%|███████▏  | 208/290 [02:10\u003c00:37,  2.20it/s]\rLoading weights:  75%|███████▌  | 218/290 [02:12\u003c00:23,  3.00it/s]\rLoading weights:  76%|███████▌  | 219/290 [02:15\u003c00:38,  1.85it/s]\rLoading weights:  78%|███████▊  | 225/290 [02:16\u003c00:24,  2.61it/s]\rLoading weights:  80%|███████▉  | 231/290 [02:20\u003c00:28,  2.06it/s]\rLoading weights:  82%|████████▏ | 239/290 [02:20\u003c00:15,  3.19it/s]\rLoading weights:  83%|████████▎ | 242/290 [02:21\u003c00:14,  3.40it/s]\rLoading weights:  84%|████████▍ | 243/290 [02:25\u003c00:28,  1.65it/s]\rLoading weights:  84%|████████▍ | 245/290 [02:26\u003c00:24,  1.83it/s]\rLoading weights:  88%|████████▊ | 255/290 [02:31\u003c00:17,  1.97it/s]\rLoading weights:  88%|████████▊ | 256/290 [02:31\u003c00:17,  1.95it/s]\rLoading weights:  91%|█████████ | 264/290 [02:31\u003c00:07,  3.49it/s]\rLoading weights:  92%|█████████▏| 267/290 [02:36\u003c00:12,  1.88it/s]\rLoading weights:  94%|█████████▍| 274/290 [02:36\u003c00:05,  3.02it/s]\rLoading weights:  96%|█████████▌| 279/290 [02:41\u003c00:05,  1.86it/s]\rLoading weights: 100%|██████████| 290/290 [02:41\u003c00:00,  1.79it/s]\n"}
+,{"stream_name":"stdout","time":222.827531644,"data":"TC-05 layers.0.self_attn.q_proj row 610 blk 8 top1 fq/nat 61 61 tau 0.9802 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":222.984463724,"data":"TC-05 layers.0.self_attn.q_proj row 768 blk 12 top1 fq/nat 46 46 tau 0.996 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":223.141655744,"data":"TC-05 layers.0.self_attn.q_proj row 491 blk 10 top1 fq/nat 62 62 tau 0.9544 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":223.298665135,"data":"TC-05 layers.0.self_attn.q_proj row 800 blk 7 top1 fq/nat 60 60 tau 0.9871 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":223.950731084,"data":"TC-05 layers.0.mlp.down_proj row 224 blk 34 top1 fq/nat 16 16 tau 0.9812 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":224.434609725,"data":"TC-05 layers.0.mlp.down_proj row 131 blk 30 top1 fq/nat 26 18 tau 0.9107 regret/spread 0.0394 verified True\n"}
+,{"stream_name":"stdout","time":224.918917265,"data":"TC-05 layers.0.mlp.down_proj row 432 blk 21 top1 fq/nat 53 53 tau 0.9792 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":225.400875385,"data":"TC-05 layers.0.mlp.down_proj row 370 blk 44 top1 fq/nat 8 8 tau 0.995 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":225.593302413,"data":"TC-05 layers.12.self_attn.q_proj row 281 blk 3 top1 fq/nat 20 20 tau 0.9573 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":225.750194174,"data":"TC-05 layers.12.self_attn.q_proj row 708 blk 7 top1 fq/nat 35 35 tau 0.995 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":225.906857144,"data":"TC-05 layers.12.self_attn.q_proj row 396 blk 11 top1 fq/nat 16 16 tau 0.9891 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":226.063622684,"data":"TC-05 layers.12.self_attn.q_proj row 97 blk 13 top1 fq/nat 62 62 tau 0.9881 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":226.729682803,"data":"TC-05 layers.12.mlp.down_proj row 336 blk 7 top1 fq/nat 44 44 tau 0.9911 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":227.213883973,"data":"TC-05 layers.12.mlp.down_proj row 799 blk 24 top1 fq/nat 58 58 tau 0.994 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":227.697716813,"data":"TC-05 layers.12.mlp.down_proj row 724 blk 64 top1 fq/nat 62 62 tau 0.9792 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":228.182957524,"data":"TC-05 layers.12.mlp.down_proj row 850 blk 37 top1 fq/nat 35 35 tau 0.9732 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":228.376669562,"data":"TC-05 layers.23.self_attn.q_proj row 487 blk 0 top1 fq/nat 23 23 tau 0.9871 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":228.533628862,"data":"TC-05 layers.23.self_attn.q_proj row 815 blk 11 top1 fq/nat 14 14 tau 0.9921 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":228.690789832,"data":"TC-05 layers.23.self_attn.q_proj row 677 blk 6 top1 fq/nat 15 15 tau 0.9792 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":228.848002863,"data":"TC-05 layers.23.self_attn.q_proj row 83 blk 5 top1 fq/nat 36 36 tau 0.995 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":229.522163071,"data":"TC-05 layers.23.mlp.down_proj row 479 blk 44 top1 fq/nat 7 7 tau 0.9921 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":230.009564171,"data":"TC-05 layers.23.mlp.down_proj row 175 blk 23 top1 fq/nat 30 30 tau 0.998 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":230.496565101,"data":"TC-05 layers.23.mlp.down_proj row 323 blk 69 top1 fq/nat 26 27 tau 0.9623 regret/spread 0.0036 verified True\n"}
+,{"stream_name":"stdout","time":230.980588291,"data":"TC-05 layers.23.mlp.down_proj row 284 blk 30 top1 fq/nat 52 52 tau 0.9921 regret/spread 0.0 verified True\n"}
+,{"stream_name":"stdout","time":231.00360437,"data":"TC-B02-05 done 188.3 s unexplained 0 summary {}\n"}
+,{"stream_name":"stderr","time":231.029823378,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":231.029845538,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":231.032326798,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":231.032330178,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":231.032556578,"data":"GATE PASS | KCQ: CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED) | unexplained 0 | total s 223.8\n"}
+,{"stream_name":"stdout","time":232.12942478,"data":"QV02_EXIT 0\n"}
+,{"stream_name":"stderr","time":233.366289784,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":233.366305454,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":233.491103056,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":233.491114376,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":233.880888172,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":234.40590353,"data":"[NbConvertApp] Writing 726532 bytes to __results__.html\n"}
+]

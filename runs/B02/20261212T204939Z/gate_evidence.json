@@ -1,0 +1,108 @@
+{
+ "job_id": "B02",
+ "gate": "B2",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "ENV",
+   "desc": "bnb 0.51.0 imported and its CUDA kernels ran on the target GPU; B01 contract + emulator sha256 verified; every explanation pointer resolves in the contract",
+   "passed": true
+  },
+  {
+   "id": "TC-B02-01",
+   "desc": "random arithmetic parity (quantize codes/packed/absmax, dequantize, SIMT gemm incl. nested) for fp16/bf16/fp32 inputs: zero UNEXPLAINED mismatches",
+   "passed": true
+  },
+  {
+   "id": "TC-B02-02",
+   "desc": "rounding-tie parity (threshold ties, literal discriminators, dequant/scale/product/output-cast ties, both signs): zero UNEXPLAINED mismatches",
+   "passed": true
+  },
+  {
+   "id": "TC-B02-03",
+   "desc": "saturation/overflow/non-finite parity: native matches contract (zero UNEXPLAINED; UB only where the contract declares UB)",
+   "passed": true
+  },
+  {
+   "id": "TC-B02-04",
+   "desc": "packing/tile parity: packed bytes (incl. odd tail), absmax, dequantized values and SIMT outputs around tile boundaries match; out-of-scope shapes within tolerance",
+   "passed": true
+  },
+  {
+   "id": "TC-B02-05",
+   "desc": "candidate ranking: every native-emulator score bitwise-verified against bnb gemm_4bit and KCQ classified (real discrepancy demonstrated, or parity-only)",
+   "passed": true
+  },
+  {
+   "id": "B01_GT_SUITE",
+   "desc": "B01 gpu_contract_tests.py executed on the GPU; every failed GT test is explained (none UNEXPLAINED)",
+   "passed": true
+  },
+  {
+   "id": "CPU_TESTS",
+   "desc": "jobs/B02/test_b02.py (harness logic) passes",
+   "passed": true
+  },
+  {
+   "id": "ATLAS",
+   "desc": "no UNEXPLAINED contract mismatch anywhere",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "atlas_summary": {
+   "TC-B02-01": {
+    "EXPLAINED": 14690
+   },
+   "TC-B02-02": {
+    "EXPLAINED": 72
+   },
+   "TC-B02-03": {},
+   "TC-B02-04": {},
+   "TC-B02-05": {},
+   "B01-GT": {}
+  },
+  "unexplained": 0,
+  "kcq_method_claim": "CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED)",
+  "ranking": {
+   "n_trials": 24,
+   "n_candidates_per_trial": 64,
+   "all_verified_bitwise": true,
+   "n_top1_disagree": 2,
+   "n_real_discrepancy": 1,
+   "mean_kendall_tau_b": 0.9811921296296297,
+   "max_regret_over_spread": 0.03938310007358007,
+   "max_regret_over_best_native_score": 0.0004292949578152052,
+   "control_fq32_top1_disagree": 0,
+   "classification": "RANKING_DISCREPANCY_DEMONSTRATED"
+  },
+  "blocked_reason": null,
+  "smoke_non_evidence": false,
+  "env": {
+   "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+   "capability": "sm_120",
+   "sm120_code_kind": "SASS (cubin for this arch ships in the loaded lib; no PTX JIT needed)",
+   "hw_rcp_oracle": "triton 3.6.0 inline_asm rcp.approx.ftz.f32",
+   "native": "bitsandbytes 0.51.0 cuda backend"
+  }
+ },
+ "rationale": "Gate B2: **PASS** \u2014 no unexplained contract mismatch remains and a real (preregistered) ranking discrepancy between fake-quant and native-exact scoring was demonstrated and bitwise-verified on the native kernel. KCQ method claim may proceed to B03.",
+ "artifact_sha256": {
+  "native_parity_report.json": "ba0ce31767ca55630d43f23dea1fa336b8ff43fa9990da7262807c1ff7421ce5",
+  "mismatch_atlas.csv": "4993fbe32b0d69d3ad2923203cd5d6a9e1e1f8d798b68cc9c2f59da14239a2fa",
+  "B02_GATE.md": "527438c898dbde3d3e492dde2fc44257ed687327ab3367aea5aabdc3a5cb17b9",
+  "report.md": "348c352a89981aa4d1bb07399420b678fbf4325c39bd6f4122c833ea0a007640",
+  "run_log.txt": "febe23a05ecc1d27d0536d46bbf8629638e1896c6c0ffd70cdc667fd8e45f8f0",
+  "job_manifest.json": "e8b3d3d221d53bbe57a773dac9a33b2356db358681f305f197c837992654c855",
+  "b01_gpu_contract_tests/gpu_contract_results.json": "46a0beea7a97990eb13446b327b88e8d0890c9a3429aa5819b830e9f990552fe",
+  "test_junit.xml": "f15e88cbc7703129f97de93aa64f2cada33c35687189ef2f73b7f45b7ba2cf8b",
+  "test_log.txt": "6f39ea5c88c5bc1bc7eeb77d33df88d6b863749bf65b79236083931d817a619c",
+  "src/PREREG_B02.md": "5aa84180e1c8b4eefada7fecc408aa1e5fa16cfa0ef71315a97cf7de8159e895",
+  "src/run.py": "1d1597978962dd7008cbba0bf2fd2400f21e2ba409719227126035f70d1ed94f",
+  "src/b02_lib.py": "383bab23c17b44fab48fde69a5bfc9235f906c29c6128b1fe4a9be0aa1be4b49",
+  "src/test_b02.py": "a366fefbd5775096b3c65abacd5d8bb713e7e56b9b41f6dd0ddd1d5774fce16c"
+ },
+ "source_commit": "72207716d2fd88864bcdae444fd6013bcd486af7",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T20:53:23Z"
+}

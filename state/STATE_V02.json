@@ -209,8 +209,13 @@
    "B01",
    "Z03"
   ],
-  "runs": [],
-  "status": "RUNNING"
+  "runs": [
+   [
+    "runs/B02/20261212T204939Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
  },
  "C02": {
   "job_id": "W2-03",
@@ -267,7 +272,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "READY"
+  "status": "RUNNING"
  },
  "A03": {
   "job_id": "W3-01",
@@ -291,7 +296,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "READY"
  },
  "C03": {
   "job_id": "W3-03",

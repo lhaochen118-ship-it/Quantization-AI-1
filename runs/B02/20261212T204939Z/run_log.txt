@@ -1,0 +1,42 @@
+20:49:39 B02 start FULL /kaggle/working/src/runs/B02/20261212T204939Z
+20:49:42 pip install rc 0
+20:49:49 env {"cuda_available": true, "torch": "2.11.0+cu130", "torch_cuda": "13.0", "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]", "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition", "capability": "sm_120", "total_mem_gb": 95.0, "sms": 188, "driver": "580.178.04", "native": "bitsandbytes 0.51.0 cuda backend", "loaded_libs": {"/usr/local/lib/python3.13/dist-packages/bitsandbytes/libbitsandbytes_cuda130.so": "14bc8f6a1475d49eaa1adb0d8dd677100b45f0d4dd30298279d9c334ada5978a"}, "sm_code_in_wheel_B01_static": {"libbitsandbytes_cuda130.so": [true, ["sm_100", "sm_120", "sm_75", "sm_80", "sm_86", "sm_89", "sm_90"]]}, "sm_code_runtime_cuobjdump": {"libbitsandbytes_cuda130.so": [["sm_100", "sm_120", "sm_75", "sm_80", "sm_86", "sm_89", "sm_90"], "cuobjdump"]}, "sm120_code_kind": "SASS (cubin for this arch ships in the loaded lib; no PTX JIT needed)", "hw_rcp_oracle": "triton 3.6.0 inline_asm rcp.approx.ftz.f32", "hw_rcp_error": null}
+20:49:49 bnb {"wheel_candidates": ["/kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl"], "wheel": "/kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl", "wheel_sha256": "9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4", "pip_cmd": "/usr/bin/python3 -m pip install --no-index --no-deps --disable-pip-version-check /kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl", "pip_rc": 0, "pip_tail": "Processing /kaggle/input/datasets/nhtnguyn1234/qv02-assets/wheels/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\nInstalling collected packages: bitsandbytes\nSuccessfully installed bitsandbytes-0.51.0\n", "how": "insta
+20:49:53 cpu tests {'returncode': 0, 'tail': ['18 passed in 1.64s']}
+20:50:06 TC-01 quant float16 done
+20:50:08 TC-01 quant bfloat16 done
+20:50:10 TC-01 quant float32 done
+20:50:10 TC-01 gemm 896 896 done
+20:50:10 TC-01 gemm 128 896 done
+20:50:12 TC-01 gemm 4864 896 done
+20:50:14 TC-01 gemm 896 4864 done
+20:50:14 TC-B02-01 done 11.2 s unexplained 0 summary {'EXPLAINED': 14690}
+20:50:15 TC-B02-02 done 0.1 s unexplained 0 summary {'EXPLAINED': 72}
+20:50:15 TC-B02-03 done 0.0 s unexplained 0 summary {}
+20:50:15 TC-B02-04 done 0.4 s unexplained 0 summary {}
+20:53:15 TC-05 layers.0.self_attn.q_proj row 610 blk 8 top1 fq/nat 61 61 tau 0.9802 regret/spread 0.0 verified True
+20:53:15 TC-05 layers.0.self_attn.q_proj row 768 blk 12 top1 fq/nat 46 46 tau 0.996 regret/spread 0.0 verified True
+20:53:15 TC-05 layers.0.self_attn.q_proj row 491 blk 10 top1 fq/nat 62 62 tau 0.9544 regret/spread 0.0 verified True
+20:53:16 TC-05 layers.0.self_attn.q_proj row 800 blk 7 top1 fq/nat 60 60 tau 0.9871 regret/spread 0.0 verified True
+20:53:16 TC-05 layers.0.mlp.down_proj row 224 blk 34 top1 fq/nat 16 16 tau 0.9812 regret/spread 0.0 verified True
+20:53:17 TC-05 layers.0.mlp.down_proj row 131 blk 30 top1 fq/nat 26 18 tau 0.9107 regret/spread 0.0394 verified True
+20:53:17 TC-05 layers.0.mlp.down_proj row 432 blk 21 top1 fq/nat 53 53 tau 0.9792 regret/spread 0.0 verified True
+20:53:18 TC-05 layers.0.mlp.down_proj row 370 blk 44 top1 fq/nat 8 8 tau 0.995 regret/spread 0.0 verified True
+20:53:18 TC-05 layers.12.self_attn.q_proj row 281 blk 3 top1 fq/nat 20 20 tau 0.9573 regret/spread 0.0 verified True
+20:53:18 TC-05 layers.12.self_attn.q_proj row 708 blk 7 top1 fq/nat 35 35 tau 0.995 regret/spread 0.0 verified True
+20:53:18 TC-05 layers.12.self_attn.q_proj row 396 blk 11 top1 fq/nat 16 16 tau 0.9891 regret/spread 0.0 verified True
+20:53:18 TC-05 layers.12.self_attn.q_proj row 97 blk 13 top1 fq/nat 62 62 tau 0.9881 regret/spread 0.0 verified True
+20:53:19 TC-05 layers.12.mlp.down_proj row 336 blk 7 top1 fq/nat 44 44 tau 0.9911 regret/spread 0.0 verified True
+20:53:20 TC-05 layers.12.mlp.down_proj row 799 blk 24 top1 fq/nat 58 58 tau 0.994 regret/spread 0.0 verified True
+20:53:20 TC-05 layers.12.mlp.down_proj row 724 blk 64 top1 fq/nat 62 62 tau 0.9792 regret/spread 0.0 verified True
+20:53:21 TC-05 layers.12.mlp.down_proj row 850 blk 37 top1 fq/nat 35 35 tau 0.9732 regret/spread 0.0 verified True
+20:53:21 TC-05 layers.23.self_attn.q_proj row 487 blk 0 top1 fq/nat 23 23 tau 0.9871 regret/spread 0.0 verified True
+20:53:21 TC-05 layers.23.self_attn.q_proj row 815 blk 11 top1 fq/nat 14 14 tau 0.9921 regret/spread 0.0 verified True
+20:53:21 TC-05 layers.23.self_attn.q_proj row 677 blk 6 top1 fq/nat 15 15 tau 0.9792 regret/spread 0.0 verified True
+20:53:21 TC-05 layers.23.self_attn.q_proj row 83 blk 5 top1 fq/nat 36 36 tau 0.995 regret/spread 0.0 verified True
+20:53:22 TC-05 layers.23.mlp.down_proj row 479 blk 44 top1 fq/nat 7 7 tau 0.9921 regret/spread 0.0 verified True
+20:53:22 TC-05 layers.23.mlp.down_proj row 175 blk 23 top1 fq/nat 30 30 tau 0.998 regret/spread 0.0 verified True
+20:53:23 TC-05 layers.23.mlp.down_proj row 323 blk 69 top1 fq/nat 26 27 tau 0.9623 regret/spread 0.0036 verified True
+20:53:23 TC-05 layers.23.mlp.down_proj row 284 blk 30 top1 fq/nat 52 52 tau 0.9921 regret/spread 0.0 verified True
+20:53:23 TC-B02-05 done 188.3 s unexplained 0 summary {}
+20:53:23 GATE PASS | KCQ: CONTINUE (RANKING_DISCREPANCY_DEMONSTRATED) | unexplained 0 | total s 223.8

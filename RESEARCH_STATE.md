@@ -15,13 +15,13 @@
 | W1-06 | C01 | 1 | CQS | Z00,C00 | **BLOCKED** | - |
 | W1-07 | L01 | 1 | LEGACY | Z00 | **PASS** | runs/L01/20261212T142331Z (PASS) |
 | W2-01 | A02 | 2 | SOQ | A01,Z03,Z04 | **FAIL** | runs/A02/20261212T191053Z (FAIL) |
-| W2-02 | B02 | 2 | KCQ | B01,Z03 | **RUNNING** | - |
+| W2-02 | B02 | 2 | KCQ | B01,Z03 | **PASS** | runs/B02/20261212T204939Z (PASS) |
 | W2-03 | C02 | 2 | CQS | C01,Z03 | **BLOCKED** | - |
 | W2-04 | L02 | 2 | CDQ | L01,Z03,Z04 | **BLOCKED** | runs/L02/20261212T201335Z_rtx/20261212T202825Z_aggregate (BLOCKED) |
 | W2-05 | L03 | 2 | AKV | L01,Z03,Z04 | **BLOCKED** | runs/L03/20261212T190852Z/aggregate (BLOCKED) |
-| W2-06 | L04 | 2 | REQ | L01,Z03,Z04 | **READY** | - |
+| W2-06 | L04 | 2 | REQ | L01,Z03,Z04 | **RUNNING** | - |
 | W3-01 | A03 | 3 | SOQ | A02,Z03,Z04 | **BLOCKED** | - |
-| W3-02 | B03 | 3 | KCQ | B02,Z03,Z04 | **PENDING** | - |
+| W3-02 | B03 | 3 | KCQ | B02,Z03,Z04 | **READY** | - |
 | W3-03 | C03 | 3 | CQS | C02,Z03,Z04 | **BLOCKED** | - |
 | W3-04 | L05 | 3 | CDQ | L02,Z03,Z04 | **BLOCKED** | - |
 | W3-05 | L06 | 3 | AKV | L03,Z03,Z04 | **BLOCKED** | - |

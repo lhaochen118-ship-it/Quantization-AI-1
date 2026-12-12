@@ -312,3 +312,6 @@
 2026-12-12T06:54:04Z QUEUE-TIMEOUT akv-k02-m0 on k06 cancelled (rc=0); miss 1 on this account
 2026-12-12T06:54:18Z PUSH akv-k02-m0 [AKV/K02] -> k07 (rtx) code eb7779f7b51d-99c7a92b9a56
 2026-12-12T06:55:20Z START accounts=13 rtx=12 t4=1 pid=11830
+2026-12-12T07:20:55Z RUNNING cdq-e05-ld01 on k04 (queued 51 min)
+2026-12-12T07:20:58Z RUNNING cdq-e05-ld03 on k03 (queued 51 min)
+2026-12-12T07:21:41Z RUNNING cdq-e05-ld1 on k05 (queued 51 min)

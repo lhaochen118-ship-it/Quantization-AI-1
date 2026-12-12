@@ -43,8 +43,13 @@
   "wave": 0,
   "track": "KCQ",
   "deps": [],
-  "runs": [],
-  "status": "READY"
+  "runs": [
+   [
+    "runs/B00/20261212T144608Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
  },
  "C00": {
   "job_id": "W0-05",
@@ -123,8 +128,17 @@
    "Z00",
    "B00"
   ],
-  "runs": [],
-  "status": "PENDING"
+  "runs": [
+   [
+    "runs/B01/20261212T163242Z",
+    "FAIL"
+   ],
+   [
+    "runs/B01/20261212T163445Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
  },
  "C01": {
   "job_id": "W1-06",

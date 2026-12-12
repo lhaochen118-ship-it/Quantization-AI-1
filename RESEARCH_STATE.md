@@ -5,13 +5,13 @@
 | W0-01 | Z00 | 0 | ROOT | - | **PASS** | runs/Z00/20261212T142037Z (PASS) |
 | W0-02 | Z01 | 0 | ROOT | - | **PASS** | runs/Z01/20261212T143204Z (PASS) |
 | W0-03 | A00 | 0 | SOQ | - | **PASS** | runs/A00/20261212T143240Z (PASS) |
-| W0-04 | B00 | 0 | KCQ | - | **READY** | - |
+| W0-04 | B00 | 0 | KCQ | - | **PASS** | runs/B00/20261212T144608Z (PASS) |
 | W0-05 | C00 | 0 | CQS | - | **READY** | - |
 | W1-01 | Z02 | 1 | ROOT | Z00 | **PASS** | runs/Z02/20261212T142331Z (PASS) |
 | W1-02 | Z03 | 1 | ROOT | Z00 | **RUNNING** | - |
 | W1-03 | Z04 | 1 | ROOT | Z00,Z01 | **PASS** | runs/Z04/20261212T143800Z (PASS) |
 | W1-04 | A01 | 1 | SOQ | Z00,A00 | **PASS** | runs/A01/20261212T143754Z (FAIL); runs/A01/20261212T143907Z (PASS) |
-| W1-05 | B01 | 1 | KCQ | Z00,B00 | **PENDING** | - |
+| W1-05 | B01 | 1 | KCQ | Z00,B00 | **PASS** | runs/B01/20261212T163242Z (FAIL); runs/B01/20261212T163445Z (PASS) |
 | W1-06 | C01 | 1 | CQS | Z00,C00 | **PENDING** | - |
 | W1-07 | L01 | 1 | LEGACY | Z00 | **PASS** | runs/L01/20261212T142331Z (PASS) |
 | W2-01 | A02 | 2 | SOQ | A01,Z03,Z04 | **PENDING** | - |

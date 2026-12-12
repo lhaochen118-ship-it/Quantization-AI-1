@@ -100,7 +100,7 @@
   "pushed_utc": "2026-12-12T16:07:29Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212160727",
-  "checked_utc": "2026-12-12T16:09:15Z"
+  "checked_utc": "2026-12-12T16:38:00Z"
  },
  {
   "job": "ASSET",
@@ -115,6 +115,41 @@
   "pushed_utc": "2026-12-12T16:08:40Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-asset-1212160838",
-  "checked_utc": "2026-12-12T16:09:16Z"
+  "checked_utc": "2026-12-12T16:38:00Z"
+ },
+ {
+  "job": "Z03",
+  "user": "nhtnguyn1234",
+  "ref": "nhtnguyn1234/qv02-z03-1212163739",
+  "kind": "gpu",
+  "commit": "8b7fceef126993814f03c2cb0f12e3b9f83c0061",
+  "entry": "jobs/Z03/run.py",
+  "args": [
+   "Qwen__Qwen2.5-0.5B"
+  ],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-qwen-small"
+  ],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T16:37:41Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-z03-1212163739",
+  "checked_utc": "2026-12-12T16:38:01Z"
+ },
+ {
+  "job": "ASSET",
+  "user": "nhtnguyn1234",
+  "ref": "nhtnguyn1234/qv02-asset-1212163752",
+  "kind": "cpu",
+  "commit": "8b7fceef126993814f03c2cb0f12e3b9f83c0061",
+  "entry": "jobs/ASSET/run.py",
+  "args": [],
+  "sources": [],
+  "machine": "cpu",
+  "pushed_utc": "2026-12-12T16:37:54Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-asset-1212163752",
+  "checked_utc": "2026-12-12T16:38:02Z"
  }
 ]

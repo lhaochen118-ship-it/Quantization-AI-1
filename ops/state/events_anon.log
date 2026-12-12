@@ -370,3 +370,18 @@
 2026-12-12T10:40:02Z PUSH req-r03-o-s17 [REQ/R03_O] -> k11 (rtx) code 2b45de8291fa-99c7a92b9a56
 2026-12-12T10:40:06Z PUSH req-r03-o-s29 [REQ/R03_O] -> k04 (rtx) code 2b45de8291fa-99c7a92b9a56
 2026-12-12T10:40:10Z PUSH req-r03-o-s43 [REQ/R03_O] -> k05 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T11:29:37Z START accounts=13 rtx=13 t4=0 pid=811
+2026-12-12T11:29:52Z QUEUE-TIMEOUT req-r02-q on k12 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:00Z QUEUE-TIMEOUT cdq-e05v2-pw on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:09Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k07 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:17Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k10 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:25Z QUEUE-TIMEOUT akv-k03-q-b2 on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:33Z QUEUE-TIMEOUT akv-k03-q-b3 on k13 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:42Z QUEUE-TIMEOUT akv-k03-q-b4 on k09 cancelled (rc=0); miss 1 on this account
+2026-12-12T11:30:46Z PUSH akv-k03-q-b2 [AKV/K03_Q] -> k06 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T11:30:50Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k08 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T11:30:54Z PUSH akv-k03-q-b4 [AKV/K03_Q] -> k13 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T11:30:58Z PUSH cdq-e05v2-pw [CDQ/E05] -> k07 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T11:31:02Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k09 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T11:31:06Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k12 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T11:31:10Z PUSH req-r02-q [REQ/R02_Q] -> k10 (rtx) code 2b45de8291fa-99c7a92b9a56

@@ -186,7 +186,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "READY"
+  "status": "RUNNING"
  },
  "B02": {
   "job_id": "W2-02",
@@ -232,7 +232,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "READY"
+  "status": "RUNNING"
  },
  "L04": {
   "job_id": "W2-06",

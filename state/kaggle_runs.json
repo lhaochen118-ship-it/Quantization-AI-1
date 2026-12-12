@@ -98,9 +98,9 @@
   ],
   "machine": "rtx",
   "pushed_utc": "2026-12-12T16:07:29Z",
-  "state": "RUNNING",
+  "state": "COMPLETE",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212160727",
-  "checked_utc": "2026-12-12T17:08:09Z",
+  "checked_utc": "2026-12-12T17:47:22Z",
   "status_api_error_utc": "2026-12-12T17:08:09Z"
  },
  {
@@ -116,7 +116,7 @@
   "pushed_utc": "2026-12-12T16:08:40Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-asset-1212160838",
-  "checked_utc": "2026-12-12T17:08:10Z",
+  "checked_utc": "2026-12-12T17:47:23Z",
   "status_api_error_utc": "2026-12-12T17:08:10Z"
  },
  {
@@ -154,7 +154,48 @@
   "pushed_utc": "2026-12-12T16:37:54Z",
   "state": "QUEUED",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-asset-1212163752",
-  "checked_utc": "2026-12-12T17:08:12Z",
+  "checked_utc": "2026-12-12T17:47:24Z",
   "status_api_error_utc": "2026-12-12T17:08:12Z"
+ },
+ {
+  "job": "L03",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-l03-1212174809",
+  "kind": "gpu",
+  "commit": "68542ec61b672d2cf72645a8a8bb0500a39509fb",
+  "entry": "jobs/L03/run.py",
+  "args": [
+   "--context-length",
+   "2048",
+   "--seed",
+   "17",
+   "--z03-gate",
+   "runs/Z03/20261212T173909Z/gate_evidence.json"
+  ],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-qwen-small"
+  ],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T17:48:12Z",
+  "state": "PUSHED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l03-1212174809"
+ },
+ {
+  "job": "A02",
+  "user": "nhtnguyn1234",
+  "ref": "nhtnguyn1234/qv02-a02-1212174824",
+  "kind": "gpu",
+  "commit": "68542ec61b672d2cf72645a8a8bb0500a39509fb",
+  "entry": "jobs/A02/run.py",
+  "args": [],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-qwen-small"
+  ],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T17:48:27Z",
+  "state": "PUSHED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-a02-1212174824"
  }
 ]

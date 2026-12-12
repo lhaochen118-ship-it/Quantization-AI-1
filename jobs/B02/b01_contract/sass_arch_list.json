@@ -1,0 +1,78 @@
+{
+ "source": "runs/B01/20261212T163445Z/sass_checks.json (checks.SASS_ARCH_LIST.arch_list; cuobjdump --list-elf on the bitsandbytes 0.51.0 wheel)",
+ "arch_list": {
+  "libbitsandbytes_cuda118.so": [
+   "sm_60",
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda124.so": [
+   "sm_60",
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda126.so": [
+   "sm_60",
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda128.so": [
+   "sm_100",
+   "sm_120",
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda130.so": [
+   "sm_100",
+   "sm_120",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda132.so": [
+   "sm_100",
+   "sm_120",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda134.so": [
+   "sm_100",
+   "sm_120",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ],
+  "libbitsandbytes_cuda135.so": [
+   "sm_100",
+   "sm_120",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_89",
+   "sm_90"
+  ]
+ }
+}

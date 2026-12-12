@@ -1,0 +1,119 @@
+{
+ "job_id": "B02",
+ "gate": "B2",
+ "status": "BLOCKED",
+ "criteria": [
+  {
+   "id": "ENV",
+   "desc": "bnb 0.51.0 imported and its CUDA kernels ran on the target GPU; B01 contract + emulator sha256 verified; every explanation pointer resolves in the contract",
+   "passed": false
+  },
+  {
+   "id": "TC-B02-01",
+   "desc": "random arithmetic parity (quantize codes/packed/absmax, dequantize, SIMT gemm incl. nested) for fp16/bf16/fp32 inputs: zero UNEXPLAINED mismatches",
+   "passed": false
+  },
+  {
+   "id": "TC-B02-02",
+   "desc": "rounding-tie parity (threshold ties, literal discriminators, dequant/scale/product/output-cast ties, both signs): zero UNEXPLAINED mismatches",
+   "passed": false
+  },
+  {
+   "id": "TC-B02-03",
+   "desc": "saturation/overflow/non-finite parity: native matches contract (zero UNEXPLAINED; UB only where the contract declares UB)",
+   "passed": false
+  },
+  {
+   "id": "TC-B02-04",
+   "desc": "packing/tile parity: packed bytes (incl. odd tail), absmax, dequantized values and SIMT outputs around tile boundaries match; out-of-scope shapes within tolerance",
+   "passed": false
+  },
+  {
+   "id": "TC-B02-05",
+   "desc": "candidate ranking: every native-emulator score bitwise-verified against bnb gemm_4bit and KCQ classified (real discrepancy demonstrated, or parity-only)",
+   "passed": false
+  },
+  {
+   "id": "B01_GT_SUITE",
+   "desc": "B01 gpu_contract_tests.py executed on the GPU; every failed GT test is explained (none UNEXPLAINED)",
+   "passed": false
+  },
+  {
+   "id": "CPU_TESTS",
+   "desc": "jobs/B02/test_b02.py (harness logic) passes",
+   "passed": true
+  },
+  {
+   "id": "ATLAS",
+   "desc": "no UNEXPLAINED contract mismatch anywhere",
+   "passed": false
+  }
+ ],
+ "measured": {
+  "atlas_summary": {
+   "TC-B02-01": {
+    "EXPLAINED": 253,
+    "EXPLAINED_UB": 435,
+    "UNEXPLAINED": 1141
+   },
+   "TC-B02-02": {
+    "EXPLAINED": 62,
+    "UNEXPLAINED": 81
+   },
+   "TC-B02-03": {
+    "EXPLAINED_UB": 1288,
+    "EXPLAINED": 1856,
+    "UNEXPLAINED": 1271
+   },
+   "TC-B02-04": {
+    "UNEXPLAINED": 132,
+    "OUT_OF_PRIMARY_SCOPE": 624
+   },
+   "TC-B02-05": {
+    "UNEXPLAINED": 1942
+   },
+   "B01-GT": {}
+  },
+  "unexplained": 4567,
+  "kcq_method_claim": "N/A (smoke)",
+  "ranking": {
+   "n_trials": 2,
+   "n_candidates_per_trial": 16,
+   "all_verified_bitwise": false,
+   "n_top1_disagree": 0,
+   "n_real_discrepancy": 0,
+   "mean_kendall_tau_b": 0.9333333333333333,
+   "max_regret_over_spread": 0.0,
+   "max_regret_over_best_native_score": 0,
+   "control_fq32_top1_disagree": 0,
+   "classification": "PARITY_ONLY_ENGINEERING"
+  },
+  "blocked_reason": null,
+  "smoke_non_evidence": true,
+  "env": {
+   "device": null,
+   "capability": null,
+   "sm120_code_kind": null,
+   "hw_rcp_oracle": null,
+   "native": "bitsandbytes 0.51.0 cpu backend"
+  }
+ },
+ "rationale": "SMOKE RUN \u2014 NON-EVIDENCE. Harness exercised on CPU; no statement about the CUDA contract. (criteria evaluated for harness checking only; unexplained here = 4567)",
+ "artifact_sha256": {
+  "native_parity_report.json": "f47fce567ce4285d75607a67c163599962dceb8317f9047b76c6b6d837b77270",
+  "mismatch_atlas.csv": "16b61823e36a5d62a5624b788afd6b02d636a33f66b43ee2d6f92b92959fcf99",
+  "B02_GATE.md": "604a61cb48ce4437b78da9cc5d2e1ea32ad55a867d74217ad62fdc0d94be2e63",
+  "report.md": "121f5137726a2d7d317cac04d8a362f70593c5d56684df6bb71952a5364175f2",
+  "run_log.txt": "4f25e5cae89e8ce1bd0740b7ba5418b573f929a5b6aeddc56c8ce2fd470f2967",
+  "job_manifest.json": "baa8369b2b0bf14b3d95a15384e161762e3b3c4f1c8bf06afde5d32c275ea3c5",
+  "test_junit.xml": "fddda0e6d5e584f9fcd2992ed868eb4cf7a2615b82a8f7cfb2e8f353832a6eca",
+  "test_log.txt": "1d85ca732439b0aa1a351d6713c8680d746d828b793e4932b76aa54f34c5d16f",
+  "src/PREREG_B02.md": "5aa84180e1c8b4eefada7fecc408aa1e5fa16cfa0ef71315a97cf7de8159e895",
+  "src/run.py": "1d1597978962dd7008cbba0bf2fd2400f21e2ba409719227126035f70d1ed94f",
+  "src/b02_lib.py": "383bab23c17b44fab48fde69a5bfc9235f906c29c6128b1fe4a9be0aa1be4b49",
+  "src/test_b02.py": "a366fefbd5775096b3c65abacd5d8bb713e7e56b9b41f6dd0ddd1d5774fce16c"
+ },
+ "source_commit": "f980d464edd2c1d1579203497b3235f3bcf2b4d7",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T18:21:39Z"
+}

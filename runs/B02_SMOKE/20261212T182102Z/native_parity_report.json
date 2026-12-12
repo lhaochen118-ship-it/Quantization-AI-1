@@ -1,0 +1,5089 @@
+{
+ "mode": "smoke",
+ "prereg": {
+  "seed": 20261212,
+  "rank_seed_base": 20261213,
+  "dtypes_quant": [
+   "float16",
+   "bfloat16",
+   "float32"
+  ],
+  "dtypes_gemm": [
+   "float16",
+   "bfloat16"
+  ],
+  "full": {
+   "tc1_n": 16777249,
+   "tc1_gemm_shapes": [
+    [
+     896,
+     896
+    ],
+    [
+     128,
+     896
+    ],
+    [
+     4864,
+     896
+    ],
+    [
+     896,
+     4864
+    ]
+   ],
+   "tc1_M": [
+    1,
+    2,
+    3
+   ],
+   "tie_n": 128,
+   "tc4_numel": [
+    1,
+    2,
+    63,
+    64,
+    65,
+    127,
+    128,
+    129,
+    511,
+    512,
+    513,
+    1023,
+    1024,
+    1025,
+    4095,
+    4096,
+    4097,
+    16481
+   ],
+   "tc4_2d": [
+    [
+     3,
+     21
+    ],
+    [
+     7,
+     63
+    ],
+    [
+     5,
+     65
+    ],
+    [
+     129,
+     64
+    ]
+   ],
+   "tc4_N": [
+    1,
+    3,
+    4,
+    5,
+    8,
+    9,
+    129
+   ],
+   "tc4_K": [
+    64,
+    960,
+    1024,
+    1088,
+    2048,
+    2112
+   ],
+   "tc4_M": [
+    1,
+    3
+   ],
+   "tc4_M_above": [
+    4,
+    5,
+    8
+   ],
+   "tc4_K_unaligned": [
+    32,
+    96
+   ],
+   "rank_model": "Qwen__Qwen2.5-0.5B",
+   "rank_layers": [
+    0,
+    12,
+    23
+   ],
+   "rank_linears": [
+    "self_attn.q_proj",
+    "mlp.down_proj"
+   ],
+   "rank_trials_per_linear": 4,
+   "rank_P": 6,
+   "calib_n": 4,
+   "calib_seqlen": 256,
+   "calib_seed": 0
+  },
+  "smoke": {
+   "tc1_n": 65569,
+   "tc1_gemm_shapes": [
+    [
+     128,
+     896
+    ],
+    [
+     64,
+     1088
+    ]
+   ],
+   "tc1_M": [
+    1
+   ],
+   "tie_n": 32,
+   "tc4_numel": [
+    1,
+    63,
+    64,
+    65,
+    129,
+    1025
+   ],
+   "tc4_2d": [
+    [
+     3,
+     21
+    ],
+    [
+     5,
+     65
+    ]
+   ],
+   "tc4_N": [
+    1,
+    4,
+    5
+   ],
+   "tc4_K": [
+    64,
+    1024,
+    1088
+   ],
+   "tc4_M": [
+    1,
+    3
+   ],
+   "tc4_M_above": [
+    4
+   ],
+   "tc4_K_unaligned": [
+    96
+   ],
+   "rank_model": "Qwen__Qwen2.5-0.5B",
+   "rank_layers": [
+    0
+   ],
+   "rank_linears": [
+    "self_attn.q_proj"
+   ],
+   "rank_trials_per_linear": 2,
+   "rank_P": 4,
+   "calib_n": 2,
+   "calib_seqlen": 64,
+   "calib_seed": 0
+  },
+  "real_discrepancy": "top1_fq != top1_nat AND native_regret >= 0.01 * native_score_spread AND all native-emulator outputs of the trial bitwise-verified against bnb gemm_4bit",
+  "kcq_classification": ">=1 real discrepancy -> RANKING_DISCREPANCY_DEMONSTRATED; else PARITY_ONLY_ENGINEERING (gate decision: KCQ method claim stops)",
+  "rel_threshold": 0.01
+ },
+ "prereg_md_sha256": "5aa84180e1c8b4eefada7fecc408aa1e5fa16cfa0ef71315a97cf7de8159e895",
+ "contract_files": {
+  "files": {
+   "native_kernel_contract.json": {
+    "sha256": "4dd602283286e1ddb7393d3fda8a3bf149aa8f2e11374d38206f9ad237c0a3f4",
+    "expected": "4dd602283286e1ddb7393d3fda8a3bf149aa8f2e11374d38206f9ad237c0a3f4",
+    "ok": true
+   },
+   "contract_variants/nested_dq_fp16_simt.json": {
+    "sha256": "e6786349e0fa0f3ff9e484d19cb95b853b0e65d04c3e6e478d5ca3ee15a1c8ae",
+    "expected": "e6786349e0fa0f3ff9e484d19cb95b853b0e65d04c3e6e478d5ca3ee15a1c8ae",
+    "ok": true
+   },
+   "contract_variants/bf16_simt.json": {
+    "sha256": "2a2a79be54307bc82a6636f049a42ffda2ac3f566515114c6a768b08536da878",
+    "expected": "2a2a79be54307bc82a6636f049a42ffda2ac3f566515114c6a768b08536da878",
+    "ok": true
+   },
+   "contract_variants/mma_sm80.json": {
+    "sha256": "de3cbd6113dc6cb5ba2d7832aa6e49acaf9c52ab08eebd7a91b6316f27f99e2f",
+    "expected": "de3cbd6113dc6cb5ba2d7832aa6e49acaf9c52ab08eebd7a91b6316f27f99e2f",
+    "ok": true
+   },
+   "contract_variants/mma_sm75_fp16.json": {
+    "sha256": "05b48e87453af608e87f810160b5201de43bb0b02e955f5b549c0f6ea1069b58",
+    "expected": "05b48e87453af608e87f810160b5201de43bb0b02e955f5b549c0f6ea1069b58",
+    "ok": true
+   },
+   "contract_variants/dequant_linear_fallback.json": {
+    "sha256": "28f68820eca7d825d0e83f643f0fcf50dbf0957fac129e955ca1be14a3a98c59",
+    "expected": "28f68820eca7d825d0e83f643f0fcf50dbf0957fac129e955ca1be14a3a98c59",
+    "ok": true
+   }
+  },
+  "b01_sources": {
+   "bnb_nf4_reference.py": {
+    "sha256": "b31908c20155423e7d5302766f399ccc058ac5b9f8a1bc0dbcd99eebb358b738",
+    "expected": "b31908c20155423e7d5302766f399ccc058ac5b9f8a1bc0dbcd99eebb358b738",
+    "ok": true
+   },
+   "gpu_contract_tests.py": {
+    "sha256": "b00169a82290dc18b4205feedb6e4ad76fef66d77b7038c838f400b9390e52b8",
+    "expected": "b00169a82290dc18b4205feedb6e4ad76fef66d77b7038c838f400b9390e52b8",
+    "ok": true
+   }
+  },
+  "all_ok": true,
+  "invalid_explanation_pointers": [],
+  "b01_run": "runs/B01/20261212T163445Z"
+ },
+ "env": {
+  "cuda_available": false,
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "bitsandbytes": {
+   "wheel_candidates": [
+    "/tmp/claude-0/s/451481194147/scratchpad/b01/whl/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl"
+   ],
+   "wheel": "/tmp/claude-0/s/451481194147/scratchpad/b01/whl/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+   "wheel_sha256": "9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4",
+   "pip_cmd": "/usr/local/bin/python -m pip install --no-index --no-deps --disable-pip-version-check /tmp/claude-0/s/451481194147/scratchpad/b01/whl/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl --target /tmp/b02_bnb_tn6byfka",
+   "pip_rc": 0,
+   "pip_tail": "Processing /tmp/claude-0/s/451481194147/scratchpad/b01/whl/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl\nInstalling collected packages: bitsandbytes\nSuccessfully installed bitsandbytes-0.51.0\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\n",
+   "how": "installed_offline_from_wheel",
+   "version": "0.51.0",
+   "file": "/tmp/b02_bnb_tn6byfka/bitsandbytes/__init__.py"
+  },
+  "native": "bitsandbytes 0.51.0 cpu backend"
+ },
+ "cpu_tests": {
+  "returncode": 0,
+  "tail": [
+   "18 passed in 2.84s"
+  ]
+ },
+ "tc": {
+  "TC-B02-01": {
+   "quant": {
+    "random_mixture:float16": {
+     "n": 65569,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 64,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 64
+      },
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "gt_set:b00_values:float16": {
+     "n": 2779,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 165,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 2,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 165
+      },
+      "absmax": {
+       "NONFINITE_UB": 2
+      },
+      "deq": {}
+     }
+    },
+    "gt_set:random_normal_odd:float16": {
+     "n": 16481,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "gt_set:random_scaled:float16": {
+     "n": 4096,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "random_mixture:bfloat16": {
+     "n": 65569,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 64,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 64
+      },
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "gt_set:b00_values:bfloat16": {
+     "n": 2779,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 136,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 2,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 136
+      },
+      "absmax": {
+       "NONFINITE_UB": 2
+      },
+      "deq": {}
+     }
+    },
+    "gt_set:random_normal_odd:bfloat16": {
+     "n": 16481,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "gt_set:random_scaled:bfloat16": {
+     "n": 4096,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "random_mixture:float32": {
+     "n": 65569,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 64,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 64
+      },
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "gt_set:b00_values:float32": {
+     "n": 2779,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 136,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 2,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 128,
+       "UNEXPLAINED": 8
+      },
+      "absmax": {
+       "NONFINITE_UB": 2
+      },
+      "deq": {}
+     }
+    },
+    "gt_set:random_normal_odd:float32": {
+     "n": 16481,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "gt_set:random_scaled:float32": {
+     "n": 4096,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    }
+   },
+   "gemm": [
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 74,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 51,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": false,
+     "bias": true,
+     "bit_mismatch": 67,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 44,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": true,
+     "bias": false,
+     "bit_mismatch": 68,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": true,
+     "bias": true,
+     "bit_mismatch": 80,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 73,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 50,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": false,
+     "bias": true,
+     "bit_mismatch": 73,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 47,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": true,
+     "bias": false,
+     "bit_mismatch": 79,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 128,
+     "K": 896,
+     "nested": true,
+     "bias": true,
+     "bit_mismatch": 76,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 35,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 34,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": false,
+     "bias": true,
+     "bit_mismatch": 36,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 25,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": true,
+     "bias": false,
+     "bit_mismatch": 35,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": true,
+     "bias": true,
+     "bit_mismatch": 38,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 37,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 29,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": false,
+     "bias": true,
+     "bit_mismatch": 43,
+     "nonfinite_out_native": 0,
+     "fakequant_model_mismatch": 20,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": true,
+     "bias": false,
+     "bit_mismatch": 41,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 64,
+     "K": 1088,
+     "nested": true,
+     "bias": true,
+     "bit_mismatch": 39,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    }
+   ],
+   "note": "NF4 has no integer accumulation (/activation_quantization/enabled=false, /accumulation/accumulator_dtype=FP32): the exact check is the bitwise fp32-accumulated, fp16/bf16-cast SIMT output"
+  },
+  "TC-B02-02": {
+   "quant": {
+    "nf4_threshold_boundary:float16": {
+     "n": 896,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {},
+      "deq": {}
+     }
+    },
+    "nf4_threshold_boundary_negated:float16": {
+     "n": 896,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {},
+      "deq": {}
+     }
+    },
+    "nf4_threshold_boundary:bfloat16": {
+     "n": 896,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {},
+      "deq": {}
+     }
+    },
+    "nf4_threshold_boundary_negated:bfloat16": {
+     "n": 896,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {},
+      "deq": {}
+     }
+    },
+    "nf4_threshold_boundary:float32": {
+     "n": 896,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 31,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 45,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 30,
+       "UNEXPLAINED": 1
+      },
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {
+       "THRESHOLD_NOT_MIDPOINT": 21,
+       "UNEXPLAINED": 24
+      },
+      "deq": {}
+     }
+    },
+    "nf4_threshold_boundary_negated:float32": {
+     "n": 896,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {},
+      "deq": {}
+     }
+    },
+    "threshold_literal_discriminators:float32": {
+     "n": 64,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 8,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 9,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 8
+      },
+      "absmax": {},
+      "fp64lit": {},
+      "midpoint": {
+       "THRESHOLD_NOT_MIDPOINT": 3,
+       "UNEXPLAINED": 6
+      },
+      "deq": {}
+     }
+    }
+   },
+   "dequant": [
+    {
+     "n": 6144,
+     "mismatch": 0,
+     "absmax_halfway_of": "float16",
+     "out_dtype": "float16",
+     "exact_ties_in_set": 32
+    },
+    {
+     "n": 6144,
+     "mismatch": 0,
+     "absmax_halfway_of": "float16",
+     "out_dtype": "bfloat16",
+     "exact_ties_in_set": 32
+    },
+    {
+     "n": 6144,
+     "mismatch": 0,
+     "absmax_halfway_of": "float16",
+     "out_dtype": "float32",
+     "exact_ties_in_set": 32
+    },
+    {
+     "n": 6144,
+     "mismatch": 0,
+     "absmax_halfway_of": "bfloat16",
+     "out_dtype": "float16",
+     "exact_ties_in_set": 32
+    },
+    {
+     "n": 6144,
+     "mismatch": 0,
+     "absmax_halfway_of": "bfloat16",
+     "out_dtype": "bfloat16",
+     "exact_ties_in_set": 32
+    },
+    {
+     "n": 6144,
+     "mismatch": 0,
+     "absmax_halfway_of": "bfloat16",
+     "out_dtype": "float32",
+     "exact_ties_in_set": 32
+    }
+   ],
+   "gemm": [
+    {
+     "M": 1,
+     "N": 32,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_product_tie",
+     "dtype": "float16",
+     "rows": 32
+    },
+    {
+     "M": 1,
+     "N": 32,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_product_near_tie",
+     "dtype": "float16",
+     "rows": 32
+    },
+    {
+     "M": 1,
+     "N": 96,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_scale_cast_tie",
+     "dtype": "float16",
+     "rows": 96
+    },
+    {
+     "M": 1,
+     "N": 22,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 11,
+     "nonfinite_out_native": 0,
+     "case": "simt_weight_lut_product_tie",
+     "dtype": "float16",
+     "rows": 22
+    },
+    {
+     "M": 1,
+     "N": 26,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 15,
+     "nonfinite_out_native": 0,
+     "case": "simt_weight_lut_product_near_tie",
+     "dtype": "float16",
+     "rows": 26
+    },
+    {
+     "M": 1,
+     "N": 32,
+     "K": 64,
+     "nested": false,
+     "bias": true,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_output_cast_bias_tie",
+     "dtype": "float16",
+     "rows": 32,
+     "exact_output_ties": 16
+    },
+    {
+     "M": 1,
+     "N": 32,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_product_tie",
+     "dtype": "bfloat16",
+     "rows": 32
+    },
+    {
+     "M": 1,
+     "N": 32,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_product_near_tie",
+     "dtype": "bfloat16",
+     "rows": 32
+    },
+    {
+     "M": 1,
+     "N": 96,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_scale_cast_tie",
+     "dtype": "bfloat16",
+     "rows": 96
+    },
+    {
+     "M": 1,
+     "N": 20,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 8,
+     "nonfinite_out_native": 0,
+     "case": "simt_weight_lut_product_tie",
+     "dtype": "bfloat16",
+     "rows": 20
+    },
+    {
+     "M": 1,
+     "N": 26,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 16,
+     "nonfinite_out_native": 0,
+     "case": "simt_weight_lut_product_near_tie",
+     "dtype": "bfloat16",
+     "rows": 26
+    },
+    {
+     "M": 1,
+     "N": 32,
+     "K": 64,
+     "nested": false,
+     "bias": true,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "case": "simt_output_cast_bias_tie",
+     "dtype": "bfloat16",
+     "rows": 32,
+     "exact_output_ties": 16
+    }
+   ]
+  },
+  "TC-B02-03": {
+   "quant": {
+    "special_values:float16": {
+     "n": 640,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 227,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 2,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 99,
+       "RCP_APPROX_UNVERIFIED": 128
+      },
+      "absmax": {
+       "NONFINITE_UB": 2
+      },
+      "deq": {}
+     },
+     "blocks": [
+      "all_zero",
+      "all_negzero",
+      "one_nan",
+      "all_nan",
+      "pos_inf",
+      "neg_inf",
+      "subnormal_only",
+      "subnormal_plus_one",
+      "neg_absmax",
+      "equal_pm"
+     ]
+    },
+    "extreme_scale:float16": {
+     "n": 768,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 407,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 215,
+       "RCP_APPROX_UNVERIFIED": 192
+      },
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "saturation_pm_absmax:float16": {
+     "n": 1536,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 1024,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 640,
+       "RCP_APPROX_UNVERIFIED": 384
+      },
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "special_values:bfloat16": {
+     "n": 640,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 291,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 3,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 99,
+       "RCP_APPROX_UNVERIFIED": 192
+      },
+      "absmax": {
+       "NONFINITE_UB": 2,
+       "UNEXPLAINED": 1
+      },
+      "deq": {}
+     },
+     "blocks": [
+      "all_zero",
+      "all_negzero",
+      "one_nan",
+      "all_nan",
+      "pos_inf",
+      "neg_inf",
+      "subnormal_only",
+      "subnormal_plus_one",
+      "neg_absmax",
+      "equal_pm"
+     ]
+    },
+    "extreme_scale:bfloat16": {
+     "n": 768,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 309,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 1,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 1,
+       "RCP_APPROX_UNVERIFIED": 128,
+       "UNEXPLAINED": 180
+      },
+      "absmax": {
+       "UNEXPLAINED": 1
+      },
+      "deq": {}
+     }
+    },
+    "saturation_pm_absmax:bfloat16": {
+     "n": 1536,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 640,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 2,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 128,
+       "RCP_APPROX_UNVERIFIED": 256,
+       "UNEXPLAINED": 256
+      },
+      "absmax": {
+       "UNEXPLAINED": 2
+      },
+      "deq": {}
+     }
+    },
+    "special_values:float32": {
+     "n": 640,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 291,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 3,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "NONFINITE_UB": 99,
+       "RCP_APPROX_UNVERIFIED": 192
+      },
+      "absmax": {
+       "NONFINITE_UB": 2,
+       "UNEXPLAINED": 1
+      },
+      "deq": {}
+     },
+     "blocks": [
+      "all_zero",
+      "all_negzero",
+      "one_nan",
+      "all_nan",
+      "pos_inf",
+      "neg_inf",
+      "subnormal_only",
+      "subnormal_plus_one",
+      "neg_absmax",
+      "equal_pm"
+     ]
+    },
+    "extreme_scale:float32": {
+     "n": 768,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": false,
+     "code_mismatch": 378,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 2,
+     "dequant_mismatch": 53,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 128,
+       "UNEXPLAINED": 250
+      },
+      "absmax": {
+       "UNEXPLAINED": 2
+      },
+      "deq": {
+       "UNEXPLAINED": 53
+      }
+     }
+    },
+    "saturation_pm_absmax:float32": {
+     "n": 1536,
+     "packed_bytes_equal": false,
+     "absmax_bits_equal": false,
+     "dequant_bits_equal": true,
+     "code_mismatch": 640,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 4,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {
+       "RCP_APPROX_UNVERIFIED": 256,
+       "UNEXPLAINED": 384
+      },
+      "absmax": {
+       "UNEXPLAINED": 4
+      },
+      "deq": {}
+     }
+    }
+   },
+   "dequant": [
+    {
+     "n": 1024,
+     "mismatch": 0,
+     "out_dtype": "float16"
+    },
+    {
+     "n": 1024,
+     "mismatch": 0,
+     "out_dtype": "bfloat16"
+    },
+    {
+     "n": 1024,
+     "mismatch": 136,
+     "out_dtype": "float32"
+    }
+   ],
+   "gemm": [
+    {
+     "M": 1,
+     "N": 15,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 9,
+     "case": "simt_extremes",
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 8,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 24,
+     "case": "simt_nonfinite_activation",
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 15,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 6,
+     "case": "simt_extremes",
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 8,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 24,
+     "case": "simt_nonfinite_activation",
+     "dtype": "bfloat16"
+    }
+   ]
+  },
+  "TC-B02-04": {
+   "quant": {
+    "numel=1:float16": {
+     "n": 1,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=63:float16": {
+     "n": 63,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=64:float16": {
+     "n": 64,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=65:float16": {
+     "n": 65,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=129:float16": {
+     "n": 129,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=1025:float16": {
+     "n": 1025,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "shape=[3, 21]:float16": {
+     "n": 63,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "shape=[5, 65]:float16": {
+     "n": 325,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=1:bfloat16": {
+     "n": 1,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=63:bfloat16": {
+     "n": 63,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=64:bfloat16": {
+     "n": 64,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=65:bfloat16": {
+     "n": 65,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=129:bfloat16": {
+     "n": 129,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=1025:bfloat16": {
+     "n": 1025,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "shape=[3, 21]:bfloat16": {
+     "n": 63,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "shape=[5, 65]:bfloat16": {
+     "n": 325,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=1:float32": {
+     "n": 1,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=63:float32": {
+     "n": 63,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=64:float32": {
+     "n": 64,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=65:float32": {
+     "n": 65,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=129:float32": {
+     "n": 129,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "numel=1025:float32": {
+     "n": 1025,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "shape=[3, 21]:float32": {
+     "n": 63,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    },
+    "shape=[5, 65]:float32": {
+     "n": 325,
+     "packed_bytes_equal": true,
+     "absmax_bits_equal": true,
+     "dequant_bits_equal": true,
+     "code_mismatch": 0,
+     "rn_model_code_mismatch": 0,
+     "absmax_mismatch": 0,
+     "dequant_mismatch": 0,
+     "fp64lit_model_mismatch": 0,
+     "midpoint_model_mismatch": 0,
+     "by_key": {
+      "code": {},
+      "absmax": {},
+      "deq": {}
+     }
+    }
+   },
+   "gemm": [
+    {
+     "M": 1,
+     "N": 1,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 1,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 1,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 1,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 1,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 1,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 1,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 4,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 3,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 4,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 11,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 4,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 3,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 4,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 8,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 4,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 3,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 4,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 7,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 4,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 5,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 6,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 5,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 7,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 3,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 3,
+     "N": 5,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 8,
+     "nonfinite_out_native": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 1,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 1,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 1,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 0,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 1,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 1,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 1,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 1,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 4,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 4,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 6,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 4,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 4,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 7,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 4,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 4,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 6,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 2,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 5,
+     "K": 64,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 6,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 4,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 5,
+     "K": 1024,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 7,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 3,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 3,
+     "N": 5,
+     "K": 1088,
+     "nested": false,
+     "bias": false,
+     "bit_mismatch": 8,
+     "nonfinite_out_native": 0,
+     "dtype": "bfloat16"
+    }
+   ],
+   "out_of_scope": [
+    {
+     "M": 4,
+     "N": 129,
+     "K": 1088,
+     "reason": "M",
+     "bitwise_equal_to_simt_emulation": 196,
+     "n": 516,
+     "max_err_over_bound": 0.014230177928124366,
+     "outside_bound": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 96,
+     "reason": "K",
+     "bitwise_equal_to_simt_emulation": null,
+     "n": 5,
+     "max_err_over_bound": 0.012027642381585305,
+     "outside_bound": 0,
+     "dtype": "float16"
+    },
+    {
+     "M": 4,
+     "N": 129,
+     "K": 1088,
+     "reason": "M",
+     "bitwise_equal_to_simt_emulation": 212,
+     "n": 516,
+     "max_err_over_bound": 0.05932426842130776,
+     "outside_bound": 0,
+     "dtype": "bfloat16"
+    },
+    {
+     "M": 1,
+     "N": 5,
+     "K": 96,
+     "reason": "K",
+     "bitwise_equal_to_simt_emulation": null,
+     "n": 5,
+     "max_err_over_bound": 0.1231369603667746,
+     "outside_bound": 0,
+     "dtype": "bfloat16"
+    }
+   ]
+  },
+  "TC-B02-05": {
+   "trials": [
+    {
+     "linear": "layers.0.self_attn.q_proj",
+     "N": 896,
+     "K": 896,
+     "row": 610,
+     "block": 1,
+     "weight_quant_parity": {
+      "n": 802816,
+      "packed_bytes_equal": true,
+      "absmax_bits_equal": true,
+      "dequant_bits_equal": true,
+      "code_mismatch": 0,
+      "rn_model_code_mismatch": 0,
+      "absmax_mismatch": 0,
+      "dequant_mismatch": 0,
+      "fp64lit_model_mismatch": 0,
+      "midpoint_model_mismatch": 0,
+      "by_key": {
+       "code": {},
+       "absmax": {},
+       "deq": {}
+      }
+     },
+     "seconds": 1.55,
+     "positions": [
+      62,
+      33,
+      0,
+      5
+     ],
+     "alt_codes": [
+      7,
+      4,
+      6,
+      9
+     ],
+     "midpoint_distance": [
+      0.0009464584290981293,
+      0.0010943859815597534,
+      0.0012541823089122772,
+      0.003323987126350403
+     ],
+     "C": 16,
+     "T": 128,
+     "native_verified_outputs": 2048,
+     "native_bit_mismatch": 706,
+     "s_fq": [
+      0.019847465842396612,
+      0.01986743362579009,
+      0.02000214486468676,
+      0.020011723068170936,
+      0.020018452344399137,
+      0.020036979268288298,
+      0.020178840581396563,
+      0.02018697792537643,
+      0.019959457658565525,
+      0.019976941590072513,
+      0.02012221516761297,
+      0.02012930951921066,
+      0.020135736791612877,
+      0.02015177986361555,
+      0.020304203515367603,
+      0.020309857007460977
+     ],
+     "s_nat": [
+      0.019806084777172713,
+      0.019884450086973034,
+      0.020025276910325514,
+      0.02002897336754594,
+      0.020012595701055347,
+      0.020033395715579105,
+      0.020198654907066238,
+      0.02020231485524565,
+      0.020030985899728734,
+      0.019952859100709538,
+      0.020162634625558118,
+      0.02013578394502691,
+      0.02016179159796888,
+      0.02017333424190465,
+      0.02026409960786807,
+      0.020346911739795137
+     ],
+     "s_fq32": [
+      0.01984746290214866,
+      0.019867438328697334,
+      0.020002145940010714,
+      0.020011731762022887,
+      0.020018463351530274,
+      0.02003697678196731,
+      0.02017884885347701,
+      0.02018698413892641,
+      0.019959454141077478,
+      0.019976942269405724,
+      0.020122222368139948,
+      0.02012930174072579,
+      0.020135732399684695,
+      0.020151779036321222,
+      0.02030421534899152,
+      0.020309850011413118
+     ],
+     "metrics": {
+      "top1_fq": 0,
+      "top1_nat": 0,
+      "top1_agree": true,
+      "kendall_tau_b": 0.8666666666666667,
+      "pairwise_reversals": 8,
+      "n_pairs": 120,
+      "native_regret": 0.0,
+      "native_score_spread": 0.0005408269626224239,
+      "regret_over_spread": 0.0,
+      "regret_over_best_native_score": 0.0,
+      "verified_bitwise": false,
+      "real_discrepancy": false,
+      "control_fq32_top1_agree": true,
+      "control_fq32_tau": 1.0,
+      "control_fq32_reversals": 0
+     }
+    },
+    {
+     "linear": "layers.0.self_attn.q_proj",
+     "N": 896,
+     "K": 896,
+     "row": 768,
+     "block": 2,
+     "weight_quant_parity": {
+      "n": 802816,
+      "packed_bytes_equal": true,
+      "absmax_bits_equal": true,
+      "dequant_bits_equal": true,
+      "code_mismatch": 0,
+      "rn_model_code_mismatch": 0,
+      "absmax_mismatch": 0,
+      "dequant_mismatch": 0,
+      "fp64lit_model_mismatch": 0,
+      "midpoint_model_mismatch": 0,
+      "by_key": {
+       "code": {},
+       "absmax": {},
+       "deq": {}
+      }
+     },
+     "seconds": 1.57,
+     "positions": [
+      43,
+      31,
+      15,
+      8
+     ],
+     "alt_codes": [
+      9,
+      6,
+      12,
+      3
+     ],
+     "midpoint_distance": [
+      4.395842552185059e-06,
+      0.0004529021680355072,
+      0.0014920234680175781,
+      0.003140971064567566
+     ],
+     "C": 16,
+     "T": 128,
+     "native_verified_outputs": 2048,
+     "native_bit_mismatch": 1236,
+     "s_fq": [
+      0.00026219123655385506,
+      0.0002612552655685984,
+      0.00026439217751669325,
+      0.0002634421650360881,
+      0.00026490436441790004,
+      0.00026404974445463745,
+      0.0002671396399623318,
+      0.0002662709785037208,
+      0.00025502494616039045,
+      0.0002543054076597931,
+      0.00025719884352368394,
+      0.00025646526352773814,
+      0.0002575755721050687,
+      0.0002569373846264654,
+      0.0002597838040499558,
+      0.0002591315750760041
+     ],
+     "s_nat": [
+      0.0002624353713650242,
+      0.00026136666389128176,
+      0.0002643820080807344,
+      0.00026360309733787165,
+      0.00026523589608180257,
+      0.00026412874978704937,
+      0.0002671294717996943,
+      0.0002665499092895273,
+      0.0002549920242266114,
+      0.00025449791550558737,
+      0.00025728261739222963,
+      0.0002563761057170548,
+      0.0002576715580405261,
+      0.0002570632465391477,
+      0.0002599764272179921,
+      0.0002591437637837615
+     ],
+     "s_fq32": [
+      0.0002621908314902916,
+      0.0002612548335641391,
+      0.0002643917851898108,
+      0.00026344169991184425,
+      0.0002649039320477789,
+      0.00026404931907459816,
+      0.0002671392298897707,
+      0.0002662705390706743,
+      0.000255024522988849,
+      0.0002543050098567836,
+      0.0002571984346845451,
+      0.0002564649220684415,
+      0.00025757514126152956,
+      0.00025693699452719425,
+      0.0002597834205113313,
+      0.0002591311971431763
+     ],
+     "metrics": {
+      "top1_fq": 9,
+      "top1_nat": 9,
+      "top1_agree": true,
+      "kendall_tau_b": 1.0,
+      "pairwise_reversals": 0,
+      "n_pairs": 120,
+      "native_regret": 0.0,
+      "native_score_spread": 1.2631556294106952e-05,
+      "regret_over_spread": 0.0,
+      "regret_over_best_native_score": 0.0,
+      "verified_bitwise": false,
+      "real_discrepancy": false,
+      "control_fq32_top1_agree": true,
+      "control_fq32_tau": 1.0,
+      "control_fq32_reversals": 0
+     }
+    }
+   ],
+   "assets": {
+    "model_dir": "/tmp/claude-0/s/451481194147/scratchpad/assets/m/Qwen__Qwen2.5-0.5B",
+    "model_revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+    "model_safetensors_sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342",
+    "calibration": {
+     "source": "/tmp/claude-0/s/451481194147/scratchpad/hfroot/d/allenai__c4/en/c4-validation.00000-of-00008.json",
+     "deviation": "c4 train shard not found (en/c4-train.00000-of-01024.json); same sampler on c4 validation"
+    },
+    "calibration_ids_sha256": "62945dad4968cdbf6fd7901fe69726781c1deb504d388821c8e36e182b045e2b",
+    "layers.0.self_attn.q_proj:input_nonfinite": 0
+   },
+   "summary": {
+    "n_trials": 2,
+    "n_candidates_per_trial": 16,
+    "all_verified_bitwise": false,
+    "n_top1_disagree": 0,
+    "n_real_discrepancy": 0,
+    "mean_kendall_tau_b": 0.9333333333333333,
+    "max_regret_over_spread": 0.0,
+    "max_regret_over_best_native_score": 0,
+    "control_fq32_top1_disagree": 0,
+    "classification": "PARITY_ONLY_ENGINEERING"
+   }
+  }
+ },
+ "b01_gt_suite": {},
+ "b01_gt_suite_error": null,
+ "b01_gt_failures_classified": {},
+ "errors": {},
+ "atlas_comparisons": [
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 65570,
+   "n_mismatch": 64
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1025,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 65569,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2780,
+   "n_mismatch": 165
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 44,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 2779,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 16482,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 258,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 16481,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 4096,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4096,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 65570,
+   "n_mismatch": 64
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1025,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 65569,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2780,
+   "n_mismatch": 136
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 44,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 2779,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 16482,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 258,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 16481,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 4096,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4096,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 65570,
+   "n_mismatch": 64
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1025,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random_mixture",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 65569,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2780,
+   "n_mismatch": 136
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 44,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:b00_values",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 2779,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 16482,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 258,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_normal_odd",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 16481,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 4096,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "gt_set:random_scaled",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4096,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias0",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 74
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias0",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 128,
+   "n_mismatch": 51
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 67
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 128,
+   "n_mismatch": 44
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested1:bias0",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 68
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested1:bias1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 80
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias0",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 73
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias0",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 128,
+   "n_mismatch": 50
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 73
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested0:bias1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 128,
+   "n_mismatch": 47
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested1:bias0",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 79
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:128x896:M1:nested1:bias1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 128,
+   "n_mismatch": 76
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias0",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 35
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias0",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 64,
+   "n_mismatch": 34
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 36
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 64,
+   "n_mismatch": 25
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested1:bias0",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 35
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested1:bias1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 38
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias0",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 37
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias0",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 64,
+   "n_mismatch": 29
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 43
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested0:bias1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_model_fakequant_fp32",
+   "n_compared": 64,
+   "n_mismatch": 20
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested1:bias0",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 41
+  },
+  {
+   "tc": "TC-B02-01",
+   "case": "random:64x1088:M1:nested1:bias1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 39
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 14,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 14,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 14,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 14,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 896,
+   "n_mismatch": 31
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 14,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 896,
+   "n_mismatch": 45
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 14,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "nf4_threshold_boundary_negated",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 896,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "threshold_literal_discriminators",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 8
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "threshold_literal_discriminators",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "threshold_literal_discriminators",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_fp64_literals",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "threshold_literal_discriminators",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_model_midpoint",
+   "n_compared": 64,
+   "n_mismatch": 9
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "threshold_literal_discriminators",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "dequant_absmax_halfway_float16",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 6144,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "dequant_absmax_halfway_float16",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 6144,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "dequant_absmax_halfway_float16",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 6144,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "dequant_absmax_halfway_bfloat16",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 6144,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "dequant_absmax_halfway_bfloat16",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 6144,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "dequant_absmax_halfway_bfloat16",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 6144,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_product_tie",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 32,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_product_near_tie",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 32,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_scale_cast_tie",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 96,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_weight_lut_product_tie",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 22,
+   "n_mismatch": 11
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_weight_lut_product_near_tie",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 26,
+   "n_mismatch": 15
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_output_cast_bias_tie",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 32,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_product_tie",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 32,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_product_near_tie",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 32,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_scale_cast_tie",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 96,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_weight_lut_product_tie",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 20,
+   "n_mismatch": 8
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_weight_lut_product_near_tie",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 26,
+   "n_mismatch": 16
+  },
+  {
+   "tc": "TC-B02-02",
+   "case": "simt_output_cast_bias_tie",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 32,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 640,
+   "n_mismatch": 227
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 10,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 640,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 768,
+   "n_mismatch": 407
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 12,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 768,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1536,
+   "n_mismatch": 1024
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 24,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1536,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 640,
+   "n_mismatch": 291
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 10,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 640,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 768,
+   "n_mismatch": 309
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 12,
+   "n_mismatch": 1
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 768,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1536,
+   "n_mismatch": 640
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 24,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1536,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 640,
+   "n_mismatch": 291
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 10,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "special_values",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 640,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 768,
+   "n_mismatch": 378
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 12,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "extreme_scale",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 768,
+   "n_mismatch": 53
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1536,
+   "n_mismatch": 640
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 24,
+   "n_mismatch": 4
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "saturation_pm_absmax",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1536,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "dequant_extreme_absmax",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1024,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "dequant_extreme_absmax",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1024,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "dequant_extreme_absmax",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1024,
+   "n_mismatch": 136
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "simt_extremes",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "simt_nonfinite_activation",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 24,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "simt_extremes",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-03",
+   "case": "simt_nonfinite_activation",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 24,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 63,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 66,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 65,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 130,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 3,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 129,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1026,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 17,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1025,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 63,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 326,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 6,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 325,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 63,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 66,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 65,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 130,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 3,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 129,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1026,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 17,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1025,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 63,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 326,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "bfloat16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 6,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "bfloat16",
+   "op": "dequantize_4bit",
+   "quantity": "value(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 325,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=63",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 63,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=64",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 66,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 2,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=65",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 65,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 130,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 3,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=129",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 129,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1026,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 17,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "numel=1025",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1025,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 64,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=3x21",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 63,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 326,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "float32",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 6,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "shape=5x65",
+   "dtype": "float32",
+   "op": "dequantize_4bit",
+   "quantity": "value(float32 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 325,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K64:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K64:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 3,
+   "n_mismatch": 1
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1024:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1024:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 3,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1088:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1088:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 3,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K64:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K64:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 12,
+   "n_mismatch": 11
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1024:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1024:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 12,
+   "n_mismatch": 8
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1088:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1088:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 12,
+   "n_mismatch": 7
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K64:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 5,
+   "n_mismatch": 4
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K64:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 6
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1024:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 5,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1024:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 7
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1088:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 5,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1088:M3",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 8
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "above_tile_m:N129:K1088:M4",
+   "dtype": "float16",
+   "op": "gemm_4bit(non-SIMT)",
+   "quantity": "output(float16)",
+   "comparison": "native_vs_SIMT_emulator+tolerance",
+   "n_compared": 516,
+   "n_mismatch": 320
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "k_unaligned:N5:K96:M1",
+   "dtype": "float16",
+   "op": "gemm_4bit(non-SIMT)",
+   "quantity": "output(float16)",
+   "comparison": "native_vs_SIMT_emulator+tolerance",
+   "n_compared": 5,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K64:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K64:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 3,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1024:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1024:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 3,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1088:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 1,
+   "n_mismatch": 1
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N1:K1088:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 3,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K64:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K64:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 12,
+   "n_mismatch": 6
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1024:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1024:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 12,
+   "n_mismatch": 7
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1088:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 4,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N4:K1088:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 12,
+   "n_mismatch": 6
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K64:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 5,
+   "n_mismatch": 2
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K64:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 6
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1024:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 5,
+   "n_mismatch": 4
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1024:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 7
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1088:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 5,
+   "n_mismatch": 3
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "N5:K1088:M3",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(bfloat16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 15,
+   "n_mismatch": 8
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "above_tile_m:N129:K1088:M4",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(non-SIMT)",
+   "quantity": "output(bfloat16)",
+   "comparison": "native_vs_SIMT_emulator+tolerance",
+   "n_compared": 516,
+   "n_mismatch": 304
+  },
+  {
+   "tc": "TC-B02-04",
+   "case": "k_unaligned:N5:K96:M1",
+   "dtype": "bfloat16",
+   "op": "gemm_4bit(non-SIMT)",
+   "quantity": "output(bfloat16)",
+   "comparison": "native_vs_SIMT_emulator+tolerance",
+   "n_compared": 5,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-05",
+   "case": "weights:layers.0.self_attn.q_proj",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "code(nibble, incl. pad)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 802816,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-05",
+   "case": "weights:layers.0.self_attn.q_proj",
+   "dtype": "float16",
+   "op": "quantize_4bit",
+   "quantity": "absmax(fp32 bits)",
+   "comparison": "native_vs_emulator_RN",
+   "n_compared": 12544,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-05",
+   "case": "weights:layers.0.self_attn.q_proj",
+   "dtype": "float16",
+   "op": "dequantize_4bit",
+   "quantity": "value(float16 bits)",
+   "comparison": "native_vs_emulator",
+   "n_compared": 802816,
+   "n_mismatch": 0
+  },
+  {
+   "tc": "TC-B02-05",
+   "case": "layers.0.self_attn.q_proj:row610:blk1",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator(candidates)",
+   "n_compared": 2048,
+   "n_mismatch": 706
+  },
+  {
+   "tc": "TC-B02-05",
+   "case": "layers.0.self_attn.q_proj:row768:blk2",
+   "dtype": "float16",
+   "op": "gemm_4bit(SIMT)",
+   "quantity": "output(float16 bits)",
+   "comparison": "native_vs_emulator(candidates)",
+   "n_compared": 2048,
+   "n_mismatch": 1236
+  }
+ ],
+ "atlas_summary": {
+  "TC-B02-01": {
+   "EXPLAINED": 253,
+   "EXPLAINED_UB": 435,
+   "UNEXPLAINED": 1141
+  },
+  "TC-B02-02": {
+   "EXPLAINED": 62,
+   "UNEXPLAINED": 81
+  },
+  "TC-B02-03": {
+   "EXPLAINED_UB": 1288,
+   "EXPLAINED": 1856,
+   "UNEXPLAINED": 1271
+  },
+  "TC-B02-04": {
+   "UNEXPLAINED": 132,
+   "OUT_OF_PRIMARY_SCOPE": 624
+  },
+  "TC-B02-05": {
+   "UNEXPLAINED": 1942
+  },
+  "B01-GT": {}
+ },
+ "gate": {
+  "status": "BLOCKED",
+  "blocked_reason": null,
+  "kcq_method_claim": "N/A (smoke)",
+  "kcq_classification": "PARITY_ONLY_ENGINEERING",
+  "b03_release": false
+ },
+ "timings": {
+  "bnb": 2.8,
+  "cpu_tests": 3.6,
+  "TC-B02-01": 12.6,
+  "TC-B02-02": 1.8,
+  "TC-B02-03": 0.4,
+  "TC-B02-04": 2.1,
+  "TC-B02-05": 14.2,
+  "total": 37.6
+ },
+ "resources": {
+  "max_rss_mb": 3749.0,
+  "cuda_max_mem_gb": null
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "status": "DONE",
+ "node": "K04_Q",
+ "job_id": "akv-k04-q-b2-r1",
+ "cfg": {
+  "model": "M1",
+  "bits": 2,
+  "candidate": "akv-v2-regsolver",
+  "rescue_lams": [
+   0.01,
+   0.1
+  ],
+  "node": "K04_Q",
+  "job_id": "akv-k04-q-b2-r1",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 32.3,
+  "capture_s": 2.4,
+  "sim_s": 961.7,
+  "eval_s": 56.7,
+  "total_s": 1068.8
+ },
+ "wall_s": 1068.8,
+ "peak_vram_gb": 5.16,
+ "artifacts": {
+  "docs.json": "3fdace619412a7dcdbb2c18cc305c65a62b419c4b29a9a8f649ca8ef32f490f1",
+  "k04_b2.jsonl": "c78dc7c4ab00717bbc8651c4c1b0b00611aa171230f3c0c0f24c7956f11db17b"
+ },
+ "code_sha": "83432a9109df-99c7a92b9a56",
+ "utc": "2026-12-12T22:12:49Z",
+ "model": {
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "src": "asset",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 32.3,
+  "config_sha": "af178a903fb1a4f8"
+ }
+}

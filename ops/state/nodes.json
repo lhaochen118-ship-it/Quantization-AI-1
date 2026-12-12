@@ -42,20 +42,21 @@
    "active": true,
    "evidence_ref": "tracks/akv/state/evidence/K04_Q.json",
    "gate_result": {
-    "status": "FAIL",
-    "utc": "2026-12-12T21:15:16Z"
+    "status": "PASS",
+    "utc": "2026-12-12T22:14:25Z"
    },
    "review": {
     "by": "orchestrator-agent",
     "reason": "single preregistered solver rescue (PREREG addendum 2026-12-12 b), akv-v2-regsolver",
     "utc": "2026-12-12T21:43:07Z"
    },
-   "status": "PENDING"
+   "status": "PASS"
   },
   "K05_L": {
    "status": "PENDING"
   },
   "K05_Q": {
+   "active": true,
    "status": "PENDING"
   },
   "K06_L": {

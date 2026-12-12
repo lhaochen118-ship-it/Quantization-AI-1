@@ -1,7 +1,7 @@
 # Lỗi đã mắc — Cơ chế nền tảng Kaggle: metadata, API, rate limit, logs, dataset, offline
 
 > Định dạng và cách thêm mục: [`README.md`](README.md). Thêm mục mới vào cuối nhóm phù hợp, ID duy nhất.
-> Tổng: 48 mục.
+> Tổng: 54 mục.
 > Bản GỘP 11/12/2026 từ các nhánh repo cũ (claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f (= claude/robust-fisher-seqnorm-allocation), gpu-tier-quant): hợp mọi mục `### <ID>`; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm của nhánh khác ghi ở "Bổ sung (nhánh X)". Tên tài khoản thật đã ẩn danh.
 
 ## Dự án Quantization-AI (qlab V10–V14, hướng B/C; quy tắc HMM đã áp dụng vào qlab: HMMREF) (18 mục)
@@ -284,3 +284,25 @@
 - **Nguồn:** phiên Quantization-AI-1, 11/12/2026 17:33 UTC (task `start_qtri.sh` status killed: "background time limit").
 - **Chuyện gì xảy ra:** `run_in_background` không đặt `timeout` → mặc định 30 phút → tiến trình orchestrator bị dừng giữa chừng (slot có thể bỏ trống tới lượt kiểm tra sau).
 - **Quy tắc:** chạy orchestrator tách rời (`setsid nohup ops/start_qtri.sh &`), và một watcher nền riêng (`while pgrep ...; do sleep 20; done`, timeout tối đa 2 h) để đánh thức agent khi nó thoát; mỗi lượt check-in đặt lại watcher.
+
+### NEW-20261212-Q6 — Orchestrator tự thoát vì "attention" → 8 giờ không đẩy job
+- **Nguồn:** Quantization-AI-1, 11/12 17:52Z → 12/12 02:05Z (`EXIT for attention: [... nogpu-k02]`).
+- **Quy tắc:** orchestrator KHÔNG được thoát khi còn job sống; attention chỉ ghi vào `attention.json`. Chỉ thoát khi kẹt (không job sống + attention cũ).
+
+### NEW-20261212-Q7 — Watcher `while pgrep -f "<pattern>"` tự khớp chính dòng lệnh của nó → không bao giờ báo
+- **Quy tắc:** theo dõi bằng PID (`while kill -0 $PID`) hoặc pattern neo đầu `^python3 -u ops/qtri.py loop`.
+
+### NEW-20261212-Q8 — Container/worker khởi động lại giết orchestrator tách rời (setsid không cứu được)
+- **Nguồn:** 12/12 ~09:5xZ và ~10:49Z → 11:29Z (uptime 8 phút). `/tmp/qtri_work` còn nguyên.
+- **Quy tắc:** check-in dự phòng định kỳ (send_later) phải khởi động lại orchestrator; state trên đĩa giúp tiếp tục không mất job.
+
+### NEW-20261212-Q9 — Race gate → dispatch: job đẩy với cfg dựng TRƯỚC khi gate ghi selections.json
+- **Nguồn:** R03_O ×3 seed chạy `gptq` thay vì `rtn` đã khóa ở R02_O → kết quả H1 không hợp lệ, phải chạy lại.
+- **Quy tắc:** sau khi bất kỳ gate nào chạy, dựng lại `jobs(sel)` của track đó trước khi dispatch; đối chiếu cfg trong kernel đã đẩy với jobs.py hiện tại sau mỗi lần sửa.
+
+### NEW-20261212-Q10 — Hàng đợi RTX theo tài khoản: tài khoản dùng nhiều chờ 50–60+ phút, tài khoản mới chạy ngay
+- **Bằng chứng:** k09/k11 "queued 0 min"; k03/k04 nhiều lần >35 phút; huỷ+đẩy lại làm mất vị trí hàng đợi.
+- **Quy tắc:** rải job (mỗi tài khoản 1 GPU job trước, ưu tiên tài khoản ít push trong 12 h); timeout hàng đợi RTX 60 phút (chủ dự án, 12/12).
+
+### NEW-20261212-Q11 — Lệnh CLI chạy không có token làm lộ tên tài khoản trong state ẩn danh
+- **Quy tắc:** ẩn danh cả khóa dict; không ghi bản ẩn danh khi không có bảng alias; grep tên/token trước mỗi commit.

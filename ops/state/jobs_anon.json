@@ -48,7 +48,7 @@
   "pushed_at": 1797075046.049653,
   "shape": "rtx",
   "slug": "akv-k03-q-b2",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 2
  },
@@ -65,7 +65,7 @@
   "pushed_at": 1797075050.228858,
   "shape": "rtx",
   "slug": "akv-k03-q-b3",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 2
  },
@@ -82,7 +82,7 @@
   "pushed_at": 1797075054.4483995,
   "shape": "rtx",
   "slug": "akv-k03-q-b4",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "AKV",
   "tries": 2
  },
@@ -272,7 +272,7 @@
   "pushed_at": 1797075062.5824513,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld1",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 3
  },
@@ -311,7 +311,7 @@
   "pushed_at": 1797075066.5332649,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld3",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 3
  },
@@ -329,7 +329,7 @@
   "pushed_at": 1797075058.5320776,
   "shape": "rtx",
   "slug": "cdq-e05v2-pw",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 3
  },
@@ -380,7 +380,7 @@
   "pushed_at": 1797075070.6252313,
   "shape": "rtx",
   "slug": "req-r02-q",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "REQ",
   "tries": 11
  },

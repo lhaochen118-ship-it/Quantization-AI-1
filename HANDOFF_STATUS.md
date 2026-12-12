@@ -1,6 +1,6 @@
 # HANDOFF_STATUS — Trạng thái nghiên cứu đầy đủ (CDQ / AKV / REQ)
 
-- Repo: `Quantization-AI-1`, nhánh `claude/hopeful-knuth-68qyvp`. Thời điểm chốt: **2026-12-12 ~10:30 UTC**.
+- Repo: `Quantization-AI-1`, nhánh `claude/hopeful-knuth-68qyvp`. Thời điểm chốt: **2026-12-12 ~10:30 UTC**; kiểm toán độ đầy đủ và cập nhật trạng thái tới **~11:25 UTC** (các mục §0.4, §1.8, §2.8, §3.9, §4.1, §5.4 và các dòng ghi "cập nhật 10:40Z").
 - Nguồn kế hoạch gốc: `handoff_v3.1/` (bản giải nén của `Quantization_Triple_Research_Handoff_V3.1_CriticalFirst.zip`).
 - Quy ước: mọi con số trong tài liệu này lấy từ file được trích dẫn (đường dẫn tương đối từ gốc repo). Những gì chỉ đến từ lời coordinator (không có file) được ghi rõ **[coordinator, chưa có file]**. Tài khoản Kaggle chỉ gọi bằng alias `kNN`.
 - Phân loại bằng chứng (theo `tracks/cdq/state/RESEARCH_STATE.md` dòng 3): *identity đã kiểm* / *synthetic đo được* (không phải bằng chứng LLM) / *giả thuyết chưa kiểm* / *kết quả LLM đo được* / *âm tính* / *bị chặn*.
@@ -15,6 +15,7 @@
 1. **CDQ** (lượng tử hoá trọng số giữ chênh lệch biên quyết định trên cặp phản thực): *hiện tượng* đã được xác nhận trên LLM (E03_Q PASS, 8 cặp quantizer tách được R_cov với CI loại 0). *Phương pháp*: E05-v1 FAIL (không có hàm mục tiêu vi phân nào khả thi). Chủ dự án duyệt **một lần pivot duy nhất** (PREREG v1.3: δ² không chuẩn hoá, λD ∈ {1,3,10}). E05-v2 đang chạy: 1/4 shard xong (λD=10), 3 shard đang xếp hàng. **E05-v2 FAIL ⇒ kết thúc claim phương pháp, chuyển path E (atlas khám phá).**
 2. **AKV** (bù sai số K–V đối kháng trong KV cache): K01, K02 và K08 (novelty, sơ bộ) đều PASS. K02 phải chạy 3 lần: bf16 FAIL, fp32 one-pass FAIL, rồi `simc` PASS lúc 10:04Z. Sau đó K03_Q (3 shard) đã được đẩy và đang xếp hàng. **Chưa có bằng chứng LLM nào về cơ chế AKV.**
 3. **REQ** (trao đổi route chuyên gia cho MoE lượng tử hoá): R03_O FAIL H1. Phần trao đổi gộp 3 seed = **3.20%** [CI 3.10%, 3.33%], dưới ngưỡng 5%. Chủ dự án duyệt chạy họ Q (Qwen1.5-MoE) làm phép thử H1 thứ hai với cùng ngưỡng (`QTRI_FORCE`). R02_Q đã bị đẩy lại 10 lần vì hàng đợi và vẫn đang xếp hàng. **Phát hiện mới trong lúc viết tài liệu (F-REQ-1, §3.6):** R03_O chạy bằng quantizer **GPTQ**, trong khi R02_O đã chọn và khoá **RTN**. Nguyên nhân là một race trong `ops/qtri.py`. Phát hiện này cần chủ dự án quyết định trước khi coi R03_O FAIL là phán quyết cuối.
+   - **Cập nhật 10:40Z (đã xử lý):** race đã sửa (`ops/qtri.py` bước 2b, dòng ~685); bản GPTQ bị đánh dấu INVALID (review 10:39:41Z) và chuyển sang `tracks/req/results_superseded/req-r03-o-s{17,29,43}-gptq-race/` làm dữ liệu chẩn đoán; `nodes.json` đưa R03_O về PENDING; 3 shard RTN đã đẩy lại lúc 10:40Z (cfg `"quant": "rtn"` đã kiểm trong `/tmp/qtri_work/kernels/req-r03-o-s*/script.py`). Do đó **chưa có phán quyết H1 hợp lệ cho họ O**; hậu duệ R04_O–RG_O không còn BLOCKED mà PENDING. Lưu ý: `tracks/req/state/evidence/R03_O.json` vẫn là bản FAIL của lần chạy GPTQ và sẽ bị ghi đè khi gate lần chạy RTN (F-OPS-9) — cần lưu thành `R03_O_gptq_race.json` trước.
 
 ### 0.2 Bảng trạng thái 57 node đợt 1 (theo `handoff_v3.1/job_graph_all.csv`, wave=1)
 
@@ -62,7 +63,13 @@ Cột "Loại" là priority type trong `handoff_v3.1/PRIORITY_ALL.csv`.
 | K09R_Q | 2 | PENDING | 3 seed |
 | K09T_Q | 2 | PENDING | runtime |
 | KG_Q | 2 | PENDING (gate NEEDS_REVIEW) | |
-| K03_L … K09T_L (7 node) | 2 | PENDING | chờ K06_Q + K08 (`PRIORITY_ALL.csv`) |
+| K03_L | 2 | PENDING (đã code, 3 shard b2/b3/b4) | chờ K02 (khoa học) + dispatch K06_Q;K08 (`PRIORITY_ALL.csv`) |
+| K04_L | 2 | PENDING (đã code, 1 shard; ghi `K04_L.m`) | sau K03_L |
+| K05_L | 2 | PENDING (đã code, 1 shard) | sau K04_L |
+| K06_L | 2 | PENDING (đã code, mech + shift) | sau K05_L |
+| K07_L | 2 | PENDING (đã code, 2k + 8k) | sau K06_L |
+| K09R_L | 2 | PENDING (đã code, 3 seed) | sau K07_L |
+| K09T_L | 2 | PENDING (đã code, runtime) | sau K07_L |
 | KG_L | 2 | PENDING | |
 | KG_ALL | 2 | PENDING | |
 
@@ -73,19 +80,27 @@ Cột "Loại" là priority type trong `handoff_v3.1/PRIORITY_ALL.csv`.
 | R01 | 1 | **PASS** | `tracks/req/state/evidence/R01.json` |
 | R03N | 1 | **PASS (sơ bộ, có điều kiện)** | `tracks/req/state/novelty/R03N_AUDIT.md` |
 | R02_O | 1 | **PASS** | chọn `R02_O.quant = rtn` (`tracks/req/state/selections.json`) |
-| R03_O | 1 | **FAIL** (H1) | 3.20% < 5%; chạy bằng GPTQ, không phải RTN (F-REQ-1) |
-| R04_O, R05_O, R06_O | 1 | **BLOCKED** (hậu duệ của FAIL) | `nodes.json` vẫn ghi PENDING |
-| R07_O, R08_O, R09_O, RG_O | 2 | **BLOCKED** | như trên |
+| R03_O | 1 | **RUNNING** (chạy lại RTN, 3 shard xếp hàng từ 10:40Z trên k11/k04/k05); lần chạy GPTQ = **INVALID** (FAIL H1 3.20% < 5%, chỉ còn là chẩn đoán) | F-REQ-1; `nodes.json` PENDING + review 10:39:41Z |
+| R04_O, R05_O, R06_O | 1 | PENDING (chờ R03_O-RTN; trước 10:40Z là BLOCKED) | đã code |
+| R07_O, R08_O, R09_O, RG_O | 2 | PENDING (như trên) | đã code (RG_O = gate NEEDS_REVIEW) |
 | R02_Q | 2 | **RUNNING** (xếp hàng, ép bằng `QTRI_FORCE`) | đẩy 10 lần từ 03:53Z |
 | R03_Q | 2 | PENDING (ép bằng `QTRI_FORCE`) | cần `R02_Q.quant` |
-| R04_Q … R09_Q, RG_Q | 2 | PENDING | chỉ chạy nếu R03_Q PASS H1 |
+| R04_Q | 2 | PENDING (đã code, 3 shard CPU) | sau R03_Q; chỉ có ý nghĩa nếu R03_Q PASS H1 |
+| R05_Q | 2 | PENDING (đã code) | H2; sau R04_Q |
+| R06_Q | 2 | PENDING (đã code) | H3; sau R05_Q |
+| R07_Q | 2 | PENDING (đã code) | H5 + chất lượng dev; sau R06_Q |
+| R08_Q | 2 | PENDING (đã code, 3 seed) | sau R07_Q |
+| R09_Q | 2 | PENDING (đã code) | fold/parity; sau R06_Q |
+| RG_Q | 2 | PENDING (gate NEEDS_REVIEW) | sau R03/R05–R09_Q + R03N |
 
-Tổng 57 node:
+Tổng 57 node (bản lúc ~10:30Z, trước khi xử lý F-REQ-1):
 - **10 PASS**: E01, E02, CN, E03_Q, K01, K02, K08, R01, R03N, R02_O.
 - **1 FAIL**: R03_O.
 - **3 RUNNING**: E05, K03_Q, R02_Q.
 - **7 BLOCKED**: R04_O–R09_O, RG_O.
 - **36 PENDING**: CDQ 12, AKV 16, REQ 8. Không node đợt 1 nào ở trạng thái NOT CODED: mọi node thực nghiệm đợt 1 đều có shard trong `jobs.py`, còn node gate (CG/KG/RG) được tính trong `gates.py`.
+
+**Tổng 57 node sau cập nhật 10:40Z (hiện hành):** 10 PASS (như trên); **0 FAIL**; **4 RUNNING** (E05-v2 3/4 shard xếp hàng, K03_Q 3 shard, R02_Q, R03_O-RTN 3 shard); **0 BLOCKED**; **43 PENDING** (CDQ 12, AKV 16, REQ 15). Trạng thái job lấy từ `/tmp/qtri_work/state.json` (ghi lần cuối 10:49Z): QUEUED = `cdq-e05v2-{pw,ld1,ld3}`, `akv-k03-q-b{2,3,4}`, `req-r02-q`, `req-r03-o-s{17,29,43}`; DONE = 15 job còn lại. **Quan sát lúc kiểm toán 11:22Z:** không thấy tiến trình `qtri`/python nào đang chạy (`ps aux`), nên các job QUEUED trên Kaggle không được theo dõi/gate cho tới khi orchestrator được khởi động lại — cần kiểm ngay (quy tắc §5.3 mục 1). Chưa rõ nguyên nhân (container khởi động lại hay bị dừng chủ động) **[chưa xác minh]**.
 
 ### 0.3 Đợt 2 (91 node): đã code / chưa code
 
@@ -93,9 +108,107 @@ Tổng 57 node:
 |---|---|---|
 | CDQ | E12_Q/L, E14_Q/L, E15_Q/L | E10, E11 (thiếu Qwen2.5-7B / Llama-3.1-8B); E13B/E13 (OmniQuant, EfficientQAT, QuIP#, AQLM, QDPO, Jacobian-matching); E16 (OOD generator); E17; E18/E19 (có điều kiện); E20 (kernel); E12S_*; CFREEZE/E21–E23 (`tracks/cdq/state/RESEARCH_STATE.md` dòng 41–42) |
 | AKV | K13_Q/L, K14_Q/L, K15_Q/L, K17_Q/L | K10/K11 (Qwen2.5-7B / Llama-3.1-8B), K12B (code chính thức KIVI/KVQuant/OptR/Argus), K12, K16, K20, K13S/K17S, K18/K19, KFREEZE/K21–K23 (`tracks/akv/state/RESEARCH_STATE.md` dòng 24) |
-| REQ | R13_O/Q, R14_O/Q, R15_O/Q | R12B/R12 (baseline ngoài mạnh), R17 (cơ chế nhân quả), R10/R11/R11M/R11M0 (scale: Qwen3-30B-A3B, Mixtral-8x7B), R16 (OOD), R18/R19 (rescue có điều kiện), R20+, RALL/RFREEZE/R21–R23 (`tracks/req/state/NEXT_ACTIONS.md` dòng 7) |
+| REQ | R13_O/Q, R14_O/Q, R15_O/Q | R12B/R12 (baseline ngoài mạnh), R17 (cơ chế nhân quả), R10/R11M/R11M0 (scale: Qwen3-30B-A3B, Mixtral-8x7B), R11 (OLMoE full-depth: asset đã có, chỉ chưa code), R16 (OOD), R18/R19 (rescue có điều kiện), R20+, RALL/RFREEZE/R21–R23 (`tracks/req/state/NEXT_ACTIONS.md` dòng 7) |
 
 Asset đã staging (`ops/assets/specs.json`): Qwen2.5-0.5B/1.5B (+Instruct), Llama-3.2-3B (+Instruct), OLMoE-1B-7B-0924, Qwen1.5-MoE-A2.7B (2 phần), dữ liệu C4/WikiText-2/ARC/… **Chưa có**: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Qwen3-30B-A3B-Base, Mixtral-8x7B, code baseline chính thức.
+
+### 0.4 Dòng trạng thái từng node đợt 2 (91 node, kiểm toán 2026-12-12)
+
+Nguồn: `handoff_v3.1/job_graph_all.csv` (wave=2), `handoff_v3.1/PRIORITY_ALL.csv` (cột `additional_dispatch_pass`), shard liệt kê bằng cách gọi `jobs({})` của `ops/releases/<t>/code/jobs.py`, gate trong `ops/releases/<t>/code/gates.py`. **Cả 91 node đều PENDING trong `ops/state/nodes.json`; không node nào READY/RUNNING/đã có kết quả**, vì mọi node đợt 2 đều phụ thuộc (trực tiếp hoặc gián tiếp) vào E05/E06/E07 (CDQ), K03–K07 (AKV) hoặc R03–R09 (REQ) chưa PASS. Tổng: **20 node đã code có shard**, 4 node chỉ có gate review (R18/R19), 4 node quyết định (CFREEZE/KFREEZE/RFREEZE/RALL), **63 node chưa code** (trong đó 13 bị chặn trực tiếp vì thiếu asset/code baseline). Tất cả loại ưu tiên = 2.
+
+| Node | Job | Phụ thuộc (khoa học; + dispatch) | Code / chặn |
+|---|---|---|---|
+| E10 | Qwen 7B scale | CG_Q | CHƯA CODE; bị chặn asset (thiếu Qwen2.5-7B-Instruct) |
+| E11 | Llama 8B scale | CG_L | CHƯA CODE; bị chặn asset (thiếu Llama-3.1-8B-Instruct) |
+| E12_Q | W2/W4 small model | E06, E07, E03_Q, CN | **đã code**: 2 shard w2/w4 |
+| E12S_Q | Scale bitwidth shard | E12_Q, E10 | CHƯA CODE |
+| E13B_Q | Strong external baseline | E02 (+dispatch: E06, E07, CN, E03_Q) | CHƯA CODE; bị chặn asset (chưa staging code chính thức OmniQuant/EfficientQAT/QuIP#/AQLM/QDPO) |
+| E13_Q | Closest prior-art comparisons | E13B_Q, CG_Q, CN | CHƯA CODE |
+| E14_Q | Ablations | E06, E07, E03_Q | **đã code**: 7 shard |
+| E15_Q | Calibration efficiency | E06, E07, E03_Q | **đã code**: 4 shard n256–n2048 |
+| E16_Q | OOD pilot | E10, CG_Q | CHƯA CODE |
+| E17_Q | Scale mechanism | E04_Q, E10 | CHƯA CODE |
+| E18_Q | Tail rescue | E14_Q | CHƯA CODE |
+| E19_Q | Mixed-bit rescue | E12_Q, CN | CHƯA CODE |
+| E20_Q | Serving benchmark | E02, E10 | CHƯA CODE |
+| E12_L | W2/W4 small model | E06, E07, E03_L, CN | **đã code**: 2 shard w2/w4 |
+| E12S_L | Scale bitwidth shard | E12_L, E11 | CHƯA CODE |
+| E13B_L | Strong external baseline | E02 (+dispatch: E06, E07, CN, E03_L) | CHƯA CODE; bị chặn asset (như E13B_Q) |
+| E13_L | Closest prior-art comparisons | E13B_L, CG_L, CN | CHƯA CODE |
+| E14_L | Ablations | E06, E07, E03_L | **đã code**: 7 shard |
+| E15_L | Calibration efficiency | E06, E07, E03_L | **đã code**: 4 shard n256–n2048 |
+| E16_L | OOD pilot | E11, CG_L | CHƯA CODE |
+| E17_L | Scale mechanism | E04_L, E11 | CHƯA CODE |
+| E18_L | Tail rescue | E14_L | CHƯA CODE |
+| E19_L | Mixed-bit rescue | E12_L, CN | CHƯA CODE |
+| E20_L | Serving benchmark | E02, E11 | CHƯA CODE |
+| CFREEZE | Candidate freeze | CG_ALL, E10, E11, E12_Q, E12_L, E12S_Q, E12S_L, E13_Q, E1… | node quyết định (không phải GPU job); chưa có logic |
+| E21 | Locked final benchmarks | CFREEZE | CHƯA CODE |
+| E22 | Reproduction | E21 | CHƯA CODE |
+| E23 | Failure atlas | E21, E22, E17_Q, E17_L, E20_Q, E20_L | CHƯA CODE |
+| K10 | Qwen 7B scale | KG_Q | CHƯA CODE; bị chặn asset (thiếu Qwen2.5-7B) |
+| K11 | Llama 8B scale | KG_L | CHƯA CODE; bị chặn asset (thiếu Llama-3.1-8B) |
+| K12B_Q | External baseline | K02 (+dispatch: K06_Q, K08) | CHƯA CODE; bị chặn asset (chưa staging code chính thức KIVI/KVQuant/OptR/Argus) |
+| K12_Q | Strong comparison | K12B_Q, K05_Q, K06_Q, K08 | CHƯA CODE |
+| K13_Q | Bitwidth sensitivity | K05_Q, K06_Q, K08 | **đã code**: 3 shard b2/b3/b4 |
+| K13S_Q | Scale bitwidth shard | K13_Q, K10 | CHƯA CODE |
+| K14_Q | Mechanistic factorial | K03_Q, K04_Q, K05_Q (+dispatch: K06_Q) | **đã code**: 1 shard b2 |
+| K15_Q | Anchor design | K04_Q, K05_Q, K06_Q | **đã code**: 1 shard b2 |
+| K16_Q | Long-context dev | K06_Q, K07_Q, K08, K10 | CHƯA CODE |
+| K17_Q | Head mechanism | K03_Q, K04_Q (+dispatch: K06_Q) | **đã code**: 1 shard b2 |
+| K17S_Q | Scale head mechanism | K17_Q, K10 | CHƯA CODE |
+| K18_Q | Tail rescue | K05_Q, K06_Q | CHƯA CODE |
+| K19_Q | Mixed precision | K13_Q, K08 | CHƯA CODE |
+| K20_Q | Packed serving | K02, K07_Q, K09T_Q, K10 | CHƯA CODE |
+| K12B_L | External baseline | K02 (+dispatch: K06_L, K08) | CHƯA CODE; bị chặn asset (như K12B_Q) |
+| K12_L | Strong comparison | K12B_L, K05_L, K06_L, K08 | CHƯA CODE |
+| K13_L | Bitwidth sensitivity | K05_L, K06_L, K08 | **đã code**: 3 shard b2/b3/b4 |
+| K13S_L | Scale bitwidth shard | K13_L, K11 | CHƯA CODE |
+| K14_L | Mechanistic factorial | K03_L, K04_L, K05_L (+dispatch: K06_L) | **đã code**: 1 shard b2 |
+| K15_L | Anchor design | K04_L, K05_L, K06_L | **đã code**: 1 shard b2 |
+| K16_L | Long-context dev | K06_L, K07_L, K08, K11 | CHƯA CODE |
+| K17_L | Head mechanism | K03_L, K04_L (+dispatch: K06_L) | **đã code**: 1 shard b2 |
+| K17S_L | Scale head mechanism | K17_L, K11 | CHƯA CODE |
+| K18_L | Tail rescue | K05_L, K06_L | CHƯA CODE |
+| K19_L | Mixed precision | K13_L, K08 | CHƯA CODE |
+| K20_L | Packed serving | K02, K07_L, K09T_L, K11 | CHƯA CODE |
+| KFREEZE | Candidate freeze | KG_ALL, K10, K11, K12_Q, K12_L, K13_Q, K13_L, K13S_Q, K13… | node quyết định (không phải GPU job); chưa có logic |
+| K21 | Final benchmarks | KFREEZE | CHƯA CODE |
+| K22 | Reproduction | K21 | CHƯA CODE |
+| K23 | Failure atlas | K21, K22, K17S_Q, K17S_L, K20_Q, K20_L | CHƯA CODE |
+| R12B_O | Baseline prep | R02_O (+dispatch: R06_O, R03N) | CHƯA CODE; bị chặn asset (chưa staging code GEMQ/MoEQuant/OPERA/MENDS) |
+| R12_O | Strong baselines | RG_O, R12B_O | CHƯA CODE |
+| R13_O | Bitwidth pilots | R05_O, R06_O, R03N | **đã code**: 2 shard w2/w4 |
+| R14_O | Oracle ablations | R03_O, R04_O (+dispatch: R06_O) | **đã code**: 3 shard CPU s17/29/43 |
+| R15_O | Learnability/efficiency | R05_O, R06_O | **đã code**: 2 shard n2048/n32768 |
+| R17_O | Causal mechanism | R03_O, R04_O (+dispatch: R06_O) | CHƯA CODE |
+| R18_O | Ranking rescue | R05_O | chỉ có gate review trong `gates.py` (trigger R05 FAIL + capacity CI>0), không có shard |
+| R19_O | Load rescue | R07_O | chỉ có gate review trong `gates.py` (trigger R07 FAIL tải + R06 PASS), không có shard |
+| R11 | OLMoE full-depth | RG_O | CHƯA CODE |
+| R16_O | OOD validation | R11, R07_O | CHƯA CODE |
+| R17S_O | Scale mechanism | R11, R17_O | CHƯA CODE |
+| R13S_O | Scale bitwidth optional | R11, R13_O | CHƯA CODE |
+| R20_O | Hardware benchmark | R11, R09_O | CHƯA CODE |
+| R12B_Q | Baseline prep | R02_Q (+dispatch: R06_Q, R03N) | CHƯA CODE; bị chặn asset (như R12B_O) |
+| R12_Q | Strong baselines | RG_Q, R12B_Q | CHƯA CODE |
+| R13_Q | Bitwidth pilots | R05_Q, R06_Q, R03N | **đã code**: 2 shard w2/w4 |
+| R14_Q | Oracle ablations | R03_Q, R04_Q (+dispatch: R06_Q) | **đã code**: 3 shard CPU s17/29/43 |
+| R15_Q | Learnability/efficiency | R05_Q, R06_Q | **đã code**: 2 shard n2048/n32768 |
+| R17_Q | Causal mechanism | R03_Q, R04_Q (+dispatch: R06_Q) | CHƯA CODE |
+| R18_Q | Ranking rescue | R05_Q | chỉ có gate review trong `gates.py` (trigger), không có shard |
+| R19_Q | Load rescue | R07_Q | chỉ có gate review trong `gates.py` (trigger), không có shard |
+| R10 | Qwen 30B scale | RG_Q | CHƯA CODE; bị chặn asset (thiếu Qwen3-30B-A3B-Base) |
+| R16_Q | OOD validation | R10, R07_Q | CHƯA CODE |
+| R17S_Q | Scale mechanism | R10, R17_Q | CHƯA CODE |
+| R13S_Q | Scale bitwidth optional | R10, R13_Q | CHƯA CODE |
+| R20_Q | Hardware benchmark | R10, R09_Q | CHƯA CODE |
+| R11M0 | Mixtral smoke optional | RG_O, R03N | CHƯA CODE; bị chặn asset (thiếu Mixtral-8x7B (+ smoke bộ nhớ, BF16 ~94 GB)) |
+| R11M | Mixtral external transfer optional | R11M0 | CHƯA CODE; bị chặn asset (thiếu Mixtral-8x7B) |
+| RALL | Cross-family gate | RG_O, RG_Q, R10, R11, R12_O, R12_Q | node quyết định (không phải GPU job); chưa có logic |
+| RFREEZE | Final freeze | RALL, R13_O, R14_O, R15_O, R16_O, R17_O, R17S_O, R18_O, R… | node quyết định (không phải GPU job); chưa có logic |
+| R21 | Locked final | RFREEZE | CHƯA CODE |
+| R22 | Reproduction | R21 | CHƯA CODE |
+| R23 | Paper evidence report | R21, R22, R20_O, R20_Q | CHƯA CODE |
 
 ---
 
@@ -414,6 +527,37 @@ File `tracks/cdq/state/PREREG.md` (threshold_version hiện tại `CDQ-PREREG-v1
 - Ước tính thời gian `est_h` (lấy từ `ops/releases/cdq/code/jobs.py`) đang quá cao. Thời gian chạy thực đo được chỉ 3–9 phút mỗi shard (`*/out/meta.json` `wall_s`: E03 185–257 s, E05 419–522 s). Cần thay bằng số đo.
 - Đợt 2 còn phải code: E10/E11, E13B/E13, E16, E17, E20 (`NEXT_ACTIONS.md` mục 4). Kiểm tra novelty lại (re-audit CN) trước CFREEZE.
 
+### 1.8 Bổ sung kiểm toán (mục còn thiếu so với nguồn)
+
+**Từ kế hoạch gốc `handoff_v3.1/01_CDQ/plan.md`:**
+- **Gate 1 (plan §10) — quy tắc dừng/pivot gốc:**
+  - Hiện tượng E03 vắng mặt ⇒ dừng CDQ, không mở rộng GPU. (E03_Q gen-v2 đã PASS nên quy tắc này hiện không kích hoạt.)
+  - Placebo ghép cặp (shuffled) ngang CDQ ⇒ dừng claim novelty chính (kiểm ở E06).
+  - DNR cải thiện nhưng hành vi quyết định (retention/correctness) không ⇒ phân tích theo dải margin, **không** gọi là thành công.
+  - Chỉ solver thất bại ⇒ được **một** fallback có kiểm soát qua E07: Solver B (tối ưu scale `s = softplus(α)+ε`, mã cố định, AdamW lr 1e-4–1e-3, 100–500 bước, có thể gán lại mã gần nhất một lần; STE với trọng số nổi là biến thể limited-QAT riêng). Solver B chỉ hợp lệ nếu ghi rõ phân loại phương pháp và có đối chứng EfficientQAT (plan §04).
+  - Eligibility teacher < 30% ở một family ⇒ sửa generator trên fit/dev, đăng ký lại (đã xảy ra: PREREG v1.2).
+  - ORCHESTRATION §3: E06 FAIL ⇒ không mở scale candidate; phân tích âm vẫn được chạy.
+- **Lưới λ gốc** (plan §03): λK=1, λA=0.25, λD ∈ {0, 0.1, 0.3, 1}, λM ∈ {0, 0.1}, λR=0.01; λD=0 cùng optimizer/dữ liệu là đối chứng then chốt. E05-v1 đã dùng λD ∈ {0, .1, .3, 1}; v1.3 đổi sang {1, 3, 10} với δ² không chuẩn hoá.
+- **Định dạng** (plan §03): affine nhóm 128 theo kênh vào, W3A16 trước rồi W2/W4; bit hiệu dụng = 8 × bytes serialized / N_q (3-bit + scale/zero fp16 ⇒ ~3.25 bit/trọng số trước padding). Không thêm ma trận/adapter; tốc độ phải đo thật.
+- **Mô hình** (plan §08): M0 Qwen2.5-0.5B-Instruct (smoke), M1 Qwen2.5-1.5B-Instruct (screen), M2 Qwen2.5-7B-Instruct (scale), M3 Llama-3.2-3B-Instruct (family 2), M4 Llama-3.1-8B-Instruct (scale, cần quyền truy cập), **M5 Mistral-7B-Instruct-v0.3 (family holdout nếu có — chưa staging, chưa nhắc ở đâu khác trong tài liệu này)**.
+- **Baseline bắt buộc** (plan §08): BF16, RTN, GPTQ, AWQ, OmniQuant, EfficientQAT, QuIP#/AQLM cùng ngân sách bit; so sánh nhân quả cùng init/đồ thị/ngân sách token/solver (λD=0 vs >0), shuffled pairing, margin loss pointwise, Jacobian matching. Benchmark cuối: WikiText-2 test PPL, ARC-C, HellaSwag, PIQA, WinoGrande, MMLU, GSM8K (lm-eval-harness pin phiên bản).
+- **Đối chứng mạnh về dữ liệu** (plan §05 Strong controls): endpoint giống hệt cho pointwise, cạnh xáo trong tầng family/margin, endpoint lấy mẫu lại cùng phân phối biên, nuisance-only, relevant-only, edit token ngẫu nhiên, calib văn bản tự nhiên; **audit thủ công 100 cặp ngẫu nhiên trước freeze** (chưa làm).
+- **Đo lường** (plan §08): bootstrap ghép cặp cụm theo `world_id` 10 000 lần; seed là bản sao hiệu chuẩn, không phải prompt độc lập; Holm cho kiểm định phụ.
+- **Gate 2 / sẵn sàng bài báo** (plan §12, mục tiêu chứ không phải kết quả): cùng bytes và compute hiệu chuẩn, cải thiện so với pointwise khớp và baseline ngoài mạnh nhất (≥ 10% DNR, ≥ 2 pp retention, CI loại 0); cùng chiều trên ≥ 2 family **và** ≥ 2 bit-width kể cả scale ≥ 7B; macro giảm ≤ 1 pp, PPL ≤ 2%; latency trong ±5% median; nếu không tổng quát hoá sang cặp tự nhiên viết độc lập thì không claim độ bền ngữ nghĩa tổng quát.
+- **Phản biện dự kiến** (plan §12): novelty ("chỉ là Jacobian/relational distillation"), lý thuyết ("identity tầm thường"), dữ liệu ("nhãn tổng hợp dạy task"), metric ("tối ưu trực tiếp DNR"), hệ thống ("cùng bit, không nhanh hơn"), tối ưu ("local search yếu"), tổng quát hoá ("chỉ một family"). Mỗi mục có đối chứng tương ứng trong E06/E13/E14/E16/E20.
+- **Quan sát toy phản trực giác** (plan Phụ lục): nhiễu opposite-mode có differential MSE 2.62 nhưng pair sign retention .803, **cao hơn** common-mode (.614) — hiệp phương sai cho biết độ trung thực tương phản, không phải bộ dự đoán tính đúng phổ quát. Lattice toy: mã chọn khác pointwise ở 5% seed (1/20). Đây là lý do bắt buộc anchor/margin/correctness control.
+- **Ngân sách kế hoạch** (plan §10–11, không phải số đo): đợt 1 ~53–117 GPU-h, đợt 2 ~191–437 GPU-h, tổng ~244–554 (+25% dự phòng ≈ 305–693). Thực đo tới nay: mỗi shard GPU 3–9 phút (§1.7).
+
+**Từ `tracks/cdq/state/RESEARCH_STATE.md` (chi tiết cài đặt ảnh hưởng diễn giải, chưa có ở trên):**
+- Quantizer là **bản tự cài lại** cùng định dạng pack: GPTQ-reimpl (không true-sequential, không act-order, damp 1%), AWQ-reimpl (tìm scale + clip, gộp vào RMSNorm/up_proj; **bỏ qua o_proj khi có GQA**). Vì vậy kết luận "AWQ giữ tương phản tốt nhất" ở E03_Q là về các bản tự cài này, không phải bản chính thức.
+- Đã cài sẵn đối chứng Fair-GPTQ (H + a·ΔXΔXᵀ, a = tr(H)/tr(D)) và pairs-as-calibration GPTQ (dùng ở E06 `cdq-e06-gptqv`).
+- Data engine: template split theo hạng SHA-256 (fit 4 / dev 2 / mech 2 / test 1 template mỗi family), split test bị khoá.
+- E04: null matched-RMS trong định dạng (RTN + bước ±1 ngẫu nhiên hợp lệ, smoke ratio ≈ 1.00), khôi phục FP các khối {0, L/3, 2L/3, L−1}.
+
+**Từ kết quả `cdq-e05v2-ld10` (bổ sung số liệu dev, cùng nguồn `out/cells.jsonl`, `meta.json`):** DNR_relevant_all .250, DNR family macro .218, diff_rmse_primary 2.61, correct_pair_rate_relevant .892 (teacher .865), nuisance_abs_drift .781; `arms.jsonl`: ppl_rel_increase .724 (so với FP), dev_objective 46.8; wall 497 s, VRAM đỉnh 26.4 GB, xong 10:10:08Z trên k11 (xếp hàng 0 phút). **Không phải kết quả gate.**
+
+**Thời gian chạy thực các shard E05-v1** (`cdq-e05-*/out/meta.json`): pw 419 s, ld01 463 s, ld03 498 s, ld1 522 s; VRAM 26.4 GB. E03_Q: 185–257 s, 14.9 GB. E02 (gen v2): 187 s.
+
 ---
 
 ## 2. Track AKV — Antagonistic Key–Value Quantization
@@ -583,6 +727,25 @@ Nguồn: `K08_AUDIT.md` §5 và `RESEARCH_STATE.md`.
 - **Bị chặn vì asset:** K10 (Qwen2.5-7B), K11 (Llama-3.1-8B), K12B (code chính thức), K16, K20.
 - **Re-audit novelty** lúc bắt đầu K10/K11 và trước K21.
 
+### 2.8 Bổ sung kiểm toán (mục còn thiếu so với nguồn)
+
+**Từ kế hoạch gốc `handoff_v3.1/02_AKV/plan.md`:**
+- **Cơ sở toán** (plan §01): y'−y = a + b với a = Vᵀ(p'−p), b = ΔVᵀp'; ‖y'−y‖² = ‖a‖² + ‖b‖² + 2⟨a,b⟩ (chính xác ở mọi bit-width). Với q cố định, sửa V tốt hơn keys-only khi và chỉ khi 2⟨a,b⟩ + ‖b‖² < 0. Giới hạn chiếu: ΔV* = −(P')⁺R (ridge: (P_Bᵀ P_B + λI)ΔV_B = −P_Bᵀ R) — chỉ là cận lạc quan trên anchor, không bảo đảm query tương lai. Cận Lipschitz: sai khác đầu ra ≤ (‖V'‖‖K'‖ + ‖V‖‖K‖)‖u−q‖/(2√d). K08 đã xác định các phần này **không** được claim.
+- **Mục tiêu codec** (plan §02): L = mean_j‖y'_j−y_j‖² + λ·mean_i‖V'_i−V_i‖², λ ∈ {0, 0.01, 0.1}, bắt đầu λ=0. Solver: coordinate descent rời rạc, ΔL = 2t⟨P'_{:i}, E_{:c}⟩ + t²‖P'_{:i}‖², chỉ nhận bước giảm thật, 1–3 sweep.
+- **Họ phương pháp thay thế A–F (chỉ sau chẩn đoán, plan §02):** A ridge liên tục → mã gần nhất → polish; B anchor lấy mẫu theo leverage; C objective chéo head GQA; D tóm tắt hạng thấp các query trước (tính bytes); E anchor minimax robust; F tìm mã K trước khi tinh V (biến thể riêng). Theo `RESEARCH_STATE.md`: A có arm `ridgepolish`; C chỉ có dạng chẩn đoán (K17: GQA within-group cross); gần D nhất là probe `stride`; B, E, F chưa thấy trong mô tả code **[suy từ RESEARCH_STATE, chưa đọc code]**.
+- **Thiết kế nhân quả** (plan §03): B=32, R=128, chỉ dùng query đã quan sát trước seal, không giữ lịch sử FP sau seal, mọi probe state/metadata tính vào bytes; reset ở ranh giới tài liệu.
+- **Mô hình và dữ liệu** (plan §06 + PREREG): M0 Qwen2.5-0.5B (K02), M1 Qwen2.5-1.5B (họ Q), M2 Llama-3.2-3B (`unsloth/Llama-3.2-3B`, họ L), M3 Qwen2.5-7B, M4 Llama-3.1-8B. Dev = C4 train shard 00000 sha%4==2 (48 tài liệu, T=1024) + 16 tài liệu tra cứu khoá–giá trị tổng hợp; mech holdout = C4 validation shard 00001 (128 tài liệu); shift = 64 tài liệu nửa sau thay bằng Wikipedia tiếng Đức / code / C4 khác. Benchmark cuối (K21): WikiText-2 test, LongBench, RULER 4k–32k.
+- **Chi tiết A07/A10 trong PREREG** (bổ sung cho bảng §2.3): K07 shard 2k = 32 cửa sổ WikiText-2 **validation** + 16 tài liệu C4 dev + 48 câu truy hồi; shard 8k = 8 cửa sổ + 24 câu; truy hồi chấm exact-match teacher-forced; tăng trưởng allocator ≤ 1 MiB. K09R: mỗi seed 48 tài liệu mech mới (skip 256+48k) + 32 task truy hồi 2k. K09T: backend PyTorch tham chiếu, 1 warmup, 3 lần, prefill chunk 512, 64 token decode.
+- **Định nghĩa PASS đợt 2** (PREREG): K13 = ma trận 2/3/4-bit hợp lệ (identity ≤ 1e-3, 0 rò rỉ), lưu cả biến thể FAIL; K14/K17 = chẩn đoán (PASS = đo hợp lệ, cho phép âm); K15 = hợp lệ, chọn `K15_<F>.anchor` = cấu hình causal/stride tốt nhất trên dev với CI lo > 0 so với RTN. K10/K11/K12B/K16/K20 = BLOCKED (thiếu asset/code chính thức).
+- **Đợt 2 theo kế hoạch** (plan §08, ngân sách kế hoạch): K10/K11 scale 2/3-bit, 3 seed (22–45 GPU-h mỗi node); K12 baseline mạnh KIVI/KVQuant/CQ/AATC-OptR (18–40); K13 bit-width (15–35); K14 factorial (10–24; vẫn chạy làm bằng chứng âm nếu A06 FAIL); K15 anchor 8/16/32, residual 64/128/256 (12–25); K16 ngữ cảnh dài 8k–64k + đổi task (15–36); K17 GQA/post-W_O (8–18); K18 anchor robust/tail, chỉ khi K06 hoặc K16 lộ lỗi đuôi (8–18); K19 mixed precision, chỉ khi 2-bit đồng nhất không đạt Pareto (10–25); K20 serving packed batch 1/4/8 × 2k/8k/32k, 5 warmup + 30 lần (12–30); K21 benchmark khoá (15–35); K22 tái lập môi trường sạch (8–20); K23 atlas thất bại (2–6). Tổng đợt 1 51–120, đợt 2 ~177–402, toàn bộ ~228–522 GPU-h (+25% dự phòng).
+- **Trigger điều kiện** (ORCHESTRATION §4): K18 lấy kết quả cuối của K06 làm trigger (không cần PASS); nếu K06 FAIL riêng vì đuôi ⇒ cứu có giới hạn rồi chạy lại K06/K07 trước scale. K19 mở khi K13 cho thấy Pareto 2-bit đồng nhất thất bại + K08. K06 FAIL vì lý do khác đuôi ⇒ K14/K17 vẫn chạy xong làm chẩn đoán nhưng không scale.
+- **Danh mục 13 công trình trong plan §05**: KIVI, KVQuant, Coupled Quantization, Cache Me If You Must (AQUA-KV), KVTuner, OptR, NOVA-KV (Spend Bits Where Queries Look), AATC, ReadKV, Runtime-Certified Bounded-Error Attention, RefineKV, KV-COBRA, ODM-KV. Toàn bộ đã có trong K08 (§4.1 dưới).
+- **Toy bổ sung** (plan §04): 2-bit tương quan, held-out: RTN .018215, separate .014422, coupled .011500; độc lập: separate .011277, coupled .008686; query dịch chuyển: RTN .097204, separate .098580, coupled .089575 (separate còn **tệ hơn** RTN khi query dịch). 30/30 seed tương quan thắng RTN (không phải claim ý nghĩa thống kê ở mức mô hình).
+
+**Từ `tracks/akv/state/RESEARCH_STATE.md`:** code `code/akv/` gồm `quant.py`, `attn.py`, `model_io.py` (AttentionInterface "akv": ref/trace/sim/inc; `StreamCache` giữ mã packed + metadata fp16 + residual FP, bỏ bản gốc khi seal), `stream.py` (arm rtn/separate/origkey/coupled/shuffled/joint-STE/ridge/ridgepolish + static clip; probe causal/oracle/random/historical), `solver.py`, `nodes.py`. Probe `stride` giảm probe state ~8× ở m=16, R=128. Parity incremental vs simulation ~1e-6 (unit test). **Tệp này còn ghi "no LLM results yet" — lỗi thời** (xem §6.2 mục 6).
+
+**Trạng thái K03_Q:** 3 shard `akv-k03-q-b{2,3,4}` đẩy 10:04:08–10:04:16Z lên k08/k13/k09, vẫn QUEUED ở lần ghi state cuối (10:49Z). Chưa có kết quả nào cho A03.
+
 ---
 
 ## 3. Track REQ — Route-Exchange Quantization (MoE)
@@ -685,7 +848,7 @@ Nguồn: `tracks/req/state/PREREG.md`, `REQ-PREREG-v1`, viết 2026-12-11 trư�
 - VRAM 52.6 GB; oracle .62 s/1k token;
 - `logits_rel_err_req_vs_native` .085 (ghi nhận, không gate).
 
-**R03_O (3 seed 17/29/43, setting qprefix): FAIL ở H1** (gate tính lại, khớp `tracks/req/state/evidence/R03_O.json`):
+**R03_O lần chạy GPTQ (3 seed 17/29/43, setting qprefix; INVALID từ 10:39Z vì sai quantizer đã khoá): FAIL ở H1** (gate tính lại, khớp `tracks/req/state/evidence/R03_O.json`):
 - exchange_frac gộp **.0320**, CI [.0310, .0333], **< .05**.
 - Mọi điều kiện khác đều đạt:
   - mỗi seed dương: .0338 [.0325, .0353], .0305 [.0282, .0334], .0317 [.0301, .0337];
@@ -693,7 +856,7 @@ Nguồn: `tracks/req/state/PREREG.md`, `REQ-PREREG-v1`, viết 2026-12-11 trư�
   - 0 vi phạm nesting;
   - KKT 1.5e-9.
 
-Bảng theo lớp, trung bình 3 seed, đọc từ `req-r03-o-s*/out/r03_summary.json`:
+Bảng theo lớp, trung bình 3 seed, đọc từ `tracks/req/results_superseded/req-r03-o-s*-gptq-race/out/r03_summary.json` (thư mục đã đổi chỗ lúc 10:40Z; **toàn bộ §3.4 về R03_O là lần chạy GPTQ, nay là INVALID về giao thức, chỉ còn giá trị chẩn đoán**):
 
 | Lớp | Setting | Reweight (D_n − D_w)/D_n | **Exchange** (D_w − D_s)/D_n | Pool k+2 | FP-route replay | Swap rate của oracle | D_native/năng lượng teacher |
 |---|---|---|---|---|---|---|---|
@@ -717,13 +880,14 @@ Nhận xét (mô tả):
 - Chủ dự án duyệt chạy **R02_Q/R03_Q (Qwen1.5-MoE-A2.7B)** làm phép thử H1 trên họ thứ hai, với cùng ngưỡng (`ops/start_qtri.sh`: `QTRI_FORCE="REQ/R02_Q REQ/R03_Q"`). Thông thường R02_Q phải chờ R06_O + R03N (`PRIORITY_ALL.csv`).
 - **FAIL trên cả hai pilot ⇒ REQ bị loại** (kill criterion, plan §4).
 - R02_Q: đẩy lần đầu 03:53Z, đến 10:00Z đã đẩy **10 lần** (9 lần queue-timeout hoặc spread-move), vẫn QUEUED (`ops/state/events_anon.log`, `/tmp/qtri_work/state.json`).
-- Hậu duệ R04_O–RG_O bị chặn. R14_O (chẩn đoán CPU từ trace R03) về kỹ thuật vẫn khả thi vì trace đã có, nhưng theo DAG cần R03 + R04.
+- Hậu duệ R04_O–RG_O bị chặn **cho tới 10:40Z**; sau khi lần chạy GPTQ bị huỷ hiệu lực, chúng trở lại PENDING chờ R03_O-RTN. R14_O (chẩn đoán CPU từ trace R03) về kỹ thuật khả thi trên trace, nhưng theo DAG cần R03 + R04.
+- Vì vậy luật "FAIL trên cả hai pilot" hiện **chưa có pilot nào FAIL hợp lệ**: cần kết quả R03_O-RTN và R03_Q.
 
-### 3.6 PHÁT HIỆN MỚI F-REQ-1: R03_O chạy sai quantizer đã khoá (race trong orchestrator). CẦN QUYẾT ĐỊNH
+### 3.6 PHÁT HIỆN MỚI F-REQ-1: R03_O chạy sai quantizer đã khoá (race trong orchestrator). ĐÃ XỬ LÝ lúc 10:40Z (xem cuối mục)
 
 - **Bằng chứng:**
   - `tracks/req/state/selections.json` = `{"R02_O.quant": "rtn"}`, ghi lúc gate R02_O (02:41:54Z, commit `b5753f2`).
-  - `tracks/req/results/req-r03-o-s{17,29,43}/out/meta.json` có `cfg.quant = "gptq"`, và `quant.json` có `"method": "gptq"`.
+  - `tracks/req/results_superseded/req-r03-o-s{17,29,43}-gptq-race/out/meta.json` (trước 10:40Z nằm ở `tracks/req/results/req-r03-o-s*`) có `cfg.quant = "gptq"`, và `quant.json` có `"method": "gptq"`.
   - `ops/releases/req/code/jobs.py` dòng 20: `q = sel.get(f"R02_{f}.quant", "gptq")`, tức mặc định là gptq.
 - **Cơ chế** (`ops/qtri.py`, hàm `cycle`, khoảng dòng 660–720):
   1. Bước 1 dựng `plan` (cfg) từ selections **cũ**.
@@ -741,6 +905,8 @@ Nhận xét (mô tả):
   - (b) Chạy lại R03_O với `rtn`: 3 shard, mỗi shard 8–16 phút thực. Coi bản GPTQ là kết quả phụ.
   - (c) Hoặc viết addendum giải thích. Lựa chọn (b) sạch hơn.
   - Phải sửa (a) **trước khi** R02_Q PASS, nếu không R03_Q sẽ lặp lại lỗi.
+- **Kết quả xử lý (10:39–10:40Z):** (a) đã làm — `ops/qtri.py` bước 2b dựng lại cfg của track vừa gate trước dispatch (commit `d23fdfb`); (b) đã làm — 3 shard RTN đẩy lại; bản GPTQ lưu ở `results_superseded/*-gptq-race`. Chưa có unit test riêng cho race này trong `ops/test_qtri_policy.py` (7 test, không test nào về selection/cfg — kiểm bằng grep) ⇒ nên bổ sung. Đối chiếu của điều phối viên: mọi kernel đã đẩy khác đều khớp `jobs.py` hiện tại (AKV K03_Q, CDQ E05/E05-v2).
+- **Diễn giải phụ của dữ liệu GPTQ (mô tả):** exchange ~3.2% ở W3 GPTQ phù hợp với cờ rủi ro của R03N (arXiv 2612.13752: headroom sửa router gần 0 ở INT3/INT4). Với RTN (dev NLL 2.822, **thấp hơn** GPTQ-reimpl 2.917; FP 2.645) mức hỏng khác nên headroom có thể khác — chưa biết. Bản thân việc GPTQ-reimpl tệ hơn RTN trên OLMoE là một phát hiện âm phụ (khả năng do Hessian lấy từ prefix FP, xem §3.7) **[giả thuyết, chưa kiểm]**.
 
 ### 3.7 Rủi ro
 
@@ -753,13 +919,32 @@ Nhận xét (mô tả):
 ### 3.8 Kế hoạch
 
 - **Ưu tiên:**
-  - quyết định F-REQ-1;
+  - ~~quyết định F-REQ-1~~ — đã xử lý 10:40Z; việc còn lại: gate R03_O-RTN khi 3 shard xong (lưu `R03_O.json` bản GPTQ trước khi gate);
+  - nếu R03_O-RTN PASS H1: R04_O → R05_O → R06_O → (R07_O ∥ R09_O) → R08_O → RG_O như DAG gốc; R02_Q chạy song song (QTRI_FORCE);
   - R02_Q → R03_Q (3 seed).
 - **Nếu R03_Q PASS H1:** chuỗi Q gồm R04_Q → R05_Q (H2; R18 nếu FAIL mà vẫn có dung lượng) → R06_Q → R07_Q ∥ R09_Q → R08_Q → RG_Q.
 - **Nếu R03_Q FAIL (và R03_O vẫn FAIL sau khi chạy lại với RTN):** dừng REQ theo kill criterion. Có thể viết bài phân tích (atlas reweight vs exchange) chỉ khi đánh giá novelty độc lập so với OPERA/"What to Protect" (plan §4).
 - **Chưa code:** R12B/R12, R17, R10/R11, R16, R20+.
 - **Chưa có asset:** Qwen3-30B-A3B, Mixtral (cần kiểm tra smoke bộ nhớ, plan §7).
 - **Re-audit novelty** (R03N-v2) trước RFREEZE, có OpenReview.
+
+### 3.9 Bổ sung kiểm toán (mục còn thiếu so với nguồn)
+
+**Từ kế hoạch gốc `handoff_v3.1/03_REQ/plan.md`:**
+- **Thuật toán ứng viên** (plan §3): (1) checkpoint PTQ khớp (RTN + GPTQ-style), chọn một lưới trên dev rồi đóng băng mã; (2) trên token mẫu lưu h, đầu ra teacher, logit router, top-m đầu ra chuyên gia lượng tử; sinh oracle reweight-only và one-swap; (3) router hiệu chỉnh affine r'(h) = r(h) + ΔW h (+Δb nếu có), init 0, mục tiêu CE(p_oracle, softmax(r'/T)) + λ‖ΔW‖² + μ·KL(tải); T ∈ {0.7, 1, 2}, λ ∈ {1e-5, 1e-3}, μ ∈ {0, 0.1}, tối đa 6 cấu hình chọn theo tầng; nếu không ổn định ⇒ loss xếp hạng cặp (pairwise ranking); (4) router so sánh bắt buộc huấn luyện trực tiếp trên đầu ra teacher; (5) hiệu chuẩn tiến dần trên trạng thái prefix của student, **fold ΔW vào router BF16**, kiểm parity định tuyến; (6) đánh giá cùng k, cùng bytes. PREREG cố định đúng 5 cấu hình/arm (T ∈ {1, .7, 2} → λ 1e-3 → μ .1), AdamW lr 5e-4, batch 256, ≤ 1500 cập nhật/lớp.
+- **Hình học** (plan §2): pool P = top m = min(E, k+4) logit (k+2 và toàn bộ chuyên gia chỉ là độ nhạy); N₁ = các tập k phần tử khác S0 tối đa 1 phần tử (≤ 1 + k(m−k) tập); D_swap ≤ D_weight ≤ D_native (lồng nhau); chứng chỉ hình học: khoảng cách tới bao lồi có cận dưới qua hướng tách; với k=2 có nghiệm đóng theo đoạn. Đây là phát biểu oracle, không suy ra lợi ích downstream.
+- **H4 đầy đủ** (plan §4 + PREREG): giảm excess NLL ≥ 5% (mục tiêu 10%) với CI dương, dev accuracy giảm ≤ 1 pp; **nếu mẫu số excess NLL ≤ 0.005 nats/token thì dùng mức tuyệt đối: cải thiện ≥ 0.002 nats/token, CI dương**.
+- **H2 — danh sách baseline triển khai được** (PREREG): native, imitation, imitation_opera, reweight, direct, placebo, shuffled, noise; recovery tính so với reweight-only đã huấn luyện; oracle (FP-route replay, binary replay, D_weight, D_swap) chỉ báo cáo, không phải baseline. Năng lực exchange có CI loại 0 là điều kiện cần (nếu không: FAIL, không trigger R18).
+- **Mô hình** (plan §7): Pilot O OLMoE-1B-7B-0924; Pilot Q Qwen1.5-MoE-A2.7B; Scale Q Qwen3-30B-A3B-Base (~60 GB BF16); Transfer M Mixtral-8x7B-v0.1 (~94 GB BF16, không giả định vừa 96 GB cho teacher+student — cần layer streaming/offload, batch 1; nếu không được thì dùng OLMoE full-depth (R11) làm family phụ và ghi giới hạn scale). OOD dev: SlimPajama code / không phải tiếng Anh (PREREG Addendum A: codeparrot, wikipedia vi/de). Benchmark cuối: WikiText-2 test, C4 validation, HellaSwag, ARC-C, PIQA, WinoGrande, (MMLU 5-shot chỉ nếu khai báo trước freeze).
+- **Ngân sách kế hoạch** (plan §7, `KE_HOACH_HAI_DOT.md`): đợt 1 (9 nhóm R01–R09, 20 node) 72–160 GPU-h; đợt 2 (14 nhóm R10–R23, 33 node) 220–480; tổng 292–640 GPU-h; R10/R11 30–85 GPU-h mỗi node; giữ 15% cho retry/tái lập. Thực đo: R02_O 432 s; R03 (GPTQ) 479–944 s mỗi seed, VRAM 51.5 GB.
+- **Đợt 2 theo kế hoạch** (plan §9, `GATE_DOT_1_TO_DOT_2.csv`): R10 scale Qwen (1 seed smoke rồi 3 seed); R11 OLMoE full-depth; R11M0 smoke Mixtral (bộ nhớ/capacity/transfer) → R11M; R12B chuẩn bị baseline sau R02, R12 so sánh RTN/GPTQ/AWQ/MoEQuant/GEMQ/OPERA/MENDS cùng bytes/token/FLOPs; R13 W2/W4 (1 seed screen rồi 3 seed cho bit hứa hẹn); R14 ablation oracle (fixed support / one-swap / toàn pool, QP chính xác vs xấp xỉ, m = k+2/k+4); R15 đường cong học 2k/8k/32k; R16 OOD dev; R17 cơ chế nhân quả (can thiệp trọng số vs thành viên, đo suffix KL; trả lời tiền lệ routing-repair 2612.12529), R17S; R18/R19 cứu có điều kiện (**tối đa một lần cứu mỗi family**, phiên bản bất biến mới, chạy lại hậu duệ; cứu PASS không tự biến R05/R07 thành PASS); R20 phần cứng (20 warmup + 100 lần, batch 1/4/16 × context 512/2048/8192; không có kernel ⇒ BLOCKED, chỉ báo cáo độ chính xác); R21 benchmark khoá sau RFREEZE; R22 tái lập; R23 báo cáo bằng chứng (kể cả âm tính). RALL cần cả hai gate local + scale + so sánh mạnh.
+- **Đường dự phòng** (plan §11, chưa có ở trên): **Backup A** — bài khám phá chỉ về hình học nếu capacity oracle và novelty riêng được xác nhận nhưng transfer thất bại; **Backup B** — student xếp hạng có ràng buộc, chỉ sau trigger R18; **Backup C** — target offline có ràng buộc tải, chỉ sau trigger R19. Không chạy biến thể suy đoán thành sweep độc lập.
+- **Ngân hàng 30 ý tưởng** (plan §11; là probe/biến thể, không phải 30 đóng góp): full-pool upper bound, one- vs two-swap, sàn trọng số dương, ràng buộc gain gốc, metric suffix chiếu, độ tương tự góc đầu ra chuyên gia, hạng hiệu dụng bao lồi, phân tầng margin thấp, entropy nhãn oracle, gap train–test oracle, student pairwise ranking, nhãn trọng số gain, đối chứng output trực tiếp, oracle reweight-only, nhãn xáo, swap ngẫu nhiên, cân bằng sử dụng chuyên gia, overlap route vs chất lượng, hiệu quả mẫu trace, prefix teacher sạch vs lượng tử, huấn luyện lớp tuần tự vs độc lập, chẩn đoán bỏ shared expert, sửa norm downstream, độ nhạy bit-width router, gap oracle theo domain, lỗi chuyên gia hiếm, lệch calib, tương tác lượng tử toàn mô hình, occupancy kernel, bytes packed thực. **Chưa ý nào được kiểm trên LLM** ngoài reweight-only/random swap/clean-vs-qprefix (đo trong R03, lần chạy GPTQ INVALID).
+- **Câu chuyện bài báo dự kiến** (plan §12): tiêu đề làm việc "Quantization Changes the Feasible Computation…"; Claim 1 (R03/R04/R14), Claim 2 (R05/R06/R08/R15), Claim 3 (R10–R13/R16/R20–R22). Gỡ claim khi thiếu bằng chứng.
+
+**Từ `tracks/req/state/RESEARCH_STATE.md`:** oracle QP simplex chính xác (FISTA warm start + active-set vector hoá, CPU fp64), RTN và GPTQ-style tự cài (sai số theo cột, batch theo chuyên gia), adapter MoE kiểm tra runtime, `router.py` có các target imitation / OPERA-masked / reweight / swap / placebo / shuffled-in-margin-bin. **R12B và R17 chưa code.** Tệp này vẫn ghi "No GPU/LLM result exists yet" — **lỗi thời**.
+
+**Danh mục R03N cần bổ sung vào plan §6** (`R03N_AUDIT.md` §6): Router KD (2603.02217), What-to-Protect (2612.13752), route-flip study (2608.11212 — làm trên chính OLMoE: lật route có lợi/hại **không dự đoán được** từ thống kê router ⇒ rủi ro trực tiếp cho H2), SRA-MoE, Route-Consistent Adaptation, EAC-MoE, ProQuant, MoE-Spec, kNN-MoE, BuddyMoE/cache-conditional routing, EEP.
 
 ---
 
@@ -776,6 +961,12 @@ Cả ba audit:
 - phải chạy lại trước khi freeze và trước khi nộp (CFREEZE / K10–K11 và K21 / RFREEZE).
 
 Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops/state/nodes.json` (trường `review.reason`) và `ops/state/events_anon.log`.
+
+### 4.1 Danh mục đầy đủ công trình đã sàng lọc (bổ sung kiểm toán)
+
+- **CN (`CN_AUDIT.md` §3, 23 dòng; độ sâu F = đọc đủ, C = đọc code, A = tóm tắt):** (1) CFQ — Counterfactual-Faithful Quantization (2605.17160); (2) Fair-GPTQ (2509.15206); (3) FINE/LGP (2605.08894); (4) Jacobian matching (Srinivas & Fleuret 2018) + Sobolev training; (5) "What Mechanisms Does KD Distill?"; (6) QDPO (ACL 2024); (7) RKD + biến thể CKA/GRACE; (8) CL-Calib (CVPR 2024); (9) CoD (2510.21631); (10) CofFeQA (2610.12837); (11) DIITO / interchange intervention; (12) CR-QAT (2402.13497); (13) Counterfactual Logit Pairing; (14) CAQ/AAQ (2511.07842); (15) LFQ (ICML 2026); (16) Cross-Layer Error Compensation (2607.14630); (17) YAQA; (18) GuidedQuant; (19) DPQ (Findings EMNLP 2026); (20) OnQ / AYOT / calibration on-policy; (21) CDQuant (NeurIPS 2024); (22) Vulnerability Window (2611.27155) + null matched-perturbation (2611.22186); (23) các công trình khác không tương đương (Concrete Score Distillation…). Rủi ro còn lại CN §6: R1 tìm kiếm chưa đầy đủ (~35 truy vấn, OpenReview ICLR 2027 nông); R2 YAQA/GuidedQuant/LFQ/G²PTQ/DPQ/CL-Calib chỉ đọc tóm tắt; R3 chỉ đọc code CFQ (FINE/CoD/OnQ chưa đọc, GitHub API bị chặn); R4 công trình đồng thời 2026 dày đặc; R5–R7 như §1.6.
+- **K08 (`K08_AUDIT.md` §2):** *2a đe doạ gần nhất (đọc đủ):* Argus (2611.10511 v2, 5/12/2026, có code), OptR (2608.02691, có code), Attention Matching (ICML 2026, có code), KVSculpt, SQuat (COLM 2025), QuantWM, AATC, NOVA-KV, KVLinC, AQUA-KV (ICML 2025), ReadKV, Coupled Quantization (NeurIPS 2024). *2b khác (tóm tắt):* KIVI, KVQuant, QJL, PolarQuant, TurboQuant, ZipCache, GEAR, IntactKV, SKVQ, WKVQuant, QServe/QoQ, MiKV, CommVQ, Lexico, QuaRot/SpinQuant, STaMP, KVTuner, ODM-KV (NeurIPS 2026, chỉ tóm tắt), OSCAR, WUSH-KV, SPECTRA, HeadQ (đã rút), Quantized Keys Steal Attention, RefineKV, KV-COBRA, Runtime-Certified Bounded-Error, Local Affine Quantization (2612.03029, 2/12/2026), SAW-INT4 (báo cáo Hessian-aware calib lợi ích biên), AnTKV (tránh trùng tên "anchor"), CriticalKV/CAOTE. Rủi ro thêm: một số trang HTML chỉ đọc 100k ký tự đầu (AATC, NOVA-KV, SQuat, ReadKV, Argus, AQUA-KV, AM) — phụ lục có thể chứa biến thể V có điều kiện; ý tưởng chưa công bố trong repo của chủ dự án không được xem (clean-room) nên tính khác biệt với chúng **chưa biết**.
+- **R03N (`R03N_AUDIT.md` §3, 24 dòng):** GEMQ (ICML 2026, có code), Router KD (2603.02217), What to Protect (2612.13752; ngày đăng không chắc), OPERA-MoE / SRA-MoE, MENDS-MoE / DREAM-MoE, VSRAQ, EAQuant, EAC-MoE, MoEQuant, ProQuant, Route-Consistent Adaptation (chỉ landing page), Do MoE Transformers Repair Routing Errors? (2612.12529), Route-flip study (2608.11212, trên OLMoE), MoE-Spec, kNN-MoE, NAEE, Reconstruction-Optimized Expert Pruning, EEP, MC-SMoE/HC-SMoE/MoE-Pruner, BuddyMoE/cache-conditional/CECAR (thay chuyên gia ở k cố định), R2-T2/Rewiring Experts on the Fly, MC-MoE/MxMoE/Q-Strata/QuantMoE-Bench/RTAQ, MoQE/QMoE/DeepSpeed-MoE/GPTQ/AWQ, Training-Free Halving of Activated Experts (2609.04575).
 
 ---
 
@@ -808,7 +999,7 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 | F-OPS-7 | Rò rỉ ẩn danh trong `jobs_anon` (key của dict chưa được ẩn danh; state chứa chủ dự án) | commit `b79393e` "anonymize dict keys…"; `663c5cf` "drop owner from anon state"; `ops/qtri.py` dòng 184 | Đã sửa |
 | F-OPS-8 | **Hành vi hàng đợi RTX**: tài khoản dùng nhiều bị xếp hàng 50–60+ phút, tài khoản "tươi" chạy ngay | Ví dụ: E05-v1 xếp 51 phút (07:20Z); akv-k02 lần 3 đẩy 9 lần từ 03:52Z, chạy ngay (0 phút) trên k09 lúc 09:56Z; e05v2-ld10 chạy ngay trên k11 (10:01Z); R02_Q đẩy 10 lần vẫn xếp hàng | Chính sách **SPREAD** (commit `7f707d6`, `ops/qtri.py` dòng 444–450): ít miss nhất → ít GPU job live nhất → ít lần đẩy trong 12 h nhất. Queue-timeout RTX 35 → **60 phút** theo lệnh chủ dự án (commit `68d0e64`, dòng 34). Huỷ rồi đẩy lại thì **mất vị trí hàng đợi** **[coordinator]**: khớp quan sát, mỗi lần đẩy lại lại chờ từ đầu. 5 miss trên một tài khoản ⇒ MOVE-ACC (06:29Z) |
 | F-OPS-9 | **`gates.py` có tác dụng phụ ghi file**: chạy để đánh giá lại sẽ ghi đè `tracks/<t>/state/evidence/<NODE>.json` (và có thể cả `selections.json`). E05 v1 FAIL sẽ bị thay bằng BLOCKED hoặc kết quả v2; E02/E03_Q gen-v1 FAIL đã bị thay (chỉ còn trong git `3fee691`) | Phát hiện khi viết tài liệu này; đã khôi phục bằng `git checkout` | Quy tắc mới: đánh giá lại phải dùng `QTRI_TRACK_ROOT` trỏ tới bản sao state; trước khi gate một phiên bản mới, lưu bản evidence cũ thành `<NODE>_v<k>.json` |
-| F-OPS-10 | **Race selection/cfg** trong `cycle()` (F-REQ-1, §3.6) | `ops/qtri.py`, `jobs.py`, `meta.json` của R03_O | **Chưa sửa**; cần làm trước R03_Q / K05_Q / E06 |
+| F-OPS-10 | **Race selection/cfg** trong `cycle()` (F-REQ-1, §3.6) | `ops/qtri.py`, `jobs.py`, `meta.json` của R03_O | **Đã sửa 10:40Z** (bước 2b, `ops/qtri.py` dòng ~685, commit `d23fdfb`); R03_O chạy lại RTN. Chưa có unit test riêng |
 | F-OPS-11 | `est_h` đặt quá cao so với thời gian chạy thực (3–16 phút mỗi shard), nên thời gian thực tế bị chi phối bởi **hàng đợi**, không phải compute | `*/out/meta.json` `wall_s`; `ops/releases/*/code/jobs.py` | Thay `est_h` bằng số đo |
 | F-OPS-12 | NO_GPU hai lần trên k02 ⇒ TIER-COOL 2 h | events 17:24:17Z | Quy tắc QL-A51 đã cài |
 | F-OPS-13 | "Maximum batch CPU session count of 5" khi đẩy asset hàng loạt; API 429 | events 17:44–17:51Z, 10:15–10:18Z | Không tính là lỗi job; tạm dừng 90 s |
@@ -829,6 +1020,58 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 6. Screen teacher trên fit/dev trước khi tốn GPU cho node hiện tượng (bài học E03 gen-v1: dấu hiệu đã có ở E02 smoke, eligibility .18).
 7. Không dùng `sleep` tiền cảnh. Watcher chờ theo PID.
 
+### 5.4 Bổ sung kiểm toán vận hành
+
+**Phát hiện/quy tắc còn thiếu trong bảng §5.2:**
+
+| ID | Phát hiện | Bằng chứng | Trạng thái / quy tắc |
+|---|---|---|---|
+| F-OPS-14 | Lặp lại QL-A60: dùng `sleep 100; tail` tiền cảnh trong turn để chờ orchestrator; Kaggle CLI ~4–6 s/lệnh (13 lần `config view` ≈ 1 phút) dễ bị tưởng là treo | `kinh_nghiem/experience_faults/experiences_kaggle_platform.md` NEW-20261211-Q3 | Chờ bằng `run_in_background` + vòng `until` hoặc Monitor; không bao giờ `sleep` tiền cảnh (§5.3 mục 7) |
+| F-OPS-15 | Sau queue-timeout, đẩy lại lên tài khoản có **ít miss nhất cho job đó**; 5 miss trên một tài khoản ⇒ MOVE-ACC | commit `b360811`; events MOVE-ACC 06:29Z (3 shard E05-v1) | Đã cài; sau đó được thay thế/bổ sung bởi SPREAD (`7f707d6`) |
+| F-OPS-16 | Orchestrator thoát vì attention **3 lần** ngày 11/12 (17:02:28Z, 17:04:10Z, 17:52:48Z) với các attention `nocode-*` (node READY nhưng `jobs.py` chưa có shard) và `nogpu-k02`; các attention này **vẫn nằm trong `/tmp/qtri_work/attention.json`** (ghi 10:49Z) dù đã lỗi thời | `ops/state/events_anon.log`; commit `68cb536`, `475c5fb`, `cc20f52` ("state before attention exit") | Đã sửa hành vi thoát (F-OPS-5). Nên xoá attention cũ để tránh che attention mới |
+| F-OPS-17 | **Lúc kiểm toán 11:22Z không có tiến trình orchestrator** (`ps aux` không thấy `qtri`/python); `state.json` ghi lần cuối 10:49Z; 10 job đang QUEUED trên Kaggle | quan sát trực tiếp; `/tmp/qtri_work/state.json` | **Cần khởi động lại ngay** (`setsid nohup ops/start_qtri.sh`, kèm watcher theo PID). Nguyên nhân chưa rõ **[chưa xác minh]** |
+| F-OPS-18 | Bản ghi job đẩy lại giữ trường cũ của lần chạy trước (ví dụ `req-r03-o-s17`: `kaggle_state: COMPLETE`, `started_at`/`finished_at` của lần GPTQ, `tries: 2`) | `/tmp/qtri_work/state.json` | Rủi ro đọc nhầm trạng thái khi poll — **chưa kiểm** xem code poll có bỏ qua các trường này không |
+
+**Dòng thời gian (UTC, từ `ops/state/events_anon.log` và `git log --oneline`):**
+
+| Thời điểm | Sự kiện |
+|---|---|
+| 12-11 16:58–16:59Z | Bootstrap commit `e967350`; START lần đầu (13 tài khoản, rtx=12; NEW-20261211-Q4 ghi k10 gặp "must accept rules" lúc 16:58Z — tài khoản nào bị tắt RTX ở lần START này **chưa xác minh**); từ 17:03Z `rtx=12 t4=1` (k11 T4-only) |
+| 17:02–17:07Z | REVIEW K08, R03N, CN → PASS (sơ bộ); 2 lần EXIT vì attention; commit `a9f2772` (17:07Z) |
+| 17:20–17:28Z | GATE K01 PASS, E01 PASS (CPU cục bộ) |
+| 17:22–17:24Z | K02 lần 1 trên k02 hai lần NO_GPU ⇒ TIER-COOL k02 2 h; chuyển k06 |
+| 17:44Z | GATE E02 (gen v1) PASS |
+| 17:52Z | R01 xong (CPU); đẩy E03_Q gen-v1 (3 shard); **EXIT vì attention ⇒ im lặng ~8 h 13 phút** |
+| 12-12 02:06Z | START lại; thu 4 job đã xong từ tối trước; 02:07 GATE E03_Q gen-v1 FAIL, K02 lần 1 FAIL, R01 PASS |
+| 02:16–02:38Z | REVIEW K02 → PENDING (fp32); REVIEW E02/E03_Q → PENDING (generator v2, PREREG v1.2); commit `663c5cf` (không thoát khi còn job live, cho nghỉ k01/k02, bỏ owner khỏi state ẩn danh) |
+| 02:41:54Z | GATE R02_O PASS (chọn rtn); **02:42:27Z đẩy R03_O với cfg cũ (gptq) — race F-REQ-1** |
+| 02:48Z | GATE K02 lần 2 (fp32 one-pass) FAIL |
+| 02:59Z | GATE E02 (gen v2) PASS; 03:13:48Z GATE R03_O FAIL (GPTQ); 03:25Z GATE E03_Q (gen v2) PASS |
+| 03:52Z | REVIEW K02 → PENDING (`simc`); REVIEW R03_O → FAIL "no bug" + chủ dự án duyệt họ Q; đẩy K02 lần 3 và R02_Q (QTRI_FORCE); commit `0c7c4f2` |
+| 04:02–06:29Z | Chuỗi QUEUE-TIMEOUT (~35 phút) cho E05-v1, K02, R02_Q; 04:07Z commit `b79393e` (ẩn danh key dict); 06:07Z commit `b360811` (re-push lên tài khoản ít miss nhất); 06:29Z MOVE-ACC 3 shard E05-v1 sau 5 miss |
+| 06:55Z | Queue-timeout RTX 35 → 60 phút (commit `68d0e64`, lệnh chủ dự án; START 06:55:20Z); các timeout sau đó cách ~60 phút (07:54Z, 08:54Z, 09:54Z) |
+| 07:20–07:30Z | E05-v1 chạy (xếp 51 phút) ⇒ 07:30:22Z GATE E05 FAIL |
+| 09:00:39Z | REVIEW E05 → PENDING (pivot v1.3 được duyệt); release CDQ `e6ef03166ed0` (commit `819bde8`, 09:03Z); đẩy 4 shard E05-v2 |
+| 09:54Z | k11 dùng được RTX (commit `1625f92`; START rtx=13 t4=0) |
+| 09:59–10:00Z | SPREAD-MOVE 5 job sang tài khoản ít dùng (commit `7f707d6`) |
+| 10:03–10:04Z | K02 lần 3 xong trên k09 (xếp 0 phút) ⇒ GATE K02 PASS; đẩy K03_Q (3 shard) |
+| 10:10:51Z | `cdq-e05v2-ld10` xong trên k11 (xếp 0 phút) |
+| 10:15–10:36Z | 4 lần API 429 (tạm dừng 90 s) |
+| 10:39:41Z | REVIEW R03_O → PENDING (INVALID, race đã sửa); 10:40Z đẩy lại 3 shard RTN; commit `d23fdfb` |
+| 10:49Z | Lần ghi `state.json` cuối cùng; 11:22Z không có tiến trình orchestrator (F-OPS-17) |
+
+**Thời gian xếp hàng đo được (sự kiện RUNNING, phút):** K02 lần 1: 13 (k06); E02 gen-v1: 12; R02_O: 21 (k01); K02 lần 2: 21; E02 gen-v2: 14; R03_O ×3: 15/15/16; E03_Q gen-v2 ×3: 19/20/20; E05-v1 pw: 36; E05-v1 ld01/ld03/ld1: 51 (sau 5 lần timeout + MOVE-ACC); K02 lần 3: 0 (k09, sau 9 lần đẩy); E05-v2 ld10: 0 (k11, tài khoản "tươi"). **Tổng số lần đẩy (PUSH)**: 68; QUEUE-TIMEOUT: 31; SPREAD-MOVE: 5; MOVE-ACC: 3.
+
+**Chính sách điều phối gốc V3.1 cần nhớ** (`handoff_v3.1/PRIORITY_POLICY.md`, `ORCHESTRATION.md`; chưa nêu ở trên):
+- Type 1 = 21 node lõi đợt 1 (7 mỗi track); Type 2 = 36 node đợt 1 còn lại + 91 node đợt 2. "Wave ≠ priority"; trì hoãn không phải xoá bỏ.
+- Quy tắc 4: nếu pilot chính hỏng vì lý do **riêng của family** (kiến trúc/truy cập), được review một chẩn đoán family thứ hai hoặc pivot, phải tăng phiên bản chính sách và kiểm lại đồ thị. (Áp dụng cho REQ họ Q theo QTRI_FORCE.)
+- Quy tắc 5: dừng sớm trên shard pilot phải dán nhãn pilot/futility, không phải PASS/FAIL chính thức; không hạ ngưỡng để kịp 7 giờ.
+- Quy tắc 6 (timebox 7 h): sau lần profiling đầu phải ước lượng lại đường găng từ thời gian shard đo được, hàng đợi, debug; tại mốc 7 h phải chốt mọi kết quả, gate chưa giải và việc tiếp theo.
+- ORCHESTRATION §5: lỗi hạ tầng được **thử lại một lần** với cfg giống hệt rồi đánh dấu BLOCKED; lỗi khoa học không phải lý do retry. Chia GPU công bằng (ban đầu 1/3 mỗi track). Nếu job đang xếp hàng mà phụ thuộc trở thành STALE ⇒ huỷ. Không dùng nhiều tài khoản để lách quota/điều khoản (plan CDQ §08 Cost discipline) — **lưu ý tuân thủ** đối với mô hình 13 tài khoản hiện tại: cần chủ dự án xác nhận các tài khoản là tài nguyên được cấp hợp lệ.
+- Ngân sách kế hoạch toàn dự án: 69 họ thực nghiệm, 148 node, ~764–1716 GPU-h (`handoff_v3.1/README.md`); không phải số đo.
+
+**Các commit đáng chú ý khác** (`git log --oneline`, nhánh `claude/hopeful-knuth-68qyvp`): `a9f2772` chuyển toàn bộ kinh nghiệm vận hành từ Quantization-AI (411 ID gộp từ 5 nhánh) + 4 mục lỗi mới, hỗ trợ tài khoản T4-only, release snapshot, gate review novelty; `8d59373` thêm NEW-20261211-Q5; `b79393e` ẩn danh key dict trong `jobs_anon`; `b360811` re-push sau timeout (F-OPS-15); các commit "qtri: results/state sync" là đồng bộ tự động.
+
 ---
 
 ## 6. Việc tiếp theo ưu tiên và quyết định đang chờ chủ dự án
@@ -837,8 +1080,8 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 
 | # | Quyết định | Phương án | Khuyến nghị |
 |---|---|---|---|
-| D1 | F-REQ-1: R03_O chạy GPTQ thay vì RTN đã khoá | (a) chạy lại R03_O với RTN (3 shard) và coi bản GPTQ là phụ; (b) addendum chấp nhận GPTQ | (a), sau khi sửa race |
-| D2 | Sửa race `cycle()` trước R03_Q / K05_Q / E06 | sửa ngay hoặc chấp nhận rủi ro | sửa ngay, kèm test trong `ops/test_qtri_policy.py` |
+| D1 | F-REQ-1: R03_O chạy GPTQ thay vì RTN đã khoá | (a) chạy lại R03_O với RTN (3 shard) và coi bản GPTQ là phụ; (b) addendum chấp nhận GPTQ | (a), sau khi sửa race — **ĐÃ LÀM 10:40Z** |
+| D2 | Sửa race `cycle()` trước R03_Q / K05_Q / E06 | sửa ngay hoặc chấp nhận rủi ro | sửa ngay, kèm test trong `ops/test_qtri_policy.py` — **đã sửa 10:40Z; test còn thiếu** |
 | D3 | Lưu trữ evidence cũ (E05 v1, E02/E03 gen-v1) thành file phiên bản | có / không | có |
 | D4 | Đổi tên CDQ (trùng CDQuant) | trước khi viết bài | quyết định trước CFREEZE |
 | D5 | Staging asset scale (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Qwen3-30B-A3B, Mixtral) và code baseline chính thức (KIVI, KVQuant, OptR, Argus, GEMQ…) | khi một node CG/KG/RG có triển vọng | chuẩn bị song song, chi phí thấp |
@@ -847,12 +1090,17 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 
 ### 6.2 Hàng đợi công việc (theo thứ tự)
 
+**Trước hết (bổ sung kiểm toán):** kiểm orchestrator còn sống và khởi động lại nếu cần (lúc 11:22Z không thấy tiến trình `qtri`; F-OPS-17).
+
 1. CDQ: hoàn tất `cdq-e05v2-pw/ld1/ld3` → gate E05 (trước khi gate thì lưu `E05.json` v1).
-2. REQ: D1/D2 → R02_Q → R03_Q (± chạy lại R03_O với RTN).
+2. REQ: R03_O-RTN (3 shard xếp hàng từ 10:40Z) → gate (lưu bản GPTQ của `R03_O.json` trước) ∥ R02_Q → R03_Q.
 3. AKV: K03_Q (đang xếp hàng) → K04_Q → K05_Q → K06_Q.
 4. Khi slot rảnh và chính sách cho phép: E03_L, E04_Q (sau E06/E07/CN), K13/K14/K15/K17 theo điều kiện, R14 (nếu R03/R04 mở).
 5. Code đợt 2 còn thiếu (§0.3). Cập nhật `est_h` theo số đo.
-6. Cập nhật `tracks/akv/state/RESEARCH_STATE.md` và `tracks/req/state/RESEARCH_STATE.md`. Cả hai vẫn ghi "no GPU/LLM result yet", **đã lỗi thời** so với K02 PASS và R02_O/R03_O. Cập nhật thêm `tracks/req/state/NEXT_ACTIONS.md` (vẫn mô tả chuỗi R03_O → R04_O như chưa có FAIL).
+6. Cập nhật `tracks/akv/state/RESEARCH_STATE.md` và `tracks/req/state/RESEARCH_STATE.md`. Cả hai vẫn ghi "no GPU/LLM result yet" (dòng 4 của `tracks/cdq/state/RESEARCH_STATE.md` cũng còn ghi "No LLM experiment has been run yet" dù phần dưới đã có E03_Q/E05), **đã lỗi thời** so với K02 PASS và R02_O/R03_O. Cập nhật thêm `tracks/req/state/NEXT_ACTIONS.md` (vẫn mô tả chuỗi R03_O → R04_O như chưa có FAIL).
+7. Ghi các bài học vận hành ngày 2026-12-12 (F-OPS-5…13, F-REQ-1) vào `kinh_nghiem/experience_faults/` (`NEW-20261212-*`): hiện **chưa có mục nào** ngày 12/12 trong `kinh_nghiem/` (grep `NEW-20261212` = 0); mục mới nhất là NEW-20261211-Q1…Q5.
+8. Viết unit test cho race gate→dispatch (giả lập: gate R02 ghi selection rồi cùng vòng dispatch R03, khẳng định cfg mang selection mới).
+9. Thêm audit thủ công 100 cặp CDQ trước CFREEZE (plan §05), staging M5 Mistral-7B-Instruct-v0.3 nếu cần family holdout cho E16 (plan §08).
 
 ### 6.3 Điều kiện dừng / kill (tổng hợp)
 
@@ -860,7 +1108,7 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 |---|---|---|
 | CDQ | E05-v2 FAIL ⇒ hết claim phương pháp, chuyển path E. Đối chứng bắt buộc của CN bằng phương pháp trong khoảng CI ⇒ rút claim novelty | `PREREG.md` v1.3; `CN_AUDIT.md` §5 |
 | AKV | A05 không thắng separate/static-calib, hoặc A06 không giữ được với anchor nhân quả ⇒ pivot âm hoặc dừng; không cải thiện trên 2 family ⇒ dừng claim chính | `K08_AUDIT.md` §3; plan §09 |
-| REQ | H1 fail trên cả hai pilot ⇒ loại; H2 fail sau pairwise ranking ⇒ loại family; NLL nhân quả xấu đi, cần thêm chuyên gia, tải tập trung ⇒ loại | plan §4 |
+| REQ | H1 fail trên cả hai pilot (O phải là lần chạy RTN hợp lệ; lần GPTQ đã INVALID) ⇒ loại; H2 fail sau pairwise ranking ⇒ loại family; NLL nhân quả xấu đi, cần thêm chuyên gia, tải tập trung ⇒ loại | plan §4 |
 
 ---
 
@@ -887,11 +1135,12 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 **Kết quả hiện hành:**
 - `tracks/cdq/results/{cdq-e01, cdq-e02-m0, cdq-e03q-w2/w3/w4, cdq-e05-pw/ld01/ld03/ld1 (v1), cdq-e05v2-ld10}`.
 - `tracks/akv/results/{akv-k01, akv-k02-m0}`.
-- `tracks/req/results/{req-r01, req-r02-o, req-r03-o-s17/s29/s43}`. Trace npz theo từng lớp nằm trong R03.
+- `tracks/req/results/{req-r01, req-r02-o}`. Lần chạy R03_O-RTN (đang xếp hàng) sẽ ghi vào `tracks/req/results/req-r03-o-s{17,29,43}`.
 
 **Kết quả bị thay thế:**
 - `tracks/cdq/results_superseded/{cdq-e02-m0, cdq-e03q-w2, -w3, -w4}-gen-v1`.
 - `tracks/akv/results_superseded/akv-k02-m0-{bf16parity,fp32onepass}`.
+- `tracks/req/results_superseded/req-r03-o-s{17,29,43}-gptq-race` (R03_O chạy nhầm GPTQ, INVALID; có trace npz `trace_L{0,3,6,9,12,15}_{clean,qprefix}.npz` dùng được cho chẩn đoán R14 kiểu GPTQ).
 
 **Vận hành:**
 - `ops/qtri.py`, `ops/start_qtri.sh`, `ops/test_qtri_policy.py`, `ops/assets/{specs.json,asset_kernel.py}`, `ops/releases/<t>/{RELEASE.json,code/{gates.py,jobs.py,run.py}}`.

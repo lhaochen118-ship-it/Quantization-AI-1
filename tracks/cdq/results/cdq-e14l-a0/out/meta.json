@@ -1,0 +1,60 @@
+{
+ "status": "DONE",
+ "node": "E14_L",
+ "job_id": "cdq-e14l-a0",
+ "cfg": {
+  "model": "unsloth/Llama-3.2-3B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "arms": [
+   {
+    "name": "anchor0",
+    "lamA": 0.0,
+    "lamD": "sel",
+    "solver": "sel"
+   }
+  ],
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "solver": "scale",
+  "node": "E14_L",
+  "job_id": "cdq-e14l-a0",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.159,
+  "model_load": 49.4,
+  "tokenize": 0.503,
+  "teacher_pairs": 23.511,
+  "text_load": 0.357,
+  "teacher_text": 2.582,
+  "init_gptq": 72.543,
+  "solve_anchor0": 718.202,
+  "pack_anchor0": 76.914,
+  "eval_anchor0": 21.298,
+  "total_s": 983.6
+ },
+ "wall_s": 989.4,
+ "peak_vram_gb": 50.73,
+ "artifacts": {
+  "arms.jsonl": "a8c6285248f6e93ff8c349a2180b9e4d0a4180d521b7fe2a7c1b3e880157a28f",
+  "cells.jsonl": "72c8cccc4a07bd9e75c64583a93b552c1e15d630d27128e3556f0ce50ddb4258",
+  "edges_anchor0_dev.parquet": "06a4c8cdeaa38c5d04acea3df54f1963885979138b71134eb920ec1dd61799bc",
+  "edges_anchor0_mech.parquet": "a976742eb5c999858842cbffe5a21bc53e3b312260d3d51bfb5991dc3a657978",
+  "graph.jsonl": "1ca9ca3666e03fdbf194097e96b3766bb2c8ad7598208270f0816ae4f6256f18",
+  "manifest.json": "e077eccba7f1f28d2a4938b4de31816e7e45818b2d80393bbb379cde4395f5a1",
+  "trace_anchor0.jsonl": "0ffe535c72826a187851af1002082172f1ee611458eb87449fdfff05d7056955"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T22:20:56Z",
+ "track": "CDQ"
+}

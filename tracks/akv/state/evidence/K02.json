@@ -1,0 +1,69 @@
+{
+ "track": "AKV",
+ "job_id": "akv-k02-m0",
+ "node": "K02",
+ "candidate_version": "akv-v1-causal-conditional-vcode",
+ "status": "FAIL",
+ "threshold_version": "akv-prereg-v1",
+ "prereg_found": true,
+ "thresholds": {
+  "ref_top1": 0.99,
+  "ref_rel_ppl": 0.005,
+  "inc_top1": 0.99,
+  "inc_rel_ppl": 0.005,
+  "gen_sim_consistency": 0.95,
+  "kivi4_ppl_rise": 0.05,
+  "parity_max": 0.0,
+  "nofuture_max_diff": 0.0
+ },
+ "input_hashes": {
+  "akv-k02-m0/docs.json": "5ac92ce5a9a8f75bb3853abd3a96acde19c5f1091cb0399e12f56397bfedeba2",
+  "akv-k02-m0/k02_gen.jsonl": "805389f4943090d287bb47696acdc8ca961ee28f60808e7de5eca2e89e044d6b",
+  "akv-k02-m0/k02_nofuture.json": "2f19729bd68afea518c1868b40bd492c4591457c7a09468e43bb66a2255ea12c",
+  "akv-k02-m0/k02_tf.jsonl": "6a192bf0af45f8ed1731dda7d737f9bbb5f8328663b5e6c6d4b73667f880284d"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/akv/results/akv-k02-m0/out/meta.json"
+ ],
+ "metric_summary": {
+  "fp@512_ppl_rise": 0.0,
+  "fp@2048_ppl_rise": 0.0,
+  "kivi2@512_ppl_rise": 0.09120658210558423,
+  "kivi2@2048_ppl_rise": 0.20685126378087887,
+  "kivi3@512_ppl_rise": 0.007040857115487638,
+  "kivi3@2048_ppl_rise": 0.01520453528363487,
+  "kivi4@512_ppl_rise": 0.002108020449724274,
+  "kivi4@2048_ppl_rise": 0.003172395690203632,
+  "rtn2@512_ppl_rise": 113.46999177430935,
+  "rtn2@2048_ppl_rise": 161.55847281752068,
+  "rtn3@512_ppl_rise": 25.252691738598198,
+  "rtn3@2048_ppl_rise": 19.206760014696552,
+  "rtn4@512_ppl_rise": 5.03956056474049,
+  "rtn4@2048_ppl_rise": 1.5832726114000808,
+  "ref_top1": 0.9784967750310898,
+  "ref_rel_ppl_max": 0.004775685876895475,
+  "inc_top1_min": 0.13665202260017395,
+  "inc_rel_ppl_max": 0.2162563777788269,
+  "gen_sim_consistency": 0.77734375,
+  "nofuture": {
+   "violations": 0,
+   "max_diff": 0.0
+  },
+  "checks": {
+   "ref_top1": false,
+   "ref_rel_ppl": true,
+   "inc_top1": false,
+   "inc_rel_ppl": false,
+   "packed_parity": true,
+   "no_retained_fp": true,
+   "bytes_match": true,
+   "gen_consistency": false,
+   "kivi4_sanity": true,
+   "no_future": true
+  }
+ },
+ "confidence_intervals": {},
+ "decision_reason": "A02 failed: ['ref_top1', 'inc_top1', 'inc_rel_ppl', 'gen_consistency']",
+ "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
+ "timestamp_utc": "2026-12-12T02:07:11Z"
+}

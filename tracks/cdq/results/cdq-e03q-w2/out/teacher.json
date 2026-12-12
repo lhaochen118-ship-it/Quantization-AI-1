@@ -1,0 +1,66 @@
+{
+ "dev": {
+  "n_relevant": 171,
+  "n_primary": 81,
+  "eligibility_rel": 0.47368421052631576,
+  "teacher_correct_pair_rate_relevant": 0.5146198830409356,
+  "per_family": {
+   "F1": {
+    "DNR": 0.0,
+    "retention": 1.0,
+    "eligibility": 0.7727272727272727,
+    "n_primary": 34
+   },
+   "F2": {
+    "DNR": 0.0,
+    "retention": 1.0,
+    "eligibility": 0.9302325581395349,
+    "n_primary": 40
+   },
+   "F3": {
+    "DNR": 0.0,
+    "retention": 1.0,
+    "eligibility": 0.047619047619047616,
+    "n_primary": 2
+   },
+   "F4": {
+    "DNR": 0.0,
+    "retention": 1.0,
+    "eligibility": 0.11904761904761904,
+    "n_primary": 5
+   }
+  }
+ },
+ "mech": {
+  "n_relevant": 667,
+  "n_primary": 162,
+  "eligibility_rel": 0.24287856071964017,
+  "teacher_correct_pair_rate_relevant": 0.2623688155922039,
+  "per_family": {
+   "F1": {
+    "DNR": 0.0,
+    "retention": 1.0,
+    "eligibility": 0.7209302325581395,
+    "n_primary": 124
+   },
+   "F2": {
+    "DNR": NaN,
+    "retention": NaN,
+    "eligibility": 0.0,
+    "n_primary": 0
+   },
+   "F3": {
+    "DNR": NaN,
+    "retention": NaN,
+    "eligibility": 0.0,
+    "n_primary": 0
+   },
+   "F4": {
+    "DNR": 0.0,
+    "retention": 1.0,
+    "eligibility": 0.24836601307189543,
+    "n_primary": 38
+   }
+  }
+ }
+}

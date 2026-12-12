@@ -1,0 +1,83 @@
+{
+ "graph_sha": "ed253c061698dddb",
+ "n_nodes": 3352,
+ "n_edges": 2514,
+ "counts": {
+  "dev/F1/relevant": 44,
+  "dev/F1/nuisance": 44,
+  "dev/F1/paraphrase": 44,
+  "dev/F2/relevant": 43,
+  "dev/F2/nuisance": 43,
+  "dev/F2/paraphrase": 43,
+  "dev/F3/relevant": 42,
+  "dev/F3/nuisance": 42,
+  "dev/F3/paraphrase": 42,
+  "dev/F4/relevant": 42,
+  "dev/F4/nuisance": 42,
+  "dev/F4/paraphrase": 42,
+  "mech/F1/relevant": 172,
+  "mech/F1/nuisance": 172,
+  "mech/F1/paraphrase": 172,
+  "mech/F2/relevant": 171,
+  "mech/F2/nuisance": 171,
+  "mech/F2/paraphrase": 171,
+  "mech/F3/relevant": 171,
+  "mech/F3/nuisance": 171,
+  "mech/F3/paraphrase": 171,
+  "mech/F4/relevant": 153,
+  "mech/F4/nuisance": 153,
+  "mech/F4/paraphrase": 153
+ },
+ "templates": {
+  "dev": [
+   "F1-T1",
+   "F1-T5",
+   "F2-T1",
+   "F2-T5",
+   "F3-T1",
+   "F3-T8",
+   "F4-T1",
+   "F4-T8"
+  ],
+  "mech": [
+   "F1-T0",
+   "F1-T8",
+   "F2-T6",
+   "F2-T8",
+   "F3-T5",
+   "F3-T7",
+   "F4-T3",
+   "F4-T7"
+  ]
+ },
+ "split_check": {
+  "duplicate_ids": 0,
+  "cross_split": 0,
+  "n_worlds": 838,
+  "n_nodes": 3352,
+  "ok": true
+ },
+ "graph_jsonl_sha256": "20b0260d184edf6315a7a274c28e9769860fc8233e24c4e16ec73062cf77f65a",
+ "dropped_worlds": {
+  "dev": 0,
+  "mech": 0
+ },
+ "invalid_label_nodes": {
+  "dev": 0,
+  "mech": 0
+ },
+ "realized": {
+  "dev": {
+   "nodes": 684,
+   "edges": 513,
+   "tokens": 62837
+  },
+  "mech": {
+   "nodes": 2668,
+   "edges": 2001,
+   "tokens": 245025
+  }
+ },
+ "seed": 17,
+ "final_test_generated": false
+}

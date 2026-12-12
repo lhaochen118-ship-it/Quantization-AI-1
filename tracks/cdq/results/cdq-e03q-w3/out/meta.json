@@ -1,0 +1,68 @@
+{
+ "status": "DONE",
+ "node": "E03_Q",
+ "job_id": "cdq-e03q-w3",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": [
+   3
+  ],
+  "methods": [
+   "rtn",
+   "gptq",
+   "awq"
+  ],
+  "node": "E03_Q",
+  "job_id": "cdq-e03q-w3",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.061,
+  "model_load": 28.6,
+  "tokenize": 0.178,
+  "teacher_pairs": 5.002,
+  "text_load": 0.386,
+  "teacher_text": 1.744,
+  "quant_rtn_w3": 0.093,
+  "eval_rtn_w3": 4.32,
+  "eval_rtn_w3_null": 4.187,
+  "quant_gptq_w3": 66.972,
+  "eval_gptq_w3": 4.208,
+  "eval_gptq_w3_null": 4.189,
+  "quant_awq_w3": 5.484,
+  "eval_awq_w3": 4.206,
+  "total_s": 157.9
+ },
+ "wall_s": 163.8,
+ "peak_vram_gb": 14.91,
+ "artifacts": {
+  "cells.jsonl": "beab0baaa9e188d61537b4daae271e3e2b6d73032ef858b47ee74c35ef491a16",
+  "edges_awq_w3_dev.parquet": "67dbb55e8ea542edc448d4b06810b30f2429df3f6d283549c7c1d31d01628351",
+  "edges_awq_w3_mech.parquet": "13bc65218ef9211595be1ce3a66eb68be3db17a0b39b03db5ba10466005c618d",
+  "edges_gptq_w3_dev.parquet": "6614158eb8be474c2a05e2a2319d7bbe87723857b12bbd5cfca72f257c538adc",
+  "edges_gptq_w3_mech.parquet": "ba9bd2eab051e48fda5699f2a4db9f65f406106900a58e10cee08337e383d085",
+  "edges_gptq_w3_null_dev.parquet": "3234940cdeb0a94f3064d7ab9c84e6b2be4e6e827af39eb4daa8c74e28c65aa4",
+  "edges_gptq_w3_null_mech.parquet": "c55b4be3a6a19f6c4ef74cfc04c4b6c78190ad71720b723a8a792203d308ab7d",
+  "edges_rtn_w3_dev.parquet": "16282424106eeb3f6395d35692beab8ed0124647a5524ddd8cc8e267cd0f3350",
+  "edges_rtn_w3_mech.parquet": "ebe620eb5549ad2effe5ab466e4d98f8b6a302165eaaa6acc157a1177cf48a76",
+  "edges_rtn_w3_null_dev.parquet": "7f9e8c46ce9446ffa902358593a61f9760a54b9c86c2f60b8aa911208c12dce9",
+  "edges_rtn_w3_null_mech.parquet": "da254e77c4566ebb6452fbe7336bd92281da4b6b630dab3c5ed47fb1b0aaec99",
+  "graph.jsonl": "20b0260d184edf6315a7a274c28e9769860fc8233e24c4e16ec73062cf77f65a",
+  "manifest.json": "73bf16e4ce71a8a4c66441fe88e5490306393a50f870273a36328837b19bb191",
+  "quant_cells.jsonl": "fb86ea376dd2ebd406cd783fe497ac0312ea1616d2e0053272d8344bbfd75e85",
+  "teacher.json": "e4e0b4f17272068a173d6077e59a2de2b3d8be79e79a1752e0d93e6e0c75f57f"
+ },
+ "code_sha": "8c68d8405911-99c7a92b9a56",
+ "utc": "2026-12-11T18:16:19Z",
+ "track": "CDQ"
+}

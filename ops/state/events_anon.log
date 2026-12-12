@@ -232,3 +232,10 @@
 2026-12-12T03:52:18Z START accounts=13 rtx=12 t4=1 pid=5861
 2026-12-12T03:52:58Z PUSH akv-k02-m0 [AKV/K02] -> k05 (rtx) code eb7779f7b51d-99c7a92b9a56
 2026-12-12T03:53:02Z PUSH req-r02-q [REQ/R02_Q] -> k06 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T04:02:03Z RUNNING cdq-e05-pw on k03 (queued 36 min)
+2026-12-12T04:02:11Z QUEUE-TIMEOUT cdq-e05-ld01 on k03 cancelled (rc=0); miss 1 on this account
+2026-12-12T04:02:20Z QUEUE-TIMEOUT cdq-e05-ld03 on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T04:02:28Z QUEUE-TIMEOUT cdq-e05-ld1 on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T04:03:03Z PUSH cdq-e05-ld01 [CDQ/E05] -> k03 (rtx) code 78f46922b98d-99c7a92b9a56
+2026-12-12T04:03:07Z PUSH cdq-e05-ld03 [CDQ/E05] -> k04 (rtx) code 78f46922b98d-99c7a92b9a56
+2026-12-12T04:03:11Z PUSH cdq-e05-ld1 [CDQ/E05] -> k04 (rtx) code 78f46922b98d-99c7a92b9a56

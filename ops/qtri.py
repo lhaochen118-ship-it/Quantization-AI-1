@@ -179,7 +179,10 @@ def save_state(st):
     os.replace(NODE_STATE + ".tmp", NODE_STATE)
     anon_jobs = {j: {k: (anon(v) if isinstance(v, str) else v) for k, v in s.items() if k not in ("log_tail", "owner")}
                  for j, s in st["jobs"].items()}
-    json.dump(anon_jobs, open(ANON_STATE + ".tmp", "w"), indent=1, sort_keys=True)
+    if not any(_ALIAS):          # CLI without accounts: cannot anonymize -> leave the repo copy untouched
+        return
+    txt = anon(json.dumps(anon_jobs, indent=1, sort_keys=True))   # also dict keys (e.g. per-account misses)
+    open(ANON_STATE + ".tmp", "w").write(txt)
     os.replace(ANON_STATE + ".tmp", ANON_STATE)
 
 

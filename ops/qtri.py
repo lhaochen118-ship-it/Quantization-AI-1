@@ -672,14 +672,25 @@ def cycle(st, accs, final=False):
             poll_job(st, accs, jid, plan.get(jid, {"track": s["track"], "node": s["node"]}))
     # 2. node completion -> gates
     by_track = {tr: [j for j in plan.values() if j["track"] == tr] for tr in TRACKS}
+    gated = set()
     for tr in TRACKS:
         for node, n in st["nodes"][tr].items():
             if n.get("status") in ("PENDING", "READY", "RUNNING") and node_done(st, tr, node, by_track[tr]):
                 run_gate(st, tr, node)
+                gated.add(tr)
             if n.get("status") in ("PENDING", "READY", "RUNNING"):
                 if any(st["jobs"].get(j["id"], {}).get("status") in ("CODE_FAIL", "OOM", "BLOCKED_INFRA", "NEEDS_FIX")
                        for j in by_track[tr] if j["node"] == node):
                     n["held"] = True                        # QL-A58: hold siblings until code changes
+    # 2b. a gate may have written selections.json -> rebuild job configs BEFORE dispatch
+    #     (bug 2026-12-12: R03_O was pushed with the pre-gate cfg, gptq instead of the locked rtn)
+    for tr in gated:
+        try:
+            for j in track_jobs(tr):
+                plan[j["id"]] = j
+        except Exception as e:  # noqa: BLE001
+            attn(st, f"jobs-{tr}", f"jobs.py failed: {repr(e)[:300]}")
+        by_track[tr] = [j for j in plan.values() if j["track"] == tr]
     # 3. dispatch
     ready = dispatchable_nodes(st)
     wanted_assets = set()

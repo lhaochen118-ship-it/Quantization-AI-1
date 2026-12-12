@@ -226,15 +226,15 @@
    "active": true,
    "evidence_ref": "tracks/cdq/state/evidence/E03_Q.json",
    "gate_result": {
-    "status": "FAIL",
-    "utc": "2026-12-12T02:07:11Z"
+    "status": "PASS",
+    "utc": "2026-12-12T03:25:21Z"
    },
    "review": {
     "by": "orchestrator-agent",
     "reason": "generator v2 (PREREG v1.2); old run STALE negative result",
     "utc": "2026-12-12T02:38:19Z"
    },
-   "status": "PENDING"
+   "status": "PASS"
   },
   "E04_L": {
    "status": "PENDING"
@@ -243,6 +243,7 @@
    "status": "PENDING"
   },
   "E05": {
+   "active": true,
    "status": "PENDING"
   },
   "E06": {

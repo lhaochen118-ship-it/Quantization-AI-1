@@ -18,12 +18,12 @@
  },
  "input_hashes": {
   "akv-k02-m0/docs.json": "5ac92ce5a9a8f75bb3853abd3a96acde19c5f1091cb0399e12f56397bfedeba2",
-  "akv-k02-m0/k02_gen.jsonl": "805389f4943090d287bb47696acdc8ca961ee28f60808e7de5eca2e89e044d6b",
+  "akv-k02-m0/k02_gen.jsonl": "c97ff2357d5f71d9e81ebaa04d5e442c1f85344dd9020a2277f7969a09a81c3c",
   "akv-k02-m0/k02_nofuture.json": "2f19729bd68afea518c1868b40bd492c4591457c7a09468e43bb66a2255ea12c",
-  "akv-k02-m0/k02_tf.jsonl": "6a192bf0af45f8ed1731dda7d737f9bbb5f8328663b5e6c6d4b73667f880284d"
+  "akv-k02-m0/k02_tf.jsonl": "6f5de8d5d11f81a42c519ec55c7555cb400489ce0b6b428a6e031f528b2e6236"
  },
  "run_manifest_refs": [
-  "tracks/akv/results/akv-k02-m0/out/meta.json"
+  "/home/user/Quantization-AI-1/tracks/akv/results/akv-k02-m0/out/meta.json"
  ],
  "metric_summary": {
   "fp@512_ppl_rise": 0.0,
@@ -40,17 +40,17 @@
   "rtn3@2048_ppl_rise": 19.206760014696552,
   "rtn4@512_ppl_rise": 5.03956056474049,
   "rtn4@2048_ppl_rise": 1.5832726114000808,
-  "ref_top1": 0.9784967750310898,
-  "ref_rel_ppl_max": 0.004775685876895475,
-  "inc_top1_min": 0.13665202260017395,
-  "inc_rel_ppl_max": 0.2162563777788269,
-  "gen_sim_consistency": 0.77734375,
+  "ref_top1": 1.0,
+  "ref_rel_ppl_max": 4.768372718899627e-07,
+  "inc_top1_min": 0.15861396491527557,
+  "inc_rel_ppl_max": 0.24666840856401961,
+  "gen_sim_consistency": 0.8017578125,
   "nofuture": {
    "violations": 0,
    "max_diff": 0.0
   },
   "checks": {
-   "ref_top1": false,
+   "ref_top1": true,
    "ref_rel_ppl": true,
    "inc_top1": false,
    "inc_rel_ppl": false,
@@ -63,7 +63,7 @@
   }
  },
  "confidence_intervals": {},
- "decision_reason": "A02 failed: ['ref_top1', 'inc_top1', 'inc_rel_ppl', 'gen_consistency']",
+ "decision_reason": "A02 failed: ['inc_top1', 'inc_rel_ppl', 'gen_consistency']",
  "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
- "timestamp_utc": "2026-12-12T02:12:44Z"
+ "timestamp_utc": "2026-12-12T02:48:03Z"
 }

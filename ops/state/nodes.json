@@ -14,14 +14,14 @@
    "evidence_ref": "tracks/akv/state/evidence/K02.json",
    "gate_result": {
     "status": "FAIL",
-    "utc": "2026-12-12T02:07:11Z"
+    "utc": "2026-12-12T02:48:03Z"
    },
    "review": {
     "by": "orchestrator-agent",
     "reason": "bf16 parity noise; parity moved to fp32 (code fix, thresholds unchanged); re-run",
     "utc": "2026-12-12T02:16:33Z"
    },
-   "status": "PENDING"
+   "status": "FAIL"
   },
   "K03_L": {
    "status": "PENDING"

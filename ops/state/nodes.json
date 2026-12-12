@@ -270,7 +270,12 @@
   },
   "E06": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/cdq/state/evidence/E06.json",
+   "gate_result": {
+    "status": "PASS",
+    "utc": "2026-12-12T21:30:33Z"
+   },
+   "status": "PASS"
   },
   "E07": {
    "active": true,

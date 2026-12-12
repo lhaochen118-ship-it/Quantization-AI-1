@@ -9,3 +9,8 @@
    - K07 8k: the per-layer seal loop is about 250 blocks per layer.
    - K09T: per-token decode through the reference backend.
 5. Blocked, needs assets staged: Qwen2.5-7B (K10), Llama-3.1-8B (K11), official baseline repos (K12B: KIVI, KVQuant, OptR, Argus), then K16/K20 on the scale models.
+
+## 2026-12-12 after K05_Q FAIL (see audit_K05_Q.md)
+- Genuine FAIL, no requeue. Q main claim stopped (rescue consumed).
+- Dispatchable: K17_Q (diagnostic). L family (K03_L…) awaits owner/coordinator decision.
+- Draft negative report is in the audit reply.

@@ -1,0 +1,61 @@
+{
+ "status": "DONE",
+ "node": "R03_Q",
+ "job_id": "req-r03-q-s17",
+ "cfg": {
+  "node": "R03_Q",
+  "seed": 17,
+  "quant": "gptq",
+  "out": "/kaggle/working/out",
+  "job_id": "req-r03-q-s17",
+  "family": "Q"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 898.86,
+  "data_s": 3.8,
+  "quantize_s": 52.51,
+  "trace_s": 7.28,
+  "total_s": 976.8
+ },
+ "wall_s": 976.8,
+ "peak_vram_gb": 70.79,
+ "artifacts": {
+  "arch.json": "f6516f4edd5c3eef3139880b418c3b992fe0bfb0b2ea7af0b94efe207b11021c",
+  "quant.json": "94f6c5b86684616f8718b9b6bdd9cefa0d12c9866e516fd48c361a981f6bb805",
+  "r03_summary.json": "41b504dc1b8aa0b795f731a09793ce9400b4cd129634b7d12a1dedde3048b7e5",
+  "results.jsonl": "a7c2cb01936eca886535083313aaec9ce7c81c15917bb9b6d8e999ff31d867c3",
+  "splits.json": "3e387a3f44e741353d7ea85d60e754127c06b5c8b60d74ae21ad94fa0638e105",
+  "trace_L0_clean.npz": "184706276fa88a2719ffccfab0c31c26d05dbe959cb64da84bb1ad03be15b0e0",
+  "trace_L0_qprefix.npz": "184706276fa88a2719ffccfab0c31c26d05dbe959cb64da84bb1ad03be15b0e0",
+  "trace_L14_clean.npz": "5674ae33dbdae95e49d9139a7769a652e9ba64d92c33e20f051e75319a237fea",
+  "trace_L14_qprefix.npz": "d40df2a7b431cbd7b5cd3a6730e71494d0251efb5950edcaa3c632a01be5132f",
+  "trace_L18_clean.npz": "7d15316fb4e18c3a125ee372c4b5cb2a85f9201008ade3e0f75a00e34209de90",
+  "trace_L18_qprefix.npz": "8f603b73209a77beaca20b59bdbcf205c299f239f3148120b27798d4b5296c3d",
+  "trace_L23_clean.npz": "342f902e0898dc1e0edbf1a4a192a813bce57b026ea0c8ac24fa43ae21d460fc",
+  "trace_L23_qprefix.npz": "806191860274501ef0eff14ea399fd54b8a1aba0ab51ef669a5e4911227a127c",
+  "trace_L5_clean.npz": "3657ab4c01b65c386795881b02eedc06b470b4cabfee5407083bb5416bfbf6b2",
+  "trace_L5_qprefix.npz": "f8afb876341eb96b0da125473667c5781a4455fea42a1ae6576680541c3289eb",
+  "trace_L9_clean.npz": "ab5f5b3888c8424ca4c1f70f72f39a740066eedc57b5b01533744c7301da29dc",
+  "trace_L9_qprefix.npz": "74270285a3e8eac144571548050aa4b6e8fa440ea219f2e0d5a9a3b261c68e97"
+ },
+ "code_sha": "2b45de8291fa-99c7a92b9a56",
+ "utc": "2026-12-12T20:49:26Z",
+ "prov": {
+  "repo": "Qwen/Qwen1.5-MoE-A2.7B",
+  "src": "asset",
+  "revision": "1a758c50ecb6350748b9ce0a99d2352fd9fc11c9",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 883.5,
+  "config_sha": "f023507588767dfd"
+ }
+}

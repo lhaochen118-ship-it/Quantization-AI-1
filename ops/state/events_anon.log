@@ -434,3 +434,4 @@
 2026-12-12T13:43:03Z QUEUE-TIMEOUT req-r03-o-s43 on k04 cancelled (rc=0); miss 1 on this account
 2026-12-12T13:43:23Z PUSH req-r03-o-s29 [REQ/R03_O] -> k07 (rtx) code 2b45de8291fa-99c7a92b9a56
 2026-12-12T13:43:27Z PUSH req-r03-o-s43 [REQ/R03_O] -> k12 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T13:47:27Z API 429: pause 90 s

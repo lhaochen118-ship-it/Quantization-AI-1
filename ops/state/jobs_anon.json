@@ -441,7 +441,7 @@
   "shape": "rtx",
   "slug": "req-r03-o-s29",
   "started_at": 1797044289.07691,
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "REQ",
   "tries": 5,
   "wall_h": 0.26
@@ -464,7 +464,7 @@
   "shape": "rtx",
   "slug": "req-r03-o-s43",
   "started_at": 1797044366.9773793,
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "REQ",
   "tries": 5,
   "wall_h": 0.21

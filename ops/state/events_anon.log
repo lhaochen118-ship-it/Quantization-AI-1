@@ -230,3 +230,5 @@
 2026-12-12T03:52:10Z REVIEW REQ/R03_O -> FAIL: audited: no bug; exchange frac 0.032 < prereg bar; negative result kept. Owner approved Q family as 2nd H1 test
 2026-12-12T03:52:10Z WARN accounts without username (token invalid?): ['k01']
 2026-12-12T03:52:18Z START accounts=13 rtx=12 t4=1 pid=5861
+2026-12-12T03:52:58Z PUSH akv-k02-m0 [AKV/K02] -> k05 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T03:53:02Z PUSH req-r02-q [REQ/R02_Q] -> k06 (rtx) code 2b45de8291fa-99c7a92b9a56

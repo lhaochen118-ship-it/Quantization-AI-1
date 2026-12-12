@@ -366,6 +366,7 @@
    "status": "PASS"
   },
   "R02_Q": {
+   "active": true,
    "status": "PENDING"
   },
   "R03N": {

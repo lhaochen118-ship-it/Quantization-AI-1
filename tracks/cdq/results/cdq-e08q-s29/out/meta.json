@@ -1,0 +1,70 @@
+{
+ "status": "DONE",
+ "node": "E08_Q",
+ "job_id": "cdq-e08q-s29",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 29,
+  "bits": 3,
+  "arms": [
+   {
+    "name": "pointwise_s29",
+    "solver": "sel",
+    "lamD": 0.0
+   },
+   {
+    "name": "cdq_s29",
+    "solver": "sel",
+    "lamD": "sel"
+   }
+  ],
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "solver": "scale",
+  "node": "E08_Q",
+  "job_id": "cdq-e08q-s29",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.158,
+  "model_load": 36.3,
+  "tokenize": 0.754,
+  "teacher_pairs": 12.275,
+  "text_load": 0.477,
+  "teacher_text": 1.694,
+  "init_gptq": 68.115,
+  "solve_pointwise_s29": 352.267,
+  "pack_pointwise_s29": 35.911,
+  "eval_pointwise_s29": 10.78,
+  "solve_cdq_s29": 352.237,
+  "pack_cdq_s29": 36.437,
+  "eval_cdq_s29": 10.666,
+  "total_s": 935.2
+ },
+ "wall_s": 941.1,
+ "peak_vram_gb": 34.38,
+ "artifacts": {
+  "arms.jsonl": "d907e4cc0a60cfa275d90af8aa59a6ba3afa16db930b55708a6fb63480c0af1b",
+  "cells.jsonl": "c1ebfa98f5583f3afd0e9bd3817a58dfd898dd4f22a83bdd32369247f9da70f7",
+  "edges_cdq_s29_dev.parquet": "92dc7e510cc0497f8f800bf5ace297892af0840c6eac520185931d7de7cb885b",
+  "edges_cdq_s29_mech.parquet": "6d9ae199fa325f7d461d6662d886a408a4f7c33ca54bfb9247e6b4242c561ca9",
+  "edges_pointwise_s29_dev.parquet": "a72cda5b585f5b86f52803a6132b4af94ddc13930fcf0d266722dd2d506b44ee",
+  "edges_pointwise_s29_mech.parquet": "ae82c53f5103ac867c82839a8dd024aa19c136f59aa2d42b5c75bc0e10a42a24",
+  "graph.jsonl": "44436343843f4093078face10ced883823e2902f8d347ff4e4e1c54cfcb85aa7",
+  "manifest.json": "e2756950b6615a59cb2117d3457cec855d6f2be07412935ed860a6d888f1ba29",
+  "trace_cdq_s29.jsonl": "34af445d4659a46a9aa0291bb727334f1d76c7473d5f474867ef141d1ad0de81",
+  "trace_pointwise_s29.jsonl": "8d0391628e8e7ec9830f45f264287b8e59656261df273b1965cdbb23924308d7"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T22:00:10Z",
+ "track": "CDQ"
+}

@@ -1,0 +1,143 @@
+{
+ "track": "CDQ",
+ "job_id": "E14_L",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "PASS",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e14l-pw/meta.json": "b4be0b6fbaf81ee6228cd8587c58297ca363aa7f24e68813c4d13eb50de1df0a",
+  "cdq-e14l-comb/meta.json": "3c141fd1b3880fa79f9bbfd3927a2fe5279383be236295efe1c69201240a6b3b",
+  "cdq-e14l-a0/meta.json": "e501ac3a95721cf8c0c53203c5067758174365faefc84afea79084cc7622a8b0",
+  "cdq-e14l-m01/meta.json": "1f5235c565418a5d63f0ba7a399c64f5bd25949a968f8f6de30f505c2cc0b287",
+  "cdq-e14l-pwm01/meta.json": "43b3db454c685a0abc53c3d6c56b33fcc221eae655ec082611bd0e2d48b83d9d",
+  "cdq-e14l-rel/meta.json": "4c010cbe5ae63c657e6ce4d3d2a92454504ea301ea685e9c0310a02cc34a622a",
+  "cdq-e14l-nui/meta.json": "a568e97a70172e32098b6f39d438e8e86357b34f446d703998f70240e93cb5a3",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-pw/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-comb/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-a0/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-m01/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-pwm01/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-rel/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e14l-nui/out/meta.json"
+ ],
+ "metric_summary": {
+  "missing": []
+ },
+ "confidence_intervals": {
+  "pointwise": {
+   "dDNR": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.02817679894401151,
+    "lo": -0.039027851260357994,
+    "hi": -0.016760339000365786,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": 0.0031645569620253333,
+    "lo": -0.01898734177215189,
+    "hi": 0.025316455696202556,
+    "p_two": 0.8974
+   }
+  },
+  "anchor0": {
+   "dDNR": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.0449287670185253,
+    "lo": -0.057254516546913575,
+    "hi": -0.033430230450133394,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.015822784810126556,
+    "lo": -0.03164556962025311,
+    "hi": -0.0031645569620253333,
+    "p_two": 0.0108
+   }
+  },
+  "margin01": {
+   "dDNR": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.04451484060033309,
+    "lo": -0.06041733918373499,
+    "hi": -0.029044997268345744,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": 0.006329113924050667,
+    "lo": 0.0,
+    "hi": 0.015822784810126556,
+    "p_two": 0.2622
+   }
+  },
+  "pointwise_margin01": {
+   "dDNR": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.04367829384867539,
+    "lo": -0.053388091557514034,
+    "hi": -0.034038998151080725,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": 0.009493670886076,
+    "lo": -0.012658227848101222,
+    "hi": 0.02848101265822789,
+    "p_two": 0.447
+   }
+  },
+  "relevant_only": {
+   "dDNR": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.05788177999415131,
+    "lo": -0.07038400030648954,
+    "hi": -0.04556276844561485,
+    "p_two": 0.0
+   },
+   "dRetention": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": 0.012658227848101333,
+    "lo": -0.006329113924050667,
+    "hi": 0.03164556962025322,
+    "p_two": 0.2578
+   }
+  },
+  "nuisance_only": {
+   "dDNR": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.019226987820202074,
+    "lo": -0.038984248253797205,
+    "hi": 0.0007451547562157355,
+    "p_two": 0.0578
+   },
+   "dRetention": {
+    "n_edges": 316,
+    "n_worlds": 316,
+    "est": -0.028481012658227778,
+    "lo": -0.060126582278481,
+    "hi": 0.0,
+    "p_two": 0.0762
+   }
+  }
+ },
+ "decision_reason": "factorial valid (diagnostic)",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T22:23:27Z",
+ "code_commit": ""
+}

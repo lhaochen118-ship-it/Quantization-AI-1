@@ -135,6 +135,7 @@ RTX_SOURCES = ["qtri-asset-data", "qtri-asset-qwen-small"]
 
 
 def push(job, user, entry, args, gpu, sources, include, timeout=None, rtx=False, datasets=()):
+    refresh(quiet=True)   # ledger states must be current before the cap check
     gpu = gpu or rtx
     kind = "gpu" if gpu else "cpu"
     if active(user, kind) >= CAP[kind]:
@@ -175,7 +176,7 @@ def push(job, user, entry, args, gpu, sources, include, timeout=None, rtx=False,
     return f"{user}/{slug}"
 
 
-def refresh():
+def refresh(quiet=False):
     L = load_ledger()
     for r in L:
         if r.get("state") in ("PUSHED", "RUNNING", "QUEUED"):
@@ -186,7 +187,7 @@ def refresh():
                 r["status_api_error_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             r["checked_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     save_ledger(L)
-    for r in L:
+    for r in L if not quiet else []:
         print(f"{r['job']:6s} {r['kind']} {r['state']:10s} {r['ref']}")
     return L
 

@@ -13,20 +13,21 @@
    "active": true,
    "evidence_ref": "tracks/akv/state/evidence/K02.json",
    "gate_result": {
-    "status": "FAIL",
-    "utc": "2026-12-12T02:48:03Z"
+    "status": "PASS",
+    "utc": "2026-12-12T10:04:04Z"
    },
    "review": {
     "by": "orchestrator-agent",
     "reason": "run2 one-pass vs 96-chunk GEMM shape noise; parity now via simc reference (PREREG addendum 2026-12-12, thresholds unchanged); re-run",
     "utc": "2026-12-12T03:52:10Z"
    },
-   "status": "PENDING"
+   "status": "PASS"
   },
   "K03_L": {
    "status": "PENDING"
   },
   "K03_Q": {
+   "active": true,
    "status": "PENDING"
   },
   "K04_L": {

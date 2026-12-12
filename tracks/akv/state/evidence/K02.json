@@ -3,7 +3,7 @@
  "job_id": "akv-k02-m0",
  "node": "K02",
  "candidate_version": "akv-v1-causal-conditional-vcode",
- "status": "FAIL",
+ "status": "PASS",
  "threshold_version": "akv-prereg-v1",
  "prereg_found": true,
  "thresholds": {
@@ -18,12 +18,12 @@
  },
  "input_hashes": {
   "akv-k02-m0/docs.json": "5ac92ce5a9a8f75bb3853abd3a96acde19c5f1091cb0399e12f56397bfedeba2",
-  "akv-k02-m0/k02_gen.jsonl": "c97ff2357d5f71d9e81ebaa04d5e442c1f85344dd9020a2277f7969a09a81c3c",
+  "akv-k02-m0/k02_gen.jsonl": "9834226b7d8f8822e6067eb23a995c900daa095bf62fba11c14d1a79c7e9ee31",
   "akv-k02-m0/k02_nofuture.json": "2f19729bd68afea518c1868b40bd492c4591457c7a09468e43bb66a2255ea12c",
-  "akv-k02-m0/k02_tf.jsonl": "6f5de8d5d11f81a42c519ec55c7555cb400489ce0b6b428a6e031f528b2e6236"
+  "akv-k02-m0/k02_tf.jsonl": "f81cea81aa827efa427fb375997e39c4e0497926e6ef3e6b9dec9449017ed6ea"
  },
  "run_manifest_refs": [
-  "tracks/akv/results/akv-k02-m0/out/meta.json"
+  "/home/user/Quantization-AI-1/tracks/akv/results/akv-k02-m0/out/meta.json"
  ],
  "metric_summary": {
   "fp@512_ppl_rise": 0.0,
@@ -42,9 +42,9 @@
   "rtn4@2048_ppl_rise": 1.5832726114000808,
   "ref_top1": 1.0,
   "ref_rel_ppl_max": 4.768372718899627e-07,
-  "inc_top1_min": 0.15861396491527557,
-  "inc_rel_ppl_max": 0.24666840856401961,
-  "gen_sim_consistency": 0.8017578125,
+  "inc_top1_min": 1.0,
+  "inc_rel_ppl_max": 0.0,
+  "gen_sim_consistency": 1.0,
   "nofuture": {
    "violations": 0,
    "max_diff": 0.0
@@ -52,18 +52,18 @@
   "checks": {
    "ref_top1": true,
    "ref_rel_ppl": true,
-   "inc_top1": false,
-   "inc_rel_ppl": false,
+   "inc_top1": true,
+   "inc_rel_ppl": true,
    "packed_parity": true,
    "no_retained_fp": true,
    "bytes_match": true,
-   "gen_consistency": false,
+   "gen_consistency": true,
    "kivi4_sanity": true,
    "no_future": true
   }
  },
  "confidence_intervals": {},
- "decision_reason": "A02 failed: ['inc_top1', 'inc_rel_ppl', 'gen_consistency']",
+ "decision_reason": "A02 all checks pass",
  "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
- "timestamp_utc": "2026-12-12T03:48:38Z"
+ "timestamp_utc": "2026-12-12T10:04:04Z"
 }

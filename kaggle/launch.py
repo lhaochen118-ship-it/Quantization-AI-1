@@ -134,7 +134,7 @@ print("QV02_EXIT", rc, flush=True)
 RTX_SOURCES = ["qtri-asset-data", "qtri-asset-qwen-small"]
 
 
-def push(job, user, entry, args, gpu, sources, include, timeout=None, rtx=False):
+def push(job, user, entry, args, gpu, sources, include, timeout=None, rtx=False, datasets=()):
     gpu = gpu or rtx
     kind = "gpu" if gpu else "cpu"
     if active(user, kind) >= CAP[kind]:
@@ -155,7 +155,7 @@ def push(job, user, entry, args, gpu, sources, include, timeout=None, rtx=False)
     meta = {"id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_tpu": False,
             "enable_internet": not rtx,
-            "dataset_sources": [], "competition_sources": ["generalist-gaming-agent"] if rtx else [], "model_sources": [],
+            "dataset_sources": [f"{user}/{x}" for x in datasets], "competition_sources": ["generalist-gaming-agent"] if rtx else [], "model_sources": [],
             "kernel_sources": [f"{user}/{s}" for s in sources]}
     if rtx:   # RTX PRO 6000 = machine_shape + competition grant, offline (kinh_nghiem QL-A17/A18); no --accelerator
         meta["machine_shape"] = "NvidiaRtxPro6000"
@@ -168,7 +168,7 @@ def push(job, user, entry, args, gpu, sources, include, timeout=None, rtx=False)
     out = kaggle(user, *cmd)
     L = load_ledger()
     L.append({"job": job, "user": user, "ref": f"{user}/{slug}", "kind": kind, "commit": commit,
-              "entry": entry, "args": list(args), "sources": sources, "machine": "rtx" if rtx else ("t4" if gpu else "cpu"), "pushed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "entry": entry, "args": list(args), "sources": sources, "datasets": list(datasets), "machine": "rtx" if rtx else ("t4" if gpu else "cpu"), "pushed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "state": "PUSHED", "push_out": out.strip()[-300:]})
     save_ledger(L)
     print(out)
@@ -205,6 +205,7 @@ if __name__ == "__main__":
     p.add_argument("--gpu", action="store_true")
     p.add_argument("--rtx", action="store_true", help="RTX PRO 6000 via competition grant; offline, mounts qtri-asset-*")
     p.add_argument("--sources", nargs="*", default=[])
+    p.add_argument("--datasets", nargs="*", default=[], help="own private datasets to mount, e.g. qv02-assets")
     p.add_argument("--include", nargs="*", default=["qv02", "jobs", "tests"])
     p.add_argument("--timeout", type=int)
     p.add_argument("args", nargs="*")
@@ -212,7 +213,7 @@ if __name__ == "__main__":
     f = sp.add_parser("fetch"); f.add_argument("ref"); f.add_argument("dest")
     a = ap.parse_args()
     if a.cmd == "push":
-        push(a.job, a.user, a.entry, a.args, a.gpu, a.sources, a.include, a.timeout, a.rtx)
+        push(a.job, a.user, a.entry, a.args, a.gpu, a.sources, a.include, a.timeout, a.rtx, a.datasets)
     elif a.cmd == "status":
         refresh()
     elif a.cmd == "fetch":

@@ -440,6 +440,8 @@ def pick_account(st, accs, kind, job):
         cands = t4 + [a for a in cands if a["rtx"] and st["acc"].get(a["user"], {}).get("rtx_cool_until", 0) < now()]
     if len(avoid) < len(cands):            # only go back to avoided accounts when all are avoided (rule update 4)
         cands = [a for a in cands if a["user"] not in avoid]
+    miss = js.get("misses", {})            # after a queue timeout try a fresh account first (stable: keeps fill order)
+    cands = sorted(cands, key=lambda a: miss.get(a["user"], 0))
     for a in cands:
         acc = st["acc"].get(a["user"], {})
         if acc.get("cool_until", 0) > now():

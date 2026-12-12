@@ -435,3 +435,9 @@
 2026-12-12T13:43:23Z PUSH req-r03-o-s29 [REQ/R03_O] -> k07 (rtx) code 2b45de8291fa-99c7a92b9a56
 2026-12-12T13:43:27Z PUSH req-r03-o-s43 [REQ/R03_O] -> k12 (rtx) code 2b45de8291fa-99c7a92b9a56
 2026-12-12T13:47:27Z API 429: pause 90 s
+2026-12-12T14:33:05Z QUEUE-TIMEOUT akv-k03-q-b3 on k05 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:33:13Z QUEUE-TIMEOUT akv-k03-q-b4 on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T14:33:17Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k04 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T14:33:22Z PUSH akv-k03-q-b4 [AKV/K03_Q] -> k05 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T14:34:11Z RUNNING akv-k03-q-b4 on k05 (queued 0 min)
+2026-12-12T14:35:06Z DONE akv-k03-q-b4 (COMPLETE, DONE) on k05

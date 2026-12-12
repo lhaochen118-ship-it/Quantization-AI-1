@@ -1,0 +1,146 @@
+{
+ "track": "CDQ",
+ "job_id": "E08_L",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "FAIL",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e08l-s17/meta.json": "355e12ef749a1f07f31e3171ca1f5b1b5cd351e6e40c5f0f0b150ff6cd20c174",
+  "cdq-e08l-s29/meta.json": "7ccb084e36ac8b309266140f9e08df9bab9ca1be549f79af3377448fb06604a3",
+  "cdq-e08l-s43/meta.json": "06258e638b1a06d9b5610d6b5e2e6148e19d1093d0ca9c13afc2d5392bfaa33d",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e08l-s17/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e08l-s29/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e08l-s43/out/meta.json"
+ ],
+ "metric_summary": {
+  "per_seed": {
+   "17": {
+    "DNR_pw": 0.17542458975030073,
+    "DNR_cdq": 0.19306986427456407,
+    "ret_pw": 0.9892857142857143,
+    "ret_cdq": 0.9991071428571429,
+    "n_primary": 1120
+   },
+   "29": {
+    "DNR_pw": 0.19844642413034408,
+    "DNR_cdq": 0.19128395481020832,
+    "ret_pw": 0.9963931469792606,
+    "ret_cdq": 1.0,
+    "n_primary": 1109
+   },
+   "43": {
+    "DNR_pw": 0.20828497768891718,
+    "DNR_cdq": 0.2066953998697568,
+    "ret_pw": 0.9911347517730497,
+    "ret_cdq": 1.0,
+    "n_primary": 1128
+   }
+  },
+  "sources": {
+   "17": "cdq-e08l-s17",
+   "29": "cdq-e08l-s29",
+   "43": "cdq-e08l-s43"
+  },
+  "pooled": {
+   "pw": {
+    "DNR_primary": 0.19449159018238774,
+    "pair_sign_retention": 0.9922549895740245,
+    "per_family": {
+     "F1": {
+      "DNR": 0.23679951676431732,
+      "retention": 0.997093023255814,
+      "eligibility": 0.9971014492753624,
+      "n_primary": 1032
+     },
+     "F2": {
+      "DNR": 0.10729077089570242,
+      "retention": 0.9632352941176471,
+      "eligibility": 0.527643064985451,
+      "n_primary": 544
+     },
+     "F3": {
+      "DNR": 0.14100990098015093,
+      "retention": 1.0,
+      "eligibility": 1.0,
+      "n_primary": 1030
+     },
+     "F4": {
+      "DNR": 0.1832239161494067,
+      "retention": 0.996005326231691,
+      "eligibility": 0.8289183222958058,
+      "n_primary": 751
+     }
+    }
+   },
+   "cdq": {
+    "DNR_primary": 0.1971208899509345,
+    "pair_sign_retention": 0.9997021149836163,
+    "per_family": {
+     "F1": {
+      "DNR": 0.2441610762160942,
+      "retention": 0.999031007751938,
+      "eligibility": 0.9971014492753624,
+      "n_primary": 1032
+     },
+     "F2": {
+      "DNR": 0.10925829619079952,
+      "retention": 1.0,
+      "eligibility": 0.527643064985451,
+      "n_primary": 544
+     },
+     "F3": {
+      "DNR": 0.13224936232299317,
+      "retention": 1.0,
+      "eligibility": 1.0,
+      "n_primary": 1030
+     },
+     "F4": {
+      "DNR": 0.17294001969388073,
+      "retention": 1.0,
+      "eligibility": 0.8289183222958058,
+      "n_primary": 751
+     }
+    }
+   }
+  },
+  "targets": {
+   "rel_dnr_reduction": -0.013518835267278595,
+   "retention_gain_pp": 0.7447125409591804,
+   "retention_ci_lo_pp": 0.44682752457551045,
+   "targets_met": false
+  }
+ },
+ "confidence_intervals": {
+  "pooled_dDNR": {
+   "n_edges": 3357,
+   "n_worlds": 3357,
+   "est": 0.002629299768546811,
+   "lo": -0.00024234877852060685,
+   "hi": 0.005528607788169875,
+   "p_two": 0.0734
+  },
+  "pooled_dRetention": {
+   "n_edges": 3357,
+   "n_worlds": 3357,
+   "est": 0.007447125409591804,
+   "lo": 0.0044682752457551045,
+   "hi": 0.010425975573428614,
+   "p_two": 0.0
+  },
+  "pooled_dCorrectPair": {
+   "n_edges": 4002,
+   "n_worlds": 4002,
+   "est": 0.1289355322338831,
+   "lo": 0.11844077961019495,
+   "hi": 0.13943028485757125,
+   "p_two": 0.0
+  }
+ },
+ "decision_reason": "all seeds favorable=False; pooled dDNR CI=-0.0002423..0.005529",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T22:35:35Z",
+ "code_commit": ""
+}

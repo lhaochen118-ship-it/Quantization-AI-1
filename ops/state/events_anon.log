@@ -489,3 +489,91 @@
 2026-12-12T16:17:19Z ASSET-PUSH k14/qtri-asset-qwen-small FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
 2026-12-12T16:17:26Z ASSET-PUSH k15/qtri-asset-data ok
 2026-12-12T16:17:32Z ASSET-PUSH k15/qtri-asset-llama32-3b ok
+2026-12-12T16:17:38Z ASSET-PUSH k15/qtri-asset-olmoe ok
+2026-12-12T16:17:45Z ASSET-PUSH k15/qtri-asset-qmoe-p0 ok
+2026-12-12T16:17:51Z ASSET-PUSH k15/qtri-asset-qmoe-p1 ok
+2026-12-12T16:17:58Z ASSET-PUSH k16/qtri-asset-data ok
+2026-12-12T16:18:04Z ASSET-PUSH k16/qtri-asset-llama32-3b ok
+2026-12-12T16:18:11Z ASSET-PUSH k16/qtri-asset-olmoe ok
+2026-12-12T16:18:17Z ASSET-PUSH k16/qtri-asset-qmoe-p0 ok
+2026-12-12T16:18:24Z ASSET-PUSH k16/qtri-asset-qmoe-p1 ok
+2026-12-12T16:18:30Z ASSET-PUSH k17/qtri-asset-data ok
+2026-12-12T16:18:37Z ASSET-PUSH k17/qtri-asset-llama32-3b ok
+2026-12-12T16:18:43Z ASSET-PUSH k17/qtri-asset-olmoe ok
+2026-12-12T16:18:49Z ASSET-PUSH k17/qtri-asset-qmoe-p0 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:18:55Z ASSET-PUSH k17/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:19:01Z ASSET-PUSH k17/qtri-asset-qwen-small FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:19:08Z ASSET-PUSH k18/qtri-asset-data ok
+2026-12-12T16:19:14Z ASSET-PUSH k18/qtri-asset-llama32-3b ok
+2026-12-12T16:19:21Z ASSET-PUSH k18/qtri-asset-olmoe ok
+2026-12-12T16:19:27Z ASSET-PUSH k18/qtri-asset-qmoe-p0 ok
+2026-12-12T16:19:33Z ASSET-PUSH k18/qtri-asset-qmoe-p1 FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:19:39Z ASSET-PUSH k18/qtri-asset-qwen-small FAIL Kernel push error: Maximum batch CPU session count of 5 reached.
+2026-12-12T16:19:43Z PUSH req-r03-q-s17 [REQ/R03_Q] -> k13 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T16:19:47Z PUSH req-r03-q-s29 [REQ/R03_Q] -> k09 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T16:19:51Z PUSH req-r03-q-s43 [REQ/R03_Q] -> k03 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T16:20:46Z ASSET k14/qtri-asset-data COMPLETE
+2026-12-12T16:20:48Z ASSET k14/qtri-asset-llama32-3b RUNNING
+2026-12-12T16:20:51Z ASSET k14/qtri-asset-olmoe COMPLETE
+2026-12-12T16:20:54Z ASSET k15/qtri-asset-data COMPLETE
+2026-12-12T16:20:56Z ASSET k15/qtri-asset-llama32-3b RUNNING
+2026-12-12T16:20:59Z ASSET k15/qtri-asset-olmoe RUNNING
+2026-12-12T16:21:01Z ASSET k15/qtri-asset-qmoe-p0 RUNNING
+2026-12-12T16:21:04Z ASSET k15/qtri-asset-qmoe-p1 RUNNING
+2026-12-12T16:21:10Z ASSET-PUSH k15/qtri-asset-qwen-small ok
+2026-12-12T16:21:13Z ASSET k16/qtri-asset-data COMPLETE
+2026-12-12T16:21:16Z ASSET k16/qtri-asset-llama32-3b COMPLETE
+2026-12-12T16:21:18Z ASSET k16/qtri-asset-olmoe RUNNING
+2026-12-12T16:21:21Z ASSET k16/qtri-asset-qmoe-p0 RUNNING
+2026-12-12T16:21:24Z ASSET k16/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T16:21:30Z ASSET-PUSH k16/qtri-asset-qwen-small ok
+2026-12-12T16:21:33Z API 429: pause 90 s
+2026-12-12T16:43:32Z START accounts=18 rtx=18 t4=0 pid=428
+2026-12-12T16:43:47Z DONE req-r03-o-s29 (COMPLETE, DONE) on k10
+2026-12-12T16:44:03Z DONE req-r03-o-s43 (COMPLETE, DONE) on k07
+2026-12-12T16:44:12Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T16:44:20Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T16:44:28Z QUEUE-TIMEOUT akv-k03-q-b3 on k12 cancelled (rc=0); miss 1 on this account
+2026-12-12T16:44:37Z GATE REQ/R03_O -> FAIL
+2026-12-12T16:44:39Z ASSET k14/qtri-asset-data COMPLETE
+2026-12-12T16:44:42Z ASSET k14/qtri-asset-llama32-3b COMPLETE
+2026-12-12T16:44:44Z ASSET k14/qtri-asset-olmoe COMPLETE
+2026-12-12T16:44:48Z ASSET-PUSH k14/qtri-asset-qmoe-p0 ok
+2026-12-12T16:44:52Z ASSET-PUSH k14/qtri-asset-qmoe-p1 ok
+2026-12-12T16:44:55Z ASSET-PUSH k14/qtri-asset-qwen-small ok
+2026-12-12T16:44:58Z ASSET k15/qtri-asset-data COMPLETE
+2026-12-12T16:45:01Z ASSET k15/qtri-asset-llama32-3b COMPLETE
+2026-12-12T16:45:03Z ASSET k15/qtri-asset-olmoe COMPLETE
+2026-12-12T16:45:06Z ASSET k15/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T16:45:09Z ASSET k15/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T16:45:14Z ASSET k16/qtri-asset-data COMPLETE
+2026-12-12T16:45:17Z ASSET k16/qtri-asset-llama32-3b COMPLETE
+2026-12-12T16:45:19Z ASSET k16/qtri-asset-olmoe COMPLETE
+2026-12-12T16:45:22Z ASSET k16/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T16:45:25Z ASSET k16/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T16:45:30Z ASSET k17/qtri-asset-data COMPLETE
+2026-12-12T16:45:32Z ASSET k17/qtri-asset-llama32-3b COMPLETE
+2026-12-12T16:45:35Z ASSET k17/qtri-asset-olmoe COMPLETE
+2026-12-12T16:45:39Z ASSET-PUSH k17/qtri-asset-qmoe-p0 ok
+2026-12-12T16:45:42Z ASSET-PUSH k17/qtri-asset-qmoe-p1 ok
+2026-12-12T16:45:46Z ASSET-PUSH k17/qtri-asset-qwen-small ok
+2026-12-12T16:45:49Z ASSET k18/qtri-asset-data COMPLETE
+2026-12-12T16:45:51Z ASSET k18/qtri-asset-llama32-3b COMPLETE
+2026-12-12T16:45:54Z ASSET k18/qtri-asset-olmoe COMPLETE
+2026-12-12T16:45:57Z ASSET k18/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T16:46:00Z ASSET-PUSH k18/qtri-asset-qmoe-p1 ok
+2026-12-12T16:46:04Z ASSET-PUSH k18/qtri-asset-qwen-small ok
+2026-12-12T16:46:08Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k15 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T16:46:12Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k16 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T16:46:16Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k11 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T16:47:24Z ASSET k14/qtri-asset-qmoe-p0 RUNNING
+2026-12-12T16:47:27Z ASSET k14/qtri-asset-qmoe-p1 RUNNING
+2026-12-12T16:47:29Z ASSET k14/qtri-asset-qwen-small COMPLETE
+2026-12-12T16:47:32Z ASSET k17/qtri-asset-qmoe-p0 RUNNING
+2026-12-12T16:47:35Z ASSET k17/qtri-asset-qmoe-p1 RUNNING
+2026-12-12T16:47:37Z ASSET k17/qtri-asset-qwen-small RUNNING
+2026-12-12T16:47:40Z ASSET k18/qtri-asset-qmoe-p1 RUNNING
+2026-12-12T16:47:42Z ASSET k18/qtri-asset-qwen-small RUNNING
+2026-12-12T16:48:29Z API 429: pause 90 s
+2026-12-12T16:50:00Z API 429: pause 90 s
+2026-12-12T16:51:32Z API 429: pause 90 s

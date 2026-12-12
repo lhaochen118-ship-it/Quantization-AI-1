@@ -1,0 +1,78 @@
+{
+ "status": "DONE",
+ "node": "E07",
+ "job_id": "cdq-e07-both",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "arms": [
+   {
+    "name": "gptq_init_both",
+    "solver": "none",
+    "lamD": "sel"
+   },
+   {
+    "name": "both_ld0",
+    "solver": "both",
+    "lamD": 0.0
+   },
+   {
+    "name": "both_ldsel",
+    "solver": "both",
+    "lamD": "sel"
+   }
+  ],
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "node": "E07",
+  "job_id": "cdq-e07-both",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.159,
+  "model_load": 55.7,
+  "tokenize": 0.73,
+  "teacher_pairs": 12.715,
+  "text_load": 0.565,
+  "teacher_text": 1.7,
+  "init_gptq": 66.806,
+  "pack_gptq_init_both": 35.881,
+  "eval_gptq_init_both": 10.839,
+  "solve_both_ld0": 317.566,
+  "pack_both_ld0": 35.777,
+  "eval_both_ld0": 10.755,
+  "solve_both_ldsel": 341.664,
+  "pack_both_ldsel": 35.808,
+  "eval_both_ldsel": 10.755,
+  "total_s": 958.6
+ },
+ "wall_s": 965.7,
+ "peak_vram_gb": 34.42,
+ "artifacts": {
+  "arms.jsonl": "0b53eaa4bac4694d0c6b7fa117d4c10eae237983dd8dd5f515889acf4a81f7b5",
+  "cells.jsonl": "3f9a513251533abbf2e9fcf75601aeb53f2b5b80d2fbf35aea0aa71dc84c6864",
+  "edges_both_ld0_dev.parquet": "e15324779f54dd4ffb924ff5e2868e27b972aee3b7dc2abc8c41cc9c2b109dac",
+  "edges_both_ld0_mech.parquet": "07841b5bd0deef00f32b90ab049997a3301d3e6c8732190a6f3231abfc050cc9",
+  "edges_both_ldsel_dev.parquet": "d5ba0644afef594adf34ff78ce5b773005cb04190240bec3b36af341cca04fa0",
+  "edges_both_ldsel_mech.parquet": "7dd3b5646e375d05611565c22fc2b1bfbbecb0d70c72b357e6a15adf6e909513",
+  "edges_gptq_init_both_dev.parquet": "6cf9497fdd169c9ab340b063ab48bd49f0fd22feb391236a351a5f81badf4dc1",
+  "edges_gptq_init_both_mech.parquet": "e0f17b3dfa95e1cba3d5edf69b6bbbfd303c3ea50603cf0e7aea697e05fc9cd7",
+  "graph.jsonl": "d6c5a2e34cea146cc235698df1f0b4cd063d953be7f6b52e8f342bf0c7e22a91",
+  "manifest.json": "6bfe800cb80a702ccf0affb8ecc68366ede51e9739328445fb5a69f0d4e0cb27",
+  "trace_both_ld0.jsonl": "60b86563c6112b5d6fd04c5a934b7e2fa2d237aed641a5b60adce61f580e3143",
+  "trace_both_ldsel.jsonl": "7cc1264e6860025ec5a84e7c77752f094b066d6939fd700a5a68dcc2e5e0d285"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-12T21:35:46Z",
+ "track": "CDQ"
+}

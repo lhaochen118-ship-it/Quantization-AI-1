@@ -1,4 +1,5 @@
 {
  "E05.lambda_D": 10.0,
- "E05.objective": "v13"
+ "E05.objective": "v13",
+ "E07.solver": "scale"
 }

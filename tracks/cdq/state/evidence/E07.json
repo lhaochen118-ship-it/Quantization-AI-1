@@ -1,0 +1,97 @@
+{
+ "track": "CDQ",
+ "job_id": "E07",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "PASS",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e07-code/meta.json": "787bdacd840651a3ab54a88496d863def18d36d174435a64c5f3e44700a25aab",
+  "cdq-e07-scale/meta.json": "02729377c2c8d8ddd2840b432597f751c591376d1a41ebb284036947e62397bb",
+  "cdq-e07-both/meta.json": "3da4484214e5be29c8a3362949484d32ed165ca86ec18435be4323e22effc7eb",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e07-code/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e07-scale/out/meta.json",
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e07-both/out/meta.json"
+ ],
+ "metric_summary": {
+  "gptq_init_code": {
+   "dev_objective": 386.72567263516515,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.9016390261117233,
+   "solver_s": null,
+   "grad_evals": null
+  },
+  "code_ld0": {
+   "dev_objective": 4.018692189996893,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.37571414545440734,
+   "solver_s": 252.9,
+   "grad_evals": 388
+  },
+  "code_ldsel": {
+   "dev_objective": 46.8231178630482,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.20986283384272092,
+   "solver_s": 315.8,
+   "grad_evals": 500
+  },
+  "gptq_init_scale": {
+   "dev_objective": 386.72567263516515,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.9016390261117233,
+   "solver_s": null,
+   "grad_evals": null
+  },
+  "scale_ld0": {
+   "dev_objective": 1.830683242190968,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.18915719201943093,
+   "solver_s": 351.6,
+   "grad_evals": 896
+  },
+  "scale_ldsel": {
+   "dev_objective": 32.19330258802934,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.1570803260694897,
+   "solver_s": 351.4,
+   "grad_evals": 896
+  },
+  "gptq_init_both": {
+   "dev_objective": 386.72567263516515,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.9016390261117233,
+   "solver_s": null,
+   "grad_evals": null
+  },
+  "both_ld0": {
+   "dev_objective": 2.1569995934312995,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.1385460600383281,
+   "solver_s": 316.8,
+   "grad_evals": 664
+  },
+  "both_ldsel": {
+   "dev_objective": 51.71103269403631,
+   "legal": true,
+   "roundtrip": true,
+   "DNR_dev": 0.28333272504059565,
+   "solver_s": 340.9,
+   "grad_evals": 712
+  }
+ },
+ "confidence_intervals": {},
+ "decision_reason": "solver=scale (dev objective {'code': 46.8231178630482, 'scale': 32.19330258802934, 'both': 51.71103269403631} vs init 386.72567263516515)",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-12T21:36:23Z",
+ "code_commit": ""
+}

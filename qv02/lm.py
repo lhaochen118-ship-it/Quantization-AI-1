@@ -12,6 +12,7 @@ HF_CACHE_ROOT = os.environ.get("QV02_HF_ROOT", "/tmp/qv02_assets")
 ASSET_ROOTS = ["/kaggle/input", os.environ.get("QV02_ASSETS", "/nonexistent"), HF_CACHE_ROOT]
 DATA_REPOS = {"wikitext-2-raw-v1/": "Salesforce/wikitext", "en/c4-": "allenai/c4"}
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+OFFLINE = os.environ.get("QV02_OFFLINE") == "1"   # RTX competition-grant kernels have no internet
 
 
 # ---------------------------------------------------------------- assets
@@ -61,7 +62,7 @@ def find_dir(name, must_contain="config.json", download=True):
     try:
         return _find_dir(name, must_contain)
     except FileNotFoundError:
-        if not download:
+        if not download or OFFLINE:
             raise
         return hf_model(name)
 
@@ -81,7 +82,7 @@ def find_file(rel, download=True):
         for depth in range(1, 6):
             for p in glob.glob(os.path.join(root, *(["*"] * depth), rel)):
                 return p
-    if download:
+    if download and not OFFLINE:
         return hf_data(rel)
     raise FileNotFoundError(rel)
 
@@ -145,8 +146,15 @@ def c4_calibration(tok, n=128, seqlen=2048, seed=0):
     return torch.stack(out), p
 
 
+def c4_val_docs():
+    try:
+        return _c4_docs("c4-validation.00000-of-00008.json")
+    except FileNotFoundError:   # offline asset kernels stage shard 00001 (qtri-asset-data); the path is recorded
+        return _c4_docs("c4-validation.00001-of-00008.json")
+
+
 def c4_val_tokens(tok, nwin=128, seqlen=2048):
-    docs, p = _c4_docs("c4-validation.00000-of-00008.json")
+    docs, p = c4_val_docs()
     ids, need = [], nwin * seqlen
     for d in docs:
         ids.extend(tok(d).input_ids)

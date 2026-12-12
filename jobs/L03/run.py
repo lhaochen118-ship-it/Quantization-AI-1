@@ -134,7 +134,7 @@ def shift_doc_index(ctx, k, sz):
 def load_data(tok, sz, log):
     wt, wt_p = lm.wikitext_tokens(tok, split="train")
     windows = draw_windows(wt.numel(), sz)
-    docs, c4_p = lm._c4_docs("c4-validation.00000-of-00008.json")
+    docs, c4_p = lm.c4_val_docs()
     shift, used = [], 0
     for d in docs:
         used += 1

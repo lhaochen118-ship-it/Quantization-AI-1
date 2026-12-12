@@ -189,8 +189,13 @@
    "Z03",
    "Z04"
   ],
-  "runs": [],
-  "status": "RUNNING"
+  "runs": [
+   [
+    "runs/A02/20261212T191053Z",
+    "FAIL"
+   ]
+  ],
+  "status": "FAIL"
  },
  "B02": {
   "job_id": "W2-02",
@@ -224,7 +229,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "READY"
+  "status": "RUNNING"
  },
  "L03": {
   "job_id": "W2-05",
@@ -265,7 +270,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  },
  "B03": {
   "job_id": "W3-02",

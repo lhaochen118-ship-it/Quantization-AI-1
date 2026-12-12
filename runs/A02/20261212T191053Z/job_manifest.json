@@ -1,0 +1,42 @@
+{
+ "job_id": "A02",
+ "dependencies": [
+  "A01",
+  "Z03",
+  "Z04"
+ ],
+ "source_commit": "68542ec61b672d2cf72645a8a8bb0500a39509fb",
+ "config": {
+  "prereg": "A02-PREREG-1.0",
+  "prereg_sha256": "b67ca185c06ba5bd8a8eb695d5956b36cf47283d8e480fcc83159aff2b49b2a5",
+  "model": "Qwen__Qwen2.5-0.5B",
+  "bits": 4,
+  "group": 128,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "ncal": 128,
+  "nval": 32,
+  "seqlen": 2048,
+  "K_ffn": 256,
+  "K_res": 2048,
+  "R_rand": 8
+ },
+ "config_hash": "d1789700e1cfcb0e20920f8f9149d18896b14bdb173823a7d6438b689158c54b",
+ "environment": {
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.16.3",
+  "cuda": "13.0",
+  "gpus": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ]
+ },
+ "created_utc": "2026-12-12T19:11:00Z",
+ "model_path": "/kaggle/input/notebooks/nhtnguyn1234/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B"
+}

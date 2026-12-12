@@ -34,10 +34,10 @@ def _shard(root, jid, arm, lam, noise, kl):
 
 def test_e05_selection(tmp_path):
     res = tmp_path / "res"
-    _shard(res, "cdq-e05-pw", "pointwise", 0.0, 0.8, 0.10)
-    _shard(res, "cdq-e05-ld01", "cdq_ld0.1", 0.1, 0.7, 0.10)
-    _shard(res, "cdq-e05-ld03", "cdq_ld0.3", 0.3, 0.4, 0.101)
-    _shard(res, "cdq-e05-ld1", "cdq_ld1", 1.0, 0.4, 0.2)  # violates KL non-inferiority
+    _shard(res, "cdq-e05v2-pw", "pointwise", 0.0, 0.8, 0.10)
+    _shard(res, "cdq-e05v2-ld1", "cdq_ld1", 1.0, 0.7, 0.10)
+    _shard(res, "cdq-e05v2-ld3", "cdq_ld3", 3.0, 0.4, 0.101)
+    _shard(res, "cdq-e05v2-ld10", "cdq_ld10", 10.0, 0.4, 0.2)  # violates KL non-inferiority
     tr = tmp_path / "track"
     (tr / "state").mkdir(parents=True)
     shutil.copy(os.path.join(os.path.dirname(CODE), "state", "PREREG.md"), tr / "state" / "PREREG.md")
@@ -45,6 +45,6 @@ def test_e05_selection(tmp_path):
                        env=dict(os.environ, QTRI_TRACK_ROOT=str(tr)))
     out = json.loads(r.stdout.strip().splitlines()[-1])
     assert out["status"] == "PASS", out
-    assert out["selections"] == {"E05.lambda_D": 0.3}
-    assert json.load(open(tr / "state" / "selections.json"))["E05.lambda_D"] == 0.3
-    assert out["evidence"]["metric_summary"]["cdq_ld1"]["viable"] is False
+    assert out["selections"] == {"E05.lambda_D": 3.0, "E05.objective": "v13"}
+    assert json.load(open(tr / "state" / "selections.json"))["E05.lambda_D"] == 3.0
+    assert out["evidence"]["metric_summary"]["cdq_ld10"]["viable"] is False

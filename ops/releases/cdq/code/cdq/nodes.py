@@ -11,12 +11,21 @@ from .solver import Lam, run_solver
 # ------------------------------------------------------------------------------------------------ arm registry
 # edges: true|shuffled|random|dense ; diff: delta|diag ; nuis0: nuisance/paraphrase target 0 instead of teacher Dt
 ARM_DEFAULT = dict(solver="code", lamA=0.25, lamD=0.0, lamM=0.0, edges="true", diff="delta", nuis0=False, init="gptq",
-                   edge_types=None)
+                   edge_types=None, primary=False)
+# PREREG v1.3 (E05-v2, the single pivot): objective "v13" = unscaled mean delta^2 on DNR-primary relevant edges.
+V13 = {"diff": "sq", "edge_types": ["relevant"], "primary": True}
+V13_DIFF = {"delta": "sq", "diag": "sqdiag"}
 
 
-def arm_spec(a, sel_lambda, sel_solver=None):
+def arm_spec(a, sel_lambda, sel_solver=None, sel_objective=None):
     d = dict(ARM_DEFAULT)
+    if sel_objective == "v13" and a.get("lamD") == "sel":  # downstream arms inherit the E05-v2 objective
+        d["diff"] = V13_DIFF.get(a.get("diff", "delta"), a.get("diff"))
+        if a.get("edges", "true") != "dense" and "edge_types" not in a:
+            d.update(edge_types=["relevant"], primary=True)
     d.update(a)
+    if sel_objective == "v13" and a.get("lamD") == "sel" and "diff" in a:
+        d["diff"] = V13_DIFF.get(a["diff"], a["diff"])
     if d["solver"] == "sel":
         if sel_solver is None:
             lmio.fail("missing selection E07.solver")
@@ -227,7 +236,7 @@ def run_e03(cfg, out):
 # ------------------------------------------------------------------------------------------------ E05/E06/E07
 def run_solver_node(cfg, out):
     t = Timer()
-    arms = [arm_spec(a, cfg.get("lambda_D"), cfg.get("solver")) for a in cfg["arms"]]
+    arms = [arm_spec(a, cfg.get("lambda_D"), cfg.get("solver"), cfg.get("objective")) for a in cfg["arms"]]
     need_rand = any(a["edges"] == "random" for a in arms)
     c = pipeline.prepare(cfg, out, t, splits=("fit", "dev", "mech"), random_edit_nodes=need_rand)
     S = dict(c.S)
@@ -271,8 +280,8 @@ def run_solver_node(cfg, out):
         lam = Lam(A=a["lamA"], D=a["lamD"], M=a["lamM"])
         info = {"init_codes_sha": init_sha}
         if a["solver"] != "none":
-            gm = pipeline.build_mbs(c, P, a["edges"], grad, tg, nuis_zero=a["nuis0"], edge_types=a["edge_types"])
-            am = pipeline.build_mbs(c, P, a["edges"], acc, ta, nuis_zero=a["nuis0"], edge_types=a["edge_types"])
+            gm = pipeline.build_mbs(c, P, a["edges"], grad, tg, nuis_zero=a["nuis0"], edge_types=a["edge_types"], primary=a["primary"])
+            am = pipeline.build_mbs(c, P, a["edges"], acc, ta, nuis_zero=a["nuis0"], edge_types=a["edge_types"], primary=a["primary"])
             obj = pipeline.make_objective(c, P, lam, c.text_fit, c.tc_fit, a["diff"])
             trace = os.path.join(out, f"trace_{name}.jsonl")
 
@@ -291,7 +300,7 @@ def run_solver_node(cfg, out):
                     bytes=qm.byte_report())
         with t(f"eval_{name}"):
             rec = pipeline.eval_arm(c, name, dev_objective_lam=Lam(D=a["lamD"] if a["lamD"] else float(cfg.get("lambda_D") or 0.0)),
-                                    diff_kind="delta")
+                                    diff_kind=a["diff"] if a["diff"] in ("sq", "delta") else ("sq" if cfg.get("objective") == "v13" else "delta"))
         rec_arm = {"arm": name, "spec": a, "info": info, "dev": rec.get("dev"), "mech": rec.get("mech"),
                    "text_dev": rec["text_dev"], "ppl_rel_increase": rec["ppl_rel_increase"], "dev_objective": rec.get("dev_objective"),
                    "dev_objective_terms": rec.get("dev_objective_terms")}

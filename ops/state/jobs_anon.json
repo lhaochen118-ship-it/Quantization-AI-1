@@ -216,7 +216,7 @@
   "pushed_at": 1797066051.0902712,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld1",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -230,7 +230,7 @@
   "pushed_at": 1797066058.9960046,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld10",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -244,7 +244,7 @@
   "pushed_at": 1797066055.051332,
   "shape": "rtx",
   "slug": "cdq-e05v2-ld3",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },
@@ -258,7 +258,7 @@
   "pushed_at": 1797066047.080013,
   "shape": "rtx",
   "slug": "cdq-e05v2-pw",
-  "status": "PUSHED",
+  "status": "QUEUED",
   "track": "CDQ",
   "tries": 1
  },

@@ -1,0 +1,103 @@
+{
+ "job_id": "L01",
+ "gate": "L0 — legacy evidence integrity",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-L01-01",
+   "desc": "CDQ: pair-gen, loss, calibration split, seeds, toy results, claimed metrics located; each number maps to raw evidence or is downgraded",
+   "passed": true
+  },
+  {
+   "id": "TC-L01-02",
+   "desc": "AKV: cache simulation, anchors, K/V solver, query splits, memory accounting located; oracle/future-query results labelled non-causal",
+   "passed": true
+  },
+  {
+   "id": "TC-L01-03",
+   "desc": "REQ: oracle exchange, candidate pool, router features, split, ridge results located; oracle upper bound kept separate from learned router",
+   "passed": true
+  },
+  {
+   "id": "TC-L01-04",
+   "desc": "exactly one bounded, preregistered falsification experiment per legacy track (model, split, arms, metric, threshold, bootstrap CI, seeds, stopping rule, runtime estimate); no grids",
+   "passed": true
+  },
+  {
+   "id": "L0-REPRO",
+   "desc": "historical evidence reproducible or clearly downgraded",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "toy_rerun_bitwise_identical": {
+   "01_CDQ": true,
+   "02_AKV": true,
+   "03_REQ": true
+  },
+  "quoted_numeric_claims": 36,
+  "claims_matching_raw": 36,
+  "ledger_rows": 44,
+  "ledger_status_counts": {
+   "LOCATED_TOY": 11,
+   "NOT_IMPLEMENTED": 3,
+   "REPRODUCED_BITWISE": 4,
+   "DOWNGRADED_INCONCLUSIVE": 1,
+   "RETAINED_MIXED": 1,
+   "NO_EVIDENCE": 3,
+   "DOWNGRADED_NON_CAUSAL": 2,
+   "MISSING": 1,
+   "VERIFIED_TOY_NON_CAUSAL": 12,
+   "ORACLE_ONLY_NOT_DEPLOYABLE": 3,
+   "NEGATIVE_TOY": 3
+  },
+  "cdq_lattice_diff_delta_CI95": [
+   -0.014992241660064562,
+   0.0
+  ],
+  "cdq_seeds_with_code_change": 1,
+  "akv_2bit_corr_heldout_coupled_vs_separate_pct": 19.9,
+  "akv_2bit_corr_shifted_coupled_vs_separate_pct": 8.8,
+  "req_learned_fraction_of_oracle_gain": {
+   "0": 0.0,
+   "0.5": 0.0,
+   "0.9": 0.006626341041477814
+  },
+  "llm_level_evidence_any_track": false,
+  "falsification_specs": {
+   "L02": "Qwen2.5-0.5B-Instruct W3g128 GPTQ-init; A2 true-pair vs A1 pointwise vs A3 shuffled; R>=10% both, CI>0; NLL non-inferior ln(1.02)",
+   "L03": "Qwen2.5-0.5B 2-bit KV (K per-channel, V per-token, B=32, R=128); causal coupled vs strongest of RTN/separate/direct-joint; suffix KL reduction >=5%, CI>0, 2k&8k",
+   "L04": "OLMoE-1B-7B-0924 experts W3g128 RTN; 3 bounded estimators, val-selected; F>=0.25 of oracle gain, CI excl 0, suffix NLL non-inferior +0.002"
+  },
+  "preregistration_spec_sha256": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+  "runtime_estimates_T4": {
+   "L02": "4-8 h (ESTIMATE)",
+   "L03": "3-6 h (ESTIMATE)",
+   "L04": "4-8 h on T4x2 (ESTIMATE)"
+  },
+  "release_blockers_for_L02_L04": [
+   "Z03 G2 not run",
+   "Z04 G3 not run (needs Z01)"
+  ]
+ },
+ "rationale": "All three V3.1 toy artifacts reproduce bitwise and all 36 quoted numbers match raw records; CDQ lattice benefit downgraded to inconclusive (1/20 seeds), AKV toy labelled non-causal synthetic diagnostic (anchor split in-sample), REQ oracle kept separate from learned router (learned <=0.66% of oracle gain: negative). No LLM-level evidence exists for any legacy track. One preregistered decisive falsification spec per track (L02/L03/L04), no grids; they remain unreleasable until Z03 G2 and Z04 G3 pass.",
+ "artifact_sha256": {
+  "L01_GATE.md": "b0151e21c7978ebf54ecb7099f4197cc6b4f415ebb0c2d5d7c11f1608639db4d",
+  "LEGACY_EVIDENCE_LEDGER.csv": "daf71d4ddd4ea2cc8dcd059ae3fd5d39c917be6da725aacba220ae76944a9464",
+  "job_manifest.json": "fa0f455c2ce376ac0b4b528a8865cecb1dba5d4b7c8a3d746af395b4de49b78c",
+  "legacy_reproduction_specs.md": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+  "report.md": "dda8ae708d08f1e15ed7619f5276362a5e3776e99321a9f973845607608387bb",
+  "repro/01_CDQ/toy_results.rerun.json": "1cb5e3152fde9454ac8888b9596b180ced05a51aa751ce22f3bdef74ece0e8cb",
+  "repro/02_AKV/stdout.txt": "2474b7ff355e694370f82d82ae40563ee8909edabdcc6d51a65fdabf74d19c4c",
+  "repro/02_AKV/toy_results.json": "7f077cdc3c909a3de7bc1590a04a1b6105e71b191f35a76dabe9b5baec76fd15",
+  "repro/03_REQ/stdout.txt": "30bc11a52a2389f1c0611d424d54942e443f623cd62706423905c64e26c136f1",
+  "repro/03_REQ/toy_results.json": "f5208f44526245cb3d02317ee903ebfcd9addeca4723f36f7888bab1d74a15d9",
+  "repro/toy_claim_verification.json": "fc4737b881d3a0a1a3e1a3678989d01b06ec7961afe8738378db7649b367d45d",
+  "scripts/build_l01_ledger.py": "7c191951025bc37d0b3aaa6c23ffc4a3e90b1f468bd572edb7661f5d443a649d",
+  "scripts/verify_toy_claims.py": "c3990efc3429aa8b100d80ee6789b5a8ab240678af73a4923540cf6555d40cc2"
+ },
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:36:00Z",
+ "preregistration_spec_sha256": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06"
+}

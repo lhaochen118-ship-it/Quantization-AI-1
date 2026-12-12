@@ -1,0 +1,127 @@
+{
+ "job_id": "Z02",
+ "gate": "G0R — state reconciled",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-Z02-01",
+   "desc": "read manifest lists every snapshot file as read/skipped/unreadable",
+   "passed": true
+  },
+  {
+   "id": "TC-Z02-02",
+   "desc": "each claimed run matched to config/commit/logs/metrics/raw outputs/checkpoints; no exit code treated as PASS",
+   "passed": true
+  },
+  {
+   "id": "TC-Z02-03",
+   "desc": "all job graphs parsed; acyclic; missing parents/unresolved edges marked; view consistency",
+   "passed": true
+  },
+  {
+   "id": "TC-Z02-04",
+   "desc": "ledger of failed/mixed/blocked/inconclusive/not-run experiments preserved",
+   "passed": true
+  },
+  {
+   "id": "G0R-LABELS",
+   "desc": "all historical claims have evidence labels and provenance",
+   "passed": true
+  },
+  {
+   "id": "G0R-CONFLICTS",
+   "desc": "state conflicts documented",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "snapshot_files": 43,
+  "read_manifest_rows": 53,
+  "read_status_counts": {
+   "read": 51,
+   "skipped": 2
+  },
+  "ledger_rows": 241,
+  "ledger_status_counts": {
+   "REPRODUCED_TOY_CPU": 37,
+   "MIXED_TOY": 1,
+   "INCONCLUSIVE_TOY": 1,
+   "NOT_RUN": 149,
+   "NEGATIVE_TOY": 2,
+   "NON_CAUSAL_DIAGNOSTIC_ONLY": 1,
+   "ORACLE_UPPER_BOUND_TOY": 1,
+   "REPRODUCED_UNIT_TEST": 2,
+   "PLAN_ESTIMATE_NOT_EVIDENCE": 29,
+   "MISSING": 15,
+   "PARTIAL_NOT_PASS": 3
+  },
+  "ledger_evidence_type_counts": {
+   "toy_cpu": 46,
+   "none": 164,
+   "unit_test": 2,
+   "plan_estimate": 29
+  },
+  "toy_results_bitwise_reproduced": true,
+  "unit_tests_rerun": "18/18 OK",
+  "graphs": {
+   "CDQ": {
+    "node_count": 45,
+    "edge_count": 110,
+    "acyclic": true,
+    "same_wave_edges": 73
+   },
+   "AKV": {
+    "node_count": 50,
+    "edge_count": 124,
+    "acyclic": true,
+    "same_wave_edges": 73
+   },
+   "REQ": {
+    "node_count": 53,
+    "edge_count": 114,
+    "acyclic": true,
+    "same_wave_edges": 78
+   }
+  },
+  "v31_all_nodes": 148,
+  "v31_merged_dispatch_edges": 382,
+  "v02": {
+   "node_count": 24,
+   "edge_count": 45,
+   "acyclic": true,
+   "same_wave_edges": 0
+  },
+  "consistency_checks_passed": "18/18",
+  "state_conflicts": 12,
+  "unresolved_edges": 6,
+  "gpu_or_llm_runs_found": 0,
+  "missing_historical_records": [
+   "V3",
+   "V9",
+   "V17"
+  ]
+ },
+ "rationale": "Only CPU toy runs (3) and scheduler unit tests (18) exist; both reproduce exactly. No GPU/LLM run exists or is claimed. All graphs acyclic with zero missing parents; 18/18 consistency checks pass. Every claim labelled toy_cpu/unit_test/plan_estimate/none with provenance; 12 state conflicts documented. V3/V9/V17 historical records referenced by V0.2 are absent and recorded MISSING (no claim attributable). PASS concerns state reconciliation only, not any method.",
+ "artifact_sha256": {
+  "RESEARCH_STATE_V02.md": "647fdd98b989610d73592ac9fe52dee31404f413987b4c4ee934b15e45bacd6c",
+  "Z02_GATE.md": "7797c2be964dcdaeaf0f0f6bc21f4745396f5de7ed4ab39a5a56c18f80d14e66",
+  "historical_evidence_ledger.csv": "44dc384a3b62387f61c525fd29065a5dd239683a0016c1468c0e3e14684a055c",
+  "job_manifest.json": "aed0b90ee90eb7fdab4bac755548ab139b7af24cac1878bddfa88a5b56473b82",
+  "read_manifest.csv": "e86a6e0de1a2a920dd0977473d1f0034b41a83b9426aeecac6f2e6ef66df54bd",
+  "reconciled_dag.json": "4191d4fd173acfabf8b7b8907f2010e3b762ae4ebd008357b42aead600690332",
+  "report.md": "25deb5ada8ae3209d8a2daee949e77071d5984778460e71aad8c0b0ecfaa44ad",
+  "repro/V0.2_pdftotext.txt": "f0e256b522d19a78b1eba7558f49885ef15a2373815c8927996e5dd8b894363c",
+  "repro/V3_pdf_coverage.txt": "7fcdd8d26b45154a9918b23ea0bd8d90af6e8785fa8fcd68869ab638008d9b89",
+  "repro/V3_pdftotext.txt": "dc5fdd6bf8b6e3ca654dabb73e1fd3006c879f327596529ac975e064e41c2d74",
+  "repro/dag_audit_stdout.txt": "efeb1dc8baabefa7245d5e57737d17bb08ef22ebc8f4e2126e39f3095a9880ce",
+  "repro/scheduler_unit_tests_rerun.log": "aba24a646974fa939de44d4d68198fb23188be34b51404e95285c46a670bd75a",
+  "scripts/build_z02.py": "5c747e2e9838f2abdf74aedfe81684d958447e1d28802d7a320920fc332e73f0",
+  "scripts/dag_audit.py": "91338073ccea0f6fd70bc7585ae817044c5ad0d705beddb1e670b4857857ece6",
+  "scripts/finalize_gates.py": "bec53f38d7a380ae2fabcd0f17d089a64219d195f2eb1772cdf76956f2218c64",
+  "scripts/pdf_coverage_check.py": "a9f4f69951dd0ee5d0d2594952a2fd63b9aefb63d9f0213d55b7f77b914054ec",
+  "scripts/state_conflicts.json": "1416377a61ef7dddcbd03dd54f312b863235f1625655de40d8d588a41e279c83"
+ },
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:36:00Z"
+}

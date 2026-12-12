@@ -1,0 +1,604 @@
+{
+ "repository": {
+  "url": "https://github.com/lhaochen118-ship-it/Quantization-AI-1",
+  "branch": "claude/peaceful-gauss-34l8bh",
+  "commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+  "tree": [
+   "100644 blob 4a20ce9a19772725945ae9e6a9064d984e0c00a8    6470\tKE_HOACH_TRIEN_KHAI_V0.2.md",
+   "100644 blob 017595bd0efbcd492746e1869af1b73e0e488817  114111\tQuantization_AI_Agent_Execution_Plan_V0.2_Package.zip",
+   "100644 blob 64c9ede8a63521c1540a52b101ca6629313a1627  435168\tQuantization_Triple_Research_Handoff_V3.1_CriticalFirst.zip",
+   "100644 blob 8816b666267ab4a4350a2df073ed775ffef30ea6      19\tREADME.md"
+  ],
+  "zip_blobs": {
+   "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst.zip": "64c9ede8a63521c1540a52b101ca6629313a1627",
+   "Quantization_AI_Agent_Execution_Plan_V0.2_Package.zip": "017595bd0efbcd492746e1869af1b73e0e488817"
+  },
+  "remote_heads": [
+   "092136cf521400224fa63cb19b88aceccd0a6dbb\tHEAD",
+   "b3ec3add34bd1f8dd04d478b86314d38f2ce94f4\trefs/heads/claude/hopeful-knuth-68qyvp",
+   "6811a8258d8230133ae14d53f558e0073ba013ef\trefs/heads/claude/peaceful-gauss-34l8bh",
+   "092136cf521400224fa63cb19b88aceccd0a6dbb\trefs/heads/main"
+  ]
+ },
+ "archives": {
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst.zip": {
+   "sha256": "91d284a05dbf124bac7616c431c0d248220449472581077e20762676a03967b6",
+   "bytes": 435168,
+   "crc_error": null,
+   "entries": [
+    {
+     "name": "01_CDQ/PRIORITY_WAVE1.csv",
+     "size": 5366,
+     "crc": "571e2572",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "01_CDQ/PROMPT_TIEP_TUC.md",
+     "size": 1566,
+     "crc": "47dd4cd9",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "01_CDQ/job_graph.csv",
+     "size": 5997,
+     "crc": "6ca9fc25",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "01_CDQ/plan.md",
+     "size": 46135,
+     "crc": "5ac9d04b",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "01_CDQ/toy_reference.py",
+     "size": 2003,
+     "crc": "080e5bb4",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "01_CDQ/toy_results.json",
+     "size": 5520,
+     "crc": "78edbcea",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "02_AKV/PRIORITY_WAVE1.csv",
+     "size": 6108,
+     "crc": "25301097",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "02_AKV/PROMPT_TIEP_TUC.md",
+     "size": 1439,
+     "crc": "a125f9ad",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "02_AKV/job_graph.csv",
+     "size": 6105,
+     "crc": "3cdc0550",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "02_AKV/plan.md",
+     "size": 26862,
+     "crc": "af8eaf0f",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "02_AKV/toy_reference.py",
+     "size": 3614,
+     "crc": "c367863b",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "02_AKV/toy_results.json",
+     "size": 688599,
+     "crc": "8111fff9",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/DOT_1_JOBS.csv",
+     "size": 2487,
+     "crc": "409fd9ef",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/DOT_2_JOBS.csv",
+     "size": 3919,
+     "crc": "5052bbbc",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/GATE_DOT_1_TO_DOT_2.csv",
+     "size": 3488,
+     "crc": "8b6772f7",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/KE_HOACH_HAI_DOT.md",
+     "size": 1631,
+     "crc": "5cfc5a96",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/PRIORITY_WAVE1.csv",
+     "size": 6085,
+     "crc": "806ac416",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/PROMPT_TIEP_TUC.md",
+     "size": 1351,
+     "crc": "7a81be2a",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/job_graph.csv",
+     "size": 6345,
+     "crc": "6bf42b95",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/plan.md",
+     "size": 29175,
+     "crc": "6bd4eb59",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/toy_reference.py",
+     "size": 3541,
+     "crc": "0d33becb",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "03_REQ/toy_results.json",
+     "size": 19116,
+     "crc": "0f94f998",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "ORCHESTRATION.md",
+     "size": 11994,
+     "crc": "71584908",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "PRIORITY_ALL.csv",
+     "size": 44212,
+     "crc": "e4b06d01",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "PRIORITY_POLICY.md",
+     "size": 5414,
+     "crc": "e3c5b5da",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "PROMPT_KHOI_TAO_BA_AGENT.md",
+     "size": 2004,
+     "crc": "ddf610c0",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "Quantization_Triple_Independent_Research_Master_Plan_V3.pdf",
+     "size": 269709,
+     "crc": "63e81559",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "README.md",
+     "size": 2094,
+     "crc": "1abea0d0",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "gate_evidence_schema.json",
+     "size": 1469,
+     "crc": "42ffc69c",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "job_graph_all.csv",
+     "size": 18325,
+     "crc": "b704b76c",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "priority_scheduler.py",
+     "size": 2210,
+     "crc": "6b57e86c",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "priority_scheduler_test_log.txt",
+     "size": 1714,
+     "crc": "150ed999",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "scheduler_reference.py",
+     "size": 3447,
+     "crc": "c6f50e3d",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "scheduler_test_log.txt",
+     "size": 1183,
+     "crc": "ea79646f",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "state_template.json",
+     "size": 17742,
+     "crc": "5b48cc28",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "test_priority_scheduler.py",
+     "size": 1524,
+     "crc": "28bf713e",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "test_scheduler.py",
+     "size": 3570,
+     "crc": "8d081701",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "MANIFEST_SHA256.txt",
+     "size": 3312,
+     "crc": "2e61ade0",
+     "date": [
+      2026,
+      12,
+      11,
+      16,
+      30,
+      42
+     ]
+    }
+   ]
+  },
+  "Quantization_AI_Agent_Execution_Plan_V0.2_Package.zip": {
+   "sha256": "d5bb89965715fcc5ec99ceeec1cb97c0839073e0289c6465d0bbf97b98623346",
+   "bytes": 114111,
+   "crc_error": null,
+   "entries": [
+    {
+     "name": "Quantization_AI_Agent_Execution_Plan_V0.2.pdf",
+     "size": 130841,
+     "crc": "ad7df870",
+     "date": [
+      2026,
+      12,
+      12,
+      14,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "RESEARCH_JOB_MATRIX_V0.2.csv",
+     "size": 8796,
+     "crc": "4e47ad74",
+     "date": [
+      2026,
+      12,
+      12,
+      14,
+      1,
+      40
+     ]
+    },
+    {
+     "name": "RESEARCH_TEST_CASES_V0.2.csv",
+     "size": 21643,
+     "crc": "92bc49b4",
+     "date": [
+      2026,
+      12,
+      12,
+      14,
+      1,
+      40
+     ]
+    },
+    {
+     "name": "AGENT_EXECUTION_INSTRUCTIONS_V0.2.md",
+     "size": 3651,
+     "crc": "8624c14e",
+     "date": [
+      2026,
+      12,
+      12,
+      14,
+      1,
+      40
+     ]
+    },
+    {
+     "name": "README_V0.2.md",
+     "size": 720,
+     "crc": "e86fcba8",
+     "date": [
+      2026,
+      12,
+      12,
+      14,
+      1,
+      40
+     ]
+    }
+   ]
+  }
+ },
+ "nested_archives": [],
+ "internal_manifest": {
+  "listed": 37,
+  "mismatch": [],
+  "unlisted_in_zip": []
+ }
+}

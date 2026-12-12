@@ -1,0 +1,129 @@
+{
+ "job_id": "Z01",
+ "job": "W0-02",
+ "gate": "G1 - novelty screen",
+ "status": "PASS",
+ "status_rationale": "Audit complete: every new track (SOQ, KCQ, CQS) has a recorded decision, closest works, required comparisons and unresolved questions. No track is admitted on a generic rotation/permutation, generic fake-quant code search, or generic Lipschitz/sensitivity claim. All three are GO-WITH-REVISION with narrowed mechanisms and explicit kill criteria; the original broad formulations are NOT novel.",
+ "audit_date_utc": "2026-12-12",
+ "tracks": {
+  "SOQ": {
+   "decision": "GO-WITH-REVISION",
+   "original_formulation_novel": false,
+   "unique_mechanism": "Narrowed SOQ = a deterministic, group-boundary-aware joint partition objective over the COUPLED exact permutation orbit that actually reaches group boundaries in a RMSNorm/SwiGLU/GQA decoder: (i) ONE global residual-stream permutation Pi_res shared by all layers (RMSNorm gains, embedding columns and every q/k/v/gate/up/lm_head input dimension permuted; exact without gain folding) chosen to minimise the summed Hessian-weighted group-quantization error of all consumer matrices simultaneously, plus (ii) per-layer gated-MLP hidden permutations Pi_ffn (gate/up rows, down_proj columns), solved by structured balanced-partition/assignment search instead of random proposals, applied as a bit-exact re-indexing add-on (no metadata, no extra ops) on top of GPTQ/AWQ and of rotated (QuaRot/SpinQuant) models. Prior art found covers MLP-hidden permutation search (InvarExplore), absorbed activation reorder (RPTQ/Atom/PermuQuant), act-order absorption (TP-aware), and continuous residual rotations containing permutations (SpinQuant R1, FPTQuant T_r), but no residual-stream permutation search for group-wise weight formats and no coupled-orbit group-partition objective.",
+   "not_novel_components": [
+    "exact MLP hidden-channel permutation chosen to reduce group-quantization error (InvarExplore arXiv:2502.06844: equivalent)",
+    "the lever 'permutation controls which channels share a group scale' (PQF 2021, survey arXiv:2608.25188 s6.2, PermuQuant arXiv:2605.09503, Permutation-COMQ arXiv:2604.07674)",
+    "absorbing a down_proj input permutation into up/gate rows (TP-Aware Dequantization arXiv:2402.04925; ExLlamaV2 act-order reorder)",
+    "within-V-head transforms and RoPE-pair-preserving Q/K transforms (FPTQuant T_v, T_k; SpinQuant R2)",
+    "residual-stream orthogonal transforms (QuaRot, SpinQuant R1, FPTQuant T_r) of which permutations are a special case",
+    "permutation to balance outliers across blocks (DuQuant zigzag)"
+   ],
+   "analytic_finding": "For weight-only group quantization along the input dimension with group size g: output-row permutations never change a matrix's groups; whole-head (GQA-consistent) permutations change o_proj groups only if g > head_dim; within-V-head permutations change o_proj groups only if g < head_dim; Q/K within-head permutations are blocked by RoPE (only per-pair ops are exact, already covered by FPTQuant T_k). For the common g = head_dim = 128 all attention-side permutations are NO-OPs for group boundaries; SOQ's effective levers reduce to Pi_res and Pi_ffn (attention levers only matter for g=32/64 formats such as GGUF k-quant sub-blocks or MX blocks).",
+   "closest_works": [
+    "InvarExplore (arXiv:2502.06844)",
+    "FPTQuant (arXiv:2506.04985)",
+    "SpinQuant (arXiv:2405.16406)",
+    "PermuQuant (arXiv:2605.09503)",
+    "TP-Aware Dequantization (arXiv:2402.04925)",
+    "PQF (arXiv:2010.15703)",
+    "DuQuant (arXiv:2406.01721)",
+    "OSTQuant (arXiv:2501.13987)"
+   ],
+   "required_comparisons": [
+    "InvarExplore permutation-only search reimplemented on the target model at equal compute",
+    "PermuQuant-style second-moment sort with acceptance rule",
+    "GPTQ act-order (desc_act, g_idx) and static_groups; act-order absorbed via TP-aware trick",
+    "RTN/GPTQ/AWQ without permutation (identity orbit)",
+    "QuaRot and SpinQuant (SOQ alone and SOQ as add-on after rotation)",
+    "FPTQuant mergeable transforms where reproducible"
+   ],
+   "unresolved": [
+    "Whether residual-stream permutation search has been published under another name (no hit found in arXiv/Web search or the 200-work survey)",
+    "Whether any gain survives after Hadamard/learned rotations (survey: 'a permutation alone cannot flatten a distribution')",
+    "Whether a structured objective beats InvarExplore random hill-climbing at equal compute",
+    "Interaction with GPTQ error compensation (permutation changes GPTQ column order effects)"
+   ],
+   "kill_criterion": "NO-GO at A02 if SOQ does not beat both InvarExplore-style search and second-moment sorting at equal compute on the same model/format, or if its gain disappears on top of GPTQ act-order."
+  },
+  "KCQ": {
+   "decision": "GO-WITH-REVISION",
+   "original_formulation_novel": false,
+   "unique_mechanism": "Narrowed KCQ = selection/refinement of integer codes and stored scales whose objective is evaluated through a bit-accurate emulator of the native DOT-PRODUCT contract (not only the storage format): activation-side requantization (e.g. llama.cpp Q4_K x Q8_K), per-weight dequant rounding order and intermediate precision (e.g. Marlin fp16 q*s via __hmul2 before fp32 MMA), accumulation width/order, epilogue scale application and output rounding; plus a pre-registered falsification test of whether fake-quant and native-emulator rankings of the same candidate set reverse. No prior work found that uses a full native dot-product emulator as the code-selection objective or that tests ranking reversal.",
+   "not_novel_components": [
+    "optimising codes/scales under the exact native STORAGE format (llama.cpp k-quant quantizer: 6-bit sub-scales, fp16 super-scales, codes re-derived under quantized scales; imatrix weighting)",
+    "optimising weights under an accumulator-width/overflow contract (A2Q arXiv:2308.13504, AXE arXiv:2409.17092)",
+    "integer-only / dyadic quantization co-designed with deployed arithmetic (Jacob et al. 2018, HAWQ-V3)",
+    "kernel-co-designed quantization constraints (QServe/QoQ)",
+    "codes-only refinement inside a fixed grid (DRQ arXiv:2610.11226, CoreQ, GPTQ)",
+    "bit-exact emulation of GPU inference arithmetic per se (arXiv:2606.00279) and kernel-divergence localisation (Integer Alibi arXiv:2608.13756)"
+   ],
+   "closest_works": [
+    "llama.cpp k-quant reference quantizer (ggml-quants.c)",
+    "AXE / A2Q (arXiv:2409.17092, 2308.13504)",
+    "DRQ (arXiv:2610.11226)",
+    "The Integer Alibi (arXiv:2608.13756)",
+    "HAWQ-V3 (arXiv:2011.10680)",
+    "QServe (arXiv:2405.04532)",
+    "Marlin kernel (contract source)"
+   ],
+   "required_comparisons": [
+    "fake-quant-optimised candidates (GPTQ, AWQ, DRQ-style code refinement) re-evaluated through the native kernel",
+    "llama.cpp native quantizer with imatrix (GGUF backend)",
+    "AXE if the target accumulator is narrower than fp32/INT32",
+    "fake-quant that additionally simulates activation requantization (standard W4A8-style simulation) - to show KCQ is more than simulating activation quantization",
+    "native kernel run (not only emulator) for final parity"
+   ],
+   "unresolved": [
+    "Magnitude of fake-vs-native discrepancy on the chosen backend (Integer Alibi suggests <=1 bf16 ulp for INT8 GPU kernels -> possibly negligible)",
+    "If the only binding contract difference is activation requantization, KCQ reduces to established W4A8-aware PTQ (equivalence risk)",
+    "Whether any contract field not expressible in standard fake-quant (fp16 intermediate rounding, epilogue rounding, saturation) changes candidate ranking measurably",
+    "Which backend to target (llama.cpp CPU vs Marlin/ExLlama GPU) - must be fixed in B00/B01"
+   ],
+   "kill_criterion": "NO-GO at B02 if emulator-vs-fake-quant ranking agreement is perfect (or reversals are within seed noise) on the predeclared candidate set; KCQ would then be an implementation port, not a contribution."
+  },
+  "CQS": {
+   "decision": "GO-WITH-REVISION",
+   "original_formulation_novel": false,
+   "unique_mechanism": "Narrowed CQS = an instance-specific, non-asymptotic (no dropped higher-order terms) sound certificate on ||f_q(x) - f(x)|| over an explicitly stated input domain for an actual quantized pre-norm transformer block and its composition, built from the candidate's exact DeltaW (group-wise codes/scales), residual composition that keeps the correlated error terms, an RMSNorm local bound valid only under a certified lower bound on the RMS denominator, and a softmax-attention local bound on a bounded logit/value domain; used as a hard admissibility filter over quantization candidates (reject if certificate exceeds a budget), not as a sensitivity score or bit allocator. Prior work found is either a-priori first-order rounding analysis (Budzinskiy et al. 2025), sound differential verification restricted to ReLU FFNs (QEBVerif, zonotopes), local runtime attention bounds (arXiv:2605.20868), or expected-case predictors used for bit allocation (HIGGS linearity theorem).",
+   "not_novel_components": [
+    "linear operator / Lipschitz bounds for linear layers, softmax Jacobian <= 1/2, residual Lipschitz composition (textbook)",
+    "condition numbers / forward error of RMSNorm, SwiGLU, softmax, attention local Lipschitz in mixed precision with quantisation precision (Budzinskiy et al. arXiv:2503.10251)",
+    "sound quantization-error-bound verification by differential reachability / zonotopes (QEBVerif, arXiv:2611.24648) for ReLU FFNs",
+    "per-head runtime attention-error bounds for quantized KV (arXiv:2605.20868)",
+    "layer-wise error-to-perplexity predictors and bit allocation (HIGGS arXiv:2411.17525)",
+    "generic LiRPA bounding of transformer graphs (auto_LiRPA arXiv:2002.12920; Shi et al. 2020)"
+   ],
+   "closest_works": [
+    "Budzinskiy et al. Numerical stability analysis of LLMs (arXiv:2503.10251)",
+    "QEBVerif (arXiv:2212.02781)",
+    "Zonotopic Analysis of Quantization Error (arXiv:2611.24648)",
+    "Runtime-Certified Bounded-Error Quantized Attention (arXiv:2605.20868)",
+    "auto_LiRPA (arXiv:2002.12920)",
+    "HIGGS linearity theorem (arXiv:2411.17525)"
+   ],
+   "required_comparisons": [
+    "auto_LiRPA/CROWN (and IBP) bound on the difference graph f_q - f over the same domain (tightness and cost)",
+    "Budzinskiy-style first-order estimate (tightness; soundness where first-order fails)",
+    "empirical max error under adversarial/worst-case search inside the domain (soundness check)",
+    "HIGGS-style linear predictor and plain Lipschitz-product bound as the 'generic sensitivity' baselines",
+    "filter utility vs ranking by calibration loss alone (C03)"
+   ],
+   "unresolved": [
+    "Whether auto_LiRPA on the difference graph is tractable and tighter at block scale - if yes, CQS's compositional closed form is only a cheaper approximation (equivalence risk)",
+    "Vacuity across depth (bound/error ratio; arXiv:2612.13752 shows sound routing certificates bind on 94-100% of traffic)",
+    "Choice of certified domain for real activations (massive outliers, attention sinks)"
+   ],
+   "kill_criterion": "NO-GO at C02 if the composed certificate is vacuous (e.g. bound/true-error ratio beyond the predeclared threshold on one block) or is dominated in tightness by auto_LiRPA on the difference graph at comparable cost."
+  }
+ },
+ "exclusion_boundaries": {
+  "TC-Z01-02": "Generic rank residual (SRR), vector quantization / VQ-QAT (LC-QAT, Beyond-4-bits recipe), non-linear grids (MixNLQ) and robust/recovery refinement (DRQ, recovery fine-tuning) are NOT part of KCQ. KCQ only changes codes/scales inside a fixed native format and evaluates them through the native arithmetic.",
+  "TC-Z01-03": "Generic target-aware calibration-data selection (DPQ) is not a mechanism of any track; calibration sets are fixed and hashed across all arms."
+ },
+ "not_accessible": [
+  "MixNLQ (neurips.cc blocked by session network policy; no arXiv/OpenReview copy found) - unread",
+  "DPQ code files (GitHub API access not enabled; only README read)",
+  "aclanthology.org (blocked) - not needed for new tracks",
+  "GPTQ act-order code not opened (described via survey)"
+ ]
+}

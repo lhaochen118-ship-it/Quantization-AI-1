@@ -1,0 +1,155 @@
+"""Kaggle launcher for V0.2 jobs: push / status / fetch, with per-account session caps.
+
+Credentials are read from a local file OUTSIDE the repo (default /root/.kaggle_accts/accounts.tsv:
+"username<TAB>KGAT_token" per line). Nothing secret is written to the repo or to kernels.
+
+Policy (user instruction): never fill an account's session slots; leave >=1 free.
+Kaggle allows 2 concurrent GPU sessions -> we use at most 1 GPU per account; CPU at most 2.
+"""
+import argparse, base64, io, json, os, subprocess, sys, tarfile, time
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ACCTS = os.environ.get("QV02_ACCTS", "/root/.kaggle_accts/accounts.tsv")
+LEDGER = os.path.join(REPO, "state", "kaggle_runs.json")
+CAP = {"gpu": 1, "cpu": 2}
+
+
+def accounts():
+    out = {}
+    for line in open(ACCTS):
+        if line.strip():
+            u, t = line.split()
+            out[u] = t
+    return out
+
+
+def kenv(user):
+    e = dict(os.environ)
+    e["KAGGLE_USERNAME"], e["KAGGLE_API_TOKEN"] = user, accounts()[user]
+    return e
+
+
+def kaggle(user, *args, check=True):
+    r = subprocess.run(["kaggle", *args], env=kenv(user), capture_output=True, text=True)
+    if check and r.returncode:
+        raise RuntimeError(f"kaggle {' '.join(args)} -> {r.returncode}\n{r.stdout}\n{r.stderr}")
+    return r.stdout + r.stderr
+
+
+def load_ledger():
+    return json.load(open(LEDGER)) if os.path.exists(LEDGER) else []
+
+
+def save_ledger(L):
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    json.dump(L, open(LEDGER + ".tmp", "w"), indent=1)
+    os.replace(LEDGER + ".tmp", LEDGER)
+
+
+def status_of(user, ref):
+    s = kaggle(user, "kernels", "status", ref, check=False)
+    for k in ("COMPLETE", "ERROR", "RUNNING", "QUEUED", "CANCEL"):
+        if k in s.upper():
+            return k
+    return "UNKNOWN:" + s.strip()[-120:]
+
+
+def active(user, kind):
+    n = 0
+    for r in load_ledger():
+        if r["user"] == user and r["kind"] == kind and r.get("state") in ("RUNNING", "QUEUED", "PUSHED"):
+            n += 1
+    return n
+
+
+def bundle(paths):
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for p in paths:
+            tf.add(os.path.join(REPO, p), arcname=p,
+                   filter=lambda ti: None if "__pycache__" in ti.name or ti.name.endswith(".pyc") else ti)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+RUNNER = '''import base64, io, os, subprocess, sys, tarfile, time, json
+SRC = "/kaggle/working/src"
+tarfile.open(fileobj=io.BytesIO(base64.b64decode(B64)), mode="r:gz").extractall(SRC)
+os.environ["QV02_SOURCE_COMMIT"] = COMMIT
+os.environ["PYTHONHASHSEED"] = "0"
+os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+t0 = time.time()
+rc = subprocess.call([sys.executable, "-u", ENTRY, *ARGS], cwd=SRC)
+json.dump({"returncode": rc, "seconds": time.time() - t0, "entry": ENTRY, "args": ARGS, "commit": COMMIT},
+          open("/kaggle/working/qv02_exit.json", "w"))
+print("QV02_EXIT", rc, flush=True)
+'''
+
+
+def push(job, user, entry, args, gpu, sources, include, timeout=None):
+    kind = "gpu" if gpu else "cpu"
+    if active(user, kind) >= CAP[kind]:
+        raise SystemExit(f"cap: {user} already has {active(user, kind)} {kind} sessions (cap {CAP[kind]})")
+    commit = subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"], text=True).strip()
+    stamp = time.strftime("%m%d%H%M%S", time.gmtime())
+    slug = f"qv02-{job.lower()}-{stamp}"
+    d = os.path.join(REPO, "kaggle", "build", slug)
+    os.makedirs(d, exist_ok=True)
+    code = (f"B64 = {bundle(include)!r}\nCOMMIT = {commit!r}\nENTRY = {entry!r}\nARGS = {list(args)!r}\n" + RUNNER)
+    open(os.path.join(d, "run.py"), "w").write(code)
+    meta = {"id": f"{user}/{slug}", "title": slug, "code_file": "run.py", "language": "python",
+            "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_internet": True,
+            "dataset_sources": [], "competition_sources": [], "model_sources": [],
+            "kernel_sources": [f"{user}/{s}" for s in sources]}
+    json.dump(meta, open(os.path.join(d, "kernel-metadata.json"), "w"), indent=1)
+    cmd = ["kernels", "push", "-p", d]
+    if gpu:
+        cmd += ["--accelerator", "NvidiaTeslaT4"]
+    if timeout:
+        cmd += ["-t", str(timeout)]
+    out = kaggle(user, *cmd)
+    L = load_ledger()
+    L.append({"job": job, "user": user, "ref": f"{user}/{slug}", "kind": kind, "commit": commit,
+              "entry": entry, "args": list(args), "sources": sources, "pushed_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "state": "PUSHED", "push_out": out.strip()[-300:]})
+    save_ledger(L)
+    print(out)
+    return f"{user}/{slug}"
+
+
+def refresh():
+    L = load_ledger()
+    for r in L:
+        if r.get("state") in ("PUSHED", "RUNNING", "QUEUED"):
+            r["state"] = status_of(r["user"], r["ref"])
+            r["checked_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    save_ledger(L)
+    for r in L:
+        print(f"{r['job']:6s} {r['kind']} {r['state']:10s} {r['ref']}")
+    return L
+
+
+def fetch(ref, dest):
+    user = ref.split("/")[0]
+    os.makedirs(dest, exist_ok=True)
+    return kaggle(user, "kernels", "output", ref, "-p", dest, "-o", check=False)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    sp = ap.add_subparsers(dest="cmd")
+    p = sp.add_parser("push")
+    p.add_argument("job"); p.add_argument("user"); p.add_argument("entry")
+    p.add_argument("--gpu", action="store_true")
+    p.add_argument("--sources", nargs="*", default=[])
+    p.add_argument("--include", nargs="*", default=["qv02", "jobs", "tests"])
+    p.add_argument("--timeout", type=int)
+    p.add_argument("args", nargs="*")
+    sp.add_parser("status")
+    f = sp.add_parser("fetch"); f.add_argument("ref"); f.add_argument("dest")
+    a = ap.parse_args()
+    if a.cmd == "push":
+        push(a.job, a.user, a.entry, a.args, a.gpu, a.sources, a.include, a.timeout)
+    elif a.cmd == "status":
+        refresh()
+    elif a.cmd == "fetch":
+        print(fetch(a.ref, a.dest))

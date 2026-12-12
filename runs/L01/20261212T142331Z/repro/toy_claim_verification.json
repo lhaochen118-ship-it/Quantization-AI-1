@@ -1,0 +1,764 @@
+{
+ "note": "TOY CPU ONLY. Not LLM evidence. Oracle rows are non-deployable upper bounds. AKV toy is non-causal.",
+ "rerun_bitwise_identical": {
+  "01_CDQ": true,
+  "02_AKV": true,
+  "03_REQ": true
+ },
+ "claims": [
+  {
+   "track": "CDQ",
+   "claim_id": "common_mode.point_mse",
+   "quoted": 0.655288,
+   "raw_value": 0.6552882025100458,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "common_mode.diff_mse",
+   "quoted": 0.0,
+   "raw_value": 0.0,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "common_mode.pair_sign_retention",
+   "quoted": 0.6139,
+   "raw_value": 0.6139,
+   "rounding_decimals": 4,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "common_mode.contrast_direction_retention",
+   "quoted": 1.0,
+   "raw_value": 1.0,
+   "rounding_decimals": 4,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "opposite_mode.point_mse",
+   "quoted": 0.655288,
+   "raw_value": 0.6552882025100458,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "opposite_mode.diff_mse",
+   "quoted": 2.621153,
+   "raw_value": 2.6211528100401833,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "opposite_mode.pair_sign_retention",
+   "quoted": 0.8029,
+   "raw_value": 0.8029,
+   "rounding_decimals": 4,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "opposite_mode.contrast_direction_retention",
+   "quoted": 0.8029,
+   "raw_value": 0.8029,
+   "rounding_decimals": 4,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: synthetic scalar errors, n=10000, seed 17",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "lattice.mean.point_baseline",
+   "quoted": 0.319261,
+   "raw_value": 0.31926141958231463,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: 5-dim linear teacher, exhaustive 2-bit lattice, 20 seeds",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "lattice.mean.point_cdq",
+   "quoted": 0.318045,
+   "raw_value": 0.3180454462773801,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: 5-dim linear teacher, exhaustive 2-bit lattice, 20 seeds",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "lattice.mean.diff_baseline",
+   "quoted": 0.141501,
+   "raw_value": 0.1415008921534903,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: 5-dim linear teacher, exhaustive 2-bit lattice, 20 seeds",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "lattice.mean.diff_cdq",
+   "quoted": 0.136503,
+   "raw_value": 0.13650347826680212,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu: 5-dim linear teacher, exhaustive 2-bit lattice, 20 seeds",
+   "note": ""
+  },
+  {
+   "track": "CDQ",
+   "claim_id": "lattice.different_codes_fraction",
+   "quoted": 0.05,
+   "raw_value": 0.05,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "01_CDQ/plan.md Appendix + V3 PDF p.~30",
+   "evidence_label": "toy_cpu",
+   "note": "only seed 11 selects a different code; all other 19 seeds identical by construction"
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.heldout.rtn.mean_mse",
+   "quoted": 0.018215,
+   "raw_value": 0.01821466819565134,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.heldout.separate.mean_mse",
+   "quoted": 0.014422,
+   "raw_value": 0.014422464506902233,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.heldout.coupled.mean_mse",
+   "quoted": 0.0115,
+   "raw_value": 0.011500000548004409,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "independent.2bit.heldout.separate.mean_mse",
+   "quoted": 0.011277,
+   "raw_value": 0.011277281954009066,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "independent.2bit.heldout.coupled.mean_mse",
+   "quoted": 0.008686,
+   "raw_value": 0.00868592436028655,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.shifted.rtn.mean_mse",
+   "quoted": 0.097204,
+   "raw_value": 0.09720369493609692,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.shifted.separate.mean_mse",
+   "quoted": 0.09858,
+   "raw_value": 0.09858047811020373,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.shifted.coupled.mean_mse",
+   "quoted": 0.089575,
+   "raw_value": 0.08957524638262013,
+   "rounding_decimals": 6,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": ""
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.heldout.coupled_vs_separate_pct_lower",
+   "quoted": 20.3,
+   "raw_value": 20.263277177761164,
+   "rounding_decimals": 1,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": "ratio of seed-means, not mean of per-seed ratios"
+  },
+  {
+   "track": "AKV",
+   "claim_id": "independent.2bit.heldout.coupled_vs_separate_pct_lower",
+   "quoted": 23.0,
+   "raw_value": 22.978565263248473,
+   "rounding_decimals": 1,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": "ratio of seed-means, not mean of per-seed ratios"
+  },
+  {
+   "track": "AKV",
+   "claim_id": "correlated.2bit.heldout.coupled.wins_vs_rtn",
+   "quoted": 30,
+   "raw_value": 30,
+   "rounding_decimals": 0,
+   "matches_raw": true,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": "claim text 'All 30 correlated heldout seeds beat RTN' verified for 2-bit coupled; see akv_wins table for 3/4-bit"
+  },
+  {
+   "track": "AKV",
+   "claim_id": "coupled.heldout.mean_cross_negative(all regimes/bits)",
+   "quoted": null,
+   "raw_value": "{\"correlated-2\": -0.005557576776608454, \"correlated-3\": -0.0009360227634374256, \"correlated-4\": -0.000216665179535608, \"independent-2\": -0.005288142774866831, \"independent-3\": -0.0010087653172313562, \"independent-4\": -0.00019449378450690755}",
+   "rounding_decimals": 0,
+   "matches_raw": null,
+   "source": "02_AKV/plan.md \u00a704 + V3 PDF",
+   "evidence_label": "toy_cpu NON-CAUSAL synthetic diagnostic (iid random queries, no sequence/time; anchor split is in-sample fit)",
+   "note": "qualitative claim 'cross term negative in aggregate'"
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.reweight_gain_pct",
+   "quoted": 11.47,
+   "raw_value": 11.471556104753786,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.5.reweight_gain_pct",
+   "quoted": 12.3,
+   "raw_value": 12.303030871134224,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.9.reweight_gain_pct",
+   "quoted": 12.53,
+   "raw_value": 12.525269794830102,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.exchange_gain_pct",
+   "quoted": 14.51,
+   "raw_value": 14.505834667981803,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.5.exchange_gain_pct",
+   "quoted": 19.22,
+   "raw_value": 19.217447773774957,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.9.exchange_gain_pct",
+   "quoted": 31.84,
+   "raw_value": 31.840224688729613,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.exchange_increment_pct",
+   "quoted": 3.03,
+   "raw_value": 3.0342785632280176,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.5.exchange_increment_pct",
+   "quoted": 6.91,
+   "raw_value": 6.914416902640729,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.9.exchange_increment_pct",
+   "quoted": 19.31,
+   "raw_value": 19.314954893899515,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu ORACLE upper bound (uses each test token's own teacher target; non-deployable)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.student_gain_pct",
+   "quoted": 0.0,
+   "raw_value": 0.0,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu LEARNED ridge router (deployable-form surrogate, test split never used for fitting)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.5.student_gain_pct",
+   "quoted": 0.0,
+   "raw_value": 0.0,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu LEARNED ridge router (deployable-form surrogate, test split never used for fitting)",
+   "note": ""
+  },
+  {
+   "track": "REQ",
+   "claim_id": "corr0.9.student_gain_pct",
+   "quoted": 0.21,
+   "raw_value": 0.2109841876248042,
+   "rounding_decimals": 2,
+   "matches_raw": true,
+   "source": "03_REQ/plan.md \u00a75 + V3 PDF cover",
+   "evidence_label": "toy_cpu LEARNED ridge router (deployable-form surrogate, test split never used for fitting)",
+   "note": ""
+  }
+ ],
+ "n_claims": 37,
+ "n_claims_matching": 36,
+ "cdq_lattice_stats": {
+  "paired_diff_mse_delta_mean": -0.004997413886688187,
+  "paired_diff_mse_delta_CI95_seed_bootstrap": [
+   -0.014992241660064562,
+   0.0
+  ],
+  "paired_point_mse_delta_mean": -0.0012159733049345533,
+  "paired_point_mse_delta_CI95_seed_bootstrap": [
+   -0.0036479199148036602,
+   0.0
+  ],
+  "seeds_with_any_change": 1,
+  "interpretation": "Effect is driven by 1/20 seeds; seed-bootstrap CI touches 0 -> inconclusive toy evidence of optimizer leverage."
+ },
+ "akv_seed_table": [
+  {
+   "regime": "correlated",
+   "bits": 2,
+   "split": "anchor",
+   "coupled_vs_separate_rel_gain_mean": 0.3284915524760923,
+   "CI95_seed_bootstrap": [
+    0.30398820102880814,
+    0.35337917513731987
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 30,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "in-sample anchor fit (oracle-like, non-deployable)"
+  },
+  {
+   "regime": "correlated",
+   "bits": 2,
+   "split": "heldout",
+   "coupled_vs_separate_rel_gain_mean": 0.19943005170189507,
+   "CI95_seed_bootstrap": [
+    0.16884840861445852,
+    0.23083428393974398
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 29,
+   "original_key_fit_wins_vs_rtn": 28,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "correlated",
+   "bits": 2,
+   "split": "shifted",
+   "coupled_vs_separate_rel_gain_mean": 0.08848327072408337,
+   "CI95_seed_bootstrap": [
+    0.06071560793040617,
+    0.1162635077780672
+   ],
+   "coupled_wins_vs_separate": 28,
+   "coupled_wins_vs_rtn": 26,
+   "separate_wins_vs_rtn": 13,
+   "original_key_fit_wins_vs_rtn": 13,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "correlated",
+   "bits": 3,
+   "split": "anchor",
+   "coupled_vs_separate_rel_gain_mean": 0.2967307503446352,
+   "CI95_seed_bootstrap": [
+    0.2724599544226505,
+    0.32078514512870127
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 29,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "in-sample anchor fit (oracle-like, non-deployable)"
+  },
+  {
+   "regime": "correlated",
+   "bits": 3,
+   "split": "heldout",
+   "coupled_vs_separate_rel_gain_mean": 0.19786979072101551,
+   "CI95_seed_bootstrap": [
+    0.1722563288990716,
+    0.22258417719607002
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 29,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "correlated",
+   "bits": 3,
+   "split": "shifted",
+   "coupled_vs_separate_rel_gain_mean": 0.05571340339758538,
+   "CI95_seed_bootstrap": [
+    0.019560816266706162,
+    0.08603291793008909
+   ],
+   "coupled_wins_vs_separate": 23,
+   "coupled_wins_vs_rtn": 22,
+   "separate_wins_vs_rtn": 15,
+   "original_key_fit_wins_vs_rtn": 14,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "correlated",
+   "bits": 4,
+   "split": "anchor",
+   "coupled_vs_separate_rel_gain_mean": 0.32966615823058737,
+   "CI95_seed_bootstrap": [
+    0.30583326447732995,
+    0.3523610804929976
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 30,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "in-sample anchor fit (oracle-like, non-deployable)"
+  },
+  {
+   "regime": "correlated",
+   "bits": 4,
+   "split": "heldout",
+   "coupled_vs_separate_rel_gain_mean": 0.19941132271249237,
+   "CI95_seed_bootstrap": [
+    0.17938345739808007,
+    0.21973232250813973
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 30,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "correlated",
+   "bits": 4,
+   "split": "shifted",
+   "coupled_vs_separate_rel_gain_mean": 0.054879674515077685,
+   "CI95_seed_bootstrap": [
+    0.030012714599851147,
+    0.08061550050677002
+   ],
+   "coupled_wins_vs_separate": 23,
+   "coupled_wins_vs_rtn": 21,
+   "separate_wins_vs_rtn": 14,
+   "original_key_fit_wins_vs_rtn": 14,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "independent",
+   "bits": 2,
+   "split": "anchor",
+   "coupled_vs_separate_rel_gain_mean": 0.3744020846375873,
+   "CI95_seed_bootstrap": [
+    0.3522823783650633,
+    0.3965510025465626
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 30,
+   "original_key_fit_wins_vs_rtn": 29,
+   "n_seeds": 30,
+   "label": "in-sample anchor fit (oracle-like, non-deployable)"
+  },
+  {
+   "regime": "independent",
+   "bits": 2,
+   "split": "heldout",
+   "coupled_vs_separate_rel_gain_mean": 0.22719872661337828,
+   "CI95_seed_bootstrap": [
+    0.2005766875109373,
+    0.2544075911448927
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 30,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "independent",
+   "bits": 2,
+   "split": "shifted",
+   "coupled_vs_separate_rel_gain_mean": 0.09627861754786864,
+   "CI95_seed_bootstrap": [
+    0.06955173997438002,
+    0.12273077107138526
+   ],
+   "coupled_wins_vs_separate": 26,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 18,
+   "original_key_fit_wins_vs_rtn": 17,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "independent",
+   "bits": 3,
+   "split": "anchor",
+   "coupled_vs_separate_rel_gain_mean": 0.4121040766414608,
+   "CI95_seed_bootstrap": [
+    0.38834690786091797,
+    0.43569463528211566
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 29,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "in-sample anchor fit (oracle-like, non-deployable)"
+  },
+  {
+   "regime": "independent",
+   "bits": 3,
+   "split": "heldout",
+   "coupled_vs_separate_rel_gain_mean": 0.2550596665242944,
+   "CI95_seed_bootstrap": [
+    0.23052269324533872,
+    0.28037570690954333
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 29,
+   "original_key_fit_wins_vs_rtn": 29,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "independent",
+   "bits": 3,
+   "split": "shifted",
+   "coupled_vs_separate_rel_gain_mean": 0.10209263284554021,
+   "CI95_seed_bootstrap": [
+    0.07788226142965929,
+    0.12837523716559512
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 23,
+   "separate_wins_vs_rtn": 11,
+   "original_key_fit_wins_vs_rtn": 9,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "independent",
+   "bits": 4,
+   "split": "anchor",
+   "coupled_vs_separate_rel_gain_mean": 0.37977929799545757,
+   "CI95_seed_bootstrap": [
+    0.3512306354780073,
+    0.40781710760054884
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 30,
+   "original_key_fit_wins_vs_rtn": 30,
+   "n_seeds": 30,
+   "label": "in-sample anchor fit (oracle-like, non-deployable)"
+  },
+  {
+   "regime": "independent",
+   "bits": 4,
+   "split": "heldout",
+   "coupled_vs_separate_rel_gain_mean": 0.24955724599112314,
+   "CI95_seed_bootstrap": [
+    0.22551276912746193,
+    0.27416350532367983
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 29,
+   "original_key_fit_wins_vs_rtn": 29,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  },
+  {
+   "regime": "independent",
+   "bits": 4,
+   "split": "shifted",
+   "coupled_vs_separate_rel_gain_mean": 0.08540784962470586,
+   "CI95_seed_bootstrap": [
+    0.07100803286938447,
+    0.09988653920578454
+   ],
+   "coupled_wins_vs_separate": 30,
+   "coupled_wins_vs_rtn": 30,
+   "separate_wins_vs_rtn": 18,
+   "original_key_fit_wins_vs_rtn": 17,
+   "n_seeds": 30,
+   "label": "out-of-sample synthetic, still non-causal"
+  }
+ ],
+ "req_seed_stats": {
+  "0": {
+   "student_gain_mean": 0.0,
+   "student_gain_CI95_seed_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "seeds_with_nonzero_blend": 0,
+   "oracle_exchange_gain_CI95_seed_bootstrap": [
+    0.13645392150735028,
+    0.15383038879529035
+   ],
+   "fraction_of_oracle_exchange_gain_captured_by_student": 0.0
+  },
+  "0.5": {
+   "student_gain_mean": 0.0,
+   "student_gain_CI95_seed_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "seeds_with_nonzero_blend": 0,
+   "oracle_exchange_gain_CI95_seed_bootstrap": [
+    0.1799930181224314,
+    0.20491625331398858
+   ],
+   "fraction_of_oracle_exchange_gain_captured_by_student": 0.0
+  },
+  "0.9": {
+   "student_gain_mean": 0.002109841876248042,
+   "student_gain_CI95_seed_bootstrap": [
+    -0.0029169856893561078,
+    0.0075470888248365476
+   ],
+   "seeds_with_nonzero_blend": 11,
+   "oracle_exchange_gain_CI95_seed_bootstrap": [
+    0.30978454737662636,
+    0.32681170816798855
+   ],
+   "fraction_of_oracle_exchange_gain_captured_by_student": 0.006626341041477814
+  }
+ }
+}

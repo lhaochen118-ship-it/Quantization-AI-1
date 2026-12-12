@@ -1,0 +1,1052 @@
+                                                       QUANTIZATION AI
+
+
+                        AGENT EXECUTION PLAN
+                                V0.2
+                   Concrete Jobs • Test Cases • Dependency Waves • Automatic Pruning
+
+
+
+
+                Research portfolio: SOQ, KCQ, CQS + legacy falsification of CDQ, AKV, REQ
+                  Repository: https://github.com/lhaochen118-ship-it/Quantization-AI-1
+                                  Version: V0.2 — execution specification
+                                         Date: 12 December 2026
+
+
+
+24 schedulable jobs across four waves, containing 109 concrete test cases. Test cases are grouped
+inside jobs; they are not separate GPU jobs.
+
+Mục tiêu của bản V0.2: Agent không phải tự suy đoán phải thử gì. Mỗi job có câu hỏi khoa học, test cases, dependencies,
+outputs và điều kiện PASS/FAIL cụ thể. Các nhánh nghiên cứu được tách độc lập để một hướng thất bại không kéo theo các
+hướng khác.
+Evidence boundary: Đây là execution plan dựa trên V0.1 và các handoff đã được đọc. Agent vẫn phải thực hiện W0-01 để giải nén, hash và
+audit đầy đủ ZIP V3.1 trước khi sửa source hoặc chạy model-level jobs. Không được xem V0.2 là bằng chứng rằng các experiments đã chạy.
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                1
+1. Executive Summary — Job Count & Waves
+Tổng cộng: 24 jobs. Phân bổ: Wave 0 = 5, Wave 1 = 7, Wave 2 = 6, Wave 3 = 6. Có 109 test cases cụ thể. Các test case là
+các bước kiểm chứng nằm trong job, không phải từng job độc lập.
+
+    Wave           Số job      Mục đích                                                  Điều kiện release
+
+    Wave 0         5           Independent roots: archive, prior art, mathematical       Chạy song song; không có dependency nội bộ.
+                               foundations.
+
+    Wave 1         7           Repo-specific audit, baseline, architecture/backend       Chỉ chạy sau các parent Wave 0 tương ứng PASS.
+                               instantiation.
+
+    Wave 2         6           Bounded mechanism tests and legacy falsification.         Mỗi track chỉ chạy khi local gate Wave 1 PASS.
+
+    Wave 3         6           LLM/model-level confirmation and deployment validation.   Chỉ mở nhánh có Wave 2 gate PASS.
+
+
+
+Research tracks and independence
+SOQ studies exact parameter-equivalence orbits; KCQ studies native kernel arithmetic semantics; CQS studies formal
+output-error certificates. Legacy CDQ, AKV and REQ are not assumed to work: they receive one bounded falsification test
+each, followed by model confirmation only if they pass.
+No Cartesian sweep is authorized. Each job runs only the predeclared cases below. A failed gate
+prunes its descendants, not unrelated research tracks.
+
+2. The 70% Dependency Rule
+For each job J, estimate the fraction of its scientific validity, implementation or decision that depends on parent P. Demote
+J to the next wave if either (a) any parent in the same wave contributes at least 70%, or (b) the combined dependency
+share from all same-wave parents is at least 70%. If less than 70%, only the independent subtask may run; final
+acceptance waits for the parent artifact.
+V0.2 is deliberately stricter: every job has zero same-wave dependency. All declared dependencies
+point to earlier waves. This prevents races and means all jobs inside a wave can be scheduled
+concurrently, subject to resource limits and independent track gates.
+
+Jobs deliberately moved later than an initial broad plan
+•     SOQ orbit search is Wave 2, not Wave 0/1, because it relies on architecture-specific exactness and baseline/novelty
+      gates.
+•     KCQ native emulator parity is Wave 2 because it requires an extracted native kernel contract; code refinement is
+      Wave 3 because it requires parity first.
+•     CQS transformer certificate tightness is Wave 2 because it requires a validated block certificate; certificate utility is
+      Wave 3.
+•     CDQ/AKV/REQ model-level confirmation is Wave 3; Wave 2 only tests the smallest decisive mechanism/learnability
+      question.
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                 2
+3. Dependency Graph & Pruning Rules
+ Job                   Wave     Depends on                           Same-wave       If parent fails
+                                                                     dependency
+
+ W0-01 Z00             0        None                                 0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W0-02 Z01             0        None                                 0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W0-03 A00             0        None                                 0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W0-04 B00             0        None                                 0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W0-05 C00             0        None                                 0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-01 Z02             1        W0-01                                0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-02 Z03             1        W0-01                                0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-03 Z04             1        W0-01, W0-02                         0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-04 A01             1        W0-01, W0-03                         0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-05 B01             1        W0-01, W0-04                         0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-06 C01             1        W0-01, W0-05                         0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W1-07 L01             1        W0-01                                0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W2-01 A02             2        W1-04, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W2-02 B02             2        W1-05, W1-02                         0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W2-03 C02             2        W1-06, W1-02                         0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W2-04 L02             2        W1-07, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W2-05 L03             2        W1-07, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W2-06 L04             2        W1-07, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W3-01 A03             3        W2-01, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W3-02 B03             3        W2-02, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W3-03 C03             3        W2-03, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W3-04 L05             3        W2-04, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W3-05 L06             3        W2-05, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+ W3-06 L07             3        W2-06, W1-02, W1-03                  0%              BLOCKED/PRUNED; unrelated tracks
+                                                                                     continue
+
+
+
+Track-local pruning
+Z00 fail → block repository-dependent descendants; Z01/A00/B00/C00 may still finish. Z01 novelty fail → stop only the
+affected track. A00/A01/A02 fail → prune SOQ descendants. B00/B01/B02 fail → prune KCQ descendants. C00/C01/C02 fail
+→ prune CQS descendants. L02 fail → prune L05 only; L03 fail → prune L06 only; L04 fail → prune L07 only.
+A PASS is not a process exit code. Every PASS requires gate_evidence.json with exact criteria, metrics
+and artifact hashes. A failed scientific hypothesis is not rerun as a parameter sweep.
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                               3
+4. Wave 0 — Detailed Job Specifications
+Independent root jobs. All five can run concurrently; no job in this wave depends on another.
+
+W0-01 | Z00 | ROOT — Archive Integrity & Source Inventory
+Dependencies: None         Dependency coupling: 0% same-wave          Same-wave: 0%        Estimated GPU: 0        Gate: G0 — archive integrity
+
+Purpose: Obtain and freeze the exact V3.1 handoff archive and create a trustworthy source/evidence inventory. No source
+edit is allowed in this job.
+
+ Test case                       What Agent must do                                               Expected evidence
+
+ TC-Z00-01                       Record repository URL, branch, commit SHA, recursive tree,       Manifest and commit record match GitHub; no guessed
+ Pin repository identity         ZIP path, blob SHA and file size.                                file/version.
+
+ TC-Z00-02                       Download ZIP; compute SHA-256; run ZIP integrity test; list      Archive opens without CRC errors; SHA-256 and byte
+ Archive integrity               entries before extraction.                                       size recorded.
+
+ TC-Z00-03                       Extract into a new read-only snapshot; enumerate every file,     No overwrite; all files have a hash; nested archives are
+ Immutable extraction            size, hash and nested archive.                                   listed.
+
+ TC-Z00-04                       Locate and read README, continuation prompt, handoff             Missing files are explicitly reported; no claim that an
+ Handoff completeness            report, orchestration, DAGs, findings, decisions, logs and raw   unread file was audited.
+                                 outputs.
+
+
+PASS condition: ZIP integrity passes; source inventory and SHA manifest exist; missing artifacts are listed. If fail, block all repo-dependent
+jobs but allow independent theory/literature jobs to continue.
+
+Required outputs: archive_manifest.json; source_inventory.csv; extracted_snapshot/; missing_artifacts.md; Z00_GATE.md
+
+
+W0-02 | Z01 | ROOT — Targeted Full-Text Prior-Art Audit
+Dependencies: None         Dependency coupling: 0% same-wave          Same-wave: 0%        Estimated GPU: 0        Gate: G1 — novelty screen
+
+Purpose: Audit the closest known 2025–2026 methods before spending compute. This is independent of the archive
+extraction; use the three candidate questions in V0.1 as the search frame.
+
+ Test case                       What Agent must do                                               Expected evidence
+
+ TC-Z01-01                       Read FPTQuant, SpinQuant, OSTQuant and closest official          Equation-level overlap matrix for SOQ; do not call
+ Function-preserving             implementations; map transformation classes, objective and       generic rotations/permutations novel.
+ transforms                      deployment overhead.
+
+ TC-Z01-02                       Read SRR, LC-QAT, DRQ, MixNLQ and Beyond-4-bit recovery          Explicit exclusion boundary for generic rank residual,
+ Low-bit reconstruction and      work; compare code search, calibration and residual              VQ, nonlinear mapping and robust refinement.
+ code refinement                 mechanisms.
+
+ TC-Z01-03                       Read DPQ and closest uncertainty/task-aware calibration          Explicit exclusion boundary for generic target-aware
+ Target-aware calibration and    papers; inspect supplementary and official code.                 data selection.
+ uncertainty
+
+ TC-Z01-04                       Search/read closest formal neural-network bounds,                List nearest works, exact similarities, unresolved novelty
+ Formal stability and kernel     quantized arithmetic semantics and kernel                        questions and required comparisons.
+ semantics                       numerical-contract work.
+
+
+PASS condition: Each new track has at least one clearly stated mechanism not already equivalent to the closest work, or is marked NO-GO
+before GPU validation.
+
+Required outputs: PRIOR_ART_MATRIX.csv; closest_work_notes/; novelty_gate.json; Z01_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                      4
+4. Wave 0 — Detailed Job Specifications (continued)
+W0-03 | A00 | SOQ — SOQ Mathematical Symmetry Catalogue
+Dependencies: None      Dependency coupling: 0% same-wave          Same-wave: 0%           Estimated GPU: 0    Gate: A-G0 — candidate exact
+symmetry exists
+
+Purpose: Establish exact function-preserving transformations on small mathematical reference networks. This is not yet an
+LLM experiment.
+
+ Test case                     What Agent must do                                              Expected evidence
+
+ TC-A00-01                     Permute hidden units in W1 and apply the inverse row            Algebraic proof plus numerical parity over deterministic
+ Standard MLP hidden-channel   permutation to W2; verify f(x) is unchanged.                    random inputs.
+ permutation
+
+ TC-A00-02                     Apply the same hidden permutation to gate/up branches and       Proof covers activation and elementwise gate;
+ Gated MLP paired-channel      inverse permutation to down projection.                         mismatched permutation is a negative control.
+ permutation
+
+ TC-A00-03                     Permute Q/K/V head blocks consistently and                      Output invariance for MHA; no permutation of only one
+ Attention-head permutation    inverse-permute corresponding input blocks of output            projection.
+                               projection.
+
+ TC-A00-04                     Permute KV heads and their associated query-head groups         Valid group-consistent transform passes; invalid
+ GQA and RoPE constraints      consistently; preserve RoPE pairing and head dimensions.        query-to-KV mapping is rejected.
+
+ TC-A00-05                     On fixed synthetic weights, compare quantization                FP function unchanged but quantized error changes for
+ Quantization group-boundary   before/after an exact permutation for groupwise                 a demonstrable reason; if not, SOQ premise weakens.
+ effect                        quantization along the affected dimension.
+
+
+PASS condition: At least one architecture-relevant exact symmetry is proven and demonstrably changes group assignment/quantization error
+without adding inference operations.
+
+Required outputs: SOQ_SYMMETRY_THEORY.md; toy_reference.py; invariance_tests/; A00_GATE.md
+
+
+W0-04 | B00 | KCQ — Kernel-Contract Schema & Adversarial Test Vectors
+Dependencies: None      Dependency coupling: 0% same-wave          Same-wave: 0%           Estimated GPU: 0    Gate: B-G0 — executable contract
+specification
+
+Purpose: Define the numerical semantics that a quantizer must reproduce, and prepare test vectors before inspecting a
+specific native backend.
+
+ Test case                     What Agent must do                                              Expected evidence
+
+ TC-B00-01                     Define fields for code format, scale dtype/rounding,            Machine-readable schema with unknown fields explicitly
+ Contract schema               zero-point, dequant order, accumulator width, saturation,       marked UNKNOWN.
+                               fused epilogue, packing and layout.
+
+ TC-B00-02                     Generate positive/negative halfway ties and values              Expected integer codes are independently computed
+ Rounding boundary vectors     immediately below/above ties for each supported rounding        and stored.
+                               rule.
+
+ TC-B00-03                     Cover min/max codes, saturation, accumulator overflow,          Every boundary case has expected result and failure
+ Range and overflow vectors    zero scales, tiny/large scales and negative values.             classification.
+
+ TC-B00-04                     Cover odd group sizes, padding, scale metadata, byte            Pack/unpack round-trip is exact; invalid layouts are
+ Packing and tile-boundary     alignment and shapes around kernel tile boundaries.             detected.
+ vectors
+
+
+PASS condition: Contract schema and deterministic adversarial vectors are ready; no backend-specific claim is made yet.
+
+Required outputs: kernel_contract.schema.json; adversarial_vectors.npz; reference_arithmetic.py; B00_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                 5
+4. Wave 0 — Detailed Job Specifications (continued)
+W0-05 | C00 | CQS — CQS Formal Bound Derivation
+Dependencies: None         Dependency coupling: 0% same-wave          Same-wave: 0%        Estimated GPU: 0     Gate: C-G0 — sound derivation
+
+Purpose: Derive a compositional output-error certificate with explicit domains and assumptions. The aim is a useful bound,
+not a loose formal statement.
+
+ Test case                       What Agent must do                                            Expected evidence
+
+ TC-C00-01                       Derive ||W(x+δ)-Wx|| ≤ ||W||·||δ|| and include quantization   Proof and numerical check against exact linear
+ Linear operator bound           perturbation terms.                                           reference.
+
+ TC-C00-02                       Derive a valid bound for residual addition and repeated       No omission of correlated error terms; assumptions
+ Residual composition            block composition.                                            stated.
+
+ TC-C00-03                       Derive a local bound under an explicit lower bound on         Domain restriction is explicit; invalid domain is not
+ RMSNorm local bound             denominator/norm and epsilon handling.                        certified.
+
+ TC-C00-04                       Derive a bound for attention-weight perturbation and          Bound terms and operator norms are explicit; no
+ Softmax-attention local         value/output perturbation over a stated query/key/value       unsupported global guarantee.
+ bound                           domain.
+
+ TC-C00-05                       Compare the bound with exact errors over synthetic cases;     No counterexample inside the stated domain; vacuity is
+ Toy soundness and vacuity       report bound/error ratio and search for counterexamples.      quantified, not hidden.
+
+
+PASS condition: Derivation is mathematically sound under explicit assumptions and not trivially vacuous on toy cases.
+
+Required outputs: CQS_THEORY.md; proof_notes.md; toy_certificate_tests.py; C00_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                               6
+4. Wave 1 — Detailed Job Specifications
+Repo-specific jobs. These can run concurrently after their own Wave 0 dependencies pass.
+
+W1-01 | Z02 | ROOT — Repository State & Historical Evidence Reconciliation
+Dependencies: W0-01          Dependency coupling: 100% on W0-01 (previous wave)                 Same-wave: 0%       Estimated GPU: 0       Gate: G0R — state
+reconciled
+
+Purpose: Audit the extracted source and reconcile the V3.1 archive with V3/V9/V17 historical records. Preserve all positive
+and negative results.
+
+ Test case                        What Agent must do                                                 Expected evidence
+
+ TC-Z02-01                        Read every README, prompt, report, graph, findings,                Read manifest shows every file as read, skipped or
+ Read complete handoff tree       hypotheses, decisions and next-action file.                        unreadable.
+
+ TC-Z02-02                        Match each claimed run to config, source commit, logs,             No process exit code is treated as a scientific PASS.
+ Reconcile experiment states      metrics, raw outputs and checkpoint hashes.
+
+ TC-Z02-03                        Parse all historical job graphs; identify missing parents, stale   DAG is acyclic; unresolved edges are marked.
+ Reconstruct dependency DAG       nodes and circular dependencies.
+
+ TC-Z02-04                        Build a ledger for failed, mixed, blocked, inconclusive and        Historical negatives are retained and never overwritten.
+ Preserve negative evidence       not-run experiments.
+
+
+PASS condition: All historical claims have evidence labels and provenance; state conflicts are documented.
+
+Required outputs: RESEARCH_STATE_V02.md; historical_evidence_ledger.csv; reconciled_dag.json; Z02_GATE.md
+
+
+W1-02 | Z03 | ROOT — Baseline Harness & Runtime Parity
+Dependencies: W0-01          Dependency coupling: 100% on W0-01 (previous wave)                 Same-wave: 0%       Estimated GPU: 1–3       Gate: G2 —
+baseline parity
+
+Purpose: Prepare one reproducible small-model baseline harness. Do not start candidate methods until the reference and
+physical-byte accounting are stable.
+
+ Test case                        What Agent must do                                                 Expected evidence
+
+ TC-Z03-01                        Pin Python, framework, CUDA/driver, model revision,                Environment lock and hashes are emitted.
+ Environment pin                  tokenizer, dataset and quantizer commits.
+
+ TC-Z03-02                        Run fixed prompt/token batches twice with deterministic            Reference reproducibility meets a declared numeric
+ BF16 reference determinism       settings; record logits, NLL and timings.                          tolerance.
+
+ TC-Z03-03                        Run RTN plus one strong supported PTQ baseline (GPTQ or            Baseline loads and evaluates; no silent fallback.
+ Baseline quantizer parity        AWQ); compare expected implementation path.
+
+ TC-Z03-04                        Serialize, reload and count codes, scales, zeros, padding,         Measured bytes match export manifest; reload outputs
+ Physical bytes and reload        residuals and metadata.                                            match pre-save outputs.
+
+
+PASS condition: BF16 and quantized baselines reproduce; exact bytes and runtime environment are pinned. If unavailable, block all
+model-level jobs.
+
+Required outputs: baseline_manifest.json; environment.lock; baseline_metrics.json; byte_audit.csv; Z03_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                       7
+4. Wave 1 — Detailed Job Specifications (continued)
+W1-03 | Z04 | ROOT — Track-Specific Novelty Boundary & Comparison Plan
+Dependencies: W0-01, W0-02 Dependency coupling: 100% on combined previous-wave evidence                          Same-wave: 0%         Estimated GPU: 0
+Gate: G3 — novelty admission
+
+Purpose: Map the actual extracted implementation and three candidate tracks against the closest prior art. This converts
+broad literature review into a go/no-go decision.
+
+ Test case                       What Agent must do                                              Expected evidence
+
+ TC-Z04-01                       Compare exact transformation set, search objective,             A unique mechanism or explicit NO-GO is recorded.
+ SOQ equation/code               group-boundary mechanism and inference graph against
+ comparison                      FPTQuant/SpinQuant/OSTQuant.
+
+ TC-Z04-02                       Compare native arithmetic model, emulator parity and            Not merely an implementation port; contribution
+ KCQ contract/method             code-selection objective against existing quantization/kernel   boundary is explicit.
+ comparison                      work.
+
+ TC-Z04-03                       Compare assumptions, bound tightness, compositionality          Not merely generic Lipschitz sensitivity or bit allocation.
+ CQS certificate comparison      and use against formal verification/sensitivity methods.
+
+ TC-Z04-04                       Check CDQ, AKV and REQ against closest current methods          Each legacy track is KEEP, REVISE or RETIRE with
+ Legacy overlap check            and the actual V3.1 source.                                     rationale.
+
+
+PASS condition: Each track has a precise comparison table and no unresolved obvious equivalence. A NO-GO is a valid result.
+
+Required outputs: NOVELTY_DECISION_V02.md; method_comparison.csv; Z04_GATE.md
+
+
+W1-04 | A01 | SOQ — Architecture-Specific Exact Symmetry Tests
+Dependencies: W0-01, W0-03 Dependency coupling: 100% on previous-wave symmetry/source evidence                            Same-wave: 0%         Estimated
+GPU: 0–1 Gate: A1 — exactness
+
+Purpose: Implement only mathematically valid transformations in the actual architecture found in the repository or
+selected model.
+
+ Test case                       What Agent must do                                              Expected evidence
+
+ TC-A01-01                       Apply paired channel permutations to actual MLP and             Layer and model logits remain within declared FP32
+ MLP/Gated MLP parity            gated-MLP modules.                                              tolerance.
+
+ TC-A01-02                       Apply consistent head permutation to Q/K/V and output           Attention output and full model output remain invariant.
+ Attention and output            projection blocks.
+ projection parity
+
+ TC-A01-03                       Test only permutations that preserve KV-to-query grouping;      Valid permutations pass; invalid controls fail.
+ GQA mapping parity              include deliberately invalid permutations.
+
+ TC-A01-04                       Test transformations through RoPE, RMSNorm, residual and        All assumptions are checked; unsupported
+ RoPE and normalization parity   tied-weight boundaries.                                         transformations are excluded.
+
+ TC-A01-05                       Verify transformation is absorbed into weights and adds no      Inference graph unchanged; physical byte budget
+ Inference graph and bytes       runtime operation or metadata.                                  unchanged after quantization.
+
+
+PASS condition: At least one real architecture transformation passes all invariance tests and is compatible with quantizer group structure.
+
+Required outputs: symmetry_registry.py; architecture_invariance_report.json; A01_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                      8
+4. Wave 1 — Detailed Job Specifications (continued)
+W1-05 | B01 | KCQ — Extract Native Kernel Arithmetic Contract
+Dependencies: W0-01, W0-04 Dependency coupling: 100% on previous-wave contract/source evidence                       Same-wave: 0%         Estimated
+GPU: 0–1 Gate: B1 — backend contract
+
+Purpose: Extract the real arithmetic semantics from the selected supported backend. If source/backend access is
+unavailable, stop KCQ deployment claims.
+
+ Test case                      What Agent must do                                            Expected evidence
+
+ TC-B01-01                      Pin kernel source, build flags, commit, compiler and device   Every contract field links to source or a direct test.
+ Kernel/source provenance       runtime.
+
+ TC-B01-02                      Determine rounding mode for codes and scales, scale           No inferred semantics are left unlabelled.
+ Rounding and scale             precision and zero-point behavior.
+ semantics
+
+ TC-B01-03                      Determine accumulator width, overflow behavior, saturation    Boundary behavior is source-backed and testable.
+ Accumulator and saturation     and cast order.
+
+ TC-B01-04                      Determine group packing, padding, tile shape,                 Contract covers all byte and execution semantics.
+ Packing/layout/fused order     dequantization and fused epilogue order.
+
+ TC-B01-05                      If no native backend is available, document the limit and     No native-kernel claim without a real backend.
+ Unsupported backend            define software-only scope.
+ decision
+
+
+PASS condition: One backend has a complete, source-backed contract or KCQ is explicitly restricted to a non-deployment diagnostic.
+
+Required outputs: native_kernel_contract.json; source_links.md; B01_GATE.md
+
+
+W1-06 | C01 | CQS — Implement Certificate on Transformer Blocks
+Dependencies: W0-01, W0-05 Dependency coupling: 100% on previous-wave theory/source evidence                       Same-wave: 0%         Estimated GPU:
+0–1 Gate: C1 — block certificate
+
+Purpose: Implement the derived certificate on a real transformer block with explicit activation domain and numerical
+assumptions.
+
+ Test case                      What Agent must do                                            Expected evidence
+
+ TC-C01-01                      Implement compositional bound for linear projections and      Bound is sound under declared norm/domain
+ Linear and residual block      residual addition.                                            assumptions.
+
+ TC-C01-02                      Implement local bound with denominator lower bound and        Out-of-domain inputs are rejected, not certified.
+ RMSNorm block                  epsilon.
+
+ TC-C01-03                      Implement the attention perturbation bound with explicit      All terms are traceable to proof notes.
+ Attention block                Q/K/V and softmax terms.
+
+ TC-C01-04                      Generate adversarial perturbations and compare exact          No counterexample within covered domain; numerical
+ Numerical soundness probes     output error to the certificate.                              precision accounted for.
+
+ TC-C01-05                      Measure certificate/observed error ratio on synthetic and     Median and tail looseness are reported; no hidden
+ Certificate looseness report   actual activation samples.                                    clipping.
+
+
+PASS condition: Certificate implementation agrees with derivation and has no observed violation in its declared domain.
+
+Required outputs: certificate_engine.py; block_certificate_tests.py; C01_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                              9
+4. Wave 1 — Detailed Job Specifications (continued)
+W1-07 | L01 | LEGACY — Legacy CDQ / AKV / REQ Evidence Audit
+Dependencies: W0-01      Dependency coupling: 100% on W0-01 (previous wave)                  Same-wave: 0%     Estimated GPU: 0       Gate: L0 — legacy
+evidence integrity
+
+Purpose: Reconstruct the exact historical code, metrics and claims for CDQ, AKV and REQ. Do not rerun broad sweeps.
+
+ Test case                     What Agent must do                                                Expected evidence
+
+ TC-L01-01                     Locate pair-generation, loss, calibration split, seeds, toy       Each reported CDQ number maps to raw evidence or is
+ CDQ provenance                results and claimed metrics.                                      downgraded.
+
+ TC-L01-02                     Locate cache simulation, anchor construction, K/V solver,         Oracle/future-query results are labelled non-causal
+ AKV provenance                query splits and memory accounting.                               diagnostics.
+
+ TC-L01-03                     Locate oracle exchange, candidate pool, router features,          Oracle upper bound and learned-router result are kept
+ REQ provenance                train/test split and ridge results.                               separate.
+
+ TC-L01-04                     Identify the smallest decisive test for each track and            One bounded experiment per legacy track; no
+ Legacy reproduction           available model/data dependencies.                                parameter-grid expansion.
+ feasibility
+
+
+PASS condition: Historical evidence is reproducible or clearly downgraded; one decisive falsification test is defined per legacy track.
+
+Required outputs: LEGACY_EVIDENCE_LEDGER.csv; legacy_reproduction_specs.md; L01_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                10
+4. Wave 2 — Detailed Job Specifications
+Bounded mechanism tests. All six branches are independent after their Wave 1 prerequisites.
+
+W2-01 | A02 | SOQ — Bounded Symmetry-Orbit Search
+Dependencies: W1-04, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave exactness/baseline/novelty evidence
+Same-wave: 0% Estimated GPU: 1–3 Gate: A2 — orbit mechanism
+
+Purpose: Test whether searching a small, controlled orbit produces quantization benefit beyond identity and simple
+permutation controls.
+
+ Test case                       What Agent must do                                            Expected evidence
+
+ TC-A02-01                       Quantize original parameterization with fixed                 Reference loss, output error and exact bytes.
+ Identity baseline               quantizer/group size.
+
+ TC-A02-02                       Evaluate a small fixed set of random valid permutations       Distribution of quantization error, not cherry-picked best
+ Random orbit controls           (pre-register count; no adaptive sweep).                      only.
+
+ TC-A02-03                       Use one predeclared activation-norm ordering as a cheap       Compare with identity and random under equal budget.
+ Activation-statistic ordering   heuristic.
+
+ TC-A02-04                       Run a fixed proposal budget of pair swaps; accept only true   Search trace and compute budget recorded.
+ Bounded pair-swap search        objective reductions.
+
+ TC-A02-05                       Compare groupwise quantization along the affected axis vs     Shows whether gain is genuinely due to group-boundary
+ Group-axis ablation             unaffected axis.                                              orbit effect.
+
+
+PASS condition: A predeclared orbit method beats identity and random/heuristic controls on held-out block outputs with same bytes and
+bounded search cost; otherwise stop SOQ.
+
+Required outputs: orbit_search_manifest.json; per_seed_metrics.csv; A02_GATE.md
+
+
+W2-02 | B02 | KCQ — Bit-Accurate Emulator vs Native Kernel Parity
+Dependencies: W1-05, W1-02 Dependency coupling: At least 70% on prior-wave contract/baseline evidence                      Same-wave: 0%
+Estimated GPU: 1–3 Gate: B2 — exact parity
+
+Purpose: Determine whether a bit-accurate emulator can reproduce the native kernel across ordinary and adversarial
+inputs.
+
+ Test case                       What Agent must do                                            Expected evidence
+
+ TC-B02-01                       Compare emulator and native kernel over a deterministic       Integer codes and integer accumulations match exactly.
+ Random arithmetic parity        large random vector set and all supported dtypes.
+
+ TC-B02-02                       Run all positive/negative halfway and near-halfway vectors.   No unexplained rounding mismatch.
+ Rounding tie parity
+
+ TC-B02-03                       Run boundary, overflow and extreme-scale vectors.             Native behavior matches contract exactly.
+ Saturation/overflow parity
+
+ TC-B02-04                       Test odd groups, padding and shapes immediately               Packed output and unpacked values match.
+ Packing/tile parity             below/at/above kernel tile boundaries.
+
+ TC-B02-05                       Compare fake-quant and native-emulator ranking for a small    A real ranking discrepancy is demonstrated or KCQ is
+ Candidate-ranking reversal      fixed set of code candidates.                                 classified as parity-only engineering.
+
+
+PASS condition: No unexplained contract mismatch remains. If no ranking/task-relevant discrepancy exists, stop the method claim even if
+emulator parity succeeds.
+
+Required outputs: native_parity_report.json; mismatch_atlas.csv; B02_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                               11
+4. Wave 2 — Detailed Job Specifications (continued)
+W2-03 | C02 | CQS — Certificate Soundness, Coverage & Tightness
+Dependencies: W1-06, W1-02 Dependency coupling: At least 70% on prior-wave certificate/baseline evidence                      Same-wave: 0%
+Estimated GPU: 1–3 Gate: C2 — useful certificate
+
+Purpose: Measure whether the formal certificate is both valid on its declared domain and sufficiently tight to distinguish
+configurations.
+
+ Test case                      What Agent must do                                             Expected evidence
+
+ TC-C02-01                      Measure what fraction of held-out activation samples lies      Coverage is reported by layer and block.
+ Domain coverage                inside the certified domain.
+
+ TC-C02-02                      Check whether any observed output error exceeds its            Any violation is a blocker; investigate proof or numerical
+ False-safe audit               certificate within the covered domain.                         implementation.
+
+ TC-C02-03                      Report median, p90 and worst-case                              No cherry-picking layers; report full distribution.
+ Tightness distribution         certificate/observed-error ratio.
+
+ TC-C02-04                      Compare with naive global norm bound and empirical             Show whether certificate adds useful discrimination
+ Baseline comparison            sensitivity diagnostics.                                       beyond simple bounds.
+
+
+PASS condition: No false-safe violation in covered domain and pre-registered usefulness threshold is met; otherwise stop CQS application.
+
+Required outputs: certificate_coverage.csv; tightness_report.json; C02_GATE.md
+
+
+W2-04 | L02 | CDQ — CDQ Matched-Pair vs Shuffled-Pair Falsification
+Dependencies: W1-07, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave legacy/baseline/novelty evidence                          Same-wave:
+0% Estimated GPU: 2–5 Gate: L-CDQ-1 — pair-specific signal
+
+Purpose: Test whether preserving true task-relevant input differences adds value beyond pointwise quantization and
+placebo pairings.
+
+ Test case                      What Agent must do                                             Expected evidence
+
+ TC-L02-01                      Build pairs where a controlled semantic change should alter    Pair labels and teacher margin are audited before
+ Task-relevant contrast pairs   the teacher's answer/margin; freeze generation rules.          quantization.
+
+ TC-L02-02                      Build semantically equivalent pairs where the teacher          Separates desired invariance from desired contrast
+ Invariant paraphrase pairs     response should remain stable.                                 preservation.
+
+ TC-L02-03                      Compare true pairs with shuffled pairs matched for length      Shuffled control isolates whether pairing structure
+ True-pair vs shuffled-pair     and teacher-margin distribution.                               matters.
+
+ TC-L02-04                      Compare pointwise PTQ objective and one matched                Same calibration tokens, bytes and optimization budget.
+ Pointwise and Jacobian         Jacobian/contrastive baseline where feasible.
+ controls
+
+ TC-L02-05                      Evaluate pairwise delta-logit error, sign retention, KL, NLL   Bootstrap CI and per-category results are reported.
+ Held-out evaluation            and task accuracy on unseen pairs.
+
+
+PASS condition: True-pair CDQ beats shuffled-pair and pointwise controls on held-out pair metrics, with positive CI and no task-NLL
+regression; otherwise retire or redesign CDQ.
+
+Required outputs: cdq_pair_dataset_manifest.json; cdq_control_metrics.csv; L02_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                               12
+4. Wave 2 — Detailed Job Specifications (continued)
+W2-05 | L03 | AKV — AKV Causal K/V Interaction Test
+Dependencies: W1-07, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave legacy/baseline/novelty evidence                         Same-wave:
+0% Estimated GPU: 2–6 Gate: L-AKV-1 — causal interaction
+
+Purpose: Test K/V compensation on actual model cache traces while separating causal anchors from oracle future-query
+diagnostics.
+
+ Test case                       What Agent must do                                              Expected evidence
+
+ TC-L03-01                       Compare RTN K/V, separate output-aware K/V refinement,          Same bit budget, group layout and residual-cache
+ Matched codec controls          coupled K/V refinement and direct joint-output control.         policy.
+
+ TC-L03-02                       Use only already-observed queries for deployable causal         Oracle results never count as deployable evidence.
+ Causal vs oracle anchors        anchors; future queries are diagnostic only.
+
+ TC-L03-03                       Evaluate held-out prompts, lengths and query distributions      Report performance degradation under shift.
+ Query-shift stress              distinct from anchor construction.
+
+ TC-L03-04                       Test at two predeclared context lengths (e.g. 2k and 8k) with   No hidden change in bytes or anchor budget.
+ Context-length test             the same codec settings.
+
+ TC-L03-05                       Measure attention-output error, layer-output error,             Same-byte comparison and actual memory accounting.
+ Quality and systems metrics     next-token KL/NLL, physical bytes and encode/decode cost.
+
+
+PASS condition: Causal coupled method beats the strongest same-budget control on held-out traces with positive CI and acceptable encoding
+overhead; otherwise stop AKV.
+
+Required outputs: akv_trace_manifest.json; akv_causal_metrics.csv; L03_GATE.md
+
+
+W2-06 | L04 | REQ — REQ Oracle-to-Learned Router Gap Test
+Dependencies: W1-07, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave legacy/baseline/novelty evidence                         Same-wave:
+0% Estimated GPU: 2–6 Gate: L-REQ-1 — learnable route benefit
+
+Purpose: Determine whether oracle expert substitutions can be predicted on held-out data, rather than expanding the
+oracle candidate pool.
+
+ Test case                       What Agent must do                                              Expected evidence
+
+ TC-L04-01                       Measure best legal exchange in a fixed small candidate pool     Oracle is labelled upper bound, never deployable
+ Oracle candidate-pool ceiling   and its output-MSE/NLL gain.                                    method.
+
+ TC-L04-02                       Measure whether the best oracle replacement appears in          Recall@k and oracle gap are reported.
+ Candidate recall                top-k candidates under current router features.
+
+ TC-L04-03                       Compare current ridge/router baseline, one                      No broad hyperparameter grid; fixed train/validation
+ Three bounded estimators        router-plus-activation feature model and one small nonlinear    split.
+                                 estimator.
+
+ TC-L04-04                       Compare original routing and random legal swaps.                Controls expose spurious gains.
+ Random and no-swap
+ controls
+
+ TC-L04-05                       Split by prompt/document/domain, not random tokens;             Bootstrap CI and domain-wise metrics.
+ Held-out route transfer         measure oracle gap captured, layer error and suffix NLL.
+
+
+PASS condition: Learned router captures a pre-registered meaningful fraction of oracle gain (suggested starting threshold: ≥25%), CI
+excludes zero, and suffix NLL is non-inferior; otherwise retire REQ.
+
+Required outputs: req_candidate_pool.csv; req_router_metrics.csv; L04_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                               13
+4. Wave 3 — Detailed Job Specifications
+Conditional model-level confirmations. A job is released only when its own Wave 2 gate passes.
+
+W3-01 | A03 | SOQ — SOQ Small-Model & Cross-Architecture Validation
+Dependencies: W2-01, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave orbit/baseline/novelty evidence                          Same-wave:
+0% Estimated GPU: 6–16 Gate: A3 — model-level evidence
+
+Purpose: Only after A02 passes, test the best pre-registered SOQ method on real LLM weights with strong matched
+baselines.
+
+ Test case                       What Agent must do                                            Expected evidence
+
+ TC-A03-01                       Run identity and selected SOQ at W4 primary and W3 stress     No extra bytes; same calibration set and group size.
+ Primary model W4/W3             bitwidth on one supported dense model; 3 seeds.
+
+ TC-A03-02                       Compare RTN and strongest available GPTQ/AWQ plus             Report official-code/reproduction status for each.
+ Strong baseline comparison      closest transform baselines (SpinQuant/FPTQuant/OSTQuant
+                                 where reproducible).
+
+ TC-A03-03                       Measure perplexity/NLL and a small predeclared task set; do   Held-out results with paired bootstrap CI.
+ Task and language-model         not use quantization MSE alone.
+ quality
+
+ TC-A03-04                       Measure serialized bytes, reload parity, peak memory and      No hidden transform metadata or runtime op.
+ Systems and packing             latency.
+
+ TC-A03-05                       If primary model passes, confirm one distinct architecture    If primary fails, this subcase is pruned.
+ Second architecture             with the primary bitwidth and 3 seeds.
+ confirmation
+
+
+PASS condition: Positive paired gain against strongest baseline at identical bytes on primary model, then confirmation on a distinct
+architecture; otherwise no scale-up.
+
+Required outputs: soq_llm_results.csv; packed_checkpoints_manifest.json; A03_GATE.md
+
+
+W3-02 | B03 | KCQ — KCQ Bounded Native-Semantics Code Refinement
+Dependencies: W2-02, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave parity/baseline/novelty evidence                          Same-wave:
+0% Estimated GPU: 6–16 Gate: B3 — native benefit
+
+Purpose: Only after emulator parity and ranking relevance pass, optimize a bounded set of legal codes/scales under the
+actual kernel contract.
+
+ Test case                       What Agent must do                                            Expected evidence
+
+ TC-B03-01                       Compare standard RTN/GPTQ or supported baseline with          Same physical bytes and same calibration data.
+ Matched quantizer baselines     emulator-aware candidate refinement.
+
+ TC-B03-02                       Use one fixed proposal budget and accept only                 Every candidate is re-evaluated by the bit-accurate
+ Bounded code refinement         exact-contract objective improvements.                        emulator.
+
+ TC-B03-03                       Run serialized candidate through the actual native kernel     No mismatch beyond declared tolerance.
+ Native execution confirmation   and compare with emulator.
+
+ TC-B03-04                       Measure NLL/perplexity and held-out task metric; use paired   Proxy error alone cannot pass.
+ Model quality                   CI.
+
+ TC-B03-05                       Measure bytes, peak memory, latency and throughput on         Claim only measured Pareto improvements.
+ Deployment Pareto               the same device.
+
+
+PASS condition: Native packed model improves quality at same bytes or gives a real quality/latency Pareto gain; otherwise KCQ remains an
+engineering parity finding.
+
+Required outputs: kcq_candidate_manifest.json; native_model_metrics.csv; B03_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                14
+4. Wave 3 — Detailed Job Specifications (continued)
+W3-03 | C03 | CQS — CQS Certificate Utility & Cross-Model Test
+Dependencies: W2-03, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave soundness/baseline/novelty evidence
+Same-wave: 0% Estimated GPU: 3–10 Gate: C3 — useful certificate
+
+Purpose: Test whether the certificate is a useful safety filter for a fixed set of quantized candidates, not a disguised
+generic bit allocator.
+
+ Test case                    What Agent must do                                             Expected evidence
+
+ TC-C03-01                    Evaluate a small predeclared set of quantized configurations   Candidate set is fixed before looking at test results.
+ Fixed candidate set          under the same byte budget.
+
+ TC-C03-02                    Use certificate to classify candidates; compare with actual    Report false-safe, false-reject and coverage.
+ Certificate safe/unsafe      measured output error.
+ classification
+
+ TC-C03-03                    Compare certificate with naive global norm and empirical       Show incremental usefulness.
+ Naive bound comparison       sensitivity baselines.
+
+ TC-C03-04                    Repeat on a second architecture if first architecture shows    Second model is confirmation, not tuning data.
+ Second architecture          useful tightness.
+
+
+PASS condition: Certificate is sound in its domain, materially more informative than naive bound, and reduces unsafe candidate selection
+without generic allocation claims.
+
+Required outputs: cqs_candidate_screen.csv; cqs_cross_model_report.md; C03_GATE.md
+
+
+W3-04 | L05 | CDQ — CDQ Held-Out LLM Confirmation
+Dependencies: W2-04, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave pair-specific signal/baseline/novelty evidence
+Same-wave: 0% Estimated GPU: 4–10 Gate: L-CDQ-2 — generalization
+
+Purpose: Run only if true-pair CDQ passes the small controlled test. Validate on a distinct model/data split.
+
+ Test case                    What Agent must do                                             Expected evidence
+
+ TC-L05-01                    Repeat true-pair vs shuffled-pair vs pointwise comparison on   No retuning on confirmation set.
+ Second-model confirmation    a distinct model family.
+
+ TC-L05-02                    Measure NLL, accuracy and pairwise margin/sign                 Positive pair metric must translate to task-level
+ Task-level outcome           preservation.                                                  non-inferiority or gain.
+
+ TC-L05-03                    Match serialized bytes, calibration tokens and optimization    No extra capacity or compute explanation.
+ Byte/compute matching        steps.
+
+ TC-L05-04                    Report categories where pair-aware objective hurts,            Negative cases are retained.
+ Failure analysis             including label-changing and invariant pairs.
+
+
+PASS condition: Independent confirmation reproduces pair-specific benefit without task degradation; otherwise retire broad CDQ claim.
+
+Required outputs: cdq_confirmation_report.md; L05_GATE.md
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                             15
+4. Wave 3 — Detailed Job Specifications (continued)
+W3-05 | L06 | AKV — AKV Causal Free-Running Cache Validation
+Dependencies: W2-05, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave causal interaction/baseline/novelty evidence
+Same-wave: 0% Estimated GPU: 6–14 Gate: L-AKV-2 — deployment relevance
+
+Purpose: Run only if causal trace-level AKV passes. Validate online cache compression without future-query leakage.
+
+    Test case                     What Agent must do                                            Expected evidence
+
+    TC-L06-01                     Compress only sealed blocks using queries available at the    No future-query or full-precision-history leakage.
+    Causal streaming              time; retain declared residual window.
+    implementation
+
+    TC-L06-02                     Evaluate model-generated continuation, not teacher-forced     Report output quality and stability over generation.
+    Free-running generation       queries alone.
+
+    TC-L06-03                     Run two predeclared context lengths and track memory          Exact total bytes include scales, residuals, padding and
+    Long-context stress           growth.                                                       temporary state.
+
+    TC-L06-04                     Measure encode time, decode latency, throughput and peak      Encoding overhead and temporary memory are
+    Systems cost                  workspace.                                                    included.
+
+    TC-L06-05                     Compare RTN, separate attention-aware codec and direct        AKV must beat strongest feasible control.
+    Strong control comparison     joint-output control at matched bytes.
+
+
+PASS condition: Causal free-running quality/bytes trade-off beats strongest matched control and has acceptable serving overhead; otherwise
+retire deployable AKV claim.
+
+Required outputs: akv_streaming_report.md; akv_memory_latency.csv; L06_GATE.md
+
+
+W3-06 | L07 | REQ — REQ MoE Model Confirmation
+Dependencies: W2-06, W1-02, W1-03 Dependency coupling: At least 70% on prior-wave learnability/baseline/novelty evidence
+Same-wave: 0% Estimated GPU: 6–14 Gate: L-REQ-2 — MoE generalization
+
+Purpose: Run only if a learned router captures oracle gain on held-out traces. Confirm on a distinct MoE model or domain.
+
+    Test case                     What Agent must do                                            Expected evidence
+
+    TC-L07-01                     Evaluate frozen router features and estimator on a distinct   No confirmation-set retraining.
+    Second-domain/model test      prompt domain or MoE model.
+
+    TC-L07-02                     Measure suffix NLL, output error, route agreement and task    No quality regression hidden by MSE gain.
+    Quality and route stability   metric.
+
+    TC-L07-03                     Measure routing overhead, expert dispatch cost and            Method must preserve practical MoE serving benefit.
+    Inference overhead            tokens/sec.
+
+    TC-L07-04                     Compare learned gain to oracle upper bound and original       Report residual oracle gap and confidence interval.
+    Oracle gap report             routing.
+
+
+PASS condition: Learned router benefit transfers with no unacceptable quality or serving regression; otherwise stop REQ.
+
+Required outputs: req_confirmation_report.md; req_serving_metrics.csv; L07_GATE.md
+
+
+
+5. Agent Execution Protocol
+1) Run all Wave 0 jobs concurrently. 2) Review independent gates. 3) Release eligible Wave 1 jobs. 4) Run Wave 1 jobs
+concurrently. 5) Release Wave 2 jobs track-by-track; do not wait for unrelated branches. 6) Release Wave 3 jobs only after
+their own local Wave 2 gate and shared baseline/novelty gates pass.
+No job may silently expand its test matrix. If a result is ambiguous, Agent must first design one
+discriminative diagnostic, state its hypothesis and stop condition, then request/record approval
+before adding it. No random hyperparameter sweeps.
+
+Required artifacts for every job
+•      job_manifest.json: job ID, dependencies, source commit, config hash, model/data hashes and environment.
+•      gate_evidence.json: PASS/FAIL/BLOCKED, thresholds, measured values and hashes of evidence.
+•      report.md: question, method, exact test cases, results, failure analysis and decision.
+•      Raw per-example/per-layer metrics, stdout/stderr, timings, resource usage and failure_reason.
+•      Quantization jobs: exact physical bytes including codes, scales, zero-points, padding, residuals, metadata and
+       temporary workspace.
+
+
+6. Job Count & What It Means
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                                  16
+24 jobs total: 5 + 7 + 6 + 6. Within them are 109 test cases. These are not 109 independent training
+runs; many are CPU unit tests, proof checks, source audits, emulator checks or metric evaluations
+bundled into the 24 jobs.
+
+The 24 are the maximum planned job definitions, not a promise that all will execute. If a gate fails, downstream jobs are
+pruned. Therefore actual executed job count will be ≤24. This is intentional: the objective is to run the smallest set of
+experiments that can distinguish the hypotheses, not to maximize job volume.
+
+
+7. Evidence and Reproducibility Rules
+Keep all negative results. Retry transient infrastructure failures once with identical arguments. Do not retry scientific
+failures unless a predeclared diagnostic applies. Pin source, model, tokenizer, data, runtime and kernel. Do not call
+synthetic/toy results LLM results. Do not call oracle results deployable. Do not claim novelty or NeurIPS acceptance
+without completed prior-art and reproduction evidence.
+
+Final deliverables from Agent
+At the end of each wave: (a) updated job DAG/status; (b) gate decision per job; (c) raw evidence and hashes; (d) concise
+continue/kill/pivot memo; (e) revised remaining-job count. At project end: complete evidence ledger, negative-results
+atlas, reproducibility package and paper/no-go recommendation.
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                   17
+Appendix A — Job Register
+ Job              Wave       Track                Test cases       GPU estimate          Gate
+
+ W0-01            0          ROOT                 4                0                     G0 — archive integrity
+
+ W0-02            0          ROOT                 4                0                     G1 — novelty screen
+
+ W0-03            0          SOQ                  5                0                     A-G0 — candidate exact symmetry exists
+
+ W0-04            0          KCQ                  4                0                     B-G0 — executable contract specification
+
+ W0-05            0          CQS                  5                0                     C-G0 — sound derivation
+
+ W1-01            1          ROOT                 4                0                     G0R — state reconciled
+
+ W1-02            1          ROOT                 4                1–3                   G2 — baseline parity
+
+ W1-03            1          ROOT                 4                0                     G3 — novelty admission
+
+ W1-04            1          SOQ                  5                0–1                   A1 — exactness
+
+ W1-05            1          KCQ                  5                0–1                   B1 — backend contract
+
+ W1-06            1          CQS                  5                0–1                   C1 — block certificate
+
+ W1-07            1          LEGACY               4                0                     L0 — legacy evidence integrity
+
+ W2-01            2          SOQ                  5                1–3                   A2 — orbit mechanism
+
+ W2-02            2          KCQ                  5                1–3                   B2 — exact parity
+
+ W2-03            2          CQS                  4                1–3                   C2 — useful certificate
+
+ W2-04            2          CDQ                  5                2–5                   L-CDQ-1 — pair-specific signal
+
+ W2-05            2          AKV                  5                2–6                   L-AKV-1 — causal interaction
+
+ W2-06            2          REQ                  5                2–6                   L-REQ-1 — learnable route benefit
+
+ W3-01            3          SOQ                  5                6–16                  A3 — model-level evidence
+
+ W3-02            3          KCQ                  5                6–16                  B3 — native benefit
+
+ W3-03            3          CQS                  4                3–10                  C3 — useful certificate
+
+ W3-04            3          CDQ                  4                4–10                  L-CDQ-2 — generalization
+
+ W3-05            3          AKV                  5                6–14                  L-AKV-2 — deployment relevance
+
+ W3-06            3          REQ                  4                6–14                  L-REQ-2 — MoE generalization
+
+
+
+Appendix B — Important Interpretation
+The dependency share is an execution-planning estimate, not a measured probability. The 70% threshold determines scheduling and
+pruning, not scientific confidence. A parent gate can block a child even when estimated dependency share is below 70% if the child cannot
+produce a valid result without the parent artifact.
+
+
+
+
+QUANTIZATION AI • AGENT EXECUTION PLAN V0.2 • 12 DEC 2026                                                                                   18
+

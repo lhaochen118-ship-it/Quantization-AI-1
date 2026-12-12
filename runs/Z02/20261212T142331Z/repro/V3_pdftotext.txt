@@ -1,0 +1,1971 @@
+  QUANTIZATION AI / V3
+
+
+  Three Independent Research Tracks
+  Event-driven research handoff
+  CDQ: weight quantization | AKV: KV-cache quantization | REQ: MoE expert substitution
+
+  69 experiment families; 148 dependency nodes; estimated 764–1,716 GPU-hours, conditional on
+  passing scientific gates.
+
+
+  How to use this document
+  Part I: new REQ master plan. Part II: preserved V2 scientific plans for CDQ and AKV. The accompanying
+  root ORCHESTRATION.md and per-track CSV graphs supersede any earlier dual-track scheduling
+  instructions. Allocate resources initially in thirds, not halves. Agents should read only their own
+  scientific track.
+
+
+  Evidence status
+  REQ CPU toy results and scheduler unit tests are real local outputs. No new GPU runs. Existing
+  CDQ/AKV results are preserved, not rerun. Full prior-art audit and LLM verification remain mandatory.
+
+  Contents: cover • REQ plan and DAG appendix • historical V2 dual PDF.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                   1
+  RESEARCH 03 / MASTER PLAN V1
+
+
+  Route-Exchange Quantization
+  Budget-constrained expert substitution for sparse language
+  models
+  Independent research track. Same active expert count; frozen quantized expert codes; offline oracle;
+  deployable folded router. Scientific ambition: NeurIPS Strong Accept. No acceptance guarantee.
+
+
+
+
+  Evidence at hand
+  Synthetic CPU tests: oracle MSE gains 14.5–31.8%; learned ridge router 0–0.21%. The negative transfer
+  result is a hard reason to gate large-scale experiments.
+
+
+  Execution
+  23 experiment families • 53 graph nodes • 292–640 estimated GPU-hours. Local gates, no global wave
+  barrier. No GPU evidence yet.
+
+  Read with the accompanying job_graph.csv, PROMPT_TIEP_TUC.md and root ORCHESTRATION.md.
+  Root V3 scheduling overrides any historical V2 scheduling prose.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                   1
+  Research 03 — Independent clean-room master plan V1
+  11 December 2026 | Research target: NeurIPS Strong Accept / Outstanding-level evidence. Not an
+  acceptance guarantee. No existing repository solutions were inspected. No GPU/LLM runs have been
+  performed. This plan is independent of CDQ and AKV. The root orchestration and local job_graph.csv
+  are authoritative for scheduling.
+
+
+  1. Scientific thesis and scope
+  MoE quantization commonly treats changes in expert identity as errors. An expert is not necessarily a
+  uniquely identifiable representation of a computation: different sparse mixtures can approximate the
+  same block output. Test whether the reachable set of quantized expert mixtures contains better
+  approximations to the original mixture than the original route, and whether this capacity can be
+  learned by a cheap router on unseen tokens. The first question is geometry; the second is statistical
+  learnability; the third is system cost. Do not collapse them into a single reconstruction metric.
+
+  Target weight-only quantization of routed expert linear layers (W3A16 primary, W2A16/W4A16
+  secondary; same group size 128, scale/zero-point and exact packed codes across router arms). All
+  shared experts, attention, embeddings, norms, and router remain BF16 for primary causal isolation;
+  count every byte in total-model results. Later compare full-model PTQ only as separate arm. Same
+  number k of active routed experts, same layer shapes, no teacher or extra expert evaluation at
+  inference. Same top-k kernel if corrected logits are folded into the existing affine router. Actual
+  hardware performance is a hypothesis, not inferred from k. Do not claim that routing change itself is
+  novel.
+
+
+  2. First-principles geometry
+  For token hidden state h, teacher routed output y = sum_{i in S*} a_i f_i(h), with native routing weights
+  a and selected set S*. For architectures with shared expert, subtract its output consistently. In primary
+  normalized-top-k setting weights are nonnegative and sum to 1. Quantized expert output v_i = q_i(h).
+  Native quantized route S0 is computed by the unchanged router on the same h, with weights a0. For
+  causal block diagnostics use clean h first, then replay actual quantized-prefix h_q while holding the
+  teacher target from its aligned clean prefix fixed. These are different interventions. In Qwen variants
+  with non-normalized weights, audit configuration: model actual gain g=sum(weights), represent y=g V
+  a, and either hold g fixed or fit bounded gain in a separately costed arm. Never silently force
+  normalization.
+
+  Define C(S)=conv{v_i:i in S}; d(S)=min_{a in simplex} ||V_S a-y||_M^2 for positive semidefinite metric
+  M. M=I primary; a frozen projected metric from downstream Jacobian sketches is optional. Define
+  candidate pool P as top m router logits on h (m=min(E,k+4) primary; k+2 and all experts only
+  sensitivity). Define neighborhoods N_j = {S subset P: |S|=k, |S\\S0|<=j}. Main j=1, so at most
+  1+k(m-k) sets. D_native=||V_S0 a0-y||^2, D_weight=d(S0), D_swap=min_{S in N_1}d(S). By nested
+  feasibility D_swap<=D_weight<=D_native. This is an oracle statement only. Exact numerical solver
+  tolerance must be verified; no implication of improved downstream task accuracy.
+
+  Proposition (recoverability decomposition):
+  D_native-D_swap=(D_native-D_weight)+(D_weight-D_swap). Both terms are nonnegative. The first
+  isolates route-weight flexibility; the second isolates membership flexibility under same active-expert
+  count. Report both normalized by aggregate D_native and by teacher output energy. A zero exchange
+  term falsifies the central membership mechanism for that setting.
+
+  For k=2 and Euclidean metric, let d=v_i-v_j. t*=clip((y-v_j)^T d/(d^T d),0,1); if d=0 use t=0. The
+  residual is ||y-v_j-t*d||^2. For general k use projected gradient with simplex projection or active-set QP
+  on Gram G=V^T M V and b=V^T M y. The objective is a^T G a-2b^T a+y^T M y. KKT residual: for
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        2
+  active entries gradients share a multiplier, inactive entries have no smaller gradient, primal feasibility
+  and dual complementarity. Verify against exhaustive active subsets for k<=4. Compute G and b once
+  per token, then restrict matrices for swaps. Complexity per sampled token: O(m expert evaluations +
+  m^2 d + k(m-k)*iterations*k^2); memory O(m d + m^2), where expert evaluations dominate. Cache
+  only bounded sampled rows; no full corpus m-expert activation tensor.
+
+  Geometric certificate: if y lies in C(S) then d(S)=0; if y lies outside, separating unit direction u gives
+  lower bound max(0, u^T y-max_i u^T v_i)^2 in Euclidean metric. Projected/sketched metrics do not
+  certify full-space fidelity. On a fixed support, if an approximate mixture y_hat differs from oracle output
+  y_o by norm <=epsilon, then ||y_hat-y||^2 <= (sqrt(D_swap)+epsilon)^2 by triangle inequality. This is
+  not an out-of-distribution generalization theorem. For oracle support different from student, directly
+  compute distance between outputs; it includes membership and weight error. If task-level logits need a
+  bound, require a valid local Lipschitz bound on downstream suffix, otherwise measure downstream
+  interventions empirically.
+
+
+  3. Proposed algorithm: oracle-to-router exchange distillation
+  1. Produce a matched PTQ checkpoint using RTN and GPTQ-style expert calibration, fixed groups and
+  scales; pick one primary code grid on development only. Keep codes frozen for all router comparisons.
+
+  2. On sampled document tokens at each chosen layer, store h, teacher block output, native router
+  logits, top m quantized expert outputs. Generate reweight-only oracle and one-swap oracle. Record
+  gain, support, runner-up gap, native margin, utilization, candidate pool recall, boundary zeros, and
+  numerical residual. For strictly active k use minimum weight epsilon=1e-4 in sensitivity; primary
+  simplex permits zero but still executes k experts in deployed top-k. Confirm gain distribution, not just
+  average.
+
+  3. Fit a corrected affine router r'(h)=r(h)+Delta W h+Delta b (if original has no bias, omit Delta b or
+  explicitly account for kernel change). Initialize zero. Use oracle soft targets with smoothing eps=0.001,
+  weighted by clipped exchange gain; retain original teacher targets on no-gain tokens. Target objective
+  L=CE(p_oracle,softmax(r'/T))+lambda*||Delta W||_F^2+mu*KL(load_original||load_pred). T in
+  {0.7,1,2}, lambda {1e-5,1e-3}, mu {0,0.1}; cap at 6 configs via staged dev selection, not Cartesian.
+  Use AdamW lr 1e-4 to 1e-3, batch 256 tokens, <=1500 updates per layer, stop patience 3 dev checks.
+  If learning full logits is unstable, use pairwise swap ranking loss with oracle gap as weight and top-k
+  selected softmax conditional weight KL; no runtime extra experts. Compare plain router fine-tuning
+  with identical parameter count, steps, trace, loss budgets. No claim based on oracle alone.
+
+  4. Train a stronger equally parameterized router on direct teacher-output loss (straight-through or
+  candidate-soft relaxation on same pool) as mandatory comparator. Compare oracle labels vs ordinary
+  output matching, teacher route imitation, reweight-only targets, randomized equal-rate swap labels,
+  and oracle labels shuffled within margin bins. A small nonlinear student may be diagnostic only unless
+  its parameters, runtime, memory, and matched controls are counted. Do not add an inference-time
+  oracle, teacher, or expanded top-m expert compute.
+
+  5. Calibrate progressive blocks on actual student-prefix hidden states (one or two passes maximum).
+  Teacher targets aligned by document/token index, not teacher forcing leakage from final test. Fold
+  Delta W into native affine router BF16; verify bit-identical routing parity between reference and
+  exported fold within documented numerical tolerance/ties. Preserve native grouping, shared expert,
+  scaling and capacity rules. If architecture prevents folding, narrow claims or stop.
+
+  6. Evaluate same-weight native baseline, router-only controls, and REQ with same k, total packed bytes
+  and serving config. Log per-expert utilization histogram and max/mean load, token drops, routing
+  margin, output MSE, suffix KL, NLL and tasks. Measure actual throughput/latency.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                         3
+  4. Scientific hypotheses and falsification
+  H1: exchange gap beyond reweighting >=5% of native MSE on held-out mechanism documents, with
+  positive paired document-bootstrap CI; exists in both pilot families, not just a few layers. H2: learned
+  student recovers >=20% of oracle exchange capacity (increment relative to trained reweight-only
+  comparator, normalized by positive exchange gap); additionally >=3% held-out output MSE gain over
+  best equally budgeted router baseline, positive CI. H3: progressive free-running quantized-prefix
+  transfer retains positive suffix KL/NLL improvement, not just clean-prefix block fidelity. H4: actual
+  same-k compute and byte parity; >=10% reduction in excess NLL over best matched baseline is
+  aspirational, primary preregistered scale gate requires >=5% reduction and positive paired CI, and no
+  >1 percentage point drop in predeclared dev accuracy aggregate. Excess NLL denominator must
+  exceed 0.005 nats/token; otherwise report absolute change and require >=0.002 nats/token
+  improvement, positive CI. H5: gains generalize across architecture and domain without severe
+  utilization concentration (max/mean load increase <=10% relative, no new drops). H6: effect strongest
+  where feasible-set distance is small and oracle gap learnable; similarity alone is not causality. H7: W2
+  gains may be higher but solver capacity may collapse; W4 has ceiling effects. No post-hoc claim of
+  universal monotonicity.
+
+  Kill criteria: unresolved equivalent prior art; H1 fails on both pilots; H2 fails after one predeclared
+  alternative (pairwise ranking) on a family; causal transfer worsens NLL; runtime needs extra experts;
+  load concentration or resource budget makes deployment unfair. Preserve negative findings; if only
+  geometry is robust, pivot to discovery paper only after independently assessing novelty versus OPERA
+  and routing-repair work. Never call oracle-only gains practical improvement.
+
+
+  5. CPU evidence actually produced
+  20 seeds per correlation condition (0, 0.5, 0.9), synthetic 8 linear experts, d=12, 2-bit symmetric
+  four-level grid, k=2, top-4 pool, exact segment oracle, 1400 independent inputs per seed,
+  train/dev/test 900/200/300. See toy_reference.py and toy_results.json. Native output MSE reductions
+  for fixed support reweighting: 11.47%, 12.30%, 12.53%; one-swap oracle: 14.51%, 19.22%, 31.84%.
+  Incremental membership gain: 3.03%, 6.91%, 19.31% of native error. Simple ridge-affine oracle
+  student with dev-selected native blend: 0%, 0%, 0.21% test gain. This is a negative transfer result, not
+  a successful quantizer. All oracle inequalities checked per token; correlation manipulated synthetically,
+  not a claim about trained MoE networks. Next step: test actual trained experts and learnability before
+  large scale. Do not tune to these test seeds and represent new results as independent.
+
+
+  6. Public prior art and novelty gate
+  Preliminary review based on public landing pages/abstracts, not a full paper/code audit. R03N starts
+  immediately and must inspect full text, objective, router trainable parameters, routing target
+  generation and code, make a method equivalence matrix. Closest competitors:
+
+  - GEMQ (ICML 2026), https://proceedings.mlr.press/v306/deng26t.html : global bit allocation and router
+  fine-tuning; match bytes and compare same-router optimization capacity. Critical overlap risk if
+  output-guided exchange targets already used.
+
+  - OPERA-MoE (Findings EMNLP 2026), https://aclanthology.org/2026.findings-emnlp.2201/ :
+  output-sensitive router alignment; explicitly already observes output-preserving route changes. Do not
+  claim that observation as new; isolate active beneficial substitutions, constrained oracle gap and
+  distillation versus its selective alignment.
+
+  - MENDS-MoE (EMNLP 2026), https://aclanthology.org/2026.emnlp-main.2041/ : margin/order
+  preservation and next-router supervision. Compare causal routing drift and teacher-route matching.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                       4
+  - MoEQuant (ICML 2025), https://proceedings.mlr.press/v267/chen25aa.html : expert-balanced
+  calibration and affinity guidance; match expert sample counts and calibration cost.
+
+  - VSRAQ (2026), https://arxiv.org/abs/2606.05688 : routing value/structure alignment. Check objective
+  overlap.
+
+  - EAQuant, https://arxiv.org/abs/2506.13329 : expert-aware quantization; check routing consistency
+  and exact version.
+
+  - Do Mixture-of-Experts Transformers Repair Routing Errors? (Dec 2026 preprint),
+  https://arxiv.org/abs/2612.12529 : routing perturbation and downstream repair; highly relevant
+  mechanism prior art. Match interventions; do not claim discovery of benign routing drift.
+
+  - Training-Free Halving of Activated Experts in Fine-Grained Mixture-of-Experts Models,
+  https://arxiv.org/abs/2609.04575 : route identities and weights, gain calibration when changing k. REQ
+  fixes k.
+
+  - RTAQ, https://arxiv.org/abs/2611.37751 : reasoning-sensitive expert bit allocation; possible strong
+  mixed-precision comparator, not same objective.
+
+  - GPTQ, https://arxiv.org/abs/2210.17323 ; AWQ, https://arxiv.org/abs/2306.00978 : strong underlying
+  weight quantization controls, use supported expert implementation.
+
+  Search also: oracle routing distillation, expert subset reconstruction, quantization-aware router targets,
+  expert substitution, sparse convex approximation, MoE expert pruning, output-aware routing
+  correction. Check preprints, public repos and supplementary files. Record publication and revision
+  dates, citations, precise equations, overlap verdict and unavailable artifacts. Novelty PASS only when
+  no unresolved equivalent approach and comparison clearly isolates new scientific claim. If exact
+  overlap found, stop candidate scale; no cosmetic rename.
+
+
+  7. Evaluation, datasets and compute contract
+  Pilot O: allenai/OLMoE-1B-7B-0924 (7B total). Pilot Q: Qwen/Qwen1.5-MoE-A2.7B (verify actual total and
+  native gain). Scale Q: Qwen/Qwen3-30B-A3B-Base; transfer M: mistralai/Mixtral-8x7B-v0.1, only if a
+  separate memory smoke succeeds. Mixtral BF16 weights alone ~94 GB decimal; do not assume 96 GB
+  VRAM fits teacher+student. Use layer streaming/CPU offload, precompute teacher outputs in separate
+  process, batch 1, short contexts; if unavailable, use OLMoE full-depth external validation as secondary
+  family and label scale limitation. O and M are different families; M must re-run local capacity/transfer
+  gate before full scale. Pin model revision, config, tokenizer, dataset and harness commit. Verify license
+  and exact architecture. Use 96 GB GPU where available; 30B BF16 ~60 GB decimal, separate
+  teacher/student, never duplicate full weights. Estimate actual peaks in R02 before allocation.
+
+  Data: sample 512 sequences x 512 tokens from public C4 English train, dedup documents and split by
+  document hash 256 calibration /128 dev /128 mechanism holdout; three seeds 17,29,43 with same
+  held-out documents across arms per seed, no repeated test tuning. Use 8,192 token traces per layer
+  initially (random hash sample stratified by native margin and expert usage, record inclusion
+  probability; report both natural and stratified metrics); 2,048 and 32,768 sensitivity. OOD dev from
+  separate public source (e.g. SlimPajama code and non-English slices if licensed/available), fixed 128
+  sequences/domain. Final: WikiText-2 test, C4 validation disjoint from all calibration, HellaSwag,
+  ARC-Challenge, PIQA, WinoGrande and optionally MMLU; fixed lm-eval harness versions and zero-shot
+  settings (MMLU 5-shot only if declared before freeze). Do not use final datasets to fit router or select
+  hyperparameters. Check contamination limitations of pretrained models. Report token-weighted NLL,
+  PPL exp(NLL), per-task accuracy, equal-task macro average, paired bootstrap at document/item level
+  2,000 replicates, seed-level variability, all results including failed. Cluster by doc and avoid treating
+  token count as independent sample size. Use Holm for multiple primary family tests; exploratory CIs
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        5
+  labeled. Metrics and decision thresholds in this plan are proposals to preregister before GPU runs; no
+  changing after seeing test.
+
+  Budgets are planning GPU-hour ranges, not measurements. 96 GB GPU; cap each provider session at
+  supported duration, checkpoint every layer/shard. R01 CPU. R02/03–09 pilot jobs 4–18 hours each
+  family as needed; R10/R11 scale 30–85 hours each; R12–23 controls/evaluation 4–35 hours per family
+  group. Total estimated Wave 1 72–160, Wave 2 220–480, REQ 292–640 GPU-hours. These ranges
+  include repeated runs and one bounded rescue, not indefinite sweeps. Measure wall clock after first
+  job; reforecast. Reserve 15% within upper envelope for retries and reproducibility. Each independent
+  seed may be a resumable job. Avoid 3-way model x bit x objective full Cartesian. Primary W3 first;
+  W2/W4 only after local validation; two candidate methods maximum. Use approved compute
+  allocations only.
+
+
+  8. Experiment family protocols: Wave 1
+  R01 CPU mathematics, segment/QP, synthetic (0, .5, .9 correlation; 20 seeds each), packing roundtrip
+  and native gain; pass if monotonic oracle inequality and k/native invariants. Existing toy is evidence
+  only; add exact general-k and degenerate cases.
+
+  R02 architecture/teacher/student smoke separately for O/Q. 32 sequences, 128 tokens, 1 seed; native
+  BF16 vs hooked parity, W3 RTN/GPTQ, exact code checksum, no leakage; record peak memory/time;
+  pass finite losses, max BF16 hook relative error <=1e-3 (or predeclared kernel-specific tolerance),
+  same routes except ties, byte accounting. Opens baseline prep immediately.
+
+  R03 capacity O/Q: clean h then quantized-prefix h, 6 stratified layers early/mid/late, 8,192 tokens/layer;
+  compare native/reweight/one-swap/exhaustive small pool/random swap. 3 seeds. Pass H1 on
+  mechanism holdout and no solver violations. Opens R14 and R17 independently of learning.
+
+  R04 geometry controls O/Q: same routes, top-m, correlation, random matched swap, projection metric
+  and native gain; stratify by margins and exposure; compare same MSE and output cosine. Diagnostic
+  pass means valid measurements even if predictors fail; report effect after matching. Opens mechanism
+  diagnostics after R03.
+
+  R05 oracle-to-router fitting O/Q: on calibration only; compare native, route imitation, reweight oracle,
+  swap oracle, direct output loss, equal-rate placebo, same steps and params. Use 6 dev configs cap.
+  Pass H2 on held-out mechanism documents with paired CI. If fail, one R18 rescue only; otherwise stop
+  family.
+
+  R06 causal transfer O/Q: progressively deploy corrected router with frozen quantized expert codes.
+  Quantized-prefix replay then free-run, measure suffix KL and dev NLL. Compare ordinary router FT and
+  oracle variants. Pass positive NLL/suffix KL difference, no accuracy regression >1pp; verify no teacher
+  dependency and actual k. Opens R15 and candidate W2/W4 after novelty.
+
+  R07 load/quality O/Q: dev domains, same-k runtime traces, load max/mean, utilization JS, token drops,
+  macro accuracy; pass H5 and no obvious quality harm. Opens full replication.
+
+  R08 replication O/Q: independent seeds 17,29,43, frozen candidate on pilots; paired positive direction,
+  H2/H3 repeated, no data overlap; gate local pass if aggregate CI supports gain. No test.
+
+  R09 deployment smoke O/Q: fold affine, verify native kernel parity, actual packed byte count and
+  latency on 32 prompts, BF16 router cost; pass exact k, code hashes unchanged, no additional experts;
+  record possible runtime blocker separately. Runs independently of R08 when R06 succeeds.
+
+  R03N independent novelty gate: full paper/code audit per section 6, no GPU; independent of R01/R02.
+  No scale or expensive candidate comparison until PASS.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        6
+  9. Experiment family protocols: Wave 2 (start per local gate)
+  R10 Qwen scale (30B total): after local Q gate; 1-seed memory/solver smoke then 3 seeds if positive.
+  Re-run R03/R05/R06 at scale, use W3 same-grid baseline, matched router optimization; H4. Stop scale
+  if local effect vanishes; retain as negative. 30–85 GPU-h.
+
+  R11 OLMoE full-depth validation and Mixtral transfer optional: after local O gate, first full-depth O (all
+  layers, prior pilot stratified); Mixtral only after separate R11M0 architecture/memory/capacity/transfer
+  smoke; do not call OLMoE a larger model. R11M0 requires O gate and novelty, runs in parallel with R11;
+  Mixtral final report separate third-family transfer. 30–85 GPU-h combined; prioritize O if budget limited.
+
+  R12 strong baseline comparison O/Q: prep R12B after smoke; after local gate + baseline parity
+  compare RTN, GPTQ/AWQ, MoEQuant, GEMQ, OPERA and MENDS where runnable; fixed packed bytes,
+  calibration tokens, actual training FLOPs, active expert count. Compare same-grid controls and
+  separate external method frontier. If missing implementations, reproduce only with audited fidelity and
+  disclose. Target beat best matched router control, not necessarily all methods at unequal byte costs.
+
+  R13 bitwidth O/Q: after R05+R06+novelty, W2/W4 small-pilot paired with W3; 1 seed screen then 3 for
+  promising bit. Report no-gain regimes, no silent mixed precision. Scale bit variant optional only after
+  R10/R11 and positive local pilot.
+
+  R14 oracle ablation O/Q: after R03+R04, fixed support vs one-swap vs unrestricted pool, exact vs
+  approximate QP, m=k+2,k+4; same eval tokens; report incremental gap and oracle cost. Diagnostic
+  may run even if R05 fails.
+
+  R15 learnability/efficiency O/Q: after R05+R06; trace budgets 2k/8k/32k, affine vs matched direct loss,
+  random labels and teacher imitation, gain-weighted vs uniform; 1 seed screen then 3 for chosen arm.
+  Quantify fraction of oracle gain realized and overhead; retain negative transfer.
+
+  R16 OOD dev O/Q: after scale and R07; fixed code/non-English domains, corpus shift; no final data.
+  Positive transfer with load bounded; failures scope claim, not hide.
+
+  R17 causal mechanism O/Q: after R03+R04; freeze same expert outputs and intervene on weights vs
+  memberships, matching margin and baseline error; measure downstream suffix KL. Scale replication
+  R17S after corresponding scale. Test whether route exchange benefit survives after downstream
+  normalization/shared experts; controls address December routing-repair prior art.
+
+  R18 conditional bounded rescue O/Q: after terminal R05, only if oracle capacity passes but affine
+  student fails; predeclared ranking+conditional KL alternative with equal budget. Confirm trigger, new
+  immutable version, rerun R05/R06 descendants. If no trigger, close NOT_APPLICABLE once R05
+  resolves. If fails, stop family scale; discovery-only path.
+
+  R19 conditional load rescue O/Q: after terminal R07, only if improvement present but imbalance fails;
+  tune one load-KL coefficient on dev or constrain expected assignment counts in oracle target
+  construction, same params. Rerun R05–R09 if method changes; one rescue total per family after
+  R18/R19; if failure, no deployment claim and stop scale.
+
+  R20 hardware O/Q: after R09 and corresponding scale; exact packed kernel support, compare same
+  device/driver/backend/sequence/batch, 20 warmups + 100 runs, CUDA event synchronization; batch
+  1/4/16 and context 512/2048/8192 where memory allows; report TTFT, decode p50/p95, tokens/s,
+  max/mean load, bytes and peak VRAM. No fake quantization speed claim; if kernel unavailable mark
+  BLOCKED and report only functional accuracy.
+
+  R21 locked final benchmark: after RFREEZE, one run per frozen seed/model and baseline using final
+  data; no tuning. Report all per-task accuracy, NLL, bytes, CIs; no GPU scale on unlocked test.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        7
+  R22 independent reproduction: after R21, clean environment, fresh seed and pinned configs, rerun key
+  primary contrast at least one model each family if available. Verify hashes, packed bytes and
+  confidence intervals. Differences must be explained, not removed.
+
+  R23 final evidence report: after terminal R21/R22/hardware, include negative/nulls, gate ledger, actual
+  resource use, prior-art matrix and paper claim table. If core gates fail, close blocked descendants and
+  prepare negative-only report without opening final test. No invented results.
+
+
+  10. Event-driven gates, artifacts and execution
+  Use local RQ and RO gates: R03+R05+R06+R07+R08+R09+R03N for each family (R04 is upstream of
+  R05). Q gate opens R10 immediately; O gate opens R11 and optional R11M0 immediately. R12B starts
+  after R02; R14/R17 after R03/R04; R15 after R05/R06; R13 after R05/R06/novelty. No need to wait for
+  other family or research track. RALL and RFREEZE only govern pooled claims and final locked test. All
+  optional jobs require recorded trigger; close optional only with reason. Novelty FAIL blocks candidate
+  scale; diagnostic jobs can run if justified. A gate decision must cite evidence, metric CIs,
+  code/config/data hashes and immutable candidate version. The CSV is executable dependency source.
+  Scheduler is readiness only; Agent must review gates and submit work to approved provider. No
+  cross-track dependencies or shared method decisions.
+
+  Artifacts per node: runs/<id>/<seed>/manifest.json, config.yaml, metrics.jsonl, resource.json,
+  stdout.log, routes.parquet (sampled), oracle_capacity.parquet, gate_evidence.json, checkpoint hash,
+  optional pack parity report. Keep raw per-doc/per-item scores and splits hashed. Use branch
+  research/req-cleanroom, modules req/{models,trace,quant,oracle,router,metrics,pack,runner}.py,
+  tests/{test_simplex,test_oracle,test_native,test_pack,test_fold,test_no_teacher}.py,
+  configs/{pilot_o,pilot_q,scale_q,transfer_m}.yaml. Keep RESEARCH_STATE.md, FINDINGS.md,
+  HYPOTHESES.md, DECISIONS.md, NEXT_ACTIONS.md. Run smoke and audit at time zero; prepare
+  subsequent jobs while waiting; on completion, evaluate local gate and launch newly eligible jobs. Never
+  assign PASS automatically on successful process exit.
+
+
+  11. Idea bank and selection
+  Main route-exchange capacity + oracle distillation. Supporting alternatives to test only when they
+  diagnose a failed assumption: (1) full-pool upper bound, (2) one-swap vs two-swap gap, (3)
+  strict-positive weight floor, (4) native gain constraint, (5) projected suffix metric, (6) expert output
+  angular similarity, (7) effective convex hull rank, (8) low margin stratification, (9) oracle label entropy,
+  (10) train-test oracle gap, (11) pairwise ranking student, (12) gain-weighted labels, (13) direct output
+  objective control, (14) reweight-only oracle, (15) shuffled labels, (16) randomized swap, (17) expert
+  usage balancing, (18) route overlap vs quality, (19) trace sample efficiency, (20) teacher clean vs
+  quantized prefix, (21) sequential vs independent layer training, (22) shared expert removal diagnostic,
+  (23) downstream norm repair, (24) router bitwidth sensitivity, (25) domain-specific oracle gap, (26)
+  rare expert error, (27) calibration skew, (28) full-model quantization interaction, (29) kernel occupancy,
+  (30) actual packed bytes. These are probes/variants, not 30 independent research contributions.
+  Prioritize main mechanism, learnability, causal transfer, fair baselines. Backup A: discovery-only
+  geometry if both oracle capacity and distinct novelty confirmed but transfer fails. Backup B:
+  constrained ranking student only after R18 trigger. Backup C: load-constrained offline targets only after
+  R19. Do not launch speculative alternatives as independent sweeps.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                          8
+  12. Paper narrative and reviewer defense
+  Potential paper title: Quantization Changes the Feasible Computation: Measuring and Learning Expert
+  Substitution in Sparse Language Models. Claim 1: distinguish reweighting from membership flexibility
+  by nested oracle geometry; evidence R03/R04/R14 with exact checks and matched controls. Claim 2:
+  recover a nontrivial fraction of membership capacity on unseen tokens without extra expert inference;
+  evidence R05/R06/R08/R15 and strongest matched router control. Claim 3: generalize at fixed bytes/k
+  with real deployment results; evidence R10–R13/R16/R20/R21/R22. Remove claims when evidence
+  absent. Reviewer novelty: OPERA already identifies benign route changes; demonstrate *beneficial*
+  constrained substitutions and learned transfer beyond output alignment, or kill. Theory: oracle
+  inequalities are elementary; paper must add empirical discovery/learnability relation, not dress convex
+  geometry as a breakthrough. Fairness: same frozen codes, calibration, router parameters, optimization
+  budget and k; report additional offline oracle evaluation cost. Generalization: multiple architectures,
+  free-running prefix, held-out domains; avoid pooling tokens as independent samples. Systems: load
+  and packed speed, not simulated dequantization. Reproducibility: pinned revisions, exact splits,
+  seed-wise raw scores, compute budget, independent rerun. No test tuning. Figures: capacity
+  decomposition by layer/margin/bit, oracle vs realized gain scatter with error bars, quality-byte Pareto,
+  load histogram, measured TTFT/decode frontier. Main tables: pilot mechanistic controls, strongest
+  matched router baselines, scale/OOD/final tasks, calibration time and actual bytes. Submit only after
+  verified novelty, meaningful effect, robust evidence and limitations. No publication certainty.
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                      9
+  Appendix | Immediate release map
+  Exact prerequisites and evidence thresholds are in job_graph.csv. A node completion alone does not
+  imply gate PASS.
+
+   Job          Wave   Prerequisites                  Release evidence
+
+   R01          1                                     Exact oracle, simplex, packing and native gain checks
+
+   R03N         1                                     Full-text/code audit; no unresolved equivalent method
+
+   R02_O        1      R01                            Smoke parity, valid splits, packed byte checks and VRAM
+
+   R03_O        1      R02_O                          H1: exchange increment >=5% native MSE; positive paired
+                                                      CI
+
+   R04_O        1      R03_O                          Matched margin/gain/geometry controls valid; result may
+                                                      be negative
+
+   R05_O        1      R03_O; R04_O                   H2: >=20% oracle exchange recovery and >=3% MSE
+                                                      improvement vs best matched router control; positive CI
+
+   R06_O        1      R05_O                          Positive free-run NLL/suffix KL, no >1pp dev accuracy drop;
+                                                      k preserved
+
+   R07_O        1      R06_O                          H5: load max/mean increase <=10%, no extra drops, dev
+                                                      quality
+
+   R08_O        1      R07_O                          Three seeds, positive aggregate CI, H2/H3 repeated
+
+   R09_O        1      R06_O                          Fold parity, exact k and codes, byte accounting; kernel
+                                                      limitation recorded
+
+   RG_O         1      R03_O; R05_O; R06_O; R07_O;    Local family gate; review versioned evidence and all H1-H5
+                       R08_O; R09_O; R03N             prerequisites
+
+   R12B_O       2      R02_O                          Native/strong baseline parity and matching manifest
+
+   R12_O        2      RG_O; R12B_O                   Fair strong comparisons; gain over best matched control
+                                                      with CI
+
+   R13_O        2      R05_O; R06_O; R03N             Valid W2/W4 pilots; negative variants retained
+
+   R14_O        2      R03_O; R04_O                   Valid nested support, placebo and solver ablation
+
+   R15_O        2      R05_O; R06_O                   Matched compute and trace budgets; valid learning curves
+
+   R17_O        2      R03_O; R04_O                   Matched interventions and suffix measurement valid
+
+   R18_O        2      R05_O                          Confirmed H2 failure with capacity; one bounded rescue;
+                                                      new version
+
+   R19_O        2      R07_O                          Confirmed load failure with positive transfer; one total
+                                                      rescue per family
+
+   R11          2      RG_O                           Scale/full-depth capacity, transfer, H4 and matched quality
+                                                      pass
+
+   R16_O        2      R11; R07_O                     Held-out OOD dev protocol valid; record any scope-limiting
+                                                      failure
+
+   R17S_O       2      R11; R17_O                     Valid scale intervention and all outcomes
+
+   R13S_O       2      R11; R13_O                     Positive local bit pilot and budget; same bytes
+
+   R20_O        2      R11; R09_O                     Real kernel measurement; unavailable kernel may block
+                                                      deployment claim
+
+   R02_Q        1      R01                            Smoke parity, valid splits, packed byte checks and VRAM
+
+   R03_Q        1      R02_Q                          H1: exchange increment >=5% native MSE; positive paired
+                                                      CI
+
+   R04_Q        1      R03_Q                          Matched margin/gain/geometry controls valid; result may
+                                                      be negative
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                          10
+   Job          Wave   Prerequisites                  Release evidence
+
+   R05_Q        1      R03_Q; R04_Q                   H2: >=20% oracle exchange recovery and >=3% MSE
+                                                      improvement vs best matched router control; positive CI
+
+   R06_Q        1      R05_Q                          Positive free-run NLL/suffix KL, no >1pp dev accuracy drop;
+                                                      k preserved
+
+   R07_Q        1      R06_Q                          H5: load max/mean increase <=10%, no extra drops, dev
+                                                      quality
+
+   R08_Q        1      R07_Q                          Three seeds, positive aggregate CI, H2/H3 repeated
+
+   R09_Q        1      R06_Q                          Fold parity, exact k and codes, byte accounting; kernel
+                                                      limitation recorded
+
+   RG_Q         1      R03_Q; R05_Q; R06_Q; R07_Q;    Local family gate; review versioned evidence and all H1-H5
+                       R08_Q; R09_Q; R03N             prerequisites
+
+   R12B_Q       2      R02_Q                          Native/strong baseline parity and matching manifest
+
+   R12_Q        2      RG_Q; R12B_Q                   Fair strong comparisons; gain over best matched control
+                                                      with CI
+
+   R13_Q        2      R05_Q; R06_Q; R03N             Valid W2/W4 pilots; negative variants retained
+
+   R14_Q        2      R03_Q; R04_Q                   Valid nested support, placebo and solver ablation
+
+   R15_Q        2      R05_Q; R06_Q                   Matched compute and trace budgets; valid learning curves
+
+   R17_Q        2      R03_Q; R04_Q                   Matched interventions and suffix measurement valid
+
+   R18_Q        2      R05_Q                          Confirmed H2 failure with capacity; one bounded rescue;
+                                                      new version
+
+   R19_Q        2      R07_Q                          Confirmed load failure with positive transfer; one total
+                                                      rescue per family
+
+   R10          2      RG_Q                           Scale/full-depth capacity, transfer, H4 and matched quality
+                                                      pass
+
+   R16_Q        2      R10; R07_Q                     Held-out OOD dev protocol valid; record any scope-limiting
+                                                      failure
+
+   R17S_Q       2      R10; R17_Q                     Valid scale intervention and all outcomes
+
+   R13S_Q       2      R10; R13_Q                     Positive local bit pilot and budget; same bytes
+
+   R20_Q        2      R10; R09_Q                     Real kernel measurement; unavailable kernel may block
+                                                      deployment claim
+
+   R11M0        2      RG_O; R03N                     Approved memory budget and transfer justification;
+                                                      separate capacity/transfer smoke
+
+   R11M         2      R11M0                          Transfer smoke PASS; H4 and H5 on new family
+
+   RALL         2      RG_O; RG_Q; R10; R11; R12_O;   Pooled claim review, both required families pass
+                       R12_Q
+
+   RFREEZE      2      RALL; R13_O; R14_O; R15_O;     Immutable candidate/model/data/metrics hashes; optional
+                       R16_O; R17_O; R17S_O; R18_O;   closure, core PASS, no final tuning
+                       R19_O; R13S_O; R13_Q; R14_Q;
+                       R15_Q; R16_Q; R17_Q; R17S_Q;
+                       R18_Q; R19_Q; R13S_Q; R11M0;
+                       R11M
+
+   R21          2      RFREEZE                        Frozen final benchmark with complete results and no
+                                                      tuning
+
+   R22          2      R21                            Clean reproduction; discrepancies logged
+
+   R23          2      R21; R22; R20_O; R20_Q         Terminal evidence including failures, no unsupported
+                                                      claims
+
+
+
+
+REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                          11
+QUANTIZATION / CLEAN-ROOM RESEARCH                                              DUAL MASTER PLAN • V2
+
+
+
+
+ DUAL INDEPENDENT
+ RESEARCH PROGRAM
+ Quantization AI · Master plan V2
+
+ Two clean-room tracks. One event-driven execution contract.
+
+
+ 01 / CDQ — Counterfactual Differential
+ Quantization
+ Weight-only compression with response-structure fidelity.
+
+
+
+ 02 / AKV — Antagonistic Key–Value Quantization
+ KV-cache compression through signed error compensation.
+
+
+
+
+ 46 experiment families · 95 dependency nodes · per-family research
+ gates
+
+ 11 December 2026 | Proposed research; synthetic CPU evidence only. No LLM benchmark results or
+ acceptance guarantees. The original repository solutions were not inspected.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                         01
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ DUAL CLEAN-ROOM | Event-driven execution
+ contract v2
+ 11 December 2026 • authoritative schedule for BOTH tracks
+
+ 1. Why this revision exists
+ The user wants two independent research directions running simultaneously, and wants Wave 2 jobs to
+ start immediately after their relevant Wave 1 evidence passes, not after an entire wave completes. This
+ document and each track's job_graph.csv override every earlier blanket G1 / wait-for-wave rule. The
+ scientific thresholds, fair comparisons, and test-set freeze remain intact. Do not confuse a job finishing
+ with its evidence passing. No dependency between CDQ and AKV. Do not share algorithm
+ implementation, observations, findings or method-selection results between tracks. Shared read-only
+ public model/data caches, environment images and resource allocator are allowed if they cannot leak
+ method selection or test data. Each track owns its own branch and artifacts.
+
+ 2. Job release semantics
+ Q = Qwen family, L = Llama family. A family node aggregates only the necessary shards
+ (seed/model/bit/arm), not every experiment in a wave. CN (CDQ) and K08 (AKV) are independent full
+ prior-art audits and should start at time zero. Baseline-only and diagnostics may proceed before
+ candidate novelty approval if their results remain descriptive. Expensive candidate scale requires local
+ scientific and novelty pass. Code writing, unit tests, environment setup and model downloads can begin
+ before a gate; candidate GPU runs may not begin before their prerequisites. Job IDs in CSV are graph
+ nodes, not exact GPU-session counts; split into resumable shards when justified. Keep minimum arms for
+ a fair paired comparison; do not create Cartesian sweeps. Scale family nodes may run with 1 seed smoke
+ first, then remaining two after parity and local dev gain. A gate evidence record includes input artifact
+ SHA256, config hash, branch commit, metric samples and CI, threshold version and rationale; use an
+ immutable candidate version. If a gate is invalidated, cancel pending dependent work; mark prior outputs
+ STALE, retain logs, and revalidate only affected nodes. Never invalidate the other track by default.
+
+ 3. CDQ: explicit Wave 1 → Wave 2 map
+ E01 → E02 (CPU checks). E02 → E13B_Q/L (baseline smoke/reproduction preparation), independent
+ novelty CN. E03_Q → E05 (objective screen); E03_Q/L → E04_Q/L (restoration). E05 → E06 (pairing) and
+ E07 (solver), in parallel. E06 + E07 + E03_family → E08_family (replication). E08_family → E09_family
+ (generic quality and packed bytes). E03_family + E06 + E07 can unlock E14_family (ablation) and
+ E15_family (calibration efficiency) before E08/E09 finish. E03_family + E06 + E07 + CN → E12_family
+ (small W2/W4 pilots). E03_family + E06 + E07 + E08_family + E09_family + CN → CG_family. Local Q
+ pass starts E10 (Qwen 7B) immediately; local L pass starts E11 (Llama 8B) immediately. CG_family +
+ E13B_family + CN → E13_family (strong comparison). E12_family + its scale model → E12S_family (scale
+ bit pilot only if justified). Corresponding scale output → E16_family (OOD dev), E17_family (+ E04_family),
+ E20_family (+ E02). E18 opens after E14 only with tail-failure evidence; E19 opens after E12 plus CN only
+ with uniform precision failure. All optional variants explicitly resolve before freeze. CG_ALL (both CG +
+ pooled CI) is only needed for final cross-family paper claim and final freeze, not for opening E10–E20
+ individually. E21 only after CFREEZE. E22 follows E21, E23 follows terminal evidence, including hardware
+ failure. If E06 fails, do not launch candidate scaling; diagnostic negative analysis may run, but no
+ unsupported claim.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     02
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                       DUAL MASTER PLAN • V2
+
+
+
+
+ 4. AKV: explicit Wave 1 → Wave 2 map
+ K01 → K02 (causal/packed smoke), K08 novelty audit independently. K02 → K12B_Q/L (baseline smoke).
+ For each family, K03 (signed interactions) → K04 (capacity) → K05 (same-grid solver) → K06 (causal
+ transfer) → K07 (incremental quality). K03 + K04 → K17 (head/W_O diagnostics) immediately. K03 + K04
+ + K05 → K14 (factorial) immediately. K04 + K05 + K06 → K15 (anchors) immediately. K05 + K06 + K08 →
+ K13 (bitwidth dev) and K12 (plus its baseline). K07 → K09R (replication) and K09T (runtime), parallel. K05
+ + K06 + K07 + K09R + K08 → KG_family: Q starts K10 immediately, L starts K11 independently. K13 +
+ scale → K13S (bitwidth scale pilot only as justified). Scale + K06 + K07 + K08 → K16 (long-context dev);
+ scale + K17 → K17S. K20 requires K02 + K07 + K09T + scale. K18 only if a documented tail failure
+ appears in K06 or K16; if K06 fails specifically for tails, use it as a bounded diagnostic rescue, rerun
+ K06/K07 before candidate scale. If no trigger, close only after relevant tail checks complete. K19 opens
+ on K13 uniform-bit Pareto failure, plus K08. KG_ALL only controls pooled cross-family claim and freeze.
+ K21 locked final after KFREEZE, then K22 reproduction and K23 report. If K06 fails for non-tail reasons,
+ K14/K17 diagnostics may still finish but no main candidate scaling.
+
+ 5. State, conditions, and scheduling
+ A normal dependency is PASS. Statuses: PENDING, READY, RUNNING, PASS, FAIL, BLOCKED,
+ NOT_APPLICABLE, STALE. FAIL = measured failure of preregistered threshold; BLOCKED = missing
+ input/resource or upstream failure; NOT_APPLICABLE = optional branch trigger absent or scientifically
+ unjustified, with documented closure. Diagnostic PASS means the measurement is valid, not that the
+ hypothesis is confirmed. Baseline PASS means independently reproduced/parity checked. A valid bitwidth
+ pilot can PASS while finding that a particular configuration fails; individual variant failures must be stored.
+ For final freeze, diagnostic/selection nodes need terminal closure with documented exclusion of
+ nonselected failures; core gates and required scale/strong comparison/selected dev evidence must PASS.
+ Optional K18/K19/E18/E19 and extra scale-bit shards may close NOT_APPLICABLE with reason; never
+ treat a failed selected method as a pass. Reports depend on terminal evidence (including hardware
+ BLOCKED/FAIL), not only successful results. A negative-only report is permitted early on a stopped track.
+ K18 treats K06 terminal outcome as the evidence trigger, not a PASS requirement. Conditional branches
+ open only when a specific gate trigger is present; if absent do not eagerly close while future upstream
+ evidence is unresolved. If a rescue changes config, invalidate and re-run affected gates and downstream
+ descendants; do not silently switch candidate. If core novelty gate FAIL, cancel candidate-scale runs even
+ if they otherwise passed; baseline-only/negative diagnoses can still finish.
+ For every result event: 1) store artifacts atomically and verify hashes; 2) compute pass/fail against
+ preregistered criteria; 3) update state and reconcile invalidation; 4) enumerate newly ready nodes; 5)
+ immediately assign code/prep and start eligible GPU shard subject to resource and budget; 6) rerun
+ scheduling after each completion, failure, or resource release. Never sleep waiting for all jobs in Wave 1.
+ Queue high expected information gain and critical path first: smoke and novelty, core solver/placebo,
+ family replication, then scale/controls, with optional jobs last. Hold GPU slots for primary controls; do not
+ allocate all capacity to a single family or optional sweep. Use fair sharing (initial 50/50 GPU-hour budget,
+ dynamically adjust if one track is blocked), no artificial cross-track barrier. If a GPU job is queued but
+ dependencies become stale, cancel it. If job fails infrastructure, retry once with recorded identical config,
+ then mark blocked; scientific failure is not an infrastructure retry. Use approved compute resources; no
+ fabricated or background-completion claims by the planning assistant.
+
+ 6. Frozen test discipline
+ Development, mechanism holdout and final external benchmark are distinct. Earlier validation jobs
+ E16/K16 use OOD DEV, not final test. CFREEZE/KFREEZE require config, model revision, code, dataset and
+ metric hashes, primary comparisons, seed policy, reporting plan, optional closure and both local gates
+ with pooled CI. This is a decision node, not a GPU job. Only after freeze open final test; no tuning from
+ test. If test reveals failure, disclose; a new method version must use a fresh evaluation protocol, never
+ recycle test as dev unnoticed. Hardware results E20/K20 can be measured earlier after scale, but no
+ unsupported deployment claim. Final reporting may proceed even if real kernel unavailable, with claim
+ scope narrowed. Do not misrepresent the toy tests as LLM experiments.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      03
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+
+
+
+
+ 7. Agent and file contract
+ Root README and PROMPT launch two separate agents. Each agent reads only its own plan, its own
+ graph and root orchestration. `job_graph_all.csv` is a scheduling overview, not a reason to read other
+ method files. `scheduler_reference.py` is a local dependency-readiness checker (no actual GPU
+ submission, no autonomous execution); adapt it to your approved execution provider.
+ `state_template.json` is all PENDING and explicitly not a report of work completed.
+ `gate_evidence_schema.json` defines minimum evidence. Use per-track state files and transactional
+ updates, immutable artifacts, and unique job/shard IDs; no double submissions. When a session ends,
+ output RESEARCH_STATE.md, NEXT_ACTIONS.md, job state JSON, gate evidence ledger, run manifests,
+ raw results, code revision, and all findings including failed/null experiments. All resource estimates are
+ planning estimates, not measured job runtimes. Do not promise acceptance. In case of conflict, this
+ contract and local graph take precedence over old scheduling prose; scientific protocols in track plans are
+ retained.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                  04
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ Schedule revision V2 — authoritative
+ The root ORCHESTRATION.md and local job_graph.csv replace all old blanket Wave 1/G1 waiting rules.
+ The two tracks remain independent. Per-family releases are early DEV validation; final test is locked until
+ CFREEZE.
+
+ CDQ | Counterfactual Differential Quantization
+ Research Master Plan • Independent clean-room track • 11/12/2026
+ Working paper title: Beyond Pointwise Fidelity: Preserving Counterfactual Response Geometry in
+ Low-Bit Language Models.
+ Status: Proposed research; not a validated LLM method. Target: NeurIPS Strong Accept /
+ outstanding-quality scientific evidence. Acceptance cannot be guaranteed.
+ Deliverable: One independent research program, two gated waves, reproducible implementation
+ contract. No existing solution, research finding, or source code in the user's repository has been read or
+ reused. Independence of design is established by process, not by a claim of non-overlap with unread
+ work. Public literature is used solely to check scientific positioning.
+
+ Executive decision
+ Study the degradation of a model's response to controlled input edits, not only its average output
+ discrepancy. Develop a discrete, same-format weight quantizer whose objective preserves both individual
+ predictions and the difference in decision margins across a structured pair of contexts. The main method
+ must change integer codes and optionally scales, not add inference-time adapters. It must beat
+ equal-data, equal-compute pointwise distillation and Jacobian/contrastive controls, otherwise the method
+ is not a sufficiently strong paper.
+
+ What would make this a research breakthrough?
+ 1. A reproducible empirical phenomenon: low-bit compression disproportionately corrupts
+ meaning-sensitive response contrasts even after controlling for pointwise divergence and full-precision
+ margin.
+ 2. A mathematical account: the covariance of quantization errors across paired inputs governs differential
+ distortion, and cancellation or amplification is invisible to marginal error statistics.
+ 3. A practical solver that allocates the existing discrete code budget to preserve these contrasts,
+ improving held-out response fidelity without sacrificing ordinary language modeling or increasing
+ deployed model size.
+ 4. A negative-result-aware test of when the phenomenon is absent, including shifts of edit type, model
+ family and quantizer. If it is not reproducible, stop rather than write a misleading paper.
+
+ Handoff boundary
+ New empty workspace or separate clean branch, suggested name research/cdq-cleanroom. Do not
+ import existing repository findings, plans, checkpoints, or code. Public baseline implementations are
+ allowed and must be pinned. New chat should receive this plan plus the execution prompt and synthetic
+ reference check. No agent should assume a result exists until the corresponding artifact is present.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     05
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                       DUAL MASTER PLAN • V2
+
+
+
+
+ 01 | First principles: what is lost?
+ A model is a conditional distribution p(y|x), not merely a matrix of weights. Quantization replaces a
+ high-precision parameter vector θ by a representable vector θq. Standard reconstruction penalizes
+ W−Wq or activations, and pointwise distillation penalizes output divergence for each sampled x. These
+ are legitimate objectives; sufficiently accurate uniform pointwise approximation would also preserve
+ every contrast. However, finite calibration coverage and a tight bit budget mean that average fidelity
+ alone does not select which relations between outputs to prioritize.
+ Consider two short prompts with identical surface structure. In x−, a fictional ticket has status CLOSED
+ and the instruction asks whether the holder can enter. In x+, only CLOSED becomes OPEN, and the
+ stated rule changes the correct answer from B to A. A teacher may strongly prefer B in x− and A in x+. A
+ quantized model could preserve many easy predictions yet lose this response. The important object is the
+ transition, not merely either context in isolation. A complementary nuisance edit, such as swapping an
+ irrelevant name while retaining all relevant rules, should leave the decision unchanged.
+
+ Definitions (scalar decision margin)
+ For a fixed candidate pair a,b and context x, define mθ(x) = log pθ(a|x) − log pθ(b|x). For single-token
+ labels this is exactly zθ,a(x) − zθ,b(x), invariant to a shared logit offset. For multi-token candidates use a
+ fixed scoring convention, sum of conditional log-probabilities including EOS if required; do not mix
+ length-normalized and unnormalized scores across systems. Begin with single-token labels validated per
+ tokenizer and chat template.
+ For an oriented edge (x−,x+), let Dθ = mθ(x+) − mθ(x−), and e± = mq(x±) − mθ(x±). The differential
+ error is δ = Dq−Dθ = e+−e−. The pair midpoint error is a = (e++e−)/2. This is a finite input edit, not a
+ claim about an internal causal mechanism. Semantic edit labels are checked by a program or
+ independent annotation; teacher contrast and ground truth are separately recorded.
+
+ Failure modes
+ Common-mode error shifts both decisions but preserves contrast; differential error can flatten or reverse
+ the response. A model can preserve a contrast while getting both labels wrong, so an anchor objective is
+ mandatory. Large teacher margins can make even a poor contrast harmless for a binary decision; tiny
+ margins can produce flips without meaningful semantic degradation. Stratify by teacher margin, teacher
+ correctness, edit type, length and domain.
+
+ Falsifiable research questions
+ RQ1: After matching pointwise squared margin error / KL and teacher margin, do methods differ in
+ differential distortion and paired correctness? RQ2: Is that variation explained by within-pair error
+ covariance rather than a trivial change of sample difficulty? RQ3: Does deliberate optimization of the
+ paired geometry improve genuinely unseen edits and external tasks at equal cost? RQ4: Under what
+ circumstances does pointwise calibration already suffice?
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     06
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 02 | Mathematical framework and limits
+ Proposition 1 — covariance decomposition (exact)
+ For a random paired context and scalar e+, e− with finite second moments, E[δ²] = E[e+²] + E[e−²] −
+ 2E[e+e−]. Equivalently, Var(δ) = Var(e+) + Var(e−) − 2Cov(e+,e−), with squared mean difference
+ added for E[δ²]. Proof: expand (e+−e−)² and take expectations. Two quantizers with equal marginal
+ second moments may have different differential risk. This identity is elementary; the scientific
+ contribution would be its empirical predictive power under compression and its successful
+ operationalization, not the identity alone.
+
+ Proposition 2 — exact anchor / contrast decomposition
+ (e+²+e−²)/2 = a² + δ²/4. Also max(|e+|, |e−|) = |a| + |δ|/2. Thus a pairwise sign decision is preserved at
+ both endpoints if |a| + |δ|/2 < min(|mθ(x+)|, |mθ(x−)|). Sufficient, not necessary. Proof follows from e± =
+ a ± δ/2 and the triangle inequality (the maximum identity is exact for real scalars). A loss on δ alone
+ leaves the common offset unidentified.
+
+ Proposition 3 — margin-conditioned risk bound
+ For τ>0, let S be the event of a teacher/student contrast-direction disagreement with ties counted as
+ failure. S is contained in {|Dθ|≤τ} ∪ {|δ|≥τ}. Hence P(S) ≤ P(|Dθ|≤τ) + E[δ²]/τ², capped at one. For both
+ endpoint signs use E[(|a|+|δ|/2)²] and the minimum endpoint margin in place of Dθ. These are bounds
+ under the same evaluation distribution, not out-of-distribution guarantees; empirical bounds may be
+ loose. Report the bound and its slack, not just the theorem.
+
+ Graph generalization
+ Nodes are prompts (optionally each candidate pair is a separate graph); B is an oriented incidence
+ matrix; Λ is a diagonal matrix of positive fixed edge weights. Let e be the vector of errors on node
+ margins. Then ||Λ^(1/2)Be||² = eᵀL e, with L=BᵀΛB positive semidefinite. On a connected graph L has a
+ constant nullspace; anchors pin this component. For a connected component with n nodes, λ₂(L)>0 yields
+ ||e−mean(e)1||² ≤ eᵀL e / λ₂(L). On a disconnected graph apply componentwise, never claim global
+ connectivity. For nonnegative edge weights and node anchor γ>0, H=γI+L is positive definite. Dense
+ graph construction is unnecessary; use sparse edges.
+
+ Local parameter geometry
+ With a small block perturbation Δw and node Jacobian J = ∂m/∂w, approximate e ≈ e₀+JΔw. The
+ differential curvature is JᵀLJ = (BJ)ᵀΛ(BJ). It emphasizes changes between paired sensitivities, not simply
+ individual J norms. This is Gauss–Newton curvature of a squared finite-difference loss, not the exact
+ Hessian of the LLM. At 2 bits linearization can fail; actual quantized forward evaluations and trust regions
+ are required.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   07
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 03 | Method: CDQ objective and code format
+ Primary objective
+ For a fixed calibration graph and ordinary text C, optimize θq over the same discrete representable set as
+ the baseline:
+ L = λK L_KL + λA L_anchor + λD L_diff + λM L_margin + λR L_reg.
+ L_KL = mean token-level KL(pθ || pq) on ordinary text and paired contexts, at temperature 1; if top-k
+ compression is used, include a residual mass bucket and name this approximation. L_anchor = mean
+ Huber(e+,h)+Huber(e−,h), averaged over the endpoints. L_diff = mean ωe Huber(δ/σe,h); for nuisance
+ edges use Dθ as target, not force zero when teacher is noninvariant. σe = max(1, |Dθ|) for initial
+ normalized variant, plus unnormalized evaluation. ωe chosen from edit-type balancing, fixed before
+ validation; no teacher/test-dependent adaptive weighting after selection. h=1 for normalized margins.
+ L_margin = mean relu(κe−sign(mθ)mq)² on teacher-correct endpoints with |mθ|≥0.5, κe=min(0.5, |mθ|).
+ This term is optional; ablate and do not mistake it for differential matching. L_reg = mean ((s−s0)/s0)² if
+ scales are learned. Teacher errors remain teacher errors; separately evaluate against known truth.
+ Initial grid: λK=1, λA=0.25, λD∈{0,0.1,0.3,1}, λM∈{0,0.1}, λR=0.01. Normalize each term by its defined
+ count and report raw units. λD=0 with same optimizer/data is the crucial control. No test-set tuning.
+ Select from development set on a Pareto rule; reserve final benchmark until config freeze.
+
+ Format / deployment contract
+ Start with groupwise affine integer format compatible with a chosen GPTQ-like backend: Wq = s(q−z),
+ q∈{0,…,2^b−1}, s>0, group size 128 along input channels. Read the actual baseline packer conventions
+ for z, padding and transposition. Freeze q domain, group size, exclusion list, embeddings/head precision,
+ KV precision and packing across CDQ and matched baseline. First target W3A16, then W2A16 and
+ W4A16; use BF16 activations and FP32 accumulation for losses. No extra matrices, adapters, routers or
+ inference-time teacher. Code/scale replacement alone adds no new inference operations in principle;
+ actual speed must be measured.
+ Effective bits per quantized weight = 8 × actual serialized tensor bytes / Nq. For simple 3-bit packed q,
+ FP16 scale and 16-bit zero per 128 weights the theoretical group payload is 3.25 bits/weight before
+ padding. Different packers encode zeros differently; actual bytes decide. Also report whole-checkpoint
+ bytes including nonquantized tensors, runtime workspace and peak allocated/reserved VRAM. Fake
+ quantization is not a deployed speed result.
+
+ Core principle
+ Keep compression format and optimization budget fixed, change only what the quantizer is asked to
+ preserve. A same-format improvement can be deployed using an existing kernel if the exported
+ representation is supported. If no efficient 2/3-bit kernel is supported on the actual GPU, report
+ quality/size and the limitation rather than claim acceleration.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    08
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+
+
+
+
+ 04 | Algorithms: implementation-ready
+ Solver A — discrete coordinate refinement (primary clean PTQ route)
+ Initialize integer codes from GPTQ (or RTN for sanity). Freeze zero points and scales. At each block, cache
+ teacher anchor margins and top-k probabilities; run the current student end-to-end. Compute gradient g
+ of L with respect to dequantized active weights, with all other blocks frozen. Estimate diagonal
+ Gauss–Newton h from Rademacher projections of node and edge residuals, or use empirical squared
+ gradients as an explicitly labeled proxy. For candidate q_i±1, physical step d_i=±s_i, score ΔL_i ≈ g_i d_i
+ + 0.5 h_i d_i². Screen legal moves; take best K per block. Evaluate actual loss on a small independent
+ calibration microbatch, accept only if nonincreasing within numerical tolerance; halve K on rejection.
+ Iterate 1–3 passes. An exact single-coordinate evaluation is expensive; batch disjoint tentative updates,
+ then rollback on failure. Reset gradient estimates after accepted move batches. This is a heuristic search,
+ not a convergence-to-global-optimum guarantee.
+ Pseudocode:
+ Q = init_gptq(W, bits, group=128)
+ for sweep in range(2):
+     for block in scheduled_blocks:
+         g, h = estimate_on_fit(Q, block, paired, ordinary)
+         moves = legal_adjacent_codes(Q, block, g, h)
+         batch = select_best_negative_scores(moves, K)
+         while batch:
+             Qtrial = apply_copy(Q, batch)
+             if loss(Qtrial, accept_split) <= loss(Q, accept_split) + tol:
+                 Q = Qtrial; break
+             batch = first_half(batch)
+         log_attempt_and_acceptance()
+ return pack(Q)
+
+ Use a rotating accept subset of fit only; development is never used for move-level acceptance. Initial K =
+ min(4096, 0.001 × block weights), 4 proposals/block/pass, 8–32 pair microbatches. Profile memory
+ before expanding. Re-evaluate the actual full objective after each block. Monotonicity holds only on the
+ actual accepted batch, not globally; evaluate a frozen monitor subset to check drift.
+
+ Solver B — limited quantization-parameter optimization (fallback)
+ Optimize scales s=softplus(α)+ε with fixed codes using AdamW lr 1e−4–1e−3, 100–500 steps, grad clip
+ 1, blockwise checkpointing; then optionally reassign legal nearest codes once. Alternative STE with float
+ shadow weights is a distinct limited-QAT baseline/variant, not pure PTQ. Match training
+ tokens/steps/FLOPs across objectives. Use teacher frozen, no inference adapter. Ablate code-only,
+ scale-only and code+scale. If solver A is unworkable, solver B may proceed only with explicit method
+ classification and EfficientQAT controls.
+
+ Complexity
+ For B active weights, M calibration endpoints, E sparse edges, cost of the edge objective after logits is
+ O(E) for scalar margins; no dense J or L. Forward/backward cost dominates, approximate O(M × model
+ forward/backward) per refinement pass with microbatching. Store O(B) gradient/proxy arrays plus codes,
+ optimizer and activations. Avoid caching full vocabulary logits: top-k 64 + residual bucket, exact
+ candidate margins and sampled reference positions; compare exact KL on small batches. Record total
+ teacher/student token evaluations and GPU time.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    09
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+
+
+
+
+ 05 | Data engine: intervention graph
+ Data generation contract
+ Generate pairs from deterministic programmatic worlds with machine-checkable truth, not benchmark
+ test examples. Four core families: (F1) relational lookup with a changed entity/attribute; (F2) boolean or
+ rule entailment where one premise flips the answer; (F3) integer arithmetic/comparison with a single
+ operand changed; (F4) compositional variable bindings or short state transitions. For every world create a
+ relevant edit (should change correct label) and nuisance edit (same correct label). Use a common
+ response format e.g. Answer: A/B, balance answer orientation, randomly permute label mapping, avoid
+ answer leakage. Add paraphrase edges as a separate nuisance class; retain exact pair provenance.
+ Natural text C from a pinned C4 subset or WikiText training split, not final evaluation documents. Initial
+ sequence length ≤512, later 1–2k for distractors.
+ Each row schema: world_id, family, template_id, seed, split, node_id, edge_id, edit_type, x_minus, x_plus,
+ candidate_a, candidate_b, label_minus, label_plus, edit_span, checker_hash, token_count,
+ teacher_m_minus, teacher_m_plus, teacher_correct, source_revision. Store graph.jsonl and manifest.json
+ with SHA256. Group split by latent world AND template family; hold out generator primitives/operation
+ compositions, not merely random text rows.
+
+ Split sizes (initial targets, adjust before experiment freeze)
+ Fit: 2,048 pairs across F1–F4; development: 512 new worlds with disjoint templates; in-domain held-out:
+ 2,000 pairs; OOD: 2,000 pairs from withheld templates/operations and independently authored
+ generators. Nuisance/relevant edges 1:1 where possible. Ordinary text: 128×512 fit tokens initially
+ (65,536); dev 32×512; expand equally for controls if needed. Seeds 17, 29, 43 for generator/calibration
+ sampling. Dedup normalized prompts and world structures; enforce no split-crossing node, template or
+ world. Record realized token counts and pair counts after tokenizer filtering. The two endpoints can have
+ different lengths: compare only candidate scores at the specified final answer position, not token-aligned
+ hidden arrays unless alignment is validated.
+
+ Teacher filter and evaluation denominator
+ Use teacher-correct, opposite-sign endpoints for the primary relevant-edge preservation subset, with
+ threshold |m|≥0.5 at both endpoints (fixed before evaluation). Report coverage and scores on ALL pairs
+ too, including teacher-wrong and ambiguous cases. On nuisance edges require correct label unchanged;
+ separate teacher consistency from objective ground truth. Filter on teacher only, never student
+ outcomes. Report per-family coverage and exact counts. For label tokenization, ensure the two labels
+ correspond to single tokens under the actual prefix; reject or use a predeclared multi-token scoring path.
+
+ Strong controls
+ Use identical endpoints in pointwise KL/anchor training, shuffled edges within family/margin strata,
+ independently resampled endpoints with matching marginal distribution, nuisance-only edges,
+ relevant-only edges, random token edits and conventional natural-text calibration. Matched-data control
+ is indispensable: gains from seeing more structured examples are not evidence of the CDQ loss.
+ Generate held-out natural-language variants independently and manually audit 100 randomly selected
+ pairs before final freeze.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                  10
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 06 | Prior art and novelty audit
+ This is a targeted public literature sweep, not a completed systematic review or source-code
+ reproduction. Sources checked via public abstracts/indexed descriptions on 11/12/2026. Agent must
+ retrieve full papers and reproduce the closest objectives before claiming novelty. In particular, derivative
+ matching is established prior art; a finite-difference loss alone is not novel.
+ [1] GPTQ, ICLR 2023: local second-order weight quantization; initializer and matched-format control.
+ https://arxiv.org/abs/2210.17323
+ [2] OmniQuant, ICLR 2024: learnable quantization calibration, strong parameter-optimization control.
+ https://arxiv.org/abs/2308.13137
+ [3] QuIP, NeurIPS 2023: low-bit quantization with theoretical guarantees; different source of theory.
+ https://arxiv.org/abs/2307.13304
+ [4] EfficientQAT, ACL 2025: efficient low-bit QAT; mandatory if using learned scales/STE.
+ https://aclanthology.org/2025.acl-long.498/
+ [5] QDPO, ACL 2024: quantization-aware preference alignment, token flips; closest LLM behavioral
+ control. It aligns preferred responses rather than explicitly pairing edited input worlds; verify full
+ formulation and overlaps. https://aclanthology.org/2024.acl-long.612/
+ [6] PD-Quant, CVPR 2023: output prediction discrepancy for PTQ; pointwise output matching is not new.
+ https://mlanthology.org/cvpr/2023/liu2023cvpr-pdquant/
+ [7] Enhancing Post-training Quantization Calibration through Contrastive Learning, CVPR 2024:
+ contrastive PTQ calibration exists; includes FP/quantized representation contrasts; build a matched
+ contrastive control. https://ieeexplore.ieee.org/document/10657773
+ [8] Knowledge Transfer with Jacobian Matching, ICML 2018: matches derivatives, closely related
+ conceptual prior art. https://proceedings.mlr.press/v80/srinivas18a.html
+ [9] LFQ, ICML 2026: logit-aware final-block quantization; compare same logit objective without edit
+ edges. https://proceedings.mlr.press/v306/lee26bi.html
+ [10] G²PTQ, 2026 preprint: gradient compensation for PTQ; solver itself cannot be claimed novel based on
+ gradients alone. https://arxiv.org/abs/2609.31009
+ [11] Why Does Post-Training Quantization Work?, 2026 preprint: reports suppressed hidden-state error
+ accumulation in pretrained networks; alternative mechanistic account to investigate.
+ https://arxiv.org/abs/2609.11716
+ [12] Target-Aware Calibration Data Selection for Preserving Uncertainty in Quantized Language Models,
+ EMNLP Findings 2026: targeted preservation, competing calibration perspective.
+ https://aclanthology.org/2026.findings-emnlp.670/
+ [13] Compressed Causal Reasoning, 2025 preprint: quantization effects on causal reasoning; related
+ diagnosis, no claim of novelty for evaluating counterfactuals in general. https://arxiv.org/abs/2512.13725
+ [14] Cross-Layer Error Compensation and Finite-Sample Feature-Statistics Matching, 2026 preprint: global
+ propagation and feature statistics; alternative to response geometry. https://arxiv.org/abs/2607.14630
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   11
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                        DUAL MASTER PLAN • V2
+
+
+
+
+ 07 | Novelty gate and alternative paths
+ What is and is not claimed
+ Candidate novelty is the joint combination of a falsifiable covariance mechanism, controlled intervention
+ graphs, anchor-aware graph distortion and same-format discrete optimization, together with
+ out-of-distribution evidence. Do not claim invention of graph Laplacians, finite differences, counterfactual
+ evaluation, logit distillation, QAT, or coordinate descent. Search citations of [5], [7], [8], [12], [13], plus
+ semantic sensitivity, perturbation-aware QAT, relational knowledge distillation, contrastive compression,
+ Sobolev distillation, counterfactual robustness. Record query, date, retrieved title/DOI, relevant
+ section/equation, code location and precise distinction. If a prior method is equivalent, reproduce it and
+ seek a genuinely different mechanism; do not rename it.
+
+ Five prioritized technical paths (one primary, others conditional)
+ A. Graph-guided discrete CDQ: proposed core method. Strongest deployment story because bit layout
+ unchanged. Risk: gradient search fails at W2 or gain is just paired augmentation. Test E05–E09.
+ B. Curvature-aware CDQ: use JᵀLJ sketch and block-level legal code swaps, not a full Hessian. Test with
+ randomized vs true edge directions. Only retain if actual loss decrease and held-out gain beat first-order
+ solver per GPU-hour.
+ C. Anchor/contrast split rate allocation: estimate marginal gain in anchor and contrast losses for each
+ layer/group as precision changes. Solve multiple-choice knapsack under actual serialized bytes; compare
+ pointwise-only sensitivity and Fisher-based allocation. Different format may reduce hardware feasibility,
+ so conditional fallback only.
+ D. Worst-group differential calibration: optimize CVaR across edit families or mean plus max group loss.
+ Risk: small groups noisy, overfitting. Use independent group holdout and equal compute. Prioritize only if
+ average CDQ improves but worst-family collapses.
+ E. Discovery-only quantization response atlas: quantify covariance, margin and failure across existing
+ quantizers, distinguish model architecture, bitwidth and edit type. If method fails but reproducible
+ phenomenon is substantial, pursue a rigorous scientific analysis; do not assume it alone is NeurIPS-ready.
+
+ Research idea bank — screening, not a list of unrelated papers
+ Explore only if an experiment can distinguish a mechanism: (1) signed covariance vs RMS; (2) relevant vs
+ nuisance edges; (3) margin quantiles; (4) teacher confidence stratification; (5) candidate label
+ permutation; (6) controlled distractor length; (7) held-out template composition; (8) reverse edit
+ orientation; (9) degree-normalized graph; (10) multi-hop graph path consistency; (11) graph spectral
+ modes; (12) disconnected anchor failure; (13) cross-layer perturbation localization; (14) sparse block
+ restoration; (15) equal-KL matching; (16) shuffled-edge placebo; (17) random-direction Jacobian control;
+ (18) finite edit vs infinitesimal Jacobian; (19) local linearization residual; (20) code move trust region; (21)
+ code-only vs scales; (22) mixed bit budgets; (23) tail CVaR; (24) teacher wrong subset; (25) teacher
+ uncertainty drift; (26) prompt language transfer; (27) natural contrast pairs; (28) instruction vs base
+ model; (29) reasoning sequence branch consistency; (30) runtime parity. Each belongs to the same
+ central research question; no arbitrary sweep. E01–E23 below prioritize tests with decision value.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                       12
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                   DUAL MASTER PLAN • V2
+
+
+
+
+ 08 | Experiment common protocol
+ Models and benchmarks
+ M0: Qwen2.5-0.5B-Instruct, smoke only. M1: Qwen2.5-1.5B-Instruct (screen), M2: Qwen2.5-7B-Instruct
+ (scale). M3: Llama-3.2-3B-Instruct (second family), M4: Meta-Llama-3.1-8B-Instruct (scale, license/access
+ prerequisite), M5: Mistral-7B-Instruct-v0.3 (holdout family if accessible). Pin exact HF repo and commit,
+ tokenizer, model license; if gated or missing, replace before experiments with a documented public
+ comparable model. The selection is illustrative, not a claim these are latest or best. Same checkpoint
+ across all methods in a model cell. Avoid custom model code if not required.
+ Baseline families: BF16 reference, RTN, GPTQ, AWQ (where supported), OmniQuant, EfficientQAT, QuIP#
+ or AQLM at comparable actual bit budget if compatible. Use official configs, no deliberately weak
+ defaults; record unsupported configurations, never silently emulate and call official. Critical causal
+ comparison: same initialization, graph nodes, training token budget and solver, λD=0 vs λD>0, plus
+ shuffled pairing, pointwise margin loss and Jacobian matching. External benchmark suggestions:
+ WikiText-2 test PPL; ARC-Challenge, HellaSwag, PIQA, WinoGrande, MMLU (selected fixed protocol);
+ GSM8K exact match with fixed prompts; optionally independently authored reasoning pairs. Use
+ lm-eval-harness pinned version and standardized shot counts; report teacher and quantized outcomes
+ and exact denominator. Keep final tasks out of fit/dev selection.
+
+ Primary measures
+ DNR = sqrt(mean δ²) / max(sqrt(mean Dθ²),1e−8); also raw differential RMSE and family macro average.
+ Pair sign retention: fraction of eligible pairs where both student endpoint signs match teacher. Contrast
+ direction retention: sign(Dq)=sign(Dθ), ties failure. Correct pair rate: both answers correct against
+ checker. Nuisance violation: correct label change where checker unchanged, and absolute margin drift
+ separately. Report pointwise KL, margin RMSE, teacher-correct recovery, all-pair accuracy, ordinary PPL,
+ task macro accuracy. Stratify by teacher margin, edit family, length, bitwidth and seed. Use a fixed PPL
+ tokenizer/chunking policy. Paired bootstrap cluster by world_id (10,000 resamples), across model cells
+ report per-cell CI and macro; seeds are calibration replicates, not independent prompts. Holm adjust
+ secondary confirmatory tests. Explicitly report absolute changes and 95% CIs, not just relative gains.
+
+ Cost discipline
+ Use one GPU per job by default; bf16 inference for 0.5–8B fits in principle in 96 GB but gradients and
+ optimizer states may not. Start microbatch 1–4 with gradient checkpointing, freeze all but current block,
+ track peak VRAM. OOM handling: reduce batch/sequence length equally across arms; if still OOM mark
+ blocked. Estimates below are scheduling placeholders, not measured runtimes. Benchmark elapsed,
+ energy if instrumented, and true GPU type. Never use multiple accounts to evade quotas or platform
+ terms; use approved allocated resources.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    13
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 09 | Wave 1 — mechanism and feasibility (gated)
+ Goal: determine whether the phenomenon is real and whether the objective contributes beyond more
+ data. CPU synthetic check and literature gate first; then screened GPU jobs. All paired tests use fit/dev
+ separation described in §05. Default seeds 17,29,43 only for finalists; smoke seed 17. GPU-h ranges are
+ provisional, total across listed arms for each experiment, not per run.
+ E01 | CPU / 0.1h. Verify covariance identity, anchor bound, graph PSD, offset invariance, analytic finite
+ difference and score gradient. Exhaustively enumerate 2–4 bit toy lattice; compare pointwise vs edge
+ objectives with controls. Pass exact identities to 1e−8 in float64. Save toy_results.json and tests.
+ Dependency none.
+ E02 | 1–3 GPU-h. M0/BF16, RTN and GPTQ W3, 128 pairs. Verify tokenization, deterministic teacher score,
+ edge sign and pack/unpack equivalence. Gate: finite losses, same codes round-trip, dequant logits within
+ declared tolerance; no duplicate split IDs. Save smoke.json, environment.lock, export checks. Depends
+ E01.
+ E03 | 10–22 GPU-h. M1 and M3 × GPTQ/RTN/AWQ where compatible × W2/3/4, seed 17. Compare
+ pointwise metrics, DNR and sign rates on dev and held-out mechanism split distinct from final test.
+ Predict meaningful conditional spread at fixed RMSE. Bin by teacher margin and length; regress δ² on
+ endpoint error scale, covariance and edit type, avoid tautological identity as evidence. Save
+ per_world.parquet, plots. Depends E02.
+ E04 | 4–10 GPU-h. M1/M3 W3. Random matched-RMS code perturbations and pair-shuffled null, block
+ restoration interventions on 4 blocks. Predict edit-sensitive contrast damage not explained by RMS alone.
+ Compare actual recomputed DNR; no claim of internal causality beyond tested intervention. Save
+ block_probe.csv. Depends E03.
+ E05 | 12–24 GPU-h. M1 W3, GPTQ init, same fit endpoints: pointwise KL+anchor vs CDQ λD=0.1/0.3/1,
+ fixed λM=0, seed17. Optimize Solver A with equal proposal/forward budgets. Select λD on dev Pareto;
+ save configs and acceptance traces. Predict at least one favorable DNR/retention tradeoff. Depends E02
+ and E03.
+ E06 | 8–18 GPU-h. M1 W3 best λD, true vs shuffled edges (within family, same endpoint multiset) vs
+ random edits and independent endpoint-only arm; equal token/compute. Predict true edges outperform
+ placebo in held-out structured pair metric. Save pairing_control.json. Depends E05.
+ E07 | 6–12 GPU-h. M1 W3 code-only vs scale-only and both, λD=0 and selected positive λD, equal time
+ cap. Test whether curvature trust region predicts actual improvement; log rejected proposals and local
+ Taylor error. Decide Solver A/B. Depends E05.
+ E08 | 8–18 GPU-h. M1/M3 W3 selected solver vs same solver pointwise, seeds 17/29/43 (reuse valid prior
+ runs). Compare dev and dedicated mechanism holdout, paired CIs. Predict consistent gain in two families.
+ Save seed_metrics.csv. Depends E06/E07.
+ E09 | 4–10 GPU-h. M1/M3 W3, ordinary text PPL and small development external tasks; baseline vs
+ finalist. Check no large generic collapse, pack/unpack, actual bytes. Do not use final test tasks for
+ selection. Depends E08.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    14
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 10 | Gate 1 and Wave 2 — confirmatory research
+ Gate 1 (pre-register before E03)
+ For the final cross-family scientific gate, require E03 to show a reproducible conditional difference in DNR
+ or pair retention between quantizers beyond pointwise RMSE/margin matching, and E06/E08 show the
+ correct pairing matters. Suggested engineering targets (not known results): ≥10% relative DNR reduction
+ vs matched pointwise arm on mechanism holdout, ≥2 percentage-point paired correctness/retention
+ improvement with positive paired bootstrap CI on the pooled primary endpoint, same direction in both
+ families, ≤2% relative PPL degradation, ≤1 percentage-point generic dev macro drop, exact matched
+ packed bytes. Require no severe worst-family failure (>5 pp drop). If DNR improves but not decision
+ behavior, analyze margin bands and do not call the method successful. If pairing placebo matches CDQ,
+ stop main novelty claim. If teacher eligibility <30% in a family, revise generator on fit/dev and rerun
+ preregistration; never tune final test. If E03 phenomenon absent, stop CDQ rather than expanding GPUs.
+ If only solver fails, one controlled fallback E07 allowed.
+
+ Wave 2 jobs (local release gates; see authoritative job_graph.csv)
+ E10 | 25–50 GPU-h. M2 W3, matched GPTQ/pointwise/CDQ + shuffled; seeds17/29/43. Test scaling. Same
+ frozen objective and scheduler, only memory-driven microbatch changes. Save full checkpoints and
+ metrics. Local release per job_graph.csv; no global G1 barrier.
+ E11 | 25–50 GPU-h. M4 or approved replacement, W3 same controls, independent family at scale. Freeze
+ model revision. Depends CG_L; parallel E10.
+ E12 | 30–65 GPU-h. M1/M3/M2 W2/W4, core controls and selected strong native baselines. Test bitwidth
+ boundary; report incompatible format separately. Local release per job_graph.csv; no global G1 barrier.
+ E13 | 20–50 GPU-h. Compare EfficientQAT/OmniQuant and QuIP#/AQLM when deployable and same
+ effective budget; matched-compute and official recommended configs both reported. For closest
+ objective implement Jacobian matching with input-embedding directional JVP (same paired endpoints and
+ compute), plus QDPO-style preference alignment where feasible. Log approximation and parity. Depends
+ per-family CG and baseline reproduction plus full literature audit; see graph.
+ E14 | 8–18 GPU-h. Factorial λA/λD/λM, relevant-only/nuisance-only/combined, same optimizer, selected
+ M1/M3 W3. Test mechanism versus sign-only loss. Use dev for tuning, frozen holdout for confirmatory
+ comparisons only. Local release per job_graph.csv; no global G1 barrier.
+ E15 | 8–20 GPU-h. Calibration efficiency 256/512/1024/2048 pairs, equal token budget baseline. Plot
+ quality vs actual GPU-h, independent seeds. Local release per job_graph.csv; no global G1 barrier.
+ E16 | 12–30 GPU-h. Held-out templates/operation compositions, 1–2k tokens with distractors,
+ independently generated natural pairs; one unseen family M5 if feasible. Test teacher coverage and OOD
+ generalization. Depends corresponding E10 or E11; use OOD dev before final freeze.
+ E17 | 8–20 GPU-h. Mechanistic block restoration and matched-RMS perturbation on M2/M4, measure
+ covariance and margin distribution. Predict robustness of observed association, not universal mechanism.
+ Depends corresponding family scale job; see graph.
+ E18 | 8–18 GPU-h. If DNR improves but tail fails, compare CVaR (top 20% group loss) vs mean, equal
+ compute, only dev, no post hoc test tuning. Depends E14.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   15
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 11 | Wave 2 continued — deployment and
+ independent validation
+ E19 | 12–30 GPU-h. Optional mixed precision only if uniform W3 cannot improve Pareto: per-layer legal b
+ in {2,3,4}, exact byte constrained multiple-choice knapsack using dev marginal loss reductions. Compare
+ pointwise sensitivity, random and uniform allocation. No claim of equal speed when formats differ.
+ Depends E12.
+ E20 | 10–25 GPU-h. Real packed deployment on target 96 GB GPU. Verify same backend for GPTQ vs
+ CDQ; batch {1,4,8}, context {512,2048,8192} where model supports, output 128 tokens; 5 warmups, 30
+ timed runs with synchronization. Report TTFT, inter-token latency, tokens/s, peak VRAM and serialized
+ bytes. Keep hardware/driver/compiler fixed, include p50/p95, exclude download time. Fake-quant
+ reference is quality only. Depends corresponding family scale job; see graph.
+ E21 | 15–35 GPU-h. Frozen final external benchmarks (WikiText-2 PPL, HellaSwag, ARC-C, PIQA,
+ WinoGrande, MMLU, GSM8K). Run teacher, strong matched baseline, CDQ, closest competitor. Report all
+ tasks, exact prompting, scores and CIs; no further tuning. Depends all model-selection jobs + config
+ freeze.
+ E22 | 8–20 GPU-h. Independent reproduction on clean environment: one small and one scale checkpoint
+ from manifest; compare hash if deterministic, otherwise tolerance and metric CIs. Audit data overlap and
+ random seeds. Depends E21.
+ E23 | CPU/GPU 2–6h. Construct failure atlas and statistical report: all negative results, covariance and
+ margin plots, edge-level risk tradeoffs, sensitivity to normalization, benchmark regressions, error analysis
+ on 100 fixed samples. Depends E21/E22.
+
+ Dependency map
+ Event-driven local gates: E02 opens baseline preparation; E03/E06/E07 open dev diagnostics and bitwidth
+ pilots; per-family E08/E09 plus novelty open CG_Q or CG_L and immediately E10 or E11. See
+ job_graph.csv and root ORCHESTRATION.md for all exact AND prerequisites and conditional triggers.
+ Global CG_ALL is required only for final freeze/claim; no blanket Wave 1 barrier. Jobs here are experiment
+ families, not individual scheduled GPU sessions. Split arms into independently resumable jobs (one model
+ × format × method × seed). Count from manifest, not combinatorial spam.
+
+ Estimated compute and 3-week schedule
+ Wave 1 ranges sum to ~53–117 GPU-h (E02–E09); CPU E01 separate. Wave 2 E10–E23 ranges ~191–437
+ GPU-h including optional branches and E23 estimate. Total rough range ~244–554 GPU-h, plus
+ contingency 25% ≈ 305–693 GPU-h. These are planning estimates only; profile E02/E05, revise cost and
+ choose fewer experiments if they exceed resource availability. Prioritize core matched comparisons and
+ actual deployment over optional sweeps. If 900 GPU-h/week is available under approved allocation, this
+ plan fits nominally; actual queue time, data transfer, implementation/debugging and per-job limits can
+ dominate. No guarantee of a paper in 3 weeks.
+ Indicative three-week horizon: begin novelty/CPU/smoke, launch each eligible baseline, diagnostic,
+ family-scale, bitwidth and other validation immediately on local gate pass, then final freeze and
+ independent benchmark/reproduction. No waiting for an entire wave. Actual queue, implementation and
+ gate results determine timeline.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   16
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 12 | Gate 2 — paper readiness and reviewer
+ defense
+ Confirmatory criteria (targets, not findings)
+ At equal actual bytes and calibration compute, require robust improvement over matched pointwise and
+ the best appropriate external baseline in the primary held-out response metric; suggest ≥10% DNR
+ reduction and ≥2 pp paired retention, with 95% paired CI excluding zero on primary pooled comparison.
+ Verify same direction on ≥2 families and ≥2 bit settings including scale ≥7B; report all cells, even
+ failures. Generic external task macro must not decline beyond 1 pp and PPL relative degradation ≤2%
+ versus matched baseline (predeclared noninferiority margins, use CIs rather than treating point estimates
+ as proof). Actual kernel latency should be comparable (e.g. within 5% median at equal memory/format;
+ report confidence ranges). If only structured synthetic scores improve, restrict claim; if gains do not
+ generalize to independently authored natural pairs, do not claim general semantic robustness. If baseline
+ is stronger, report it; do not discard it or cherry-pick a favorable budget.
+
+ Reviewer objections and concrete responses
+ Novelty: “This is Jacobian/relational distillation.” Reproduce derivative matching, contrastive PTQ and
+ QDPO controls, match data/compute, show discrete budget and mechanism-specific advantage. If no
+ unique benefit, abandon claim.
+ Theory: “The identity is trivial.” Agree; do not market it as a deep theorem. Test predictive power across
+ models and failure conditions, show new algorithmic or empirical insight; report bound slack. Explore
+ tighter conditional bounds only if data justify.
+ Data: “Synthetic labels teach tasks.” Equal endpoints, shuffled edges, held-out operations, natural pairs
+ and ordinary benchmarks; teacher target only, no hidden test training. Check contamination.
+ Metrics: “DNR optimized directly.” Paired true correctness, sign retention, natural held-out tasks, generic
+ noninferiority; avoid substituting DNR for utility.
+ Systems: “Same bits but no speedup.” Export actual packed codes and benchmark same kernel; do not
+ claim extra speed relative to same format, only fidelity at fixed format and possible Pareto
+ improvements.
+ Optimization: “Local search is weak.” Matched gradient and compute, exact toy enumeration, solver
+ controls, failure rates. State whether scale or limited QAT is used.
+ Generalization: “Works only in one family.” Cross-family, size, bitwidth and held-out edits. Record
+ exceptions, no universal claim.
+
+ Paper structure and mandatory figures
+ 1 Introduction and phenomenon. 2 Related work with closest-method equations. 3 Formal graph response
+ risk and limitations. 4 Discrete CDQ method. 5 Experimental design and results. 6 Mechanism and failure
+ atlas. 7 Deployment, reproducibility, limitations. Figures: matched pointwise error vs differential risk with
+ confidence bands; example pair response and anchor/contrast decomposition; DNR/retention vs actual
+ bits Pareto; true/shuffled/pointwise/Jacobian ablation; OOD and generic score table; runtime/bytes table;
+ failure atlas by margins. Appendix full hyperparameters, seeds, data checker code, detailed negative
+ results, statistical methodology, licenses.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     17
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                       DUAL MASTER PLAN • V2
+
+
+
+
+ 13 | Agent execution manual and reproducibility
+ New workspace structure
+ cdq_cleanroom/
+   README.md RESEARCH_STATE.md PRIOR_ART.md DECISIONS.md
+   configs/{smoke,wave1,wave2}/ manifests/{models,data,jobs}/
+   src/cdq/{data,teacher,metrics,quant,solver,pack,eval}/
+   tests/{test_graph,test_margin,test_pack,test_split,test_solver}.py
+   scripts/{generate_pairs,cache_teacher,run_job,aggregate,freeze}.py
+   results/{raw,summary,negative,figures}/ checkpoints/ paper/
+
+ Do not store access credentials in the handoff. Pin Python, torch, transformers, datasets, baseline
+ commit, GPU driver, harness version. Use isolated virtual environment and lockfile. Record code commit
+ and config hash per run. Store large checkpoints via approved storage with SHA256 and download
+ references, not duplicate copies. No network assumption for job resume.
+
+ Job schema and lifecycle
+ job_id = hash(model_revision, data_hash, method, bits, group, seed, solver_config, code_commit); store
+ status queued/running/succeeded/failed/blocked, dependencies, device, estimated/actual GPU-h, max
+ VRAM, stdout/stderr paths, last checkpoint and result hash. Atomic writes; lock job claim; retry transient
+ failure once, no automatic rerun of scientifically negative result. Each run emits metrics.json,
+ per_world.parquet, config.yaml, environment.json, timings.json, export_manifest.json, stderr.log and
+ failure_reason if applicable. Track all runs, including failed and negative, in experiment ledger.
+
+ Execution order for first agent session
+ 1. Read this plan and the synthetic reference script. Create empty workspace, git init, write research
+ state with all claims labeled proposed. 2. Conduct full novelty review against [1]–[14] and related work;
+ document exact equivalences and differences. 3. Implement data checker, split and margin tests. 4. Run
+ E01 and E02, report real outputs. 5. Create Wave 1 job manifest with estimate and dependencies. 6.
+ Execute the event-driven graph; issue local gate evidence as each shard completes and immediately
+ release corresponding Wave 2 jobs. 7. Freeze only after full scientific and selection closure; if a gate fails,
+ stop its descendants and allow independent branches to continue. Use one evidence-driven pivot, not
+ unbounded parameter search. 8. For handoff, export code revision, docs, manifest, complete evidence
+ ledger and next commands. Do not invent results or claim completion for jobs not executed.
+
+ State taxonomy
+ Verified mathematical identity; measured synthetic result; literature-supported report; untested
+ hypothesis; measured LLM result; negative result; blocked experiment. Each claim in paper must cite an
+ artifact ID or literature source. At present no LLM experiment, kernel benchmark or paper novelty
+ certification has been performed. This plan is intentionally independent of unread repository solutions, so
+ their overlap cannot be verified. Do not imply that the user already has these results.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      18
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ Appendix | Executed CPU reference checks
+ The included toy_reference.py was executed during preparation. This is a synthetic arithmetic
+ demonstration, not evidence that CDQ works on a pretrained LLM. It verifies the covariance and midpoint
+ identities and a sufficient sign-retention condition for 10,000 simulated pairs; it also exhaustively
+ searches a five-dimensional 2-bit scalar lattice (1,024 candidate vectors), using 20 predetermined seeds
+ and independent fit/test draws. No GPU or repository code was used.
+ common_mode: pointwise MSE 0.655288; differential MSE 0.000000; pair sign retention 0.6139; contrast
+ direction retention 1.0000.
+ opposite_mode: pointwise MSE 0.655288; differential MSE 2.621153; pair sign retention 0.8029; contrast
+ direction retention 0.8029.
+ Lattice averages: pointwise MSE 0.319261 → 0.318045; differential MSE 0.141501 → 0.136503; chosen
+ codes differ in 5% of seeds. The objective explicitly trades off pointwise and differential errors; this
+ cannot establish generalization to LLMs or a Pareto gain. The complete per-seed results are in
+ toy_results.json.
+
+ Additional tests required in E01
+ Test graph PSD and nullspace, logit offset invariance, finite-difference numerical gradient, packing and
+ code legality separately. These are specified but not yet executed. The illustrative script checks only the
+ properties identified above.
+ Important negative/counterintuitive observation: despite much worse differential MSE, opposite-mode
+ noise has higher endpoint-pair sign retention here, because its sign may sharpen both margins at once.
+ Thus covariance is informative about contrast fidelity, not a universal predictor of correctness. The small
+ exact-lattice benefit appears in only one of twenty seeds; this is weak preliminary evidence of optimizer
+ leverage, not a reason to bypass Gate 1. This result motivates the mandatory anchor, margin and
+ correctness controls.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      19
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                   DUAL MASTER PLAN • V2
+
+
+
+
+ AKV | Antagonistic Key–Value Quantization
+ Independent clean-room research master plan • 11 December 2026
+
+ Scientific mission
+ Investigate whether deliberately correlated key-induced and value-induced attention errors can reduce
+ KV-cache distortion at a fixed physical bit budget. CDQ is a separate weight-quantization project; AKV
+ uses frozen BF16 weights and changes only the encoding of cached activations. No existing solutions in
+ the user's repository were inspected. Distinctness from every unpublished repository idea is therefore
+ unknown. Acceptance at NeurIPS cannot be guaranteed. Aim for a defensible scientific discovery plus a
+ deployable codec, or publishable negative evidence if the mechanism fails.
+
+ Main hypothesis and falsifiers
+ Quantizing keys changes the attention distribution; quantizing values can counteract the resulting output
+ displacement rather than merely minimize individual reconstruction error. Negative interaction is useful
+ only if total error decreases on unseen future queries and end-to-end quality improves. Falsifiers:
+ same-budget attention-aware separate encoding matches the method; gains disappear under causal
+ anchors, query shift or incremental decoding; encoding latency offsets memory gains; existing work is
+ equivalent.
+
+ Proposed contributions (not verified on LLMs)
+ (1) Empirical atlas of signed K/V interactions across heads, query distributions and bitwidths. (2) A
+ finite-error compensation model and a constrained projection limit, with causal generalization
+ diagnostics. (3) Fixed-format conditional value-code selection, avoiding decoder modifications where the
+ original packing/kernel supports it. (4) A causal codec and Pareto evaluation across quality, bytes and
+ serving cost.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   20
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 01 | Exact finite-error geometry
+ For one attention head with n cached tokens, K in R^(n×d), V in R^(n×dv), query q,
+ p=softmax(Kq/sqrt(d)), and p'=softmax(K'q/sqrt(d)), let V'=V+ΔV. The teacher output y=V^T p and
+ compressed y'=V'^T p'. Define a=V^T(p'−p), b=ΔV^T p'. Exactly y'−y=a+b. Therefore
+ ||y'−y||²=||a||²+||b||²+2<a,b>. This is exact at any bitwidth, with the product of both errors already
+ absorbed in b. An equivalent projected form uses W_O on both terms; in GQA aggregate query heads and
+ distinguish head-local from post-projection error. Negative cross term alone is insufficient; require lower
+ total distortion. For a fixed q, the conditional value error improves upon keys-only iff 2<a,b>+||b||²<0. No
+ assumption of independent noise is required.
+
+ Projection limit for fixed keys and known anchor queries
+ Stack m anchor attention rows in P' and P. Let R=(P'−P)V. Optimize unconstrained ΔV to minimize
+ ||R+P'ΔV||_F². A minimum-norm solution is ΔV* = −(P')^+ R; residual is (I−P'(P')^+)R. If only one block B
+ is editable, replace P' by P'_B while R includes frozen background errors. Regularized solution solves
+ (P_B'^T P_B'+λI)ΔV_B=−P_B'^T R, λ>0. Continuous optimum is an optimistic lower bound for the same
+ anchors, editable block and fixed quantized keys, not a future-query guarantee or feasible bit codec. If V'
+ restricted to a lattice, evaluate gap relative to this bound. Proof: orthogonal projection onto column
+ space; normal equations. For ill-conditioned P', report singular values, effective rank and damping. Exact
+ output preservation on anchors can be overfit, especially when m≤n.
+
+ Generalization problem
+ For frozen ΔV and anchor-derived solution, an unseen query u has error a(u)+P'(u)ΔV. Bound differences
+ using Lipschitz softmax (Jacobian spectral norm ≤1/2) and fixed K,V norms. In Euclidean norm,
+ ||p'(u)−p'(q)||≤||K'||op ||u−q||/(2sqrt(d)); similarly for p. Thus output-error difference
+ ≤(||V'||op||K'||op+||V||op||K||op)||u−q||/(2sqrt(d)). This bound is local to a fixed cache and may be loose.
+ Do not claim robustness in autoregressive generation where cache/query distributions change. Measure
+ nearest anchor distance, attention support and actual transfer; compare learned and random anchors.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                       21
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 02 | Main codec and mathematical objective
+ Use the same K and V quantization grid, grouping, precision and residual cache as matched RTN/KIVI-like
+ baseline. Initial K per-channel over sealed block of 32 tokens, V per-token grouped along features (32 or
+ 64); test 2/3/4-bit. Use actual backend convention and keep scale/zero metadata identical. Quantize K
+ first, hold codes fixed. For value code choices Q_V, minimize L = mean_j || y'_j−y_j ||² + λ
+ mean_i||V'_i−V_i||², where y'_j uses quantized K and candidate V, all attention over causally eligible
+ context. λ ∈ {0, 0.01, 0.1} after normalize both terms by teacher signal energy; choose on development
+ only. Use λ=0 initially and control separately. Teacher is the exact original cache during local
+ compression; in multi-block online use an explicitly documented hybrid teacher with already compressed
+ history. Oracle with full history is diagnostic only.
+
+ Discrete conditional solver
+ Given P'_B and fixed background C, target Y (exact original-block attention in context), residual E=P'_B
+ V'_B+C−Y. For a legal coordinate value change t at token i, feature c, objective change before
+ regularization is 2t<P'_:i,E_:c>+t²||P'_:i||². Add exact regularizer difference with its normalization. Select
+ floor/ceil or adjacent integer codes; accept only actual objective reduction. Update E incrementally. With
+ fixed keys, grids and anchors this is a finite discrete coordinate descent; strict descent terminates at a
+ local coordinate optimum (not global). Limit to 1–3 sweeps or capped budget. Vectorize independent
+ feature columns; tile tokens; for parallel token moves recompute true loss or use nonoverlapping groups
+ with rollback. Separate control uses target P'V (same solver, ignores key error); original-key fit uses P and
+ original Y; RTN no refinement. Also test direct joint-output optimization with same compute and
+ simultaneous K/V STE as strongest mechanism control. A coupling claim requires improvement beyond
+ this closest control or a demonstrated distinct efficiency/causal guarantee.
+
+ Alternate method families (only after diagnostics)
+ A. Continuous ridge target then nearest-code and greedy polish. B. Anchors with weighted leverage
+ sampling, balancing concentration vs tails. C. Cross-head GQA objective using shared K/V and all query
+ heads. D. Streaming low-rank summary of previous queries; charge its actual bytes and update cost. E.
+ Robust minimax anchor mixture, compare mean to worst-group loss. F. Optional K code coordinate
+ search before V refinement, with exact softmax recomputation and equal compute; label as a separate
+ variant. Do not force complex variants if simple solver succeeds.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     22
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 03 | Causal streaming design and systems
+ contract
+ For prefill, split prompt into blocks. Compress a block only after it is sealed; build anchor queries from
+ positions already available at sealing and valid for the entire editable block (e.g., subsequent
+ residual-window positions observed before seal). Use a fixed residual window R=128 tokens initially,
+ block size B=32; the block becomes eligible when R newer tokens are available. For incremental decode,
+ keep last R tokens at BF16, quantize oldest complete block, use only previously observed queries; then
+ release original block. For queries inside a block use causal masks or exclude them. Never use future
+ continuation queries to encode previous cache. For each head and probe, build actual attention over all
+ prior keys, including compressed background, not standalone block softmax. Use a two-pass reference:
+ exact full-context attention with current original block and existing compressed background, then replace
+ block K. Compute target contribution using the same background and different denominator; distinguish
+ full-cache oracle from causal hybrid. Store no full-precision history after seal. Do not silently retain large
+ P' matrices or full Q history in production. If stored, charge metadata, temporary and persistent memory.
+ Anchors may be sampled from residual window (8/16/32), or a fixed externally calibrated per-layer bank
+ with bounded overhead; position/RoPE must be correct. For GQA use each query head mapped to the
+ shared KV head. Reset at document boundaries. Prefill chunking and decode must obey the same
+ availability rules.
+
+ Reference implementation
+ for t in autoregressive_steps:
+     append_bf16(K[t], V[t], Q[t])
+     if eligible_complete_block(residual, B, R):
+         block = oldest_eligible_block()
+         probes = past_queries_after(block.end, limit=m)
+         Y = full_attention(probes, current_hybrid_cache)
+         Kq = baseline_encode_K(block.K)
+         Pq, C = full_context_rows_and_background(probes, Kq)
+         Vq = refine_same_grid(Pq, C, Y, block.V)
+         replace_block_with_packed(Kq, Vq)
+         discard_original_block_and_temp_probes()
+     output = baseline_attention(current_q, packed_cache, residual)
+
+ This is conceptual pseudocode; define actual step ordering and residual semantics in unit tests. At seal
+ time all probe positions must be causal, and context masks used for each probe must match its position.
+ In true generation, current queries are student-generated. For oracle/trace tests explicitly separate
+ teacher-forced queries. Encoder complexity with m probes and context T is O(mTd) to obtain weights
+ naively, plus O(sweeps × m B dv) refinement, per head; projection or online summaries are optional
+ acceleration, not free. Log encoder time separately; long-context cost could defeat the method. Code
+ selection changes only stored code indices, so existing decode kernel can in principle be reused; verify
+ actual packed execution. Effective bits=8×(codes+scales+zeros+outliers+padding+residual+probe
+ state bytes)/(2×layers×KV heads×d×T×batch), adapting denominator if key/value dimensions differ.
+ Report peak workspace separately and real bytes at 2k/8k/32k/64k.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     23
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 04 | Preliminary evidence and interpretation
+ Verified synthetic CPU experiment: toy_reference.py, 30 seeds; 32 cache tokens, dimension 8, 64 fit
+ anchors, 256 independent heldout queries and 256 shifted queries. K per-channel affine, V per-token
+ affine, fixed grids, 3 sweeps. Four methods: RTN, separate conditional fitting, original-key fitting, coupled
+ target. Both correlated and independent K/V regimes. Exact decomposition checked on every record.
+ These are noncausal synthetic probes, not real LLM cache or streaming results.
+ Correlated, 2-bit, heldout mean MSE: RTN 0.018215; separate 0.014422; coupled 0.011500. Coupled vs
+ separate: 20.3% lower mean MSE. Independent K/V, 2-bit: separate 0.011277; coupled 0.008686 (23.0%
+ lower). Correlated shifted queries: RTN 0.097204, separate 0.098580, coupled 0.089575. Coupled gains
+ shrink under shift; never treat anchor wins as future-query validation. Coupled heldout cross term
+ negative in aggregate. All 30 correlated heldout seeds beat RTN; not a model-level significance claim.
+ Raw values and complete settings in JSON. These observations support feasibility of controlled code
+ selection only, not novelty or deployment viability. Synthetic independent K/V gains suggest
+ compensation does not require natural correlation of raw channels. Need confidence intervals by
+ document, not individual query/head as independent samples.
+
+ Scientific questions / 30 targeted avenues
+ Mechanism: 1 signed interaction distribution; 2 exact vs first-order decomposition; 3 projected versus
+ head-local error; 4 query entropy; 5 margin to top attention keys; 6 position/age; 7 GQA shared-head
+ conflict; 8 K/V raw channel correlation; 9 sparse attention support; 10 compensation capacity versus
+ rank. Generalization: 11 causal vs oracle gap; 12 nearest anchor distance; 13 query drift over time; 14
+ task switch; 15 long-range retrieval; 16 language shift; 17 attention sinks; 18 student-vs-teacher query
+ shift. Algorithm: 19 exact discrete coordinate descent; 20 ridge warm-start; 21 independent fit placebo;
+ 22 shuffled target placebo; 23 projection-aware loss; 24 robust anchor weighting; 25 mixed precision
+ fallback; 26 pre/post RoPE control. Systems: 27 seal-window tradeoff; 28 shared probe state budget; 29
+ encoder amortization; 30 packed-kernel parity. These are decision-driven hypotheses within one method,
+ not thirty independent contributions. Prioritize causal transfer, interaction and same-grid controls.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    24
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 05 | Prior art and novelty stop rules
+ Initial search of public records, not exhaustive full-text/code audit. Sources verified at
+ landing-page/abstract or indexed summary level. Agent must obtain actual PDFs and inspect
+ mathematical objectives and code before candidate scaling. Closest threat: attention-output-aware work
+ already exists, so do not claim output-aware KV quantization as novel.
+ [1] KIVI (ICML 2024): asymmetric 2-bit, per-channel K and per-token V.
+ https://proceedings.mlr.press/v235/liu24bz.html
+ [2] KVQuant (NeurIPS 2024): pre-RoPE, nonuniform and dense/sparse encoding.
+ https://arxiv.org/abs/2401.18079
+ [3] Coupled Quantization (NeurIPS 2024): groups multiple K/V channels into shared codes; audit
+ distinction from signed cross-error control. https://arxiv.org/abs/2405.03917
+ [4] Cache Me If You Must (ICML 2025): adaptive KV quantization.
+ https://proceedings.mlr.press/v267/shutova25a.html
+ [5] KVTuner (ICML 2025): layer sensitivity and mixed precision.
+ https://proceedings.mlr.press/v267/li25dd.html
+ [6] Output-Aware Rotation for INT2 KV-Cache Quantization (2026 preprint): post-W_O output error,
+ rotation. https://arxiv.org/abs/2608.02691
+ [7] Spend Bits Where Queries Look (2026 preprint): attention-preserving transforms.
+ https://arxiv.org/abs/2608.04074
+ [8] KV Cache Compression Through the Lens of Transform Coding (2026 preprint): AATC, cross terms and
+ attention-aware distortion. https://arxiv.org/abs/2608.14191
+ [9] Read What Matters (2026 preprint): query-adaptive key/value prefixes.
+ https://arxiv.org/abs/2610.11245
+ [10] Runtime-Certified Bounded-Error Quantized Attention (2026 preprint): error bounds.
+ https://arxiv.org/abs/2605.20868
+ [11] RefineKV (2026 preprint): query-adaptive compression using attention-error bounds.
+ https://arxiv.org/abs/2611.28171
+ [12] KV-COBRA (2026 preprint): bit-rank allocation. https://arxiv.org/abs/2609.24298
+ [13] KV Cache Compression via Attention Output Distortion Minimization (2026 indexed conference
+ summary; verify official record): https://jalammar.github.io/neurips_2026/p/153808/
+
+ Required novelty matrix
+ For each: fixed grids or variable rates; exact/linearized output distortion; signed cross term explicitly
+ controlled; K fixed and V conditioned on K error; causal anchor availability; full-cache vs isolated block;
+ encoder and decoder costs; artifacts. If any prior method is equivalent, stop novelty claim and either
+ prove a genuinely new generalization/causal result or pivot. Compare strongest supported official
+ implementation with matched physical bytes, and matched encoder budget. No invented comparisons.
+ Candidate novelty is deliberate signed cancellation via causal conditional code selection and a falsifiable
+ generalization mechanism, not the elementary identity or coordinate descent alone.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      25
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+
+
+
+
+ 06 | Experimental common protocol
+ M0 Qwen2.5-0.5B; M1 Qwen2.5-1.5B; M2 Llama-3.2-3B; M3 Qwen2.5-7B; M4 Llama-3.1-8B (access
+ dependent; pin model revision/license; substitute documented GQA family if unavailable). All weights
+ BF16 and fixed across arms. FP32 reference softmax on diagnostic traces, actual kernel precision in
+ deployment. Fit/dev: disjoint document hashes from C4 train and synthetic random key-value associative
+ lookup; 64/64 dev docs initially, 128–256 fit docs for optional anchor banks. Dedicated mechanism
+ holdout 128 docs from different shard. Final: WikiText-2 test perplexity, LongBench representative tasks,
+ RULER official tasks/context configs and multi-needle retrieval at 4k/8k/16k/32k; only supported context
+ lengths. Pin datasets, exact split and harness revision. No final test for anchor tuning; do not include
+ evaluation continuation as probe. Use 17/29/43 seeds (for sampling, task generation, deterministic ties);
+ paired bootstrap over document/task instances (10k resamples); stratify by family/context; report CIs and
+ worst-group outcomes. Use paired comparisons and Holm adjustment for secondary claims; pre-register
+ primary metric and one main contrast. Primary mechanism metric normalized attention-output MSE on
+ held-out future queries, pooled per document; primary downstream metric retrieval/task macro score at
+ same effective bytes. Secondary PPL, p95 attention error, code movement, cross term, query shift,
+ encoder milliseconds, TTFT, inter-token latency, tokens/s, peak/persistent bytes. Separate teacher-forced
+ and free-running. Record every run: config, seed, commit, model/data hashes, physical bits, sample-level
+ metrics, traces, runtime, status and failure reasons. Estimates are planning ranges; actual timings from
+ smoke tests supersede.
+
+ Local gates: suggested preregistration targets, not established results
+ A01 exact identity and code roundtrip error ≤1e-6 reference (float64 identities ≤1e-8). A02 causality test:
+ no future queries, no retained original sealed cache, matched baseline numerics. A03 cross-interaction
+ phenomenon robust across two small families on real traces; compare against matched total error not
+ merely negative cross term. A04 useful representational capacity: ridge/oracle gap and feasible discrete
+ gain justify pursuing. A05 same-grid solver: ≥10% relative heldout output MSE reduction vs strongest
+ separate same-grid fit, positive paired CI, no extra packed bytes. A06 causal transfer: ≥5% improvement
+ on future holdout, positive CI, no severe tail regression (>10% p95 error rise); placebo not equivalent.
+ A07 incremental dev noninferiority: ≤2% relative PPL increase and ≤1 pp generic dev drop vs matched
+ baseline, positive retrieval improvement target ≥2 pp, correct memory accounting. A08 novelty full audit
+ passed. A09 runtime pilot: encode overhead and peak memory measured, no hidden cache; target ≤10%
+ extra steady-state latency or justified quality/memory Pareto gain. A10 replication: per-family 3 seeds
+ and positive local CI; global KG_ALL additionally requires same direction in both families and positive
+ pooled primary CI. Thresholds must be frozen before corresponding comparisons; a failed gate is
+ recorded, not silently relaxed. If insufficient power, bounded rerun on more dev docs; no final-test tuning.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   26
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+
+
+
+
+ 07 | Wave 1: nine discovery job families
+ K01 CPU math, exact lattice and packing/mask tests; rerun toy, finite-difference validation, no-future
+ invariant. Outputs tests.json and toy_results.json. Gate A01. 0 GPU-h.
+ K02 M0 smoke; 2/3/4-bit RTN and KIVI-like causal cache at 512/2k, teacher forced and generation. 16
+ docs. Gate A02. 2–4 GPU-h. Depends K01.
+ K03 real traces M1/M2, 2/3/4-bit, 64 dev + 128 mechanism docs, K-only/V-only/joint perturbations, signed
+ interaction and conditional matched error, attention entropy and heads. Gate A03. 8–18 GPU-h. Depends
+ K02.
+ K04 capacity: continuous ridge and legal discrete search on M1/M2, fixed 32-token blocks, m=8/16/32,
+ compare rank/conditioning and oracle gap. Gate A04. 5–12 GPU-h. Depends K03.
+ K05 fixed-grid coordinate refinement vs RTN/separate/original-key-fit/direct joint fit, same
+ token/compute, 2-bit initially; λ grid limited as above. Gate A05. 10–22 GPU-h. Depends K02/K03/K04.
+ K06 causal-vs-oracle comparison: future queries unavailable at seal, shifted task/document/language,
+ shuffled target placebo, random and historical anchors. Same block and residual. Gate A06. 8–20 GPU-h.
+ Depends K05.
+ K07 incremental codec end-to-end M1/M2, 2k/8k retrieval and ordinary dev PPL, full background vs
+ isolated block, packed payload parity and memory leak checks. Gate A07. 10–24 GPU-h. Depends
+ K02/K05/K06.
+ K08 novelty audit independent from GPU; official full text/code and nearest competitor controls. Gate
+ A08. 0 GPU-h (optional baseline smoke budget in K12). Start now.
+ K09 M1/M2 replication across seeds and runtime pilot on target GPU, 2k/8k; profile prefill, seal overhead,
+ decode p95 and persistent bytes. Gates A09 and A10 separately per family. 8–20 GPU-h. Depends K07;
+ novelty not required to measure raw feasibility. Total 51–120 estimated GPU-h. All thresholds above are
+ provisional until preregistered. Raw outputs and gate reports required per shard.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                 27
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                         DUAL MASTER PLAN • V2
+
+
+
+
+ 08 | Wave 2: fourteen validation job families
+ K10 scale Qwen M3 at 2-bit and 3-bit, matched baseline, separate and AKV, seeds 17/29/43. 22–45
+ GPU-h. Gate A05/A06/A07/A08 plus Qwen A10. No need to wait Llama replication.
+ K11 scale Llama M4 analogous. 22–45 GPU-h. A05/A06/A07/A08 plus Llama A10. Independent of K10.
+ K12 strong baseline reproduction KIVI, KVQuant, CQ, AATC/OptR or closest available; match bytes/context
+ and record native configurations separately. 18–40 GPU-h. Baseline-only begins after K02; candidate
+ comparison requires A05/A06/A08. Use pinned code and report unsupported kernels separately.
+ K13 bitwidth/grid sensitivity on M1/M2, 2/3/4-bit; identical metadata, causal controls; M3/M4 after scale
+ artifact. 15–35 GPU-h. A05/A06/A08, no final test.
+ K14 mechanistic factorial: true target versus shuffled, unconditioned, projection loss, λ, direct joint
+ solver, controlled code-move budget. 10–24 GPU-h. A03/A04/A05; dev only, even if causal gate fails, for
+ negative evidence. Candidate expansion stopped if A06 fails.
+ K15 anchor design: 8/16/32 past probes, age, random/history and external bank, residual 64/128/256,
+ fixed bytes; 12–25 GPU-h. A04/A05/A06. Dev selection only.
+ K16 long-context and task-shift dev 8k/16k/32k/64k if supported, evaluate tail and causal transfer per
+ model, no oracle leakage. 15–36 GPU-h. A06/A07/A08 and corresponding K10 or K11 checkpoint/config.
+ K17 GQA conflict and post-W_O interaction, across heads, output projection cross-head cancellation; 8–18
+ GPU-h. A03/A04, use dev diagnostic traces; scale shard needs K10 or K11.
+ K18 optional robust anchor / tail loss if K06 or K16 exposes tail failure despite mean improvement; K06
+ terminal FAIL for tails may trigger bounded rescue. 8–18 GPU-h. A05 and documented tail failure; run a
+ bounded rescue on dev then repeat A06/A07. Do not auto-open final test.
+ K19 optional mixed precision if fixed 2-bit cannot reach dev quality Pareto: compare exact
+ byte-constrained allocation with KVTuner/random/uniform. 10–25 GPU-h. K13 and documented uniform
+ failure, A08; separately name variant.
+ K20 packed serving: compare same hardware/backend and physical cache, batch 1/4/8, 2k/8k/32k, 128
+ output tokens, 5 warmups + 30 synchronized repetitions; report encoding, TTFT, ITL p50/p95,
+ throughput, memory. 12–30 GPU-h. A02/A07/A09 and corresponding K10/K11. Kernel work may start
+ after K02, not quality claims. If unsupported, report only verified storage/quality.
+ K21 frozen final benchmark: all chosen variants, baseline, closest competitor; WikiText-2, LongBench,
+ RULER; holdout fixed before evaluation. 15–35 GPU-h. Require full gate set, selection closure (K12–K15
+ plus selected optional rescue), relevant scale and long-context dev pass, freeze artifact. Never use final
+ results to select codec.
+ K22 independent clean environment reproduction, one small + one scale configuration, exact
+ hashes/tolerances, causal availability and physical bytes audit. 8–20 GPU-h. K21.
+ K23 failure atlas and statistics; all negative results, tail plots, oracle-causal gap, latency-quality Pareto,
+ limitations, draft figures. 2–6 GPU-h. K21/K22; negative-only report allowed earlier when research
+ stopped. Total Wave 2 ~177–402 GPU-h (including conditional jobs), rough estimates. Combined
+ ~228–522 GPU-h; reserve 25% contingency and revise after K02.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                         28
+QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+
+
+
+
+ 09 | Research gate orchestration and handoff
+ Local gates release shards immediately, not an entire wave. Use job_graph.csv as authoritative
+ orchestration; all listed prerequisites AND, unless per-family rule specified. Implement gating status per
+ immutable artifact+config+family. Code preparation, baseline-only jobs and negative diagnostic jobs
+ explicitly separated from candidate validation. For expensive jobs, queue only passing shards; use smoke
+ profiling and time cap. Freeze final selection before opening final dataset. If an upstream gate later
+ invalidates a candidate, cancel queued descendants and mark completed descendants exploratory/stale;
+ retain all evidence. No cross-track dependencies with CDQ. Shared GPU pool may be budgeted but each
+ branch uses isolated source, artifacts and dataset provenance. Never report synthetic or planned results
+ as LLM findings.
+
+ Reviewer objections and decision tree
+ Novelty: AATC/ODM-KV/CQ may cover mechanism; full audit A08 mandatory. Same grid direct output
+ optimization may be equivalent; if so, paper needs a distinct causal algorithm or new scientific result,
+ otherwise stop. Causality: compare oracle and strictly causal, prove by execution audit that no future
+ query entered encoder. Theory: projection identity elementary; evidence must show it predicts
+ recoverable real error and generalizes. Systems: no added decode operations is not no added serving
+ cost; charge encoder and metadata. Robustness: shifted toy gains already weaker; quantify tails and
+ free-running drift. Statistical validity: document-cluster CIs, multiple seeds, independent test freeze. If
+ A05 fails, one solver rescue K04/K05 only. If A06 fails, K14/K17 negative diagnostics and bounded K18;
+ never scale main candidate until gate revalidated. If novelty fails, pause candidate runs; investigate
+ causal generalization theorem or stop. If runtime fails but accuracy improves, report honest Pareto and
+ attempt only one measured optimization. If no improvement across 2 families, stop main claim.
+
+ Workspace
+ Branch research/akv-cleanroom, no import from CDQ or existing repo solutions. modules:
+ src/attention_ref.py, codec.py, packed.py, causal_probes.py, solver.py, traces.py, eval.py, profile.py;
+ tests/test_math.py, test_causality.py, test_pack.py; configs/, manifests/, artifacts/, reports/, state/. Save
+ each run manifest with data/model revision, seed, commit, environment, code-grid, gate version, timings,
+ metric samples, byte accounting, and dependencies. Checkpoint every shard. Use root scheduler
+ instructions and schema. First actions: run K01, launch K08 review in parallel, implement K02 and
+ baseline harness; then unlock matching work as gates pass. Final paper narrative: signed interaction
+ discovery -> capacity limit -> causal code design -> comparative causal and systems results -> failure
+ conditions. Claims are hypotheses until supported. Prepare camera-ready-level reproducibility and
+ anonymous artifact separately.
+
+
+
+
+PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      29
+

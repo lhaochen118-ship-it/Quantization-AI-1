@@ -1,0 +1,18 @@
+OK   V31-CDQ-ALLEQ CDQ/job_graph.csv rows identical to job_graph_all.csv track=CDQ 
+OK   V31-CDQ-STATE state_template node set == CDQ graph node set and all PENDING 
+OK   V31-CDQ-PW1 01_CDQ/PRIORITY_WAVE1.csv == wave-1 subset of PRIORITY_ALL.csv 
+OK   V31-AKV-ALLEQ AKV/job_graph.csv rows identical to job_graph_all.csv track=AKV 
+OK   V31-AKV-STATE state_template node set == AKV graph node set and all PENDING 
+OK   V31-AKV-PW1 02_AKV/PRIORITY_WAVE1.csv == wave-1 subset of PRIORITY_ALL.csv 
+OK   V31-REQ-ALLEQ REQ/job_graph.csv rows identical to job_graph_all.csv track=REQ 
+OK   V31-REQ-STATE state_template node set == REQ graph node set and all PENDING 
+OK   V31-REQ-PW1 03_REQ/PRIORITY_WAVE1.csv == wave-1 subset of PRIORITY_ALL.csv 
+OK   V31-PALL-BASE PRIORITY_ALL.csv base columns identical to job_graph_all.csv 
+OK   V31-NOCROSS no cross-track dependency edges in job_graph_all.csv 
+OK   V31-COUNTS README/PRIORITY_POLICY counts: 148 nodes, 45/50/53, 69 families, 21 Type-1 (7/track), 36 Type-2 wave-1, 91 wave-2 
+OK   V31-REQ-DOTS DOT_1 ∪ DOT_2 == REQ job_graph (disjoint, rows identical) 
+OK   V31-REQ-GATEVIEW GATE_DOT_1_TO_DOT_2 lists exactly the direct wave1->wave2 edges with full prerequisites 
+OK   V02-ACYCLIC V0.2 job matrix acyclic, no missing parents, no duplicate ids 
+OK   V02-SAMEWAVE V0.2 has zero same-wave and zero backward-wave dependencies (70% rule satisfied by construction) 
+OK   V02-COUNTS 24 jobs (5/7/6/6) and 109 test cases; per-job test_case_count matches test-case CSV 
+OK   V02-PDF-CSV V0.2 PDF §3 dependency table == RESEARCH_JOB_MATRIX_V0.2.csv dependencies 

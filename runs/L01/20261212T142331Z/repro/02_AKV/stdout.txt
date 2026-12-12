@@ -1,0 +1,12 @@
+{'regime': 'correlated', 'bits': 2, 'split': 'heldout', 'method': 'coupled', 'mean_mse': 0.011500000548004409, 'mean_relative_mse': 0.6332392486281692, 'wins_vs_rtn': 30, 'mean_cross': -0.005557576776608454}
+{'regime': 'correlated', 'bits': 2, 'split': 'shifted', 'method': 'coupled', 'mean_mse': 0.08957524638262013, 'mean_relative_mse': 0.9240809338676146, 'wins_vs_rtn': 26, 'mean_cross': -0.01701543777529801}
+{'regime': 'correlated', 'bits': 3, 'split': 'heldout', 'method': 'coupled', 'mean_mse': 0.0021152304087343364, 'mean_relative_mse': 0.6620408885934369, 'wins_vs_rtn': 30, 'mean_cross': -0.0009360227634374256}
+{'regime': 'correlated', 'bits': 3, 'split': 'shifted', 'method': 'coupled', 'mean_mse': 0.01686601527918166, 'mean_relative_mse': 0.956276257429922, 'wins_vs_rtn': 22, 'mean_cross': -0.0025599697558524267}
+{'regime': 'correlated', 'bits': 4, 'split': 'heldout', 'method': 'coupled', 'mean_mse': 0.0004697215591959656, 'mean_relative_mse': 0.6532721469804402, 'wins_vs_rtn': 30, 'mean_cross': -0.000216665179535608}
+{'regime': 'correlated', 'bits': 4, 'split': 'shifted', 'method': 'coupled', 'mean_mse': 0.003794907519318409, 'mean_relative_mse': 0.9523126313318178, 'wins_vs_rtn': 21, 'mean_cross': -0.0006163049532630933}
+{'regime': 'independent', 'bits': 2, 'split': 'heldout', 'method': 'coupled', 'mean_mse': 0.00868592436028655, 'mean_relative_mse': 0.615822176960593, 'wins_vs_rtn': 30, 'mean_cross': -0.005288142774866831}
+{'regime': 'independent', 'bits': 2, 'split': 'shifted', 'method': 'coupled', 'mean_mse': 0.07301065236237753, 'mean_relative_mse': 0.8890767872540306, 'wins_vs_rtn': 30, 'mean_cross': -0.017648240131665605}
+{'regime': 'independent', 'bits': 3, 'split': 'heldout', 'method': 'coupled', 'mean_mse': 0.00157758602158898, 'mean_relative_mse': 0.6459714736348778, 'wins_vs_rtn': 30, 'mean_cross': -0.0010087653172313562}
+{'regime': 'independent', 'bits': 3, 'split': 'shifted', 'method': 'coupled', 'mean_mse': 0.01322976584724419, 'mean_relative_mse': 0.9166547794424639, 'wins_vs_rtn': 23, 'mean_cross': -0.0030172648445693784}
+{'regime': 'independent', 'bits': 4, 'split': 'heldout', 'method': 'coupled', 'mean_mse': 0.0003349329980565263, 'mean_relative_mse': 0.6214638779486715, 'wins_vs_rtn': 30, 'mean_cross': -0.00019449378450690755}
+{'regime': 'independent', 'bits': 4, 'split': 'shifted', 'method': 'coupled', 'mean_mse': 0.0030858864302917054, 'mean_relative_mse': 0.9125673191330587, 'wins_vs_rtn': 30, 'mean_cross': -0.0005647992394879531}

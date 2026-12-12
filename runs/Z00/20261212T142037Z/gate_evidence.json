@@ -1,0 +1,53 @@
+{
+ "job_id": "Z00",
+ "gate": "G0 \u2014 archive integrity",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-Z00-01",
+   "desc": "repo identity pinned (url, branch, commit, tree, blob SHA, size)",
+   "passed": true
+  },
+  {
+   "id": "TC-Z00-02",
+   "desc": "zip CRC test passes; sha256 + size recorded",
+   "passed": true
+  },
+  {
+   "id": "TC-Z00-03",
+   "desc": "fresh extraction, every file hashed, nested archives listed, internal manifest matches",
+   "passed": true
+  },
+  {
+   "id": "TC-Z00-04",
+   "desc": "handoff completeness audited; missing files explicitly listed",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "files_inventoried": 43,
+  "missing_classes": [
+   "handoff_report",
+   "findings",
+   "decisions",
+   "research_state",
+   "next_actions",
+   "gate_evidence_ledger",
+   "run_manifests"
+  ],
+  "internal_manifest": {
+   "listed": 37,
+   "mismatch": [],
+   "unlisted_in_zip": []
+  }
+ },
+ "rationale": "ZIP CRC + sha256 + immutable extraction + internal manifest check. Missing handoff classes are listed, not a gate failure (V0.2: 'missing artifacts are listed').",
+ "artifact_sha256": {
+  "archive_manifest.json": "849e9a76b9d5b2d5a5e7fb829439023cedda5a84e6fe87fb10b6f9af8dd4f2bc",
+  "source_inventory.csv": "b20caee948491ad25e062c1a9814e0df259cdf52a8ce4bf938962e5f884f90c1",
+  "missing_artifacts.md": "99022e81f7c90b16ec9009989927e86d353c141096a1c31e5b2e599c86b426a4"
+ },
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:20:38Z"
+}

@@ -1,0 +1,26 @@
+{
+  "0": {
+    "native": 2.084816745218909,
+    "reweight_gain": 0.11471556104753786,
+    "exchange_gain": 0.14505834667981804,
+    "exchange_increment": 0.030342785632280177,
+    "student_gain": 0.0,
+    "swap_rate": 0.09766666666666667
+  },
+  "0.5": {
+    "native": 2.087552829694462,
+    "reweight_gain": 0.12303030871134224,
+    "exchange_gain": 0.19217447773774957,
+    "exchange_increment": 0.0691441690264073,
+    "student_gain": 0.0,
+    "swap_rate": 0.24033333333333334
+  },
+  "0.9": {
+    "native": 2.359308603420761,
+    "reweight_gain": 0.12525269794830102,
+    "exchange_gain": 0.3184022468872961,
+    "exchange_increment": 0.19314954893899514,
+    "student_gain": 0.002109841876248042,
+    "swap_rate": 0.6335000000000001
+  }
+}

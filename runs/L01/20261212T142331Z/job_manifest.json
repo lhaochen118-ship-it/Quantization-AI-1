@@ -1,0 +1,160 @@
+{
+ "job_id": "L01",
+ "dependencies": [
+  "W0-01 Z00 (G0 PASS, runs/Z00/20261212T142037Z)"
+ ],
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "config": {
+  "job": "W1-07 L01",
+  "gate": "L0",
+  "test_cases": [
+   "TC-L01-01",
+   "TC-L01-02",
+   "TC-L01-03",
+   "TC-L01-04"
+  ],
+  "toy_rerun": "cp toy_reference.py -> scratch; python -I toy_reference.py; compare sha256 to archived toy_results.json",
+  "scripts": [
+   "scripts/verify_toy_claims.py",
+   "scripts/build_l01_ledger.py",
+   "(Z02) scripts/finalize_gates.py"
+  ],
+  "bootstrap": {
+   "resamples": 10000,
+   "seed": 0,
+   "unit": "toy seed"
+  },
+  "spec_version": "L01-SPEC-1.0",
+  "target_compute_for_specs": "Kaggle T4x2, fp16, ~12h sessions"
+ },
+ "config_hash": "2aa5b75c41f8411cb68811be08cc732dc0b73f1a86443fbaa45901cec37d0504",
+ "inputs": [
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/plan.md",
+   "sha256": "f17b311ce63ff6e6028a1c89fec06ba3f565cebd8086cfa0bbb0ac21613eefa8",
+   "bytes": 46135
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/toy_reference.py",
+   "sha256": "32ab3217c638cab783995756a66972551ed4fdef34dc6f04282fac7a476768b4",
+   "bytes": 2003
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/toy_results.json",
+   "sha256": "1cb5e3152fde9454ac8888b9596b180ced05a51aa751ce22f3bdef74ece0e8cb",
+   "bytes": 5520
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/PROMPT_TIEP_TUC.md",
+   "sha256": "1f62103d54c42828c7856e6ae6902be8da7092e82743c6b48cead3113200c57b",
+   "bytes": 1566
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/job_graph.csv",
+   "sha256": "1ee534197fa1713483808c7e0e6d9e67e7884eabd25ea246fa4eb5370dca2922",
+   "bytes": 5997
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/plan.md",
+   "sha256": "b0107c0f677a56fdc9bb0295f452ca9885e924becc735d09111b454c030927c7",
+   "bytes": 26862
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/toy_reference.py",
+   "sha256": "ff2755097e440c8b8c61d4b819a118e837dd86318a1e062639b89ee3c9fdc495",
+   "bytes": 3614
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/toy_results.json",
+   "sha256": "7f077cdc3c909a3de7bc1590a04a1b6105e71b191f35a76dabe9b5baec76fd15",
+   "bytes": 688599
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/PROMPT_TIEP_TUC.md",
+   "sha256": "67c99f41648d669e37c0c7ab6ae152a4b8e449d6a51f791e58ba316a5c770644",
+   "bytes": 1439
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/job_graph.csv",
+   "sha256": "d614831b4630ec3053c25ca7d8f30f6c42fa7681a4eb904ce7d2953a18720736",
+   "bytes": 6105
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/plan.md",
+   "sha256": "4f247ea208f7f98867ee43b912b42e8152c1820364ca66a0d3370d16b0d5d8be",
+   "bytes": 29175
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/toy_reference.py",
+   "sha256": "bd3fd2202700332383e975299a8d925987c8f24973cc720a5fb2c190788a5886",
+   "bytes": 3541
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/toy_results.json",
+   "sha256": "f5208f44526245cb3d02317ee903ebfcd9addeca4723f36f7888bab1d74a15d9",
+   "bytes": 19116
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/PROMPT_TIEP_TUC.md",
+   "sha256": "d7eed4416c3a5bee6f308be481f65ace46524fe87eb812ec9d5d6b234af1f364",
+   "bytes": 1351
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/job_graph.csv",
+   "sha256": "dc8dfcabe3895b39dca7e9ea700e30ffa4f6683abe71bd125412d1323dcf07ed",
+   "bytes": 6345
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/README.md",
+   "sha256": "66bf2be1ec553bb1c69671f7c9c2f3c45274d369b9b12df847506f9530680463",
+   "bytes": 2094
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/ORCHESTRATION.md",
+   "sha256": "f8134b1a35bf59310373356c3cde0146684674d2aa9e92c36424b53c8417ee85",
+   "bytes": 11994
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/Quantization_Triple_Independent_Research_Master_Plan_V3.pdf",
+   "sha256": "df44caf3b9ec9fbc0723f88cd7c38fd8839644bab57356bcb856c563bb6e8d70",
+   "bytes": 269709
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/RESEARCH_JOB_MATRIX_V0.2.csv",
+   "sha256": "82347abf8d20eb6e06213d04c11000aed991c7788b2894857828cc21873df098",
+   "bytes": 8796
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/RESEARCH_TEST_CASES_V0.2.csv",
+   "sha256": "ede5ad5d18d5ae76f46372faf8bc9bb4781be9183463546127bbb85381b9c9f2",
+   "bytes": 21643
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/Quantization_AI_Agent_Execution_Plan_V0.2.pdf",
+   "sha256": "b9cba598dd5247da347813e119aacdf1a4b7fd3ad823cf8f0230df56a57d2125",
+   "bytes": 130841
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/gate_evidence.json",
+   "sha256": "fac194c59a621fccd0649b3b0a45eabf5a6ba79f6e4e44dba58e709f9245fa43",
+   "bytes": 1528
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/source_inventory.csv",
+   "sha256": "b20caee948491ad25e062c1a9814e0df259cdf52a8ce4bf938962e5f884f90c1",
+   "bytes": 9068
+  }
+ ],
+ "environment": {
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "pdftotext": "24.02.0 (poppler)",
+  "interpreter_flags": "-I (isolated); scripts run from scratch cwd",
+  "gpu": "none (CPU-only job)",
+  "torch": "not used"
+ },
+ "created_utc": "2026-12-12T14:36:00Z",
+ "model_data_hashes": "none used (CPU toy only)",
+ "preregistration_spec_sha256": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06"
+}

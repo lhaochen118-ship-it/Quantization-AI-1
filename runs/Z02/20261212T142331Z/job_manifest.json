@@ -1,0 +1,299 @@
+{
+ "job_id": "Z02",
+ "dependencies": [
+  "W0-01 Z00 (G0 PASS, runs/Z00/20261212T142037Z)"
+ ],
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "config": {
+  "job": "W1-01 Z02",
+  "gate": "G0R",
+  "test_cases": [
+   "TC-Z02-01",
+   "TC-Z02-02",
+   "TC-Z02-03",
+   "TC-Z02-04"
+  ],
+  "scripts": [
+   "scripts/dag_audit.py",
+   "scripts/build_z02.py",
+   "scripts/finalize_gates.py",
+   "scripts/pdf_coverage_check.py"
+  ],
+  "toy_rerun": "python -I toy_reference.py in scratch copy (outputs stored in runs/L01/20261212T142331Z/repro)",
+  "unit_test_rerun": "python -I, sys.path=scratch copy; test_scheduler + test_priority_scheduler"
+ },
+ "config_hash": "21fbebf590ec9397658957b8bae670d435d5312002733750a6d94eb8b93d4278",
+ "inputs": [
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/test_priority_scheduler.py",
+   "sha256": "e2183a367abb7b1d2a72085ffe351e4617f4c8903cd5a28204036347b543d95a",
+   "bytes": 1524
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/scheduler_reference.py",
+   "sha256": "05ba97c040b3e92e24be3780ad4d2b92405c0ec6f4af923e5754fd575f7e9b83",
+   "bytes": 3447
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/Quantization_Triple_Independent_Research_Master_Plan_V3.pdf",
+   "sha256": "df44caf3b9ec9fbc0723f88cd7c38fd8839644bab57356bcb856c563bb6e8d70",
+   "bytes": 269709
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/MANIFEST_SHA256.txt",
+   "sha256": "797670c144ba05fe4475506ec2664350c576de6586bdbc43dd02f44ae3da4fd5",
+   "bytes": 3312
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/README.md",
+   "sha256": "66bf2be1ec553bb1c69671f7c9c2f3c45274d369b9b12df847506f9530680463",
+   "bytes": 2094
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/state_template.json",
+   "sha256": "c06dd672f7e7ce87744f7da9f4aa27830a42e87b6fe103bed198526de874a345",
+   "bytes": 17742
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/priority_scheduler_test_log.txt",
+   "sha256": "ef933df93a862aeca6e23c6970a5bc2f0f2b64be945d2a8ce2b7d396c7dea91a",
+   "bytes": 1714
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/priority_scheduler.py",
+   "sha256": "1212b08c5c24df2cebe4aafea2aa027c9ee827fd1aeaada0033a8053556d9a34",
+   "bytes": 2210
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/job_graph_all.csv",
+   "sha256": "9b7e735db82b043b7228c27dde9465c2371814b833a1e086b8f722a75a243547",
+   "bytes": 18325
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/test_scheduler.py",
+   "sha256": "2b0f39ac023a33a9d7f9bc79e3c36a6009bd021a5f6d58fa45ab0ed24d53b079",
+   "bytes": 3570
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/ORCHESTRATION.md",
+   "sha256": "f8134b1a35bf59310373356c3cde0146684674d2aa9e92c36424b53c8417ee85",
+   "bytes": 11994
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/gate_evidence_schema.json",
+   "sha256": "0c09da9c8ac6bc0f0d2122028071fcbfe8cfd923439c0702eb1892361758602c",
+   "bytes": 1469
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/scheduler_test_log.txt",
+   "sha256": "b7ea1ec4c0836bb6cde26b382d245fce83404229c9dfe293f7546342d7ada90f",
+   "bytes": 1183
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/PRIORITY_ALL.csv",
+   "sha256": "c2bd07b1f4593a3368b202a50eff50ec4f4d1de43d0ec6890ca6ad938c17bf66",
+   "bytes": 44212
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/PRIORITY_POLICY.md",
+   "sha256": "824128b68200bc8900398cee476fa863354c107aa35fad26aab8c5ce2d3f012a",
+   "bytes": 5414
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/PROMPT_KHOI_TAO_BA_AGENT.md",
+   "sha256": "9aa708953a8aa9a9d9cf399ece68fd4d29dc5dda152387011771fe19b60106b2",
+   "bytes": 2004
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/PROMPT_TIEP_TUC.md",
+   "sha256": "1f62103d54c42828c7856e6ae6902be8da7092e82743c6b48cead3113200c57b",
+   "bytes": 1566
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/toy_results.json",
+   "sha256": "1cb5e3152fde9454ac8888b9596b180ced05a51aa751ce22f3bdef74ece0e8cb",
+   "bytes": 5520
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/job_graph.csv",
+   "sha256": "1ee534197fa1713483808c7e0e6d9e67e7884eabd25ea246fa4eb5370dca2922",
+   "bytes": 5997
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/PRIORITY_WAVE1.csv",
+   "sha256": "c71cb842bc14b725a6027601dd2c510f3bf012cd50fe2682455e0dd09e7d8d7c",
+   "bytes": 5366
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/plan.md",
+   "sha256": "f17b311ce63ff6e6028a1c89fec06ba3f565cebd8086cfa0bbb0ac21613eefa8",
+   "bytes": 46135
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/toy_reference.py",
+   "sha256": "32ab3217c638cab783995756a66972551ed4fdef34dc6f04282fac7a476768b4",
+   "bytes": 2003
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/PROMPT_TIEP_TUC.md",
+   "sha256": "d7eed4416c3a5bee6f308be481f65ace46524fe87eb812ec9d5d6b234af1f364",
+   "bytes": 1351
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/toy_results.json",
+   "sha256": "f5208f44526245cb3d02317ee903ebfcd9addeca4723f36f7888bab1d74a15d9",
+   "bytes": 19116
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/KE_HOACH_HAI_DOT.md",
+   "sha256": "103fe1acbe6713a1cc89069ba6e58be6891440e17629a39cdfb5dcd5ea63f624",
+   "bytes": 1631
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/GATE_DOT_1_TO_DOT_2.csv",
+   "sha256": "ba41dcc2810793c1f7991c837a3e48eb9ac48142ac1050f0f740e38f2ab279f1",
+   "bytes": 3488
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/job_graph.csv",
+   "sha256": "dc8dfcabe3895b39dca7e9ea700e30ffa4f6683abe71bd125412d1323dcf07ed",
+   "bytes": 6345
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/PRIORITY_WAVE1.csv",
+   "sha256": "3780faf8231a94cae130d32d7e1b63e1edc34506634e2fad34519cb6199e4515",
+   "bytes": 6085
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/plan.md",
+   "sha256": "4f247ea208f7f98867ee43b912b42e8152c1820364ca66a0d3370d16b0d5d8be",
+   "bytes": 29175
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/DOT_1_JOBS.csv",
+   "sha256": "56f4b499ea0572ad5fea16d2d4d419ed3c608f0a4247dd10b487a65dcec85b02",
+   "bytes": 2487
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/DOT_2_JOBS.csv",
+   "sha256": "3fe845f690105a4b8d5a212ec78351b226a596a659bd2cff3f4ed6723985d0b3",
+   "bytes": 3919
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/toy_reference.py",
+   "sha256": "bd3fd2202700332383e975299a8d925987c8f24973cc720a5fb2c190788a5886",
+   "bytes": 3541
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/PROMPT_TIEP_TUC.md",
+   "sha256": "67c99f41648d669e37c0c7ab6ae152a4b8e449d6a51f791e58ba316a5c770644",
+   "bytes": 1439
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/toy_results.json",
+   "sha256": "7f077cdc3c909a3de7bc1590a04a1b6105e71b191f35a76dabe9b5baec76fd15",
+   "bytes": 688599
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/job_graph.csv",
+   "sha256": "d614831b4630ec3053c25ca7d8f30f6c42fa7681a4eb904ce7d2953a18720736",
+   "bytes": 6105
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/PRIORITY_WAVE1.csv",
+   "sha256": "3cf35e830753328b2a8690d812fb720a08a2cfc7e7d8f16c4096a05d07a20637",
+   "bytes": 6108
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/plan.md",
+   "sha256": "b0107c0f677a56fdc9bb0295f452ca9885e924becc735d09111b454c030927c7",
+   "bytes": 26862
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/toy_reference.py",
+   "sha256": "ff2755097e440c8b8c61d4b819a118e837dd86318a1e062639b89ee3c9fdc495",
+   "bytes": 3614
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/RESEARCH_JOB_MATRIX_V0.2.csv",
+   "sha256": "82347abf8d20eb6e06213d04c11000aed991c7788b2894857828cc21873df098",
+   "bytes": 8796
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/Quantization_AI_Agent_Execution_Plan_V0.2.pdf",
+   "sha256": "b9cba598dd5247da347813e119aacdf1a4b7fd3ad823cf8f0230df56a57d2125",
+   "bytes": 130841
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/README_V0.2.md",
+   "sha256": "99ec6cb980e8e774af5880801f02734730c4f25b1286593aff88139509c08710",
+   "bytes": 720
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/AGENT_EXECUTION_INSTRUCTIONS_V0.2.md",
+   "sha256": "a3a1df2747aa848101f093e23cb2e409c54662c9bb4f023c1ec4c65e3d2affcc",
+   "bytes": 3651
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/extracted_snapshot/Quantization_AI_Agent_Execution_Plan_V0.2_Package/RESEARCH_TEST_CASES_V0.2.csv",
+   "sha256": "ede5ad5d18d5ae76f46372faf8bc9bb4781be9183463546127bbb85381b9c9f2",
+   "bytes": 21643
+  },
+  {
+   "path": "README.md",
+   "sha256": "48dad52ac335d1a9ae530c6cae38ef804472290f262be7477cc2989e826ad3a7",
+   "bytes": 19
+  },
+  {
+   "path": "KE_HOACH_TRIEN_KHAI_V0.2.md",
+   "sha256": "0c87a9f821a6bfcdb5920d0b182cc8a678182a8af2e216ae25ba9e1ff891033a",
+   "bytes": 6470
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/archive_manifest.json",
+   "sha256": "849e9a76b9d5b2d5a5e7fb829439023cedda5a84e6fe87fb10b6f9af8dd4f2bc",
+   "bytes": 9453
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/source_inventory.csv",
+   "sha256": "b20caee948491ad25e062c1a9814e0df259cdf52a8ce4bf938962e5f884f90c1",
+   "bytes": 9068
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/missing_artifacts.md",
+   "sha256": "99022e81f7c90b16ec9009989927e86d353c141096a1c31e5b2e599c86b426a4",
+   "bytes": 2235
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/Z00_GATE.md",
+   "sha256": "0cd7039a0ca708dd939d1f2f266ae0bcf1f24ac15b3e2efc352b50af79eab97a",
+   "bytes": 632
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/gate_evidence.json",
+   "sha256": "fac194c59a621fccd0649b3b0a45eabf5a6ba79f6e4e44dba58e709f9245fa43",
+   "bytes": 1528
+  },
+  {
+   "path": "runs/Z00/20261212T142037Z/job_manifest.json",
+   "sha256": "7608ab5d24dc72e4a672ea3b7ef21db34413cbcaebda24ae4b6034e03c1f7853",
+   "bytes": 682
+  },
+  {
+   "path": "runs/L01/20261212T142331Z/repro/toy_claim_verification.json",
+   "sha256": "fc4737b881d3a0a1a3e1a3678989d01b06ec7961afe8738378db7649b367d45d",
+   "bytes": 23290
+  }
+ ],
+ "environment": {
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "pdftotext": "24.02.0 (poppler)",
+  "interpreter_flags": "-I (isolated); scripts run from scratch cwd",
+  "gpu": "none (CPU-only job)",
+  "torch": "not used"
+ },
+ "created_utc": "2026-12-12T14:36:00Z",
+ "note": "input runs/L01/.../repro/toy_claim_verification.json is a sibling artifact of the parallel L01 run (same stamp), used for ledger claim values"
+}

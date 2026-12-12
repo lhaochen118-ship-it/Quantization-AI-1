@@ -1,0 +1,8 @@
+# never commit credentials
+.kaggle*/
+*.token
+kaggle.json
+__pycache__/
+*.pyc
+runs/**/extracted_snapshot/
+kaggle/build/

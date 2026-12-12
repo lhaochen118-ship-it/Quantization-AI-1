@@ -1,0 +1,4163 @@
+{
+ "job_id": "Z02",
+ "generated_utc": "2026-12-12T14:30:30Z",
+ "inputs_sha256": {
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/job_graph_all.csv": "9b7e735db82b043b7228c27dde9465c2371814b833a1e086b8f722a75a243547",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/PRIORITY_ALL.csv": "c2bd07b1f4593a3368b202a50eff50ec4f4d1de43d0ec6890ca6ad938c17bf66",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/state_template.json": "c06dd672f7e7ce87744f7da9f4aa27830a42e87b6fe103bed198526de874a345",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/job_graph.csv": "1ee534197fa1713483808c7e0e6d9e67e7884eabd25ea246fa4eb5370dca2922",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/01_CDQ/PRIORITY_WAVE1.csv": "c71cb842bc14b725a6027601dd2c510f3bf012cd50fe2682455e0dd09e7d8d7c",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/job_graph.csv": "d614831b4630ec3053c25ca7d8f30f6c42fa7681a4eb904ce7d2953a18720736",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/02_AKV/PRIORITY_WAVE1.csv": "3cf35e830753328b2a8690d812fb720a08a2cfc7e7d8f16c4096a05d07a20637",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/job_graph.csv": "dc8dfcabe3895b39dca7e9ea700e30ffa4f6683abe71bd125412d1323dcf07ed",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/PRIORITY_WAVE1.csv": "3780faf8231a94cae130d32d7e1b63e1edc34506634e2fad34519cb6199e4515",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/DOT_1_JOBS.csv": "56f4b499ea0572ad5fea16d2d4d419ed3c608f0a4247dd10b487a65dcec85b02",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/DOT_2_JOBS.csv": "3fe845f690105a4b8d5a212ec78351b226a596a659bd2cff3f4ed6723985d0b3",
+  "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst/03_REQ/GATE_DOT_1_TO_DOT_2.csv": "ba41dcc2810793c1f7991c837a3e48eb9ac48142ac1050f0f740e38f2ab279f1",
+  "Quantization_AI_Agent_Execution_Plan_V0.2_Package/RESEARCH_JOB_MATRIX_V0.2.csv": "82347abf8d20eb6e06213d04c11000aed991c7788b2894857828cc21873df098",
+  "Quantization_AI_Agent_Execution_Plan_V0.2_Package/RESEARCH_TEST_CASES_V0.2.csv": "ede5ad5d18d5ae76f46372faf8bc9bb4781be9183463546127bbb85381b9c9f2",
+  "/home/user/Quantization-AI-1/runs/Z00/20261212T142037Z/gate_evidence.json": "fac194c59a621fccd0649b3b0a45eabf5a6ba79f6e4e44dba58e709f9245fa43"
+ },
+ "consistency_checks": [
+  {
+   "id": "V31-CDQ-ALLEQ",
+   "desc": "CDQ/job_graph.csv rows identical to job_graph_all.csv track=CDQ",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-CDQ-STATE",
+   "desc": "state_template node set == CDQ graph node set and all PENDING",
+   "passed": true,
+   "detail": {
+    "state_only": [],
+    "graph_only": []
+   }
+  },
+  {
+   "id": "V31-CDQ-PW1",
+   "desc": "01_CDQ/PRIORITY_WAVE1.csv == wave-1 subset of PRIORITY_ALL.csv",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-AKV-ALLEQ",
+   "desc": "AKV/job_graph.csv rows identical to job_graph_all.csv track=AKV",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-AKV-STATE",
+   "desc": "state_template node set == AKV graph node set and all PENDING",
+   "passed": true,
+   "detail": {
+    "state_only": [],
+    "graph_only": []
+   }
+  },
+  {
+   "id": "V31-AKV-PW1",
+   "desc": "02_AKV/PRIORITY_WAVE1.csv == wave-1 subset of PRIORITY_ALL.csv",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-REQ-ALLEQ",
+   "desc": "REQ/job_graph.csv rows identical to job_graph_all.csv track=REQ",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-REQ-STATE",
+   "desc": "state_template node set == REQ graph node set and all PENDING",
+   "passed": true,
+   "detail": {
+    "state_only": [],
+    "graph_only": []
+   }
+  },
+  {
+   "id": "V31-REQ-PW1",
+   "desc": "03_REQ/PRIORITY_WAVE1.csv == wave-1 subset of PRIORITY_ALL.csv",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-PALL-BASE",
+   "desc": "PRIORITY_ALL.csv base columns identical to job_graph_all.csv",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-NOCROSS",
+   "desc": "no cross-track dependency edges in job_graph_all.csv",
+   "passed": true,
+   "detail": []
+  },
+  {
+   "id": "V31-COUNTS",
+   "desc": "README/PRIORITY_POLICY counts: 148 nodes, 45/50/53, 69 families, 21 Type-1 (7/track), 36 Type-2 wave-1, 91 wave-2",
+   "passed": true,
+   "detail": {
+    "nodes": 148,
+    "per_track": [
+     45,
+     50,
+     53
+    ],
+    "families": [
+     23,
+     23,
+     23
+    ],
+    "type1": 21,
+    "type2_wave1": 36,
+    "wave1": 57,
+    "wave2": 91
+   }
+  },
+  {
+   "id": "V31-REQ-DOTS",
+   "desc": "DOT_1 ∪ DOT_2 == REQ job_graph (disjoint, rows identical)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V31-REQ-GATEVIEW",
+   "desc": "GATE_DOT_1_TO_DOT_2 lists exactly the direct wave1->wave2 edges with full prerequisites",
+   "passed": true,
+   "detail": {
+    "missing": [],
+    "extra": []
+   }
+  },
+  {
+   "id": "V02-ACYCLIC",
+   "desc": "V0.2 job matrix acyclic, no missing parents, no duplicate ids",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V02-SAMEWAVE",
+   "desc": "V0.2 has zero same-wave and zero backward-wave dependencies (70% rule satisfied by construction)",
+   "passed": true,
+   "detail": null
+  },
+  {
+   "id": "V02-COUNTS",
+   "desc": "24 jobs (5/7/6/6) and 109 test cases; per-job test_case_count matches test-case CSV",
+   "passed": true,
+   "detail": {
+    "jobs": 24,
+    "wave_counts": {
+     "0": 5,
+     "1": 7,
+     "2": 6,
+     "3": 6
+    },
+    "test_cases": 109
+   }
+  },
+  {
+   "id": "V02-PDF-CSV",
+   "desc": "V0.2 PDF §3 dependency table == RESEARCH_JOB_MATRIX_V0.2.csv dependencies",
+   "passed": true,
+   "detail": {
+    "parsed_rows": 24
+   }
+  }
+ ],
+ "v3_1": {
+  "graphs": {
+   "CDQ": {
+    "node_count": 45,
+    "edge_count": 110,
+    "duplicate_ids": [],
+    "missing_parents": [],
+    "external_parents_resolved_elsewhere": [],
+    "acyclic": true,
+    "nodes_in_cycles": [],
+    "roots": [
+     "E01",
+     "CN"
+    ],
+    "sinks": [
+     "E23"
+    ],
+    "longest_path_edges": 13,
+    "same_wave_edges": 73,
+    "backward_wave_edges": 0,
+    "topological_order": [
+     "E01",
+     "CN",
+     "E02",
+     "E03_Q",
+     "E03_L",
+     "E13B_Q",
+     "E13B_L",
+     "E04_Q",
+     "E05",
+     "E04_L",
+     "E06",
+     "E07",
+     "E08_Q",
+     "E08_L",
+     "E12_Q",
+     "E14_Q",
+     "E15_Q",
+     "E12_L",
+     "E14_L",
+     "E15_L",
+     "E09_Q",
+     "E09_L",
+     "E19_Q",
+     "E18_Q",
+     "E19_L",
+     "E18_L",
+     "CG_Q",
+     "CG_L",
+     "E10",
+     "E13_Q",
+     "CG_ALL",
+     "E11",
+     "E13_L",
+     "E12S_Q",
+     "E16_Q",
+     "E17_Q",
+     "E20_Q",
+     "E12S_L",
+     "E16_L",
+     "E17_L",
+     "E20_L",
+     "CFREEZE",
+     "E21",
+     "E22",
+     "E23"
+    ],
+    "experiment_families": [
+     "E01",
+     "E02",
+     "E03",
+     "E04",
+     "E05",
+     "E06",
+     "E07",
+     "E08",
+     "E09",
+     "E10",
+     "E11",
+     "E12",
+     "E13",
+     "E14",
+     "E15",
+     "E16",
+     "E17",
+     "E18",
+     "E19",
+     "E20",
+     "E21",
+     "E22",
+     "E23"
+    ],
+    "experiment_family_count": 23,
+    "wave_counts": {
+     "1": 17,
+     "2": 28
+    },
+    "kind_counts": {
+     "baseline": 2,
+     "conditional": 4,
+     "diagnostic": 6,
+     "experiment": 27,
+     "freeze": 1,
+     "gate": 4,
+     "report": 1
+    },
+    "priority_wave1_view": {
+     "node_count": 17,
+     "edge_count": 31,
+     "duplicate_ids": [],
+     "missing_parents": [],
+     "external_parents_resolved_elsewhere": [],
+     "acyclic": true,
+     "nodes_in_cycles": [],
+     "roots": [
+      "E01",
+      "CN"
+     ],
+     "sinks": [
+      "CG_ALL",
+      "E04_L",
+      "E04_Q"
+     ],
+     "longest_path_edges": 8,
+     "same_wave_edges": 31,
+     "backward_wave_edges": 0,
+     "topological_order": [
+      "E01",
+      "CN",
+      "E02",
+      "E03_Q",
+      "E03_L",
+      "E04_Q",
+      "E05",
+      "E04_L",
+      "E06",
+      "E07",
+      "E08_Q",
+      "E08_L",
+      "E09_Q",
+      "E09_L",
+      "CG_Q",
+      "CG_L",
+      "CG_ALL"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "E01",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [],
+      "release_criteria": "Math/unit/roundtrip checks pass",
+      "job": "CPU tests",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E02",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "E01"
+      ],
+      "release_criteria": "Smoke parity, valid splits, finite losses",
+      "job": "M0 smoke",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "CN",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "all",
+      "prerequisites": [],
+      "release_criteria": "Full-text/code novelty audit; no unresolved equivalent method",
+      "job": "Independent novelty audit",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E03_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E02"
+      ],
+      "release_criteria": "Conditional contrast damage beyond matched RMSE/margin; dedicated mechanism holdout",
+      "job": "Small-family trace",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E04_Q",
+      "wave": 1,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "E03_Q"
+      ],
+      "release_criteria": "Intervention protocol valid; result can be negative",
+      "job": "Matched-RMS restoration",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [
+       "E06",
+       "E07",
+       "CN"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E03_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E02"
+      ],
+      "release_criteria": "Conditional contrast damage beyond matched RMSE/margin; dedicated mechanism holdout",
+      "job": "Small-family trace",
+      "priority_type": 2,
+      "dispatch_stage": "secondary_family_entry",
+      "additional_dispatch_pass": [
+       "E06",
+       "E07",
+       "CN"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E04_L",
+      "wave": 1,
+      "kind": "diagnostic",
+      "scope": "L",
+      "prerequisites": [
+       "E03_L"
+      ],
+      "release_criteria": "Intervention protocol valid; result can be negative",
+      "job": "Matched-RMS restoration",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E05",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E02",
+       "E03_Q"
+      ],
+      "release_criteria": "At least one viable same-budget differential objective on dev",
+      "job": "Objective screening",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E06",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E05"
+      ],
+      "release_criteria": "True pairs outperform shuffled/placebo at matched endpoints/compute; no test tuning",
+      "job": "Pair specificity",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E07",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E05"
+      ],
+      "release_criteria": "Solver viable and codes legal; choose one solver using dev",
+      "job": "Solver choice",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E08_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_Q"
+      ],
+      "release_criteria": "3 seeds, positive family direction; >=10% DNR reduction target and >=2pp pair improvement target; CI logged",
+      "job": "Replication",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E09_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E08_Q"
+      ],
+      "release_criteria": "PPL degradation <=2% relative, dev macro drop <=1pp, worst group drop <=5pp; exact bytes",
+      "job": "Generic dev noninferiority",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "CG_Q",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "Q",
+      "prerequisites": [
+       "CN",
+       "E03_Q",
+       "E06",
+       "E07",
+       "E08_Q",
+       "E09_Q"
+      ],
+      "release_criteria": "Predeclared local quality and novelty criteria met, no open serious contradiction; immutable candidate version",
+      "job": "Family scale release",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E08_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_L"
+      ],
+      "release_criteria": "3 seeds, positive family direction; >=10% DNR reduction target and >=2pp pair improvement target; CI logged",
+      "job": "Replication",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E09_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E08_L"
+      ],
+      "release_criteria": "PPL degradation <=2% relative, dev macro drop <=1pp, worst group drop <=5pp; exact bytes",
+      "job": "Generic dev noninferiority",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "CG_L",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "L",
+      "prerequisites": [
+       "CN",
+       "E03_L",
+       "E06",
+       "E07",
+       "E08_L",
+       "E09_L"
+      ],
+      "release_criteria": "Predeclared local quality and novelty criteria met, no open serious contradiction; immutable candidate version",
+      "job": "Family scale release",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "CG_ALL",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "all",
+      "prerequisites": [
+       "CG_Q",
+       "CG_L"
+      ],
+      "release_criteria": "Pooled paired bootstrap CI positive; both families pass; global evidence review",
+      "job": "Full scientific gate",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E10",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "CG_Q"
+      ],
+      "release_criteria": "Scale Qwen checkpoint valid; report all seeds",
+      "job": "Qwen 7B scale",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E11",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "CG_L"
+      ],
+      "release_criteria": "Scale Llama checkpoint valid; report all seeds",
+      "job": "Llama 8B scale",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E12_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_Q",
+       "CN"
+      ],
+      "release_criteria": "Dev-only small-family bitwidth pilot; quality release per setting after matched controls",
+      "job": "W2/W4 small model",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E12S_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E12_Q",
+       "E10"
+      ],
+      "release_criteria": "Passing selected small bit setting and scale artifact; no final test",
+      "job": "Scale bitwidth shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E13B_Q",
+      "wave": 2,
+      "kind": "baseline",
+      "scope": "Q",
+      "prerequisites": [
+       "E02"
+      ],
+      "release_criteria": "Baseline environment/parity verified; no candidate comparison yet",
+      "job": "Strong external baseline",
+      "priority_type": 2,
+      "dispatch_stage": "baseline_gpu_deferred",
+      "additional_dispatch_pass": [
+       "E06",
+       "E07",
+       "CN",
+       "E03_Q"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E13_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E13B_Q",
+       "CG_Q",
+       "CN"
+      ],
+      "release_criteria": "Candidate comparison matched by actual bytes and compute; use dev",
+      "job": "Closest prior-art comparisons",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E14_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_Q"
+      ],
+      "release_criteria": "Valid factorial and true-edge/placebo test on dev; negative allowed",
+      "job": "Ablations",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E15_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_Q"
+      ],
+      "release_criteria": "Frozen objective family, calibration-size dev curve; no final test",
+      "job": "Calibration efficiency",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E16_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E10",
+       "CG_Q"
+      ],
+      "release_criteria": "Dedicated OOD dev set disjoint from locked final; pass or flag regression",
+      "job": "OOD pilot",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E17_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "E04_Q",
+       "E10"
+      ],
+      "release_criteria": "Restoration traces available; negative allowed",
+      "job": "Scale mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E18_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "E14_Q"
+      ],
+      "release_criteria": "Only if signed tail failure evidence exists; bounded CVaR rescue, rerun affected local gates",
+      "job": "Tail rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E19_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "E12_Q",
+       "CN"
+      ],
+      "release_criteria": "Only if uniform precision fails dev Pareto; bounded mixed-bit rescue, rerun affected local gates",
+      "job": "Mixed-bit rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E20_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "E02",
+       "E10"
+      ],
+      "release_criteria": "Actual packed backend parity; if unsupported, record BLOCKED and no speed claim",
+      "job": "Serving benchmark",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E12_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_L",
+       "CN"
+      ],
+      "release_criteria": "Dev-only small-family bitwidth pilot; quality release per setting after matched controls",
+      "job": "W2/W4 small model",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E12S_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E12_L",
+       "E11"
+      ],
+      "release_criteria": "Passing selected small bit setting and scale artifact; no final test",
+      "job": "Scale bitwidth shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E13B_L",
+      "wave": 2,
+      "kind": "baseline",
+      "scope": "L",
+      "prerequisites": [
+       "E02"
+      ],
+      "release_criteria": "Baseline environment/parity verified; no candidate comparison yet",
+      "job": "Strong external baseline",
+      "priority_type": 2,
+      "dispatch_stage": "baseline_gpu_deferred",
+      "additional_dispatch_pass": [
+       "E06",
+       "E07",
+       "CN",
+       "E03_L"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E13_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E13B_L",
+       "CG_L",
+       "CN"
+      ],
+      "release_criteria": "Candidate comparison matched by actual bytes and compute; use dev",
+      "job": "Closest prior-art comparisons",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E14_L",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "L",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_L"
+      ],
+      "release_criteria": "Valid factorial and true-edge/placebo test on dev; negative allowed",
+      "job": "Ablations",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E15_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E06",
+       "E07",
+       "E03_L"
+      ],
+      "release_criteria": "Frozen objective family, calibration-size dev curve; no final test",
+      "job": "Calibration efficiency",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E16_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E11",
+       "CG_L"
+      ],
+      "release_criteria": "Dedicated OOD dev set disjoint from locked final; pass or flag regression",
+      "job": "OOD pilot",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E17_L",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "L",
+      "prerequisites": [
+       "E04_L",
+       "E11"
+      ],
+      "release_criteria": "Restoration traces available; negative allowed",
+      "job": "Scale mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E18_L",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "L",
+      "prerequisites": [
+       "E14_L"
+      ],
+      "release_criteria": "Only if signed tail failure evidence exists; bounded CVaR rescue, rerun affected local gates",
+      "job": "Tail rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E19_L",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "L",
+      "prerequisites": [
+       "E12_L",
+       "CN"
+      ],
+      "release_criteria": "Only if uniform precision fails dev Pareto; bounded mixed-bit rescue, rerun affected local gates",
+      "job": "Mixed-bit rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E20_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "E02",
+       "E11"
+      ],
+      "release_criteria": "Actual packed backend parity; if unsupported, record BLOCKED and no speed claim",
+      "job": "Serving benchmark",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "CFREEZE",
+      "wave": 2,
+      "kind": "freeze",
+      "scope": "all",
+      "prerequisites": [
+       "CG_ALL",
+       "E10",
+       "E11",
+       "E12_Q",
+       "E12_L",
+       "E12S_Q",
+       "E12S_L",
+       "E13_Q",
+       "E13_L",
+       "E14_Q",
+       "E14_L",
+       "E15_Q",
+       "E15_L",
+       "E16_Q",
+       "E16_L",
+       "E18_Q",
+       "E18_L",
+       "E19_Q",
+       "E19_L"
+      ],
+      "release_criteria": "All selection-affecting work closed; optional jobs PASS or NOT_APPLICABLE with reason; nonselected failed variants archived; final config/data/metrics frozen and hashed; no final access",
+      "job": "Candidate freeze",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E21",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "CFREEZE"
+      ],
+      "release_criteria": "Final benchmark report complete, no tuning",
+      "job": "Locked final benchmarks",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E22",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "E21"
+      ],
+      "release_criteria": "Independent reproduction and provenance complete",
+      "job": "Reproduction",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "E23",
+      "wave": 2,
+      "kind": "report",
+      "scope": "all",
+      "prerequisites": [
+       "E21",
+       "E22",
+       "E17_Q",
+       "E17_L",
+       "E20_Q",
+       "E20_L"
+      ],
+      "release_criteria": "Negative results and blocked hardware disclosed; claims limited to verified evidence",
+      "job": "Failure atlas",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     }
+    ]
+   },
+   "AKV": {
+    "node_count": 50,
+    "edge_count": 124,
+    "duplicate_ids": [],
+    "missing_parents": [],
+    "external_parents_resolved_elsewhere": [],
+    "acyclic": true,
+    "nodes_in_cycles": [],
+    "roots": [
+     "K01",
+     "K08"
+    ],
+    "sinks": [
+     "K23"
+    ],
+    "longest_path_edges": 14,
+    "same_wave_edges": 73,
+    "backward_wave_edges": 0,
+    "topological_order": [
+     "K01",
+     "K08",
+     "K02",
+     "K03_Q",
+     "K03_L",
+     "K12B_Q",
+     "K12B_L",
+     "K04_Q",
+     "K04_L",
+     "K05_Q",
+     "K17_Q",
+     "K05_L",
+     "K17_L",
+     "K06_Q",
+     "K14_Q",
+     "K06_L",
+     "K14_L",
+     "K07_Q",
+     "K12_Q",
+     "K13_Q",
+     "K15_Q",
+     "K18_Q",
+     "K07_L",
+     "K12_L",
+     "K13_L",
+     "K15_L",
+     "K18_L",
+     "K09R_Q",
+     "K09T_Q",
+     "K19_Q",
+     "K09R_L",
+     "K09T_L",
+     "K19_L",
+     "KG_Q",
+     "KG_L",
+     "K10",
+     "KG_ALL",
+     "K11",
+     "K13S_Q",
+     "K16_Q",
+     "K17S_Q",
+     "K20_Q",
+     "K13S_L",
+     "K16_L",
+     "K17S_L",
+     "K20_L",
+     "KFREEZE",
+     "K21",
+     "K22",
+     "K23"
+    ],
+    "experiment_families": [
+     "K01",
+     "K02",
+     "K03",
+     "K04",
+     "K05",
+     "K06",
+     "K07",
+     "K08",
+     "K09",
+     "K10",
+     "K11",
+     "K12",
+     "K13",
+     "K14",
+     "K15",
+     "K16",
+     "K17",
+     "K18",
+     "K19",
+     "K20",
+     "K21",
+     "K22",
+     "K23"
+    ],
+    "experiment_family_count": 23,
+    "wave_counts": {
+     "1": 20,
+     "2": 30
+    },
+    "kind_counts": {
+     "baseline": 2,
+     "conditional": 4,
+     "diagnostic": 6,
+     "experiment": 32,
+     "freeze": 1,
+     "gate": 4,
+     "report": 1
+    },
+    "priority_wave1_view": {
+     "node_count": 20,
+     "edge_count": 31,
+     "duplicate_ids": [],
+     "missing_parents": [],
+     "external_parents_resolved_elsewhere": [],
+     "acyclic": true,
+     "nodes_in_cycles": [],
+     "roots": [
+      "K01",
+      "K08"
+     ],
+     "sinks": [
+      "K09T_L",
+      "K09T_Q",
+      "KG_ALL"
+     ],
+     "longest_path_edges": 9,
+     "same_wave_edges": 31,
+     "backward_wave_edges": 0,
+     "topological_order": [
+      "K01",
+      "K08",
+      "K02",
+      "K03_Q",
+      "K03_L",
+      "K04_Q",
+      "K04_L",
+      "K05_Q",
+      "K05_L",
+      "K06_Q",
+      "K06_L",
+      "K07_Q",
+      "K07_L",
+      "K09R_Q",
+      "K09T_Q",
+      "K09R_L",
+      "K09T_L",
+      "KG_Q",
+      "KG_L",
+      "KG_ALL"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "K01",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [],
+      "release_criteria": "A01 math, mask and packing tests",
+      "job": "CPU tests",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K02",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "K01"
+      ],
+      "release_criteria": "A02 causal smoke, no future, no retained full cache",
+      "job": "M0 smoke",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K08",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "all",
+      "prerequisites": [],
+      "release_criteria": "A08 full-text/code audit; distinct scientific claim or halt candidate",
+      "job": "Novelty audit",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K03_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K02"
+      ],
+      "release_criteria": "A03 real trace signed interaction and matched error evidence",
+      "job": "Trace atlas",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K04_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K03_Q"
+      ],
+      "release_criteria": "A04 compensation capacity and feasible code gain",
+      "job": "Capacity test",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K05_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K04_Q",
+       "K02"
+      ],
+      "release_criteria": "A05 >=10% relative heldout MSE gain vs strongest separate same-grid fit, positive CI, same bytes",
+      "job": "Conditional solver",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K06_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K05_Q"
+      ],
+      "release_criteria": "A06 causal transfer >=5%, positive CI, p95 error rise <=10%, placebo not equivalent",
+      "job": "Causal vs oracle",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K07_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K06_Q",
+       "K02"
+      ],
+      "release_criteria": "A07 PPL <=2% relative degradation, dev macro <=1pp drop, retrieval gain target >=2pp; packed parity",
+      "job": "Incremental codec",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K09R_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K07_Q"
+      ],
+      "release_criteria": "A10 3 seeds and positive local CI; later pooled check across both families",
+      "job": "Replication shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K09T_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K07_Q"
+      ],
+      "release_criteria": "A09 measured runtime/bytes, <=10% steady-state penalty target or justified Pareto",
+      "job": "Runtime shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "KG_Q",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "Q",
+      "prerequisites": [
+       "K05_Q",
+       "K06_Q",
+       "K07_Q",
+       "K09R_Q",
+       "K08"
+      ],
+      "release_criteria": "All local evidence gates pass; no open novelty blocker",
+      "job": "Family scale release",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K03_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K02"
+      ],
+      "release_criteria": "A03 real trace signed interaction and matched error evidence",
+      "job": "Trace atlas",
+      "priority_type": 2,
+      "dispatch_stage": "secondary_family_entry",
+      "additional_dispatch_pass": [
+       "K06_Q",
+       "K08"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K04_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K03_L"
+      ],
+      "release_criteria": "A04 compensation capacity and feasible code gain",
+      "job": "Capacity test",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K05_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K04_L",
+       "K02"
+      ],
+      "release_criteria": "A05 >=10% relative heldout MSE gain vs strongest separate same-grid fit, positive CI, same bytes",
+      "job": "Conditional solver",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K06_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K05_L"
+      ],
+      "release_criteria": "A06 causal transfer >=5%, positive CI, p95 error rise <=10%, placebo not equivalent",
+      "job": "Causal vs oracle",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K07_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K06_L",
+       "K02"
+      ],
+      "release_criteria": "A07 PPL <=2% relative degradation, dev macro <=1pp drop, retrieval gain target >=2pp; packed parity",
+      "job": "Incremental codec",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K09R_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K07_L"
+      ],
+      "release_criteria": "A10 3 seeds and positive local CI; later pooled check across both families",
+      "job": "Replication shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K09T_L",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K07_L"
+      ],
+      "release_criteria": "A09 measured runtime/bytes, <=10% steady-state penalty target or justified Pareto",
+      "job": "Runtime shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "KG_L",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "L",
+      "prerequisites": [
+       "K05_L",
+       "K06_L",
+       "K07_L",
+       "K09R_L",
+       "K08"
+      ],
+      "release_criteria": "All local evidence gates pass; no open novelty blocker",
+      "job": "Family scale release",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "KG_ALL",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "all",
+      "prerequisites": [
+       "KG_Q",
+       "KG_L"
+      ],
+      "release_criteria": "A10 both families same direction and positive pooled primary CI; novelty pass",
+      "job": "Full scientific gate",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K10",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "KG_Q"
+      ],
+      "release_criteria": "Scale Qwen quality checkpoint valid",
+      "job": "Qwen 7B scale",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K11",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "KG_L"
+      ],
+      "release_criteria": "Scale Llama quality checkpoint valid",
+      "job": "Llama 8B scale",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K12B_Q",
+      "wave": 2,
+      "kind": "baseline",
+      "scope": "Q",
+      "prerequisites": [
+       "K02"
+      ],
+      "release_criteria": "Official baseline parity; candidate comparison not released",
+      "job": "External baseline",
+      "priority_type": 2,
+      "dispatch_stage": "baseline_gpu_deferred",
+      "additional_dispatch_pass": [
+       "K06_Q",
+       "K08"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K12_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K12B_Q",
+       "K05_Q",
+       "K06_Q",
+       "K08"
+      ],
+      "release_criteria": "Matched bytes, encoder cost and causal policy; dev only",
+      "job": "Strong comparison",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K13_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K05_Q",
+       "K06_Q",
+       "K08"
+      ],
+      "release_criteria": "Small model bitwidth dev matrix; no final access",
+      "job": "Bitwidth sensitivity",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K13S_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K13_Q",
+       "K10"
+      ],
+      "release_criteria": "Selected passing small setting; scale model artifact",
+      "job": "Scale bitwidth shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K14_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "K03_Q",
+       "K04_Q",
+       "K05_Q"
+      ],
+      "release_criteria": "Factorial and same-compute controls; negative diagnostic allowed",
+      "job": "Mechanistic factorial",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "K06_Q"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K15_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K04_Q",
+       "K05_Q",
+       "K06_Q"
+      ],
+      "release_criteria": "Causal anchor design only on dev",
+      "job": "Anchor design",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K16_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K06_Q",
+       "K07_Q",
+       "K08",
+       "K10"
+      ],
+      "release_criteria": "Long-context causal dev pass or flag failure",
+      "job": "Long-context dev",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K17_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "K03_Q",
+       "K04_Q"
+      ],
+      "release_criteria": "GQA and W_O trace diagnostics; negative allowed",
+      "job": "Head mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "K06_Q"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K17S_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "K17_Q",
+       "K10"
+      ],
+      "release_criteria": "Scale trace exists; negative allowed",
+      "job": "Scale head mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K18_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "K05_Q",
+       "K06_Q"
+      ],
+      "release_criteria": "Only with documented tail failure; bounded robust rescue and revalidate causal gates; can use K16 result when available",
+      "job": "Tail rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K19_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "K13_Q",
+       "K08"
+      ],
+      "release_criteria": "Only if uniform bitwidth fails Pareto; bounded mixed precision rescue",
+      "job": "Mixed precision",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K20_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "K02",
+       "K07_Q",
+       "K09T_Q",
+       "K10"
+      ],
+      "release_criteria": "Packed kernel parity; if unsupported/slow report failure and restrict claims",
+      "job": "Packed serving",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K12B_L",
+      "wave": 2,
+      "kind": "baseline",
+      "scope": "L",
+      "prerequisites": [
+       "K02"
+      ],
+      "release_criteria": "Official baseline parity; candidate comparison not released",
+      "job": "External baseline",
+      "priority_type": 2,
+      "dispatch_stage": "baseline_gpu_deferred",
+      "additional_dispatch_pass": [
+       "K06_L",
+       "K08"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K12_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K12B_L",
+       "K05_L",
+       "K06_L",
+       "K08"
+      ],
+      "release_criteria": "Matched bytes, encoder cost and causal policy; dev only",
+      "job": "Strong comparison",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K13_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K05_L",
+       "K06_L",
+       "K08"
+      ],
+      "release_criteria": "Small model bitwidth dev matrix; no final access",
+      "job": "Bitwidth sensitivity",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K13S_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K13_L",
+       "K11"
+      ],
+      "release_criteria": "Selected passing small setting; scale model artifact",
+      "job": "Scale bitwidth shard",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K14_L",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "L",
+      "prerequisites": [
+       "K03_L",
+       "K04_L",
+       "K05_L"
+      ],
+      "release_criteria": "Factorial and same-compute controls; negative diagnostic allowed",
+      "job": "Mechanistic factorial",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "K06_L"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K15_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K04_L",
+       "K05_L",
+       "K06_L"
+      ],
+      "release_criteria": "Causal anchor design only on dev",
+      "job": "Anchor design",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K16_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K06_L",
+       "K07_L",
+       "K08",
+       "K11"
+      ],
+      "release_criteria": "Long-context causal dev pass or flag failure",
+      "job": "Long-context dev",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K17_L",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "L",
+      "prerequisites": [
+       "K03_L",
+       "K04_L"
+      ],
+      "release_criteria": "GQA and W_O trace diagnostics; negative allowed",
+      "job": "Head mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "K06_L"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K17S_L",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "L",
+      "prerequisites": [
+       "K17_L",
+       "K11"
+      ],
+      "release_criteria": "Scale trace exists; negative allowed",
+      "job": "Scale head mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K18_L",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "L",
+      "prerequisites": [
+       "K05_L",
+       "K06_L"
+      ],
+      "release_criteria": "Only with documented tail failure; bounded robust rescue and revalidate causal gates; can use K16 result when available",
+      "job": "Tail rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K19_L",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "L",
+      "prerequisites": [
+       "K13_L",
+       "K08"
+      ],
+      "release_criteria": "Only if uniform bitwidth fails Pareto; bounded mixed precision rescue",
+      "job": "Mixed precision",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K20_L",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "L",
+      "prerequisites": [
+       "K02",
+       "K07_L",
+       "K09T_L",
+       "K11"
+      ],
+      "release_criteria": "Packed kernel parity; if unsupported/slow report failure and restrict claims",
+      "job": "Packed serving",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "KFREEZE",
+      "wave": 2,
+      "kind": "freeze",
+      "scope": "all",
+      "prerequisites": [
+       "KG_ALL",
+       "K10",
+       "K11",
+       "K12_Q",
+       "K12_L",
+       "K13_Q",
+       "K13_L",
+       "K13S_Q",
+       "K13S_L",
+       "K14_Q",
+       "K14_L",
+       "K15_Q",
+       "K15_L",
+       "K16_Q",
+       "K16_L",
+       "K18_Q",
+       "K18_L",
+       "K19_Q",
+       "K19_L"
+      ],
+      "release_criteria": "All selection work closed; optional jobs PASS or NOT_APPLICABLE; no unresolved selected rescue; freeze hash; final holdout unopened",
+      "job": "Candidate freeze",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K21",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "KFREEZE"
+      ],
+      "release_criteria": "Locked final metrics complete",
+      "job": "Final benchmarks",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K22",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "K21"
+      ],
+      "release_criteria": "Independent clean reproduction and audit",
+      "job": "Reproduction",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "K23",
+      "wave": 2,
+      "kind": "report",
+      "scope": "all",
+      "prerequisites": [
+       "K21",
+       "K22",
+       "K17S_Q",
+       "K17S_L",
+       "K20_Q",
+       "K20_L"
+      ],
+      "release_criteria": "Failure atlas includes blocked hardware, negative results, no unsupported claims",
+      "job": "Failure atlas",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     }
+    ]
+   },
+   "REQ": {
+    "node_count": 53,
+    "edge_count": 114,
+    "duplicate_ids": [],
+    "missing_parents": [],
+    "external_parents_resolved_elsewhere": [],
+    "acyclic": true,
+    "nodes_in_cycles": [],
+    "roots": [
+     "R01",
+     "R03N"
+    ],
+    "sinks": [
+     "R23"
+    ],
+    "longest_path_edges": 14,
+    "same_wave_edges": 78,
+    "backward_wave_edges": 0,
+    "topological_order": [
+     "R01",
+     "R03N",
+     "R02_O",
+     "R02_Q",
+     "R03_O",
+     "R12B_O",
+     "R03_Q",
+     "R12B_Q",
+     "R04_O",
+     "R04_Q",
+     "R05_O",
+     "R14_O",
+     "R17_O",
+     "R05_Q",
+     "R14_Q",
+     "R17_Q",
+     "R06_O",
+     "R18_O",
+     "R06_Q",
+     "R18_Q",
+     "R07_O",
+     "R09_O",
+     "R13_O",
+     "R15_O",
+     "R07_Q",
+     "R09_Q",
+     "R13_Q",
+     "R15_Q",
+     "R08_O",
+     "R19_O",
+     "R08_Q",
+     "R19_Q",
+     "RG_O",
+     "RG_Q",
+     "R12_O",
+     "R11",
+     "R11M0",
+     "R12_Q",
+     "R10",
+     "R16_O",
+     "R17S_O",
+     "R13S_O",
+     "R20_O",
+     "R11M",
+     "R16_Q",
+     "R17S_Q",
+     "R13S_Q",
+     "R20_Q",
+     "RALL",
+     "RFREEZE",
+     "R21",
+     "R22",
+     "R23"
+    ],
+    "experiment_families": [
+     "R01",
+     "R02",
+     "R03",
+     "R04",
+     "R05",
+     "R06",
+     "R07",
+     "R08",
+     "R09",
+     "R10",
+     "R11",
+     "R12",
+     "R13",
+     "R14",
+     "R15",
+     "R16",
+     "R17",
+     "R18",
+     "R19",
+     "R20",
+     "R21",
+     "R22",
+     "R23"
+    ],
+    "experiment_family_count": 23,
+    "wave_counts": {
+     "1": 20,
+     "2": 33
+    },
+    "kind_counts": {
+     "conditional": 7,
+     "diagnostic": 10,
+     "experiment": 30,
+     "freeze": 1,
+     "gate": 4,
+     "report": 1
+    },
+    "priority_wave1_view": {
+     "node_count": 20,
+     "edge_count": 32,
+     "duplicate_ids": [],
+     "missing_parents": [],
+     "external_parents_resolved_elsewhere": [],
+     "acyclic": true,
+     "nodes_in_cycles": [],
+     "roots": [
+      "R01",
+      "R03N"
+     ],
+     "sinks": [
+      "RG_O",
+      "RG_Q"
+     ],
+     "longest_path_edges": 8,
+     "same_wave_edges": 32,
+     "backward_wave_edges": 0,
+     "topological_order": [
+      "R01",
+      "R03N",
+      "R02_O",
+      "R02_Q",
+      "R03_O",
+      "R03_Q",
+      "R04_O",
+      "R04_Q",
+      "R05_O",
+      "R05_Q",
+      "R06_O",
+      "R06_Q",
+      "R07_O",
+      "R09_O",
+      "R07_Q",
+      "R09_Q",
+      "R08_O",
+      "R08_Q",
+      "RG_O",
+      "RG_Q"
+     ]
+    },
+    "nodes": [
+     {
+      "id": "R01",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [],
+      "release_criteria": "Exact oracle, simplex, packing and native gain checks",
+      "job": "CPU reference checks",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R03N",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "all",
+      "prerequisites": [],
+      "release_criteria": "Full-text/code audit; no unresolved equivalent method",
+      "job": "Novelty audit",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R02_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R01"
+      ],
+      "release_criteria": "Smoke parity, valid splits, packed byte checks and VRAM",
+      "job": "Pilot smoke",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R03_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R02_O"
+      ],
+      "release_criteria": "H1: exchange increment >=5% native MSE; positive paired CI",
+      "job": "Capacity measurement",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R04_O",
+      "wave": 1,
+      "kind": "diagnostic",
+      "scope": "O",
+      "prerequisites": [
+       "R03_O"
+      ],
+      "release_criteria": "Matched margin/gain/geometry controls valid; result may be negative",
+      "job": "Geometry controls",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R05_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R03_O",
+       "R04_O"
+      ],
+      "release_criteria": "H2: >=20% oracle exchange recovery and >=3% MSE improvement vs best matched router control; positive CI",
+      "job": "Oracle-to-router transfer",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R06_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R05_O"
+      ],
+      "release_criteria": "Positive free-run NLL/suffix KL, no >1pp dev accuracy drop; k preserved",
+      "job": "Causal transfer",
+      "priority_type": 1,
+      "dispatch_stage": "critical_screen",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R07_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R06_O"
+      ],
+      "release_criteria": "H5: load max/mean increase <=10%, no extra drops, dev quality",
+      "job": "Load and quality",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R08_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R07_O"
+      ],
+      "release_criteria": "Three seeds, positive aggregate CI, H2/H3 repeated",
+      "job": "Pilot replication",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R09_O",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R06_O"
+      ],
+      "release_criteria": "Fold parity, exact k and codes, byte accounting; kernel limitation recorded",
+      "job": "Deployment smoke",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "RG_O",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "O",
+      "prerequisites": [
+       "R03_O",
+       "R05_O",
+       "R06_O",
+       "R07_O",
+       "R08_O",
+       "R09_O",
+       "R03N"
+      ],
+      "release_criteria": "Local family gate; review versioned evidence and all H1-H5 prerequisites",
+      "job": "Local research gate",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R12B_O",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R02_O"
+      ],
+      "release_criteria": "Native/strong baseline parity and matching manifest",
+      "job": "Baseline prep",
+      "priority_type": 2,
+      "dispatch_stage": "baseline_gpu_deferred",
+      "additional_dispatch_pass": [
+       "R06_O",
+       "R03N"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R12_O",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "RG_O",
+       "R12B_O"
+      ],
+      "release_criteria": "Fair strong comparisons; gain over best matched control with CI",
+      "job": "Strong baselines",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R13_O",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R05_O",
+       "R06_O",
+       "R03N"
+      ],
+      "release_criteria": "Valid W2/W4 pilots; negative variants retained",
+      "job": "Bitwidth pilots",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R14_O",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "O",
+      "prerequisites": [
+       "R03_O",
+       "R04_O"
+      ],
+      "release_criteria": "Valid nested support, placebo and solver ablation",
+      "job": "Oracle ablations",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "R06_O"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R15_O",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "O",
+      "prerequisites": [
+       "R05_O",
+       "R06_O"
+      ],
+      "release_criteria": "Matched compute and trace budgets; valid learning curves",
+      "job": "Learnability/efficiency",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R17_O",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "O",
+      "prerequisites": [
+       "R03_O",
+       "R04_O"
+      ],
+      "release_criteria": "Matched interventions and suffix measurement valid",
+      "job": "Causal mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "R06_O"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R18_O",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "O",
+      "prerequisites": [
+       "R05_O"
+      ],
+      "release_criteria": "Confirmed H2 failure with capacity; one bounded rescue; new version",
+      "job": "Ranking rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R19_O",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "O",
+      "prerequisites": [
+       "R07_O"
+      ],
+      "release_criteria": "Confirmed load failure with positive transfer; one total rescue per family",
+      "job": "Load rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R11",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "RG_O"
+      ],
+      "release_criteria": "Scale/full-depth capacity, transfer, H4 and matched quality pass",
+      "job": "OLMoE full-depth",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R16_O",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R11",
+       "R07_O"
+      ],
+      "release_criteria": "Held-out OOD dev protocol valid; record any scope-limiting failure",
+      "job": "OOD validation",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R17S_O",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "O",
+      "prerequisites": [
+       "R11",
+       "R17_O"
+      ],
+      "release_criteria": "Valid scale intervention and all outcomes",
+      "job": "Scale mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R13S_O",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "O",
+      "prerequisites": [
+       "R11",
+       "R13_O"
+      ],
+      "release_criteria": "Positive local bit pilot and budget; same bytes",
+      "job": "Scale bitwidth optional",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R20_O",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "O",
+      "prerequisites": [
+       "R11",
+       "R09_O"
+      ],
+      "release_criteria": "Real kernel measurement; unavailable kernel may block deployment claim",
+      "job": "Hardware benchmark",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R02_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R01"
+      ],
+      "release_criteria": "Smoke parity, valid splits, packed byte checks and VRAM",
+      "job": "Pilot smoke",
+      "priority_type": 2,
+      "dispatch_stage": "secondary_family_entry",
+      "additional_dispatch_pass": [
+       "R06_O",
+       "R03N"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R03_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R02_Q"
+      ],
+      "release_criteria": "H1: exchange increment >=5% native MSE; positive paired CI",
+      "job": "Capacity measurement",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R04_Q",
+      "wave": 1,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "R03_Q"
+      ],
+      "release_criteria": "Matched margin/gain/geometry controls valid; result may be negative",
+      "job": "Geometry controls",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R05_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R03_Q",
+       "R04_Q"
+      ],
+      "release_criteria": "H2: >=20% oracle exchange recovery and >=3% MSE improvement vs best matched router control; positive CI",
+      "job": "Oracle-to-router transfer",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R06_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R05_Q"
+      ],
+      "release_criteria": "Positive free-run NLL/suffix KL, no >1pp dev accuracy drop; k preserved",
+      "job": "Causal transfer",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R07_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R06_Q"
+      ],
+      "release_criteria": "H5: load max/mean increase <=10%, no extra drops, dev quality",
+      "job": "Load and quality",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R08_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R07_Q"
+      ],
+      "release_criteria": "Three seeds, positive aggregate CI, H2/H3 repeated",
+      "job": "Pilot replication",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R09_Q",
+      "wave": 1,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R06_Q"
+      ],
+      "release_criteria": "Fold parity, exact k and codes, byte accounting; kernel limitation recorded",
+      "job": "Deployment smoke",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "RG_Q",
+      "wave": 1,
+      "kind": "gate",
+      "scope": "Q",
+      "prerequisites": [
+       "R03_Q",
+       "R05_Q",
+       "R06_Q",
+       "R07_Q",
+       "R08_Q",
+       "R09_Q",
+       "R03N"
+      ],
+      "release_criteria": "Local family gate; review versioned evidence and all H1-H5 prerequisites",
+      "job": "Local research gate",
+      "priority_type": 2,
+      "dispatch_stage": "wave1_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R12B_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R02_Q"
+      ],
+      "release_criteria": "Native/strong baseline parity and matching manifest",
+      "job": "Baseline prep",
+      "priority_type": 2,
+      "dispatch_stage": "baseline_gpu_deferred",
+      "additional_dispatch_pass": [
+       "R06_Q",
+       "R03N"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R12_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "RG_Q",
+       "R12B_Q"
+      ],
+      "release_criteria": "Fair strong comparisons; gain over best matched control with CI",
+      "job": "Strong baselines",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R13_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R05_Q",
+       "R06_Q",
+       "R03N"
+      ],
+      "release_criteria": "Valid W2/W4 pilots; negative variants retained",
+      "job": "Bitwidth pilots",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R14_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "R03_Q",
+       "R04_Q"
+      ],
+      "release_criteria": "Valid nested support, placebo and solver ablation",
+      "job": "Oracle ablations",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "R06_Q"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R15_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "R05_Q",
+       "R06_Q"
+      ],
+      "release_criteria": "Matched compute and trace budgets; valid learning curves",
+      "job": "Learnability/efficiency",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R17_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "R03_Q",
+       "R04_Q"
+      ],
+      "release_criteria": "Matched interventions and suffix measurement valid",
+      "job": "Causal mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [
+       "R06_Q"
+      ],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R18_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "R05_Q"
+      ],
+      "release_criteria": "Confirmed H2 failure with capacity; one bounded rescue; new version",
+      "job": "Ranking rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R19_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "R07_Q"
+      ],
+      "release_criteria": "Confirmed load failure with positive transfer; one total rescue per family",
+      "job": "Load rescue",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R10",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "RG_Q"
+      ],
+      "release_criteria": "Scale/full-depth capacity, transfer, H4 and matched quality pass",
+      "job": "Qwen 30B scale",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R16_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R10",
+       "R07_Q"
+      ],
+      "release_criteria": "Held-out OOD dev protocol valid; record any scope-limiting failure",
+      "job": "OOD validation",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R17S_Q",
+      "wave": 2,
+      "kind": "diagnostic",
+      "scope": "Q",
+      "prerequisites": [
+       "R10",
+       "R17_Q"
+      ],
+      "release_criteria": "Valid scale intervention and all outcomes",
+      "job": "Scale mechanism",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R13S_Q",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "Q",
+      "prerequisites": [
+       "R10",
+       "R13_Q"
+      ],
+      "release_criteria": "Positive local bit pilot and budget; same bytes",
+      "job": "Scale bitwidth optional",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R20_Q",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "Q",
+      "prerequisites": [
+       "R10",
+       "R09_Q"
+      ],
+      "release_criteria": "Real kernel measurement; unavailable kernel may block deployment claim",
+      "job": "Hardware benchmark",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R11M0",
+      "wave": 2,
+      "kind": "conditional",
+      "scope": "M",
+      "prerequisites": [
+       "RG_O",
+       "R03N"
+      ],
+      "release_criteria": "Approved memory budget and transfer justification; separate capacity/transfer smoke",
+      "job": "Mixtral smoke optional",
+      "priority_type": 2,
+      "dispatch_stage": "trigger_only",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R11M",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "M",
+      "prerequisites": [
+       "R11M0"
+      ],
+      "release_criteria": "Transfer smoke PASS; H4 and H5 on new family",
+      "job": "Mixtral external transfer optional",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "RALL",
+      "wave": 2,
+      "kind": "gate",
+      "scope": "all",
+      "prerequisites": [
+       "RG_O",
+       "RG_Q",
+       "R10",
+       "R11",
+       "R12_O",
+       "R12_Q"
+      ],
+      "release_criteria": "Pooled claim review, both required families pass",
+      "job": "Cross-family gate",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "RFREEZE",
+      "wave": 2,
+      "kind": "freeze",
+      "scope": "all",
+      "prerequisites": [
+       "RALL",
+       "R13_O",
+       "R14_O",
+       "R15_O",
+       "R16_O",
+       "R17_O",
+       "R17S_O",
+       "R18_O",
+       "R19_O",
+       "R13S_O",
+       "R13_Q",
+       "R14_Q",
+       "R15_Q",
+       "R16_Q",
+       "R17_Q",
+       "R17S_Q",
+       "R18_Q",
+       "R19_Q",
+       "R13S_Q",
+       "R11M0",
+       "R11M"
+      ],
+      "release_criteria": "Immutable candidate/model/data/metrics hashes; optional closure, core PASS, no final tuning",
+      "job": "Final freeze",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R21",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "RFREEZE"
+      ],
+      "release_criteria": "Frozen final benchmark with complete results and no tuning",
+      "job": "Locked final",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R22",
+      "wave": 2,
+      "kind": "experiment",
+      "scope": "all",
+      "prerequisites": [
+       "R21"
+      ],
+      "release_criteria": "Clean reproduction; discrepancies logged",
+      "job": "Reproduction",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     },
+     {
+      "id": "R23",
+      "wave": 2,
+      "kind": "report",
+      "scope": "all",
+      "prerequisites": [
+       "R21",
+       "R22",
+       "R20_O",
+       "R20_Q"
+      ],
+      "release_criteria": "Terminal evidence including failures, no unsupported claims",
+      "job": "Paper evidence report",
+      "priority_type": 2,
+      "dispatch_stage": "wave2_validation",
+      "additional_dispatch_pass": [],
+      "state_template_status": "PENDING"
+     }
+    ]
+   }
+  },
+  "views": {
+   "REQ_DOT_1": {
+    "node_count": 20,
+    "edge_count": 32,
+    "duplicate_ids": [],
+    "missing_parents": [],
+    "external_parents_resolved_elsewhere": [],
+    "acyclic": true,
+    "nodes_in_cycles": [],
+    "roots": [
+     "R01",
+     "R03N"
+    ],
+    "sinks": [
+     "RG_O",
+     "RG_Q"
+    ],
+    "longest_path_edges": 8,
+    "same_wave_edges": 32,
+    "backward_wave_edges": 0
+   },
+   "REQ_DOT_2": {
+    "node_count": 33,
+    "edge_count": 46,
+    "duplicate_ids": [],
+    "missing_parents": [],
+    "external_parents_resolved_elsewhere": [
+     {
+      "child": "R12B_O",
+      "parent": "R02_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R12_O",
+      "parent": "RG_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R13_O",
+      "parent": "R05_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R13_O",
+      "parent": "R06_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R13_O",
+      "parent": "R03N",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R14_O",
+      "parent": "R03_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R14_O",
+      "parent": "R04_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R15_O",
+      "parent": "R05_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R15_O",
+      "parent": "R06_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R17_O",
+      "parent": "R03_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R17_O",
+      "parent": "R04_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R18_O",
+      "parent": "R05_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R19_O",
+      "parent": "R07_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R11",
+      "parent": "RG_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R16_O",
+      "parent": "R07_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R20_O",
+      "parent": "R09_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R12B_Q",
+      "parent": "R02_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R12_Q",
+      "parent": "RG_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R13_Q",
+      "parent": "R05_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R13_Q",
+      "parent": "R06_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R13_Q",
+      "parent": "R03N",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R14_Q",
+      "parent": "R03_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R14_Q",
+      "parent": "R04_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R15_Q",
+      "parent": "R05_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R15_Q",
+      "parent": "R06_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R17_Q",
+      "parent": "R03_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R17_Q",
+      "parent": "R04_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R18_Q",
+      "parent": "R05_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R19_Q",
+      "parent": "R07_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R10",
+      "parent": "RG_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R16_Q",
+      "parent": "R07_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R20_Q",
+      "parent": "R09_Q",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R11M0",
+      "parent": "RG_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "R11M0",
+      "parent": "R03N",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "RALL",
+      "parent": "RG_O",
+      "resolved_in": "full graph"
+     },
+     {
+      "child": "RALL",
+      "parent": "RG_Q",
+      "resolved_in": "full graph"
+     }
+    ],
+    "acyclic": true,
+    "nodes_in_cycles": [],
+    "roots": [],
+    "sinks": [
+     "R23"
+    ],
+    "longest_path_edges": 6,
+    "same_wave_edges": 46,
+    "backward_wave_edges": 0
+   },
+   "REQ_GATE_DOT_1_TO_DOT_2": {
+    "edges": 36,
+    "matches_graph": true
+   }
+  },
+  "merged_scientific_plus_dispatch_graph": {
+   "node_count": 148,
+   "edge_count": 382,
+   "duplicate_ids": [],
+   "missing_parents": [],
+   "external_parents_resolved_elsewhere": [],
+   "acyclic": true,
+   "nodes_in_cycles": [],
+   "roots": [
+    "E01",
+    "CN",
+    "K01",
+    "K08",
+    "R01",
+    "R03N"
+   ],
+   "sinks": [
+    "E23",
+    "K23",
+    "R23"
+   ],
+   "longest_path_edges": 19,
+   "same_wave_edges": 234,
+   "backward_wave_edges": 0
+  },
+  "job_graph_all": {
+   "node_count": 148,
+   "edge_count": 348,
+   "duplicate_ids": [],
+   "missing_parents": [],
+   "external_parents_resolved_elsewhere": [],
+   "acyclic": true,
+   "nodes_in_cycles": [],
+   "roots": [
+    "E01",
+    "CN",
+    "K01",
+    "K08",
+    "R01",
+    "R03N"
+   ],
+   "sinks": [
+    "E23",
+    "K23",
+    "R23"
+   ],
+   "longest_path_edges": 14,
+   "same_wave_edges": 224,
+   "backward_wave_edges": 0
+  }
+ },
+ "v0_2": {
+  "analysis": {
+   "node_count": 24,
+   "edge_count": 45,
+   "duplicate_ids": [],
+   "missing_parents": [],
+   "external_parents_resolved_elsewhere": [],
+   "acyclic": true,
+   "nodes_in_cycles": [],
+   "roots": [
+    "W0-01",
+    "W0-02",
+    "W0-03",
+    "W0-04",
+    "W0-05"
+   ],
+   "sinks": [
+    "W1-01",
+    "W3-01",
+    "W3-02",
+    "W3-03",
+    "W3-04",
+    "W3-05",
+    "W3-06"
+   ],
+   "longest_path_edges": 3,
+   "same_wave_edges": 0,
+   "backward_wave_edges": 0,
+   "topological_order": [
+    "W0-01",
+    "W0-02",
+    "W0-03",
+    "W0-04",
+    "W0-05",
+    "W1-01",
+    "W1-02",
+    "W1-07",
+    "W1-03",
+    "W1-04",
+    "W1-05",
+    "W1-06",
+    "W2-04",
+    "W2-05",
+    "W2-06",
+    "W2-01",
+    "W2-02",
+    "W2-03",
+    "W3-04",
+    "W3-05",
+    "W3-06",
+    "W3-01",
+    "W3-02",
+    "W3-03"
+   ]
+  },
+  "nodes": [
+   {
+    "job_id": "W0-01",
+    "code": "Z00",
+    "wave": 0,
+    "track": "ROOT",
+    "dependencies": [],
+    "dependency_codes": [],
+    "gate": "G0 — archive integrity",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-Z00-01",
+     "TC-Z00-02",
+     "TC-Z00-03",
+     "TC-Z00-04"
+    ],
+    "observed_status": "PASS (runs/Z00/20261212T142037Z/gate_evidence.json)"
+   },
+   {
+    "job_id": "W0-02",
+    "code": "Z01",
+    "wave": 0,
+    "track": "ROOT",
+    "dependencies": [],
+    "dependency_codes": [],
+    "gate": "G1 — novelty screen",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-Z01-01",
+     "TC-Z01-02",
+     "TC-Z01-03",
+     "TC-Z01-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W0-03",
+    "code": "A00",
+    "wave": 0,
+    "track": "SOQ",
+    "dependencies": [],
+    "dependency_codes": [],
+    "gate": "A-G0 — candidate exact symmetry exists",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-A00-01",
+     "TC-A00-02",
+     "TC-A00-03",
+     "TC-A00-04",
+     "TC-A00-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W0-04",
+    "code": "B00",
+    "wave": 0,
+    "track": "KCQ",
+    "dependencies": [],
+    "dependency_codes": [],
+    "gate": "B-G0 — executable contract specification",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-B00-01",
+     "TC-B00-02",
+     "TC-B00-03",
+     "TC-B00-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W0-05",
+    "code": "C00",
+    "wave": 0,
+    "track": "CQS",
+    "dependencies": [],
+    "dependency_codes": [],
+    "gate": "C-G0 — sound derivation",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-C00-01",
+     "TC-C00-02",
+     "TC-C00-03",
+     "TC-C00-04",
+     "TC-C00-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W1-01",
+    "code": "Z02",
+    "wave": 1,
+    "track": "ROOT",
+    "dependencies": [
+     "W0-01"
+    ],
+    "dependency_codes": [
+     "Z00"
+    ],
+    "gate": "G0R — state reconciled",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-Z02-01",
+     "TC-Z02-02",
+     "TC-Z02-03",
+     "TC-Z02-04"
+    ],
+    "observed_status": "THIS RUN (see runs/Z02 gate)"
+   },
+   {
+    "job_id": "W1-02",
+    "code": "Z03",
+    "wave": 1,
+    "track": "ROOT",
+    "dependencies": [
+     "W0-01"
+    ],
+    "dependency_codes": [
+     "Z00"
+    ],
+    "gate": "G2 — baseline parity",
+    "estimated_gpu_hours_plan_estimate": "1–3",
+    "test_cases": [
+     "TC-Z03-01",
+     "TC-Z03-02",
+     "TC-Z03-03",
+     "TC-Z03-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W1-03",
+    "code": "Z04",
+    "wave": 1,
+    "track": "ROOT",
+    "dependencies": [
+     "W0-01",
+     "W0-02"
+    ],
+    "dependency_codes": [
+     "Z00",
+     "Z01"
+    ],
+    "gate": "G3 — novelty admission",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-Z04-01",
+     "TC-Z04-02",
+     "TC-Z04-03",
+     "TC-Z04-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W1-04",
+    "code": "A01",
+    "wave": 1,
+    "track": "SOQ",
+    "dependencies": [
+     "W0-01",
+     "W0-03"
+    ],
+    "dependency_codes": [
+     "Z00",
+     "A00"
+    ],
+    "gate": "A1 — exactness",
+    "estimated_gpu_hours_plan_estimate": "0–1",
+    "test_cases": [
+     "TC-A01-01",
+     "TC-A01-02",
+     "TC-A01-03",
+     "TC-A01-04",
+     "TC-A01-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W1-05",
+    "code": "B01",
+    "wave": 1,
+    "track": "KCQ",
+    "dependencies": [
+     "W0-01",
+     "W0-04"
+    ],
+    "dependency_codes": [
+     "Z00",
+     "B00"
+    ],
+    "gate": "B1 — backend contract",
+    "estimated_gpu_hours_plan_estimate": "0–1",
+    "test_cases": [
+     "TC-B01-01",
+     "TC-B01-02",
+     "TC-B01-03",
+     "TC-B01-04",
+     "TC-B01-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W1-06",
+    "code": "C01",
+    "wave": 1,
+    "track": "CQS",
+    "dependencies": [
+     "W0-01",
+     "W0-05"
+    ],
+    "dependency_codes": [
+     "Z00",
+     "C00"
+    ],
+    "gate": "C1 — block certificate",
+    "estimated_gpu_hours_plan_estimate": "0–1",
+    "test_cases": [
+     "TC-C01-01",
+     "TC-C01-02",
+     "TC-C01-03",
+     "TC-C01-04",
+     "TC-C01-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W1-07",
+    "code": "L01",
+    "wave": 1,
+    "track": "LEGACY",
+    "dependencies": [
+     "W0-01"
+    ],
+    "dependency_codes": [
+     "Z00"
+    ],
+    "gate": "L0 — legacy evidence integrity",
+    "estimated_gpu_hours_plan_estimate": "0",
+    "test_cases": [
+     "TC-L01-01",
+     "TC-L01-02",
+     "TC-L01-03",
+     "TC-L01-04"
+    ],
+    "observed_status": "PARALLEL RUN (see runs/L01 gate)"
+   },
+   {
+    "job_id": "W2-01",
+    "code": "A02",
+    "wave": 2,
+    "track": "SOQ",
+    "dependencies": [
+     "W1-04",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "A01",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "A2 — orbit mechanism",
+    "estimated_gpu_hours_plan_estimate": "1–3",
+    "test_cases": [
+     "TC-A02-01",
+     "TC-A02-02",
+     "TC-A02-03",
+     "TC-A02-04",
+     "TC-A02-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W2-02",
+    "code": "B02",
+    "wave": 2,
+    "track": "KCQ",
+    "dependencies": [
+     "W1-05",
+     "W1-02"
+    ],
+    "dependency_codes": [
+     "B01",
+     "Z03"
+    ],
+    "gate": "B2 — exact parity",
+    "estimated_gpu_hours_plan_estimate": "1–3",
+    "test_cases": [
+     "TC-B02-01",
+     "TC-B02-02",
+     "TC-B02-03",
+     "TC-B02-04",
+     "TC-B02-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W2-03",
+    "code": "C02",
+    "wave": 2,
+    "track": "CQS",
+    "dependencies": [
+     "W1-06",
+     "W1-02"
+    ],
+    "dependency_codes": [
+     "C01",
+     "Z03"
+    ],
+    "gate": "C2 — useful certificate",
+    "estimated_gpu_hours_plan_estimate": "1–3",
+    "test_cases": [
+     "TC-C02-01",
+     "TC-C02-02",
+     "TC-C02-03",
+     "TC-C02-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W2-04",
+    "code": "L02",
+    "wave": 2,
+    "track": "CDQ",
+    "dependencies": [
+     "W1-07",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "L01",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "L-CDQ-1 — pair-specific signal",
+    "estimated_gpu_hours_plan_estimate": "2–5",
+    "test_cases": [
+     "TC-L02-01",
+     "TC-L02-02",
+     "TC-L02-03",
+     "TC-L02-04",
+     "TC-L02-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W2-05",
+    "code": "L03",
+    "wave": 2,
+    "track": "AKV",
+    "dependencies": [
+     "W1-07",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "L01",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "L-AKV-1 — causal interaction",
+    "estimated_gpu_hours_plan_estimate": "2–6",
+    "test_cases": [
+     "TC-L03-01",
+     "TC-L03-02",
+     "TC-L03-03",
+     "TC-L03-04",
+     "TC-L03-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W2-06",
+    "code": "L04",
+    "wave": 2,
+    "track": "REQ",
+    "dependencies": [
+     "W1-07",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "L01",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "L-REQ-1 — learnable route benefit",
+    "estimated_gpu_hours_plan_estimate": "2–6",
+    "test_cases": [
+     "TC-L04-01",
+     "TC-L04-02",
+     "TC-L04-03",
+     "TC-L04-04",
+     "TC-L04-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W3-01",
+    "code": "A03",
+    "wave": 3,
+    "track": "SOQ",
+    "dependencies": [
+     "W2-01",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "A02",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "A3 — model-level evidence",
+    "estimated_gpu_hours_plan_estimate": "6–16",
+    "test_cases": [
+     "TC-A03-01",
+     "TC-A03-02",
+     "TC-A03-03",
+     "TC-A03-04",
+     "TC-A03-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W3-02",
+    "code": "B03",
+    "wave": 3,
+    "track": "KCQ",
+    "dependencies": [
+     "W2-02",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "B02",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "B3 — native benefit",
+    "estimated_gpu_hours_plan_estimate": "6–16",
+    "test_cases": [
+     "TC-B03-01",
+     "TC-B03-02",
+     "TC-B03-03",
+     "TC-B03-04",
+     "TC-B03-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W3-03",
+    "code": "C03",
+    "wave": 3,
+    "track": "CQS",
+    "dependencies": [
+     "W2-03",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "C02",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "C3 — useful certificate",
+    "estimated_gpu_hours_plan_estimate": "3–10",
+    "test_cases": [
+     "TC-C03-01",
+     "TC-C03-02",
+     "TC-C03-03",
+     "TC-C03-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W3-04",
+    "code": "L05",
+    "wave": 3,
+    "track": "CDQ",
+    "dependencies": [
+     "W2-04",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "L02",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "L-CDQ-2 — generalization",
+    "estimated_gpu_hours_plan_estimate": "4–10",
+    "test_cases": [
+     "TC-L05-01",
+     "TC-L05-02",
+     "TC-L05-03",
+     "TC-L05-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W3-05",
+    "code": "L06",
+    "wave": 3,
+    "track": "AKV",
+    "dependencies": [
+     "W2-05",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "L03",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "L-AKV-2 — deployment relevance",
+    "estimated_gpu_hours_plan_estimate": "6–14",
+    "test_cases": [
+     "TC-L06-01",
+     "TC-L06-02",
+     "TC-L06-03",
+     "TC-L06-04",
+     "TC-L06-05"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   },
+   {
+    "job_id": "W3-06",
+    "code": "L07",
+    "wave": 3,
+    "track": "REQ",
+    "dependencies": [
+     "W2-06",
+     "W1-02",
+     "W1-03"
+    ],
+    "dependency_codes": [
+     "L04",
+     "Z03",
+     "Z04"
+    ],
+    "gate": "L-REQ-2 — MoE generalization",
+    "estimated_gpu_hours_plan_estimate": "6–14",
+    "test_cases": [
+     "TC-L07-01",
+     "TC-L07-02",
+     "TC-L07-03",
+     "TC-L07-04"
+    ],
+    "observed_status": "NOT_RUN (no run directory / gate evidence)"
+   }
+  ]
+ },
+ "state_conflicts": [
+  {
+   "id": "SC-01",
+   "conflict": "V3.1 defines a 148-node CDQ/AKV/REQ DAG (764-1716 GPU-h, 96 GB GPU, BF16, models up to Qwen3-30B-A3B / Mixtral-8x7B); V0.2 reduces each legacy track to one Wave-2 falsification test (L02/L03/L04) plus conditional Wave-3 confirmation (L05-L07).",
+   "sources": [
+    "V3.1 README.md",
+    "V0.2 PDF §1 'Legacy CDQ, AKV and REQ ... receive one bounded falsification test each'",
+    "KE_HOACH_TRIEN_KHAI_V0.2.md 'Gói V3.1 không phải kế hoạch chạy'"
+   ],
+   "resolution": "V0.2 governs execution. V3.1 nodes kept as historical plan: NOT_RUN / SUPERSEDED, never PASS."
+  },
+  {
+   "id": "SC-02",
+   "conflict": "V3.1 graphs contain 224 same-wave edges (CDQ 73, AKV 73, REQ 78); V0.2 mandatory rule demotes any job with >=70% same-wave coupling.",
+   "sources": [
+    "reconciled_dag.json v3_1.graphs.*.same_wave_edges",
+    "AGENT_EXECUTION_INSTRUCTIONS_V0.2.md"
+   ],
+   "resolution": "V3.1 DAG is not schedulable under V0.2 without re-waving; moot because superseded (SC-01)."
+  },
+  {
+   "id": "SC-03",
+   "conflict": "state_template.json lists E01/K01/R01 as PENDING while plans describe toy_reference.py as 'executed' / 'verified synthetic CPU experiment'.",
+   "sources": [
+    "state_template.json",
+    "01_CDQ/plan.md Appendix",
+    "02_AKV/plan.md §04",
+    "03_REQ/plan.md §5"
+   ],
+   "resolution": "Both true: toy scripts ran (and reproduce bitwise today) but full E01/K01/R01 release criteria were never executed (CDQ plan: 'specified but not yet executed'). Status PARTIAL_NOT_PASS."
+  },
+  {
+   "id": "SC-04",
+   "conflict": "V0.2 Z02 purpose: 'reconcile the V3.1 archive with V3/V9/V17 historical records'. No V3/V9/V17 run records exist in commit 6811a82 or either archive.",
+   "sources": [
+    "V0.2 PDF p.7",
+    "archive_manifest.json tree (4 files)"
+   ],
+   "resolution": "Recorded MISSING; no claim attributed to them. If they exist elsewhere they must be supplied and Z02 re-opened."
+  },
+  {
+   "id": "SC-05",
+   "conflict": "Launch prompt names archive 'Quantization_Triple_Independent_Research_Handoff_V3.zip'; repository holds '..._Handoff_V3.1_CriticalFirst.zip'.",
+   "sources": [
+    "PROMPT_KHOI_TAO_BA_AGENT.md"
+   ],
+   "resolution": "Naming drift; internal MANIFEST_SHA256 verified by Z00 (0 mismatches)."
+  },
+  {
+   "id": "SC-06",
+   "conflict": "V3 PDF cover: 'Existing CDQ/AKV results are preserved, not rerun' - original V2 run provenance (environment, logs, commit) absent.",
+   "sources": [
+    "V3 PDF p.1"
+   ],
+   "resolution": "Re-executed now: CDQ/AKV/REQ toy_results.json bitwise identical (numpy 2.5.3, Python 3.13). Provenance of original run remains unrecorded."
+  },
+  {
+   "id": "SC-07",
+   "conflict": "V3 PDF Part II embeds the V2 dual-track contract ('authoritative schedule for BOTH tracks', two-agent split); V3 ORCHESTRATION (thirds) and V3.1 PRIORITY_POLICY supersede it.",
+   "sources": [
+    "V3 PDF pp.12-14",
+    "ORCHESTRATION.md 'V3 precedence'"
+   ],
+   "resolution": "Precedence explicitly stated in V3.1; no ambiguity for audit."
+  },
+  {
+   "id": "SC-08",
+   "conflict": "Model aliases collide across tracks: CDQ M2=Qwen2.5-7B-Instruct, M3=Llama-3.2-3B-Instruct; AKV M2=Llama-3.2-3B, M3=Qwen2.5-7B.",
+   "sources": [
+    "01_CDQ/plan.md §08",
+    "02_AKV/plan.md §06"
+   ],
+   "resolution": "Ledger and specs use full HF repo ids, never Mx aliases."
+  },
+  {
+   "id": "SC-09",
+   "conflict": "V3.1 plans assume 96 GB GPU and BF16; available compute is Kaggle T4 x2 (sm75, 2x15 GB, fp16 only). Pre-staged models exclude Qwen2.5-7B, Llama-3.1-8B, Mistral-7B, Qwen3-30B-A3B, Mixtral.",
+   "sources": [
+    "01_CDQ/plan.md §08",
+    "03_REQ/plan.md §7",
+    "KE_HOACH_TRIEN_KHAI_V0.2.md §2,§4",
+    "job brief"
+   ],
+   "resolution": "Any revived V3.1 scale node would be BLOCKED (resource), not FAIL. L01 specs restricted to pre-staged models and fp16."
+  },
+  {
+   "id": "SC-10",
+   "conflict": "V0.2 job matrix: W1-01 Z02 (G0R) has no descendants, so its gate formally prunes nothing; L02-L04 additionally require Z03 (G2) and Z04 (G3), which have no evidence yet.",
+   "sources": [
+    "RESEARCH_JOB_MATRIX_V0.2.csv"
+   ],
+   "resolution": "Recorded. L02-L04 are not releasable on L01 alone."
+  },
+  {
+   "id": "SC-11",
+   "conflict": "V3.1 plans preregister hyperparameter grids (CDQ lambda_D in {0,0.1,0.3,1} x lambda_M in {0,0.1}; AKV lambda in {0,0.01,0.1}; REQ up to 6 router configs) while V0.2 forbids Cartesian/hyperparameter sweeps.",
+   "sources": [
+    "01_CDQ/plan.md §03",
+    "02_AKV/plan.md §02",
+    "03_REQ/plan.md §3",
+    "AGENT_EXECUTION_INSTRUCTIONS_V0.2.md rule 7"
+   ],
+   "resolution": "L01 falsification specs fix one value per hyperparameter (no grid)."
+  },
+  {
+   "id": "SC-12",
+   "conflict": "Origin branch claude/hopeful-knuth-68qyvp (b3ec3add) exists but is not in the local object store; possible parallel state outside the audited snapshot.",
+   "sources": [
+    "archive_manifest.json remote_heads"
+   ],
+   "resolution": "Unaudited; flagged for the orchestrator."
+  }
+ ],
+ "unresolved_edges": [
+  {
+   "edge": "V0.2 W1-01 Z02 purpose -> V3/V9/V17 historical records",
+   "status": "UNRESOLVED_MISSING_TARGET"
+  },
+  {
+   "edge": "V0.2 W2-04/05/06 (L02/L03/L04) -> W1-02 Z03 (G2 baseline parity)",
+   "status": "PENDING_PARENT_NOT_RUN"
+  },
+  {
+   "edge": "V0.2 W2-04/05/06 (L02/L03/L04) -> W1-03 Z04 (G3 novelty), which needs W0-02 Z01",
+   "status": "PENDING_PARENT_NOT_RUN"
+  },
+  {
+   "edge": "PROMPT_KHOI_TAO_BA_AGENT.md -> Quantization_Triple_Independent_Research_Handoff_V3.zip",
+   "status": "UNRESOLVED_RENAMED (V3.1 zip present)"
+  },
+  {
+   "edge": "V3 PDF 'Existing CDQ/AKV results preserved' -> V2 run provenance",
+   "status": "UNRESOLVED_PROVENANCE (outputs reproduce bitwise; original env/log absent)"
+  },
+  {
+   "edge": "V3.1 graph internal edges (348 + 34 dispatch-only)",
+   "status": "ALL_RESOLVED (0 missing parents, 0 cycles)"
+  }
+ ],
+ "stale_nodes": {
+  "V3.1": [],
+  "V0.2": [],
+  "note": "No node has produced an output, so nothing can be STALE. V3.1 nodes are NOT_RUN and SUPERSEDED for execution by V0.2."
+ },
+ "cross_plan_mapping_interpretation": {
+  "note": "Z02 interpretation, not stated verbatim in either plan; used only to map legacy evidence.",
+  "L01": [
+   "E01",
+   "K01",
+   "R01 (toy evidence)",
+   "CN/K08/R03N (not run)"
+  ],
+  "L02": [
+   "E05 (pointwise vs CDQ)",
+   "E06 (true vs shuffled edges)"
+  ],
+  "L03": [
+   "K05 (same-grid solver)",
+   "K06 (causal vs oracle)"
+  ],
+  "L04": [
+   "R03 (oracle capacity)",
+   "R05 (oracle-to-router)"
+  ],
+  "L05": [
+   "E08",
+   "E09",
+   "E10/E11"
+  ],
+  "L06": [
+   "K07",
+   "K09T",
+   "K20"
+  ],
+  "L07": [
+   "R06",
+   "R07",
+   "R10/R11"
+  ]
+ },
+ "status_legend": {
+  "NOT_RUN": "no artifact exists",
+  "PARTIAL_NOT_PASS": "some toy evidence, node criteria unmet",
+  "SUPERSEDED": "V3.1 plan nodes; V0.2 governs execution (KE_HOACH_TRIEN_KHAI_V0.2.md; V0.2 PDF §1)"
+ }
+}

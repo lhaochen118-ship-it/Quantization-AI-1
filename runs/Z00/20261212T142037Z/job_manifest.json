@@ -1,0 +1,21 @@
+{
+ "job_id": "Z00",
+ "dependencies": [],
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "config": {
+  "zips": [
+   "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst.zip",
+   "Quantization_AI_Agent_Execution_Plan_V0.2_Package.zip"
+  ],
+  "primary": "Quantization_Triple_Research_Handoff_V3.1_CriticalFirst.zip"
+ },
+ "config_hash": "a11e98f12b2a51f9392a9374f940337e1c0ef008e98205ad3896292eedb907ac",
+ "environment": {
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "numpy": "2.5.3",
+  "transformers": "5.27.1",
+  "scipy": "1.18.1"
+ },
+ "created_utc": "2026-12-12T14:20:38Z"
+}

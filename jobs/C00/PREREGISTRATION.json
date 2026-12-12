@@ -1,0 +1,19 @@
+{
+ "job_id": "C00",
+ "gate": "C-G0 - sound derivation",
+ "written_before_any_test_run": true,
+ "written_utc": "2026-12-12T15:05:00Z",
+ "unit_of_analysis": "component tests: one ratio per (case) for linear/rmsnorm/softmax-lemma, one ratio per (case, token) for attention/swiglu/block/composed; ratio = certificate bound / exact float64 error",
+ "violation_definition": "err > bound * (1 + 1e-9) + 1e-12 on any certified (in-domain) case, random or adversarial",
+ "domain": "RMSNorm sites: error ball must satisfy e <= (1 - kappa) * ||x_clean||, kappa = 0.5, and s_min > 0; otherwise the whole downstream certificate returns NOT_CERTIFIED. Exact (real/float64) arithmetic; no fp16/bf16 kernel rounding covered.",
+ "evaluation_protocol": "Development runs (seed base 0, small counts, scratch dir, not evidence) may be used to debug code/proofs. The gate is decided ONLY on the final run with seed base 20261212 written to runs/C00/<stamp>/. Thresholds below are fixed and will not be changed after any result is seen.",
+ "criteria": [
+  {"id": "C-G0-1", "desc": "Soundness: 0 violations among all in-domain cases (random >= 2000 per component and composed, plus adversarial search)"},
+  {"id": "C-G0-2", "desc": "Domain rejection: 100% of constructed out-of-domain RMSNorm/composed inputs (tiny-norm tokens, error ball reaching the origin, non-finite) return NOT_CERTIFIED"},
+  {"id": "C-G0-3", "desc": "Coverage of test protocol: >= 2000 random in-domain cases for each of linear, rmsnorm, softmax-lemma, attention, swiglu, block, composed; >= 100 adversarial searches for composed and >= 50 for each component"},
+  {"id": "C-G0-4", "desc": "Non-vacuity per component: median bound/error ratio < 1e2 for each single component (linear, rmsnorm, softmax-lemma, attention, swiglu)"},
+  {"id": "C-G0-5", "desc": "Non-vacuity composed: median bound/error ratio < 1e3 for the end-to-end 2-block + final-norm certificate"},
+  {"id": "C-G0-6", "desc": "Traceability: every inequality used by the certificate code references a lemma in proof_notes.md (all lemma IDs referenced in code exist in proof_notes.md)"}
+ ],
+ "threshold_justification": "C-G0 asks only for 'not trivially vacuous' on toy cases (usefulness is gated later at C-G2 on real activations). A single-layer certificate looser than 100x the realised error, or a depth-2 composition looser than 1000x, would already extrapolate to astronomically loose bounds at 24-80 blocks and could not discriminate quantization configurations; below these thresholds the bound is at least a candidate for C01/C02. p90/max ratios and bound relative to output norm are reported as non-gating diagnostics."
+}

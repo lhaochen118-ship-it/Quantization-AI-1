@@ -1,0 +1,94 @@
+{
+ "job_id": "A00",
+ "gate": "A-G0 \u2014 candidate exact symmetry exists",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-A00-01",
+   "desc": "MLP hidden permutation exact; missing inverse is a failing control",
+   "passed": true
+  },
+  {
+   "id": "TC-A00-02",
+   "desc": "gated MLP paired gate/up permutation exact; unpaired permutation fails",
+   "passed": true
+  },
+  {
+   "id": "TC-A00-03",
+   "desc": "MHA head permutation (Q,K,V rows + o_proj cols) exact; Q-only permutation fails; V intra-head perm exact",
+   "passed": true
+  },
+  {
+   "id": "TC-A00-04",
+   "desc": "GQA group-consistent KV+query permutation exact; invalid mappings rejected; RoPE forbids intra-head Q/K perms",
+   "passed": true
+  },
+  {
+   "id": "TC-A00-05",
+   "desc": "exact permutation changes groupwise quant error only on the grouped (input) axis; gate/up error invariant",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "TC-A00-01": {
+   "invariance_maxdiff": 4.973799150320701e-14,
+   "negative_control_maxdiff": 202.019522798413,
+   "passed": true
+  },
+  "TC-A00-02": {
+   "invariance_maxdiff": 5.115907697472721e-13,
+   "negative_control_maxdiff": 1244.7462063222215,
+   "passed": true
+  },
+  "TC-A00-03": {
+   "head_perm_maxdiff": 5.684341886080802e-14,
+   "q_only_negative_maxdiff": 211.0859694497406,
+   "v_dim_perm_maxdiff": 4.263256414560601e-14,
+   "passed": true
+  },
+  "TC-A00-04": {
+   "gqa_valid_maxdiff": 1.1368683772161603e-13,
+   "gqa_invalid_kv_only_maxdiff": 262.334278783617,
+   "gqa_invalid_cross_group_maxdiff": 166.5874584556339,
+   "rope_qk_intra_head_perm_maxdiff": 168.43091527824106,
+   "no_rope_qk_intra_head_perm_maxdiff": 7.105427357601002e-14,
+   "rope_pair_rotation_maxdiff": 3.623767952376511e-13,
+   "passed": true
+  },
+  "TC-A00-05": {
+   "iid_gaussian": {
+    "gate_up_identity_err": 2657.4129432738046,
+    "gate_up_perm_err_max_absdiff": 9.094947017729282e-13,
+    "down_identity_err": 2633.200996650472,
+    "down_random_perm_err": {
+     "min": 2630.139302276367,
+     "median": 2640.4942620550237,
+     "max": 2650.2283666164985
+    },
+    "down_sorted_by_colnorm_err": 2619.392511431228,
+    "down_sorted_rel_change": -0.005243992098137973
+   },
+   "heterogeneous_columns": {
+    "gate_up_identity_err": 2634.803695270028,
+    "gate_up_perm_err_max_absdiff": 4.547473508864641e-13,
+    "down_identity_err": 57940.931554034236,
+    "down_random_perm_err": {
+     "min": 54928.9212397265,
+     "median": 57349.77502958564,
+     "max": 58423.54116841234
+    },
+    "down_sorted_by_colnorm_err": 35476.173922273934,
+    "down_sorted_rel_change": -0.38771826805736187
+   },
+   "passed": true
+  }
+ },
+ "rationale": "Exactness verified in float64 vs tolerance 1e-10 with negative controls. The quantization-relevant symmetry is the hidden-channel permutation acting on down_proj input columns (and head/V-dim permutations acting on o_proj input columns). Gate/up rows are NOT affected (groups run along their input dim), so any SOQ gain must come from the down_proj/o_proj group axis. With iid weights the effect is noise-level; it is material only when column magnitudes are heterogeneous \u2014 whether real LLM weights are such is for A01/A02 to measure.",
+ "artifact_sha256": {
+  "invariance_tests/results.json": "c7ca83a86fefdd2373031f67564accbd6944a0774c7f2f3cb72abf2a32dfbd08",
+  "toy_reference.py": "02b8dd36a6923afb877a0c00eb580e545db2c7795445988ff7d5eb6d25d7cce5"
+ },
+ "source_commit": "6811a8258d8230133ae14d53f558e0073ba013ef",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:32:49Z"
+}

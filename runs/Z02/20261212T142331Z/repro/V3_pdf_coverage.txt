@@ -1,0 +1,129 @@
+lines>=6tok 1310 covered 1182
+6 CDQ: weight quantization | AKV: KV-cache quantization | REQ: MoE expert substitution
+8 69 experiment families; 148 dependency nodes; estimated 764–1,716 GPU-hours, conditional on
+13 Part I: new REQ master plan. Part II: preserved V2 scientific plans for CDQ and AKV. The accompanying
+14 root ORCHESTRATION.md and per-track CSV graphs supersede any earlier dual-track scheduling
+15 instructions. Allocate resources initially in thirds, not halves. Agents should read only their own
+20 REQ CPU toy results and scheduler unit tests are real local outputs. No new GPU runs. Existing
+21 CDQ/AKV results are preserved, not rerun. Full prior-art audit and LLM verification remain mandatory.
+23 Contents: cover • REQ plan and DAG appendix • historical V2 dual PDF.
+28 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                   1
+34 Budget-constrained expert substitution for sparse language
+36 Independent research track. Same active expert count; frozen quantized expert codes; offline oracle;
+37 deployable folded router. Scientific ambition: NeurIPS Strong Accept. No acceptance guarantee.
+43 Synthetic CPU tests: oracle MSE gains 14.5–31.8%; learned ridge router 0–0.21%. The negative transfer
+44 result is a hard reason to gate large-scale experiments.
+48 23 experiment families • 53 graph nodes • 292–640 estimated GPU-hours. Local gates, no global wave
+51 Read with the accompanying job_graph.csv, PROMPT_TIEP_TUC.md and root ORCHESTRATION.md.
+52 Root V3 scheduling overrides any historical V2 scheduling prose.
+57 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                   1
+116 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        2
+175 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                         3
+233 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                       4
+294 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        5
+355 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        6
+415 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                        7
+468 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                          8
+493 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                      9
+496 Exact prerequisites and evidence thresholds are in job_graph.csv. A node completion alone does not
+505 R02_O        1      R01                            Smoke parity, valid splits, packed byte checks and VRAM
+507 R03_O        1      R02_O                          H1: exchange increment >=5% native MSE; positive paired
+510 R04_O        1      R03_O                          Matched margin/gain/geometry controls valid; result may
+522 R08_O        1      R07_O                          Three seeds, positive aggregate CI, H2/H3 repeated
+528 R08_O; R09_O; R03N             prerequisites
+530 R12B_O       2      R02_O                          Native/strong baseline parity and matching manifest
+535 R13_O        2      R05_O; R06_O; R03N             Valid W2/W4 pilots; negative variants retained
+541 R17_O        2      R03_O; R04_O                   Matched interventions and suffix measurement valid
+543 R18_O        2      R05_O                          Confirmed H2 failure with capacity; one bounded rescue;
+546 R19_O        2      R07_O                          Confirmed load failure with positive transfer; one total
+555 R17S_O       2      R11; R17_O                     Valid scale intervention and all outcomes
+559 R20_O        2      R11; R09_O                     Real kernel measurement; unavailable kernel may block
+562 R02_Q        1      R01                            Smoke parity, valid splits, packed byte checks and VRAM
+564 R03_Q        1      R02_Q                          H1: exchange increment >=5% native MSE; positive paired
+567 R04_Q        1      R03_Q                          Matched margin/gain/geometry controls valid; result may
+573 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                          10
+586 R08_Q        1      R07_Q                          Three seeds, positive aggregate CI, H2/H3 repeated
+592 R08_Q; R09_Q; R03N             prerequisites
+594 R12B_Q       2      R02_Q                          Native/strong baseline parity and matching manifest
+599 R13_Q        2      R05_Q; R06_Q; R03N             Valid W2/W4 pilots; negative variants retained
+605 R17_Q        2      R03_Q; R04_Q                   Matched interventions and suffix measurement valid
+607 R18_Q        2      R05_Q                          Confirmed H2 failure with capacity; one bounded rescue;
+610 R19_Q        2      R07_Q                          Confirmed load failure with positive transfer; one total
+619 R17S_Q       2      R10; R17_Q                     Valid scale intervention and all outcomes
+623 R20_Q        2      R10; R09_Q                     Real kernel measurement; unavailable kernel may block
+626 R11M0        2      RG_O; R03N                     Approved memory budget and transfer justification;
+635 R16_O; R17_O; R17S_O; R18_O;   closure, core PASS, no final tuning
+641 R21          2      RFREEZE                        Frozen final benchmark with complete results and no
+644 R22          2      R21                            Clean reproduction; discrepancies logged
+646 R23          2      R21; R22; R20_O; R20_Q         Terminal evidence including failures, no unsupported
+652 REQ / CLEAN-ROOM RESEARCH / 11 DEC 2026                                                                          11
+654 QUANTIZATION / CLEAN-ROOM RESEARCH                                              DUAL MASTER PLAN • V2
+663 Two clean-room tracks. One event-driven execution contract.
+668 Weight-only compression with response-structure fidelity.
+672 02 / AKV — Antagonistic Key–Value Quantization
+673 KV-cache compression through signed error compensation.
+678 46 experiment families · 95 dependency nodes · per-family research
+681 11 December 2026 | Proposed research; synthetic CPU evidence only. No LLM benchmark results or
+682 acceptance guarantees. The original repository solutions were not inspected.
+687 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                         01
+689 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+694 DUAL CLEAN-ROOM | Event-driven execution
+696 11 December 2026 • authoritative schedule for BOTH tracks
+703 with its evidence passing. No dependency between CDQ and AKV. Do not share algorithm
+742 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     02
+744 QUANTIZATION / CLEAN-ROOM RESEARCH                                                       DUAL MASTER PLAN • V2
+795 E16/K16 use OOD DEV, not final test. CFREEZE/KFREEZE require config, model revision, code, dataset and
+806 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      03
+808 QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+814 Root README and PROMPT launch two separate agents. Each agent reads only its own plan, its own
+830 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                  04
+832 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+882 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     05
+884 QUANTIZATION / CLEAN-ROOM RESEARCH                                                       DUAL MASTER PLAN • V2
+931 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     06
+933 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+979 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   07
+981 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1027 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    08
+1029 QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+1085 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    09
+1087 QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+1138 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                  10
+1140 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+1186 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   11
+1188 QUANTIZATION / CLEAN-ROOM RESEARCH                                                        DUAL MASTER PLAN • V2
+1237 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                       12
+1239 QUANTIZATION / CLEAN-ROOM RESEARCH                                                   DUAL MASTER PLAN • V2
+1284 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    13
+1286 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1333 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    14
+1335 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1384 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   15
+1386 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1437 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   16
+1439 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+1489 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     17
+1491 QUANTIZATION / CLEAN-ROOM RESEARCH                                                       DUAL MASTER PLAN • V2
+1540 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      18
+1542 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1576 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      19
+1578 QUANTIZATION / CLEAN-ROOM RESEARCH                                                   DUAL MASTER PLAN • V2
+1612 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   20
+1614 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+1650 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                       21
+1652 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+1692 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     22
+1694 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+1746 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                     23
+1748 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+1784 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                    24
+1786 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1834 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      25
+1836 QUANTIZATION / CLEAN-ROOM RESEARCH                                                     DUAL MASTER PLAN • V2
+1880 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                   26
+1882 QUANTIZATION / CLEAN-ROOM RESEARCH                                                    DUAL MASTER PLAN • V2
+1915 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                 27
+1917 QUANTIZATION / CLEAN-ROOM RESEARCH                                                         DUAL MASTER PLAN • V2
+1964 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                         28
+1966 QUANTIZATION / CLEAN-ROOM RESEARCH                                                      DUAL MASTER PLAN • V2
+2010 PROPOSED SCIENCE / EVENT-DRIVEN EXECUTION                                                                      29

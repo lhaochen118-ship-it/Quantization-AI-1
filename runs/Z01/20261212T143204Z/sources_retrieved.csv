@@ -1,0 +1,99 @@
+kind,id,url,title_if_parsed,bytes,sha256
+arxiv_abs_html,1712.05877,https://arxiv.org/abs/1712.05877,Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,42644,a3cdef8fa71845245be58ad0d9ab0ced9a0c60420c50862f2117ae5b50d79095
+arxiv_abs_html,1803.00443,https://arxiv.org/abs/1803.00443,Knowledge Transfer with Jacobian Matching,40609,58c7cbf5d4fe4f35de9536761742e927d06138265e65c318e9c5dc92bfa62d11
+arxiv_abs_html,1904.05068,https://arxiv.org/abs/1904.05068,Relational Knowledge Distillation,41250,3be8b470ba79052ce6e3ea2532d94d6cdbea7b7e6e38eaf76bf0b6008ca62483
+arxiv_abs_html,2002.06622,https://arxiv.org/abs/2002.06622,Robustness Verification for Transformers,42530,ebbf41a267308ebf5cdee915aac761fe2b3a19d064a1e93fef17e976788b19e7
+arxiv_abs_html,2002.12920,https://arxiv.org/abs/2002.12920,Automatic Perturbation Analysis for Scalable Certified Robustness and Beyond,44929,5536572c4813676c5bde8ff44d456e635351b1f73ce0ffa6b2f1a89ac961a6dd
+arxiv_abs_html,2006.04710,https://arxiv.org/abs/2006.04710,The Lipschitz Constant of Self-Attention,40112,366ea6d3999318767dd2200b71df643a9584c5ba7599b2840fa01bb5ecc3981b
+arxiv_abs_html,2010.15703,https://arxiv.org/abs/2010.15703,"Permute, Quantize, and Fine-tune: Efficient Compression of Neural Networks",43629,c954588f59798ae14a221cc65a8d958cd5e943a67465436d6e2d9cccf4567cbd
+arxiv_abs_html,2011.10680,https://arxiv.org/abs/2011.10680,HAWQV3: Dyadic Neural Network Quantization,43915,b3b7d455aab22b61911848bbe59a2b1579ae292a9b8c54a379b88cdc0b5f73ad
+arxiv_abs_html,2102.05426,https://arxiv.org/abs/2102.05426,BRECQ: Pushing the Limit of Post-Training Quantization by Block Reconstruction,43791,6359e3d74149a4d416e66d56b79fac848dad5b8e1bdd900ca77d04dc938d9beb
+arxiv_abs_html,2203.05740,https://arxiv.org/abs/2203.05740,QDrop: Randomly Dropping Quantization for Extremely Low-bit Post-Training Quantization,41678,4b49e9c2983840a8c49ef2d48222d3391a63eb04f1f1fad9d818a8b350e98342
+arxiv_abs_html,2210.17323,https://arxiv.org/abs/2210.17323,GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers,44030,c38bc38b247bec81fce70140710f040402044973788cf34e02e7c5dd34e5e372
+arxiv_abs_html,2212.02781,https://arxiv.org/abs/2212.02781,QEBVerif: Quantization Error Bound Verification of Neural Networks,42120,0abd5617babd7439cf52c148cb0f6f48142053b4b2ab962c3cf483462ee6dd0f
+arxiv_abs_html,2212.07048,https://arxiv.org/abs/2212.07048,PD-Quant: Post-Training Quantization based on Prediction Difference Metric,42537,6756168d27dfd3bed585eaaef326c7b18c93383e48920df7155954b7ea763077
+arxiv_abs_html,2304.01089,https://arxiv.org/abs/2304.01089,RPTQ: Reorder-based Post-training Quantization for Large Language Models,42683,e447060d0697d3f05a5a7942c345fa57bbdfdbf13f24bc99d970ce5dc71aa00a
+arxiv_abs_html,2306.00978,https://arxiv.org/abs/2306.00978,AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration,44393,b5be9e101f42e391c3c2fb8f7114480d1230e5f2463229f5db1b2bb769069a6a
+arxiv_abs_html,2308.13137,https://arxiv.org/abs/2308.13137,OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models,44957,8d047493698e67c869d3c4241ac683fa4c954ccb4fe815b45d5bae648c7188dd
+arxiv_abs_html,2308.13504,https://arxiv.org/abs/2308.13504,A2Q: Accumulator-Aware Quantization with Guaranteed Overflow Avoidance,41953,0dd3ef79ee50c4bd0e8084067ffe8d1ac077c490eabd2ab690c640c74275da04
+arxiv_abs_html,2310.19102,https://arxiv.org/abs/2310.19102,Atom: Low-bit Quantization for Efficient and Accurate LLM Serving,43996,e8e9d560b42e3f04d1170c4b611f185386dccec5fd964033658401be6fef8981
+arxiv_abs_html,2401.18079,https://arxiv.org/abs/2401.18079,KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization,44588,375de6150264b25d5a1c4ee3d9e3dbd86b9bfab2e9706627b780c115a1876645
+arxiv_abs_html,2402.02750,https://arxiv.org/abs/2402.02750,KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache,45320,4e8022a25f8baec407478a8e615138daf608c4180b8b8a32ebe6c64f6d66f672
+arxiv_abs_html,2403.05527,https://arxiv.org/abs/2403.05527,GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM,43445,cbd99b157b271ce879bcda148fee081c3484f8db3bc836a1c7476d4ebe7e4d29
+arxiv_abs_html,2404.00456,https://arxiv.org/abs/2404.00456,QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs,42323,0a18b10bb8c82abf5a6e36372b24d4a5d22ce50e808d98d19391e6452e34c794
+arxiv_abs_html,2405.03917,https://arxiv.org/abs/2405.03917,KV Cache is 1 Bit Per Channel: Efficient Large Language Model Inference with Coupled Quantization,41354,18c93b2e3ca08d9a94ac603c0e1cd32d712b2c3184cc0f6f83c6c2af6ff2c67f
+arxiv_abs_html,2405.04532,https://arxiv.org/abs/2405.04532,QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving,45233,2abc0ae5aded26f432fdeeb6ec65fd6cc534596c874a6dec0cc7859270822f0a
+arxiv_abs_html,2405.14256,https://arxiv.org/abs/2405.14256,ZipCache: Accurate and Efficient KV Cache Quantization with Salient Token Identification,43920,5601cebfb81eea6d210e2022912c7af7ab0eaaba623d203dd62d752eedd19ac6
+arxiv_abs_html,2405.16406,https://arxiv.org/abs/2405.16406,SpinQuant: LLM quantization with learned rotations,43812,7f52eab59f4296ffa328465bf5357aeb31508a0199884affd2ba0f613d388b97
+arxiv_abs_html,2406.01721,https://arxiv.org/abs/2406.01721,DuQuant: Distributing Outliers via Dual Transformation Makes Stronger Quantized LLMs,42628,cdeb353032e5b3b6d2806448308718ce07831950fc6659f1767f2b7b8e030278
+arxiv_abs_html,2406.03482,https://arxiv.org/abs/2406.03482,QJL: 1-Bit Quantized JL Transform for KV Cache Quantization with Zero Overhead,42992,fab4a4525032dc5464aec195dc8bae7375aa8b89f1efe42c3f03a652ac8c78dc
+arxiv_abs_html,2407.03051,https://arxiv.org/abs/2407.03051,Improving Conversational Abilities of Quantized Large Language Models via Direct Preference Alignment,41120,f3bc0c1ba8f21ab73766b4c1e8e242354c8b874cee8abbf26818b40c346cfa37
+arxiv_abs_html,2408.11743,https://arxiv.org/abs/2408.11743,MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models,43210,fa7a649a766347068b47f082685b919bb0425a39dbf4f36e6e31271cc512fb91
+arxiv_abs_html,2409.17092,https://arxiv.org/abs/2409.17092,Accumulator-Aware Post-Training Quantization for Large Language Models,42736,49710cfba8f0105025f76d6e950e72c8405e80a7b82f72fa120125e367d5b80e
+arxiv_abs_html,2410.09426,https://arxiv.org/abs/2410.09426,FlatQuant: Flatness Matters for LLM Quantization,43155,f737db588aa5363e4844cdd6f267e5902e90bb72b077aa845980088719ca0a79
+arxiv_abs_html,2411.17525,https://arxiv.org/abs/2411.17525,Pushing the Limits of Large Language Model Quantization via the Linearity Theorem,43400,098d6f564f6a47d284fc2a6260bd111c01e10f520c4ad4bec1805686c65a0f52
+arxiv_abs_html,2501.13987,https://arxiv.org/abs/2501.13987,OstQuant: Refining Large Language Model Quantization with Orthogonal and Scaling Transformations for Better Distribution Fitting,44933,05a42aafa1753c827f8e55ac236e0e361a7f3dc6146ae9bead086390debd34b3
+arxiv_abs_html,2502.06844,https://arxiv.org/abs/2502.06844,Exploring Model Invariance with Discrete Search for Ultra-Low-Bit Quantization,41212,eed08b026f4e596a2dddf70ae291824397784b80857620dd3f3496346a731d31
+arxiv_abs_html,2503.10251,https://arxiv.org/abs/2503.10251,Numerical stability analysis of large language models,41165,70af20204d63f9acdf0393d401a42865a8c778f5ecfcc7917efd0fe88374022b
+arxiv_abs_html,2506.04985,https://arxiv.org/abs/2506.04985,FPTQuant: Function-Preserving Transforms for LLM Quantization,42319,6f58317b0f94d1a17c34297ad042004cd992b4b448620c377fb6c0f0422ade32
+arxiv_abs_html,2506.13329,https://arxiv.org/abs/2506.13329,EAQuant: Enhancing Post-Training Quantization for MoE Models via Expert-Aware Optimization,42454,08d0a4ecb5912fb72eed0ca2e09946d2a75f48d69e93502dc2c118d9c8ad8683
+arxiv_abs_html,2508.01625,https://arxiv.org/abs/2508.01625,EAC-MoE: Expert-Selection Aware Compressor for Mixture-of-Experts Large Language Models,42030,a65e9b748d20eab37715ee67900eaa14b5db5869f3e10e2ceac598eef4ddff9c
+arxiv_abs_html,2508.04853,https://arxiv.org/abs/2508.04853,Provable Post-Training Quantization: Theoretical Analysis of OPTQ and Qronos,43242,274f9a4968ee3aba9c3376cb01411a282b76e05a7575511052f0705d396e8905
+arxiv_abs_html,2510.05373,https://arxiv.org/abs/2510.05373,KVLinC : KV Cache Quantization with Hadamard Rotation and Linear Correction,40921,f35d3a54f7a5532121453c14f65b7e59cd6b7c03c10a52e79d145d98dd1cddf0
+arxiv_abs_html,2511.07842,https://arxiv.org/abs/2511.07842,Safety-Preserving PTQ via Contrastive Alignment Loss,42278,a0c4aad3af04538ad44384dde8982ed4106c7a85543a47a9efa8b7f15fbe0e92
+arxiv_abs_html,2512.13725,https://arxiv.org/abs/2512.13725,Compressed Causal Reasoning: Quantization and GraphRAG Effects on Interventional and Counterfactual Accuracy,43114,56e33bf878748d60128dd58540e2b743b70b8065b039b5e664e7c0fe23abcc20
+arxiv_abs_html,2512.21651,https://arxiv.org/abs/2512.21651,Beyond local reconstruction: Geometry-preserving output alignment for binary LLM quantization,44352,12c0e608afd809df54dad54a7155e496d8eb1033e79ba8d5d3d5db601471e0b3
+arxiv_abs_html,2602.02001,https://arxiv.org/abs/2602.02001,Preserve-Then-Quantize: Balancing Rank Budgets for Quantization Error Reconstruction in LLMs,44035,9be8e53f646700fc490d7c10b1692c915cd3df178dfa8ededa16269e694c4b59
+arxiv_abs_html,2602.05902,https://arxiv.org/abs/2602.05902,CoreQ: Mismatch-Corrected Successive Rounding for LLM Quantization,43842,0c277817f7f20a7ebfc0e959baa60576f785d97864082e06d6eb2523d0cd1060
+arxiv_abs_html,2604.07674,https://arxiv.org/abs/2604.07674,Weight Group-wise Post-Training Quantization for Medical Foundation Model,40976,8c554e74f4dcf6fe9c5ebf47e22be3b90614be1ad432feba30b175567bd0d252
+arxiv_abs_html,2605.08114,https://arxiv.org/abs/2605.08114,Statistical Inference and Quality Measures of KV Cache Quantisations Inspired by TurboQuant,42904,ce70e05f533cd2c3bb3140d683f120178bddac060b55d6fa19bf0cb33b13fa65
+arxiv_abs_html,2605.09503,https://arxiv.org/abs/2605.09503,PermuQuant: Lowering Per-Group Quantization Error by Reordering Channels for Diffusion Models,43668,6653063fd3b9f7b5e277e31fb807dab5c9a44021bb8e014ac3ecbd2423879200
+arxiv_abs_html,2605.20868,https://arxiv.org/abs/2605.20868,Runtime-Certified Bounded-Error Quantized Attention,42930,b387a98315c15d3d6aa52fb303f4e32a21f2295ae9ec4646a4b7ca2b89897038
+arxiv_abs_html,2605.23078,https://arxiv.org/abs/2605.23078,GEMQ: Global Expert-Level Mixed-Precision Quantization for MoE LLMs,41944,758fdafce7ee50db6b807760b34494764043fee9497031870dc4d5ed98708281
+arxiv_abs_html,2606.00279,https://arxiv.org/abs/2606.00279,Bit-Exact AI Inference Verification Without Performance Tradeoffs,41258,0ee57b6dac5bb3082eb7545547c32744ab1f16690878ba622e2b585fe16c4d67
+arxiv_abs_html,2606.05688,https://arxiv.org/abs/2606.05688,Value-and-Structure Alignment for Routing-Consistent Quantization of Mixture-of-Experts Models,41791,944b43896799a81f2864c61bd76d143e0ae8febe978ac4e6d7e6d2dedd039494
+arxiv_abs_html,2606.10531,https://arxiv.org/abs/2606.10531,LC-QAT: Data-Efficient 2-Bit QAT for LLMs via Linear-Constrained Vector Quantization,41508,925b42d5aa264b61d93c638455b7a310caa093d9940cf7b95d839f63729ab4f7
+arxiv_abs_html,2607.14630,https://arxiv.org/abs/2607.14630,Cross-Layer Error Compensation and Finite-Sample Feature-Statistics Matching for Extreme Low-Bit Quantization of Large Language Models,44031,b9b04efe649b5bb919d16b934e985284681fffbf06f2771a31ce1fcdd7f8185f
+arxiv_abs_html,2607.20757,https://arxiv.org/abs/2607.20757,GaugeQuant: Online Learning of Quantization-Optimal Bases from LLM Symmetries,41308,1dc408f6655610bf022a2b529ca230d6a17c1ebf123c179ffaecd6c6523f1128
+arxiv_abs_html,2608.02691,https://arxiv.org/abs/2608.02691,Output-Aware Rotation for INT2 KV-Cache Quantization,42181,a6d27d2fd8ea603009e015651567f00c4517a68b6ddeb8704b745433596ee5ac
+arxiv_abs_html,2608.04074,https://arxiv.org/abs/2608.04074,Spend Bits Where Queries Look: KV Cache Vector Quantization with Attention-Preserving Transforms,44445,93f2b13724135e84b942a665029261319f6526e4bc0627731b1f812d03cdeb57
+arxiv_abs_html,2608.13756,https://arxiv.org/abs/2608.13756,The Integer Alibi: Localizing Cross-Kernel Divergence in INT8-Quantized LLM Inference,43785,0e4f38840c406619659c0431a39c3ab912325f278f1954ce7e18582ce14be351
+arxiv_abs_html,2608.14191,https://arxiv.org/abs/2608.14191,KV Cache Compression Through the Lens of Transform Coding,42226,4c78bcb22c2b20ed1a61b691f110524a0eda8af7d00098aab41f897828dac04e
+arxiv_abs_html,2608.21019,https://arxiv.org/abs/2608.21019,Target-Aware Calibration Data Selection for Preserving Uncertainty in Quantized Language Models,42400,b08adffdea75f0fe25ab7445bdfadeb2f1ed2a43a9496b89ab6b44b88ab875fc
+arxiv_abs_html,2608.25188,https://arxiv.org/abs/2608.25188,Transforms for LLM Quantization: The Great Inversion and Format Co-Design,44435,3c58e6cd9381a809e92609857ae46fd1bdd958221e5b841f6592d6bae2b86aad
+arxiv_abs_html,2609.04575,https://arxiv.org/abs/2609.04575,Training-Free Halving of Activated Experts in Fine-Grained Mixture-of-Experts Models,41802,6a3fb83a4b6365f55e314571d33a23f7104c8bcdb5cc258d91ab17f3c584cc1a
+arxiv_abs_html,2609.11716,https://arxiv.org/abs/2609.11716,Why Does Post-Training Quantization Work?,42264,2d68f05c4b38bcd3413152a79fe54e61c1805185a61daec972a87f882d3fd930
+arxiv_abs_html,2609.16085,https://arxiv.org/abs/2609.16085,Is INT8 Portable? A Cross-Platform Measurement Study of Quantized Inference on Embedded and Automotive Accelerators,43461,c9e397e31ad92c4503c2c6d68527c6b3a8268ca18fd97f624abc89217c5d1656
+arxiv_abs_html,2609.22106,https://arxiv.org/abs/2609.22106,PRQuant: Permutation Residual Quantization for Low-Overhead Inference,44108,90afae7a8b47bdbe974985526593a2f1e75c157113668ae298fd9bb1e6409468
+arxiv_abs_html,2609.24298,https://arxiv.org/abs/2609.24298,KV-COBRA: KV Cache Compression via Co-Optimized Bit-Rank Allocation,41079,28643b6c1c4b238980b17784f1911ebeec6da0d7287edf755731a62a8a3e027f
+arxiv_abs_html,2609.31009,https://arxiv.org/abs/2609.31009,G$^2$PTQ: Improving LLM Post-Training Quantization with Generalized Gradient Compensation,43760,4ebee011d032a71cec2def3d901dbd3f838f7d3e6941fa7bfb183e4a5a457f39
+arxiv_abs_html,2610.11226,https://arxiv.org/abs/2610.11226,When Lower Reconstruction Loss Hurts: Distributionally Robust Refinement for Low-Bit LLM Quantization,43688,80a5056957f2e9f825e541f1bf4b718167f973905e6c37deebf1b81b733289ab
+arxiv_abs_html,2610.28537,https://arxiv.org/abs/2610.28537,Beyond 4 bits: Data-Centric Post-training Quantization and Recovery,43061,02ae7f0bd08b5eb48dd81bc4c6589d2ef05043bf1a99cc04c718d21afa9907a0
+arxiv_abs_html,2611.10511,https://arxiv.org/abs/2611.10511,Argus: Preserving Accuracy in 1-Bit KV Caches with Fisher-Guided Anchors,41546,043c662aa1d19489ea983c89f181f508e78ecd200e9b004b6afe51a16b85fc86
+arxiv_abs_html,2611.24648,https://arxiv.org/abs/2611.24648,Zonotopic Analysis of Quantization Error in Neural Networks,41082,be5f249c8a85aa0a40e6807255d1e146d77139d94733b49640bb2fb302f07954
+arxiv_abs_html,2611.28171,https://arxiv.org/abs/2611.28171,RefineKV: Query-Adaptive KV Cache Compression via Attention-Error Bounds,40904,6a92d40817f198f36ceac075a3386977416a89c3ff9d8ec7c37f2190ea428599
+arxiv_abs_html,2611.37751,https://arxiv.org/abs/2611.37751,RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures,43234,5081cdbcd3d34b647d2bf954ee5707c83667fa6232adcc86dda3d5313cd2bd2e
+arxiv_abs_html,2612.03029,https://arxiv.org/abs/2612.03029,Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error,42505,d49409ffbfcac1444dc1cd0db70280667e5b79f05764c5bedf9b2312dd908b64
+arxiv_abs_html,2612.12529,https://arxiv.org/abs/2612.12529,Do Mixture-of-Experts Transformers Repair Routing Errors?,41556,e1659b6765aa1dea5d41ec4860e2489ed1f4e2cf02fd81ab38b8d172d9429177
+arxiv_abs_html,2612.13752,https://arxiv.org/abs/2612.13752,What to Protect When You Quantize a Mixture of Experts: Pricing the Router-Preservation Instinct Across Nine MoE Families,43259,38ab724c9c07cad13f340e1e6fbe8b4308caf9d418ea81a349a5116336542242
+pmlr_abs_html,lfq,https://proceedings.mlr.press/v306/lee26bi.html,LFQ: Logit-aware Final-block Quantization for Boosting the Generation Quality of Low-Bit Quantized LLMs,16950,cc00af5f30129be1cdb65e5aa5defcd263d0bcd6ea3b12ede01cad490f792bba
+arxiv_pdf,2402.04925,https://arxiv.org/pdf/2402.04925,,464539,0f0a8cc7eec05f41b30a7dfb7558f554fc5891023d4a3bdc4ff38aceebea375b
+arxiv_pdf,2405.16406,https://arxiv.org/pdf/2405.16406,,10207972,fe437770d7c981eae9e028eacaa5c772ed0add900ed9dec54c10cfce6dfd86c3
+arxiv_pdf,2406.01721,https://arxiv.org/pdf/2406.01721,,23969615,9ca78e7cb5773e459cb89c77613bf9d264a5d4bd8f94411b73c1fdc534c9411b
+arxiv_pdf,2501.13987,https://arxiv.org/pdf/2501.13987,,33153016,8984ab8ad1163b09542d636e6a2a04ce476c0b12c540f12e54b2e88bd238aae7
+arxiv_pdf,2502.06844,https://arxiv.org/pdf/2502.06844,,397259,1e017edbeffd1863e45fb8ec4194805550ac89382b331dd83598652231ad65ba
+arxiv_pdf,2503.10251,https://arxiv.org/pdf/2503.10251,,609902,c37484a362a51717c25bd0867da09ac9bbbce5c674f7c0a9e4642c5de6740a28
+arxiv_pdf,2506.04985,https://arxiv.org/pdf/2506.04985,,2582089,857197745bb1e58cabcf5fce21459b545d9030b2dbfb7952778997a21b7a8981
+arxiv_pdf,2605.09503,https://arxiv.org/pdf/2605.09503,,29978364,bc6197e191cf90b42ba62eece9f7832f9e706e3eb9fa0d81497b384936cfcf13
+arxiv_pdf,2605.23078,https://arxiv.org/pdf/2605.23078,,1255083,2c4589f0d914a5c0cf0375b44036ceb6f2f288638cf1dbccb4f1f5789a26329e
+arxiv_pdf,2608.02691,https://arxiv.org/pdf/2608.02691,,1549113,efc176d3c56e456b43d750a33c8d4c7d5890a5bc868a3c92d59a34962a6b3eb9
+arxiv_pdf,2608.21019,https://arxiv.org/pdf/2608.21019,,654918,0888dd0d6e89fa1bfd6b4d83217f74f45a0c2eb747f6b62afb6e58d49119646d
+arxiv_pdf,2608.25188,https://arxiv.org/pdf/2608.25188,,2742672,71745cdd6b114e911396299372748aac118aebff882ea6c5ba75a9f46b4d88c0
+arxiv_pdf,2610.11226,https://arxiv.org/pdf/2610.11226,,1325850,dd36c6ab124dea3e0387509e60c3e68e24922e3edeabe1e53c475c7ddb6ed78c
+arxiv_pdf,2611.10511,https://arxiv.org/pdf/2611.10511,,499215,7d22cbef2f0a2dfe80664b8e41e0732a9705604b50f79580c47e771ebf15daba
+arxiv_pdf,2612.13752,https://arxiv.org/pdf/2612.13752,,459353,3f7fe727fdc679b0d3c62fa1248dd6476e99a11388b2abd962d436007003950a
+source_code,dpq_readme_main,https://raw.githubusercontent.com/xi-xiaoran/DPQ/main/README.md,,5059,4dfa7dcbb1f35f4a056786fe5bf5f0c3367b27f7758f6455ddd59b9d8998e9f2
+source_code,dpq_readme_master,https://raw.githubusercontent.com/xi-xiaoran/DPQ/master/README.md,,5059,4dfa7dcbb1f35f4a056786fe5bf5f0c3367b27f7758f6455ddd59b9d8998e9f2
+source_code,ggml-cpu,https://raw.githubusercontent.com/ggml-org/llama.cpp/master/ggml/src/ggml-cpu/ggml-cpu.c,,139507,3a272333c875397cd3706f16977610ca8c140b82831da99f6f21465ef451a476
+source_code,ggml-quants,https://raw.githubusercontent.com/ggml-org/llama.cpp/master/ggml/src/ggml-quants.c,,234619,1665bffa9c0ef0e692f8799523a729879960a6aa07adaa32f9efb41f7076a3da
+source_code,marlin,https://raw.githubusercontent.com/IST-DASLab/marlin/master/marlin/marlin_cuda_kernel.cu,,34110,dd7ee08c62cb0ef6d6f905bc6bbd8adfb7808a95f62127eb52707c56f72eabae

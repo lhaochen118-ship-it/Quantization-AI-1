@@ -43,7 +43,7 @@ class MB:
 
 class Objective:
     def __init__(self, model, pairs, text_ids, text_cache, lab, pad_id, device, lam, chunk=128, diff_kind="delta"):
-        self.diff_kind = diff_kind  # 'delta' (CDQ) | 'diag' (drops only the -2 e+ e- cross term; CN control)
+        self.diff_kind = diff_kind  # 'delta' (v1.2) | 'sq'/'sqdiag' (v1.3) | 'diag' (drops only the -2 e+ e- cross term; CN control)
         self.model, self.P, self.text_ids, self.tc = model, pairs, text_ids, text_cache
         self.lab, self.pad, self.dev, self.lam, self.chunk = lab, pad_id, device, lam, chunk
 
@@ -83,7 +83,12 @@ class Objective:
             src, dst = torch.as_tensor(mb.src, device=self.dev), torch.as_tensor(mb.dst, device=self.dev)
             sig = torch.as_tensor(mb.sig, device=self.dev, dtype=torch.float32)
             w = torch.as_tensor(mb.w, device=self.dev, dtype=torch.float32)
-            if self.diff_kind == "diag":
+            if self.diff_kind == "sq":  # PREREG v1.3 (E05-v2): unscaled mean delta^2, aligned with DNR (RMS of delta)
+                delta = e[dst] - e[src]
+                L_diff = (delta * delta).mean()
+            elif self.diff_kind == "sqdiag":  # v1.3 diag-matched control: cross term removed, unscaled
+                L_diff = (e[dst] * e[dst] + e[src] * e[src]).mean()
+            elif self.diff_kind == "diag":
                 L_diff = (w * (huber(e[dst] / sig) + huber(e[src] / sig))).mean()
             else:
                 delta = e[dst] - e[src]

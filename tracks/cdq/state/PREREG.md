@@ -36,7 +36,7 @@ No threshold may be changed after seeing the result it governs.
 
 ```json
 {
- "threshold_version": "CDQ-PREREG-v1.2-2026-12-12",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
  "common": {
   "elig_margin": 0.5,
   "n_boot": 10000,
@@ -242,3 +242,21 @@ gate's FAIL line). Per this PREREG, the generator was revised using fit/dev evid
 - v1.1 (2026-12-11): adds thresholds for E04/E08/E09/E12/E14/E15/CG_ALL (no existing threshold changed).
 - v1.0 (2026-12-11): initial registration. E06 gate includes the diag-matched control requested by the CN audit
   (tightening only).
+
+## v1.3 addendum (2026-12-12): E05-v2 objective pivot — the ONLY pivot. Registered BEFORE any E05-v2 run.
+Evidence: E05-v1 FAIL (code 78f46922b98d, results `cdq-e05-{pw,ld01,ld03,ld1}`, evidence `state/evidence/E05.json` kept
+as a negative result). Dev ΔDNR vs pointwise: λD 0.1 +.144 [.114,.176], 0.3 +.076 [.049,.105], 1 +.019 [−.009,.048];
+λD=1 retention +9.8 pp (CI>0). Bug audit: none (shared init codes, term reaches optimizer, dev diff term falls
+monotonically .459→.263). Diagnosis: objective/metric mismatch — v1.2 minimizes ω-weighted Huber(δ/max(1,|Dθ|)) over
+relevant+nuisance+paraphrase edges; DNR is the unscaled RMS of δ over primary relevant edges.
+Change (objective only; owner-approved single evidence-based pivot):
+- Differential term v13: L_diff = mean(δ²) with δ = e(x+) − e(x−), NO σ scaling, NO Huber, NO ω weights, edges =
+  relevant edges whose fit-split endpoints are both teacher-correct with |m_θ| ≥ 0.5 (the DNR primary definition on fit).
+  KL, anchor (λA = 0.25), λM = 0 unchanged.
+- λD grid fixed now: {1, 3, 10}; pointwise (λD = 0) re-run under the same code. Jobs: cdq-e05v2-{pw,ld1,ld3,ld10}.
+- Unchanged: Solver A and identical budget per arm (same P, passes, G, A, K rule, same GPTQ init codes), fit/dev splits,
+  E05 viability criteria and selection rule (JSON block values identical), dev-only judgement; mech/test not inspected.
+- Downstream (if PASS): arms with λD = "sel" inherit v13 (E06 diag-matched → unscaled cross-term-free 'sqdiag';
+  dense control keeps its own edge set); selection adds `E05.objective = v13`.
+- Stop rule: if E05-v2 FAILs, the CDQ method claim ends → path E (discovery-only atlas: E03/E04 diagnostics continue);
+  no further objective, λ or edge-set changes will be registered.

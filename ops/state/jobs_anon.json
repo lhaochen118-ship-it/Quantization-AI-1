@@ -10,7 +10,7 @@
   "tries": 1
  },
  "akv-k02-m0": {
-  "alias": "k04",
+  "alias": "k08",
   "code_sha": "eb7779f7b51d-99c7a92b9a56",
   "est_h": 0.6,
   "finished_at": 1797043672.7392192,
@@ -20,17 +20,18 @@
    "k05": 1,
    "k06": 1,
    "k03": 3,
+   "k04": 1,
    "k07": 1
   },
   "needs_codecheck": true,
   "node": "K02",
-  "pushed_at": 1797062088.5378823,
+  "pushed_at": 1797065710.7764542,
   "shape": "rtx",
   "slug": "akv-k02-m0",
   "started_at": 1797043175.3493145,
   "status": "QUEUED",
   "track": "AKV",
-  "tries": 11,
+  "tries": 12,
   "wall_h": 0.14
  },
  "cdq-e01": {
@@ -205,6 +206,62 @@
   "tries": 1,
   "wall_h": 0.11
  },
+ "cdq-e05v2-ld1": {
+  "alias": "k03",
+  "code_sha": "e6ef03166ed0-99c7a92b9a56",
+  "est_h": 1.5,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E05",
+  "pushed_at": 1797066051.0902712,
+  "shape": "rtx",
+  "slug": "cdq-e05v2-ld1",
+  "status": "PUSHED",
+  "track": "CDQ",
+  "tries": 1
+ },
+ "cdq-e05v2-ld10": {
+  "alias": "k04",
+  "code_sha": "e6ef03166ed0-99c7a92b9a56",
+  "est_h": 1.5,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E05",
+  "pushed_at": 1797066058.9960046,
+  "shape": "rtx",
+  "slug": "cdq-e05v2-ld10",
+  "status": "PUSHED",
+  "track": "CDQ",
+  "tries": 1
+ },
+ "cdq-e05v2-ld3": {
+  "alias": "k04",
+  "code_sha": "e6ef03166ed0-99c7a92b9a56",
+  "est_h": 1.5,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E05",
+  "pushed_at": 1797066055.051332,
+  "shape": "rtx",
+  "slug": "cdq-e05v2-ld3",
+  "status": "PUSHED",
+  "track": "CDQ",
+  "tries": 1
+ },
+ "cdq-e05v2-pw": {
+  "alias": "k03",
+  "code_sha": "e6ef03166ed0-99c7a92b9a56",
+  "est_h": 1.5,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E05",
+  "pushed_at": 1797066047.080013,
+  "shape": "rtx",
+  "slug": "cdq-e05v2-pw",
+  "status": "PUSHED",
+  "track": "CDQ",
+  "tries": 1
+ },
  "req-r01": {
   "code_sha": "9830d3483cea-99c7a92b9a56",
   "finished_at": 1797011555.1497145,
@@ -234,23 +291,24 @@
   "wall_h": 0.17
  },
  "req-r02-q": {
-  "alias": "k05",
+  "alias": "k07",
   "code_sha": "2b45de8291fa-99c7a92b9a56",
   "est_h": 0.9,
   "kind": "gpu",
   "misses": {
+   "k05": 1,
    "k06": 4,
    "k03": 1,
    "k04": 1
   },
   "needs_codecheck": true,
   "node": "R02_Q",
-  "pushed_at": 1797062045.0866811,
+  "pushed_at": 1797065667.6616156,
   "shape": "rtx",
   "slug": "req-r02-q",
   "status": "QUEUED",
   "track": "REQ",
-  "tries": 7
+  "tries": 8
  },
  "req-r03-o-s17": {
   "alias": "k04",

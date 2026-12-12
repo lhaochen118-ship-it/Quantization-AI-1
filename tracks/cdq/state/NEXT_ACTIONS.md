@@ -12,3 +12,7 @@
 4. Wave 2 still to code: E10/E11 (scale; reuse the E08 runner with the new model once assets exist), E13B/E13
    (strong baselines + Jacobian-matching / QDPO controls), E16 OOD generator, E17, E20.
 5. If E03_Q FAILS on teacher eligibility: revise the generator on fit/dev only, bump the PREREG version, rerun E02/E03.
+
+## 2026-12-12 (v1.3)
+1. Run cdq-e05v2-pw, cdq-e05v2-ld1, cdq-e05v2-ld3, cdq-e05v2-ld10 (est 1.5 h each, 6.0 h GPU), then gate E05.
+2. PASS → release E06/E07 with inherited v13 objective. FAIL → stop method claim, path E.

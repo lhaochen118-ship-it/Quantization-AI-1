@@ -166,7 +166,7 @@ def omega_by_type(edges):
     return {t: n / (k * v) for t, v in cnt.items()}
 
 
-def build_mbs(c, P, arm, pool_worlds, text_rows, nuis_zero=False, edge_types=None):
+def build_mbs(c, P, arm, pool_worlds, text_rows, nuis_zero=False, edge_types=None, primary=False):
     """Microbatches over a fixed world partition. Arms only change the edge set / targets, never endpoints or text."""
     S = c.S
     mt = P.mt.numpy()
@@ -211,6 +211,10 @@ def build_mbs(c, P, arm, pool_worlds, text_rows, nuis_zero=False, edge_types=Non
                         src.append(r[a]); dst.append(r[b]); typ.append("dense")
         if edge_types:  # relevant-only / nuisance-only ablations (E14); endpoints and anchors unchanged
             keep = [j for j, t_ in enumerate(typ) if t_ in edge_types]
+            src, dst, typ = [src[j] for j in keep], [dst[j] for j in keep], [typ[j] for j in keep]
+        if primary:  # v1.3: keep only DNR-primary-eligible edges (teacher-correct, |m_t| >= 0.5 at both endpoints; fit split)
+            tc = P.tcorrect.numpy()
+            keep = [j for j in range(len(src)) if all(tc[x] and abs(mt[x]) >= 0.5 for x in (src[j], dst[j]))]
             src, dst, typ = [src[j] for j in keep], [dst[j] for j in keep], [typ[j] for j in keep]
         # local indices
         loc = {r: k for k, r in enumerate(rows)}

@@ -10,8 +10,12 @@ A_LLAMA = ["qtri-asset-data", "qtri-asset-llama32-3b"]
 SEED = 17
 
 # E05 objective screen: pointwise KL+anchor vs CDQ lamD 0.1/0.3/1 (lamM=0), Solver A, identical budgets.
-E05_ARMS = {"pw": {"name": "pointwise", "lamD": 0.0}, "ld01": {"name": "cdq_ld0.1", "lamD": 0.1},
-            "ld03": {"name": "cdq_ld0.3", "lamD": 0.3}, "ld1": {"name": "cdq_ld1", "lamD": 1.0}}
+# E05-v1 (PREREG v1.2: sigma-scaled Huber, all edge types, lamD 0.1/0.3/1) FAILED 2026-12-12; results kept under
+# results/cdq-e05-{pw,ld01,ld03,ld1}. E05-v2 (PREREG v1.3, single pivot): unscaled mean delta^2 on DNR-primary relevant
+# edges, lamD grid {1,3,10} fixed before any run; pointwise re-run under the same code for parity.
+_V13 = {"diff": "sq", "edge_types": ["relevant"], "primary": True}
+E05_ARMS = {"pw": {"name": "pointwise", "lamD": 0.0, **_V13}, "ld1": {"name": "cdq_ld1", "lamD": 1.0, **_V13},
+            "ld3": {"name": "cdq_ld3", "lamD": 3.0, **_V13}, "ld10": {"name": "cdq_ld10", "lamD": 10.0, **_V13}}
 # E06 pair specificity at the selected lamD. Gate arms: true / shuffled / random / endpoint-only / diag-matched.
 # Descriptive CN controls: dense all-pairs, nuisance zero-target, margin-only, Fair-GPTQ-style H+a*dXdX^T, pairs-as-calibration.
 E06_ARMS = {"true": [{"name": "true", "lamD": "sel"}],
@@ -55,6 +59,7 @@ def _pair_arms(tag):
 def jobs(sel=None):
     sel = sel or {}
     lam = sel.get("E05.lambda_D")
+    obj = sel.get("E05.objective")
     solver = sel.get("E07.solver")
     J = [_job("cdq-e01", "E01", "local", {}, [], 0.02),
          _job("cdq-e02-m0", "E02", "gpu", {"model": M0, "seed": SEED, "screen_models": [M1, M3]},
@@ -63,12 +68,12 @@ def jobs(sel=None):
         J.append(_job(f"cdq-e03q-w{b}", "E03_Q", "gpu", {"model": M1, "seed": SEED, "bits": [b], "methods": ["rtn", "gptq", "awq"]},
                       A_QWEN, 1.4))
     for k, a in E05_ARMS.items():
-        J.append(_job(f"cdq-e05-{k}", "E05", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": [a]}, A_QWEN, 1.5))
+        J.append(_job(f"cdq-e05v2-{k}", "E05", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": [a]}, A_QWEN, 1.5))
     for k, arms in E06_ARMS.items():
-        J.append(_job(f"cdq-e06-{k}", "E06", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": arms, "lambda_D": lam},
+        J.append(_job(f"cdq-e06-{k}", "E06", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": arms, "lambda_D": lam, "objective": obj},
                       A_QWEN, 0.7 if k == "gptqv" else (2.0 if k in ("rand", "dense") else 1.5), needs=["E05.lambda_D"]))
     for k, arms in E07_ARMS.items():
-        J.append(_job(f"cdq-e07-{k}", "E07", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": arms, "lambda_D": lam},
+        J.append(_job(f"cdq-e07-{k}", "E07", "gpu", {"model": M1, "seed": SEED, "bits": 3, "arms": arms, "lambda_D": lam, "objective": obj},
                       A_QWEN, 3.0, needs=["E05.lambda_D"]))
     # ---------------------------------------------------------------- Phase 2: Wave-1 remainder
     for b in (2, 3, 4):
@@ -82,10 +87,10 @@ def jobs(sel=None):
             if f == "Q" and sd == 17 and solver in (None, "code"):
                 continue  # seed-17 Qwen code-solver pair = valid prior E05 runs (cdq-e05-pw + selected cdq-e05-ld*), reused
             J.append(_job(f"cdq-e08{f.lower()}-s{sd}", f"E08_{f}", "gpu",
-                          {"model": m, "seed": sd, "bits": 3, "arms": _pair_arms(f"s{sd}"), "lambda_D": lam, "solver": solver},
+                          {"model": m, "seed": sd, "bits": 3, "arms": _pair_arms(f"s{sd}"), "lambda_D": lam, "objective": obj, "solver": solver},
                           a, round(2.0 * x, 1), needs=need2))
         J.append(_job(f"cdq-e09{f.lower()}", f"E09_{f}", "gpu",
-                      {"model": m, "seed": SEED, "bits": 3, "lambda_D": lam, "solver": solver, "external_eval": True,
+                      {"model": m, "seed": SEED, "bits": 3, "lambda_D": lam, "objective": obj, "solver": solver, "external_eval": True,
                        "arms": [{"name": "gptq_init", "solver": "none", "lamD": "sel"},
                                 {"name": "pointwise", "solver": "sel", "lamD": 0.0},
                                 {"name": "finalist", "solver": "sel", "lamD": "sel"}]},
@@ -94,16 +99,16 @@ def jobs(sel=None):
     for f, (m, a, x) in FAM.items():
         for b in (2, 4):
             J.append(_job(f"cdq-e12{f.lower()}-w{b}", f"E12_{f}", "gpu",
-                          {"model": m, "seed": SEED, "bits": b, "arms": _pair_arms(f"w{b}"), "lambda_D": lam, "solver": solver},
+                          {"model": m, "seed": SEED, "bits": b, "arms": _pair_arms(f"w{b}"), "lambda_D": lam, "objective": obj, "solver": solver},
                           a, round(2.0 * x, 1), needs=need2))
         for k, arm in E14_ARMS.items():
             J.append(_job(f"cdq-e14{f.lower()}-{k}", f"E14_{f}", "gpu",
-                          {"model": m, "seed": SEED, "bits": 3, "arms": [dict(arm, solver="sel")], "lambda_D": lam, "solver": solver},
+                          {"model": m, "seed": SEED, "bits": 3, "arms": [dict(arm, solver="sel")], "lambda_D": lam, "objective": obj, "solver": solver},
                           a, round(1.5 * x, 1), needs=need2))
         for n in (256, 512, 1024, 2048):
             J.append(_job(f"cdq-e15{f.lower()}-n{n}", f"E15_{f}", "gpu",
                           {"model": m, "seed": SEED, "bits": 3, "sizes": {"fit": n}, "arms": _pair_arms(f"n{n}"),
-                           "lambda_D": lam, "solver": solver}, a, round(1.5 * x, 1), needs=need2))
+                           "lambda_D": lam, "objective": obj, "solver": solver}, a, round(1.5 * x, 1), needs=need2))
     for j in J:
         assert re.fullmatch(r"cdq-[a-z0-9-]{1,36}", j["id"]), j["id"]
         assert j["est_h"] < 11

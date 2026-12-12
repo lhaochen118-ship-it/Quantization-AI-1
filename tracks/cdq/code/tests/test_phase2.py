@@ -12,7 +12,7 @@ CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, CODE)
 import jobs as J  # noqa: E402
 
-SEL = {"E05.lambda_D": 0.3, "E07.solver": "code"}
+SEL = {"E05.lambda_D": 3.0, "E05.objective": "v13", "E07.solver": "code"}
 
 
 def run(cfg, out):
@@ -97,8 +97,8 @@ def test_e08_reuse_and_cg_all(tmp_path):
     for fam in ("Q", "L"):
         for sd in (17, 29, 43):
             if fam == "Q" and sd == 17:  # reused from E05 (code solver)
-                _write(root, "cdq-e05-pw", {"pointwise": _edges(900, 1.6, sd, "q17")})
-                _write(root, "cdq-e05-ld03", {"cdq_ld0.3": _edges(900, 0.5, sd, "q17")})
+                _write(root, "cdq-e05v2-pw", {"pointwise": _edges(900, 1.6, sd, "q17")})
+                _write(root, "cdq-e05v2-ld3", {"cdq_ld3": _edges(900, 0.5, sd, "q17")})
                 continue
             _write(root, f"cdq-e08{fam.lower()}-s{sd}", {f"pointwise_s{sd}": _edges(900, 1.6, sd, f"{fam}{sd}"),
                                                          f"cdq_s{sd}": _edges(900, 0.5, sd, f"{fam}{sd}")})
@@ -121,9 +121,22 @@ def test_jobs_phase2():
     js = J.jobs(SEL)
     ids = [j["id"] for j in js]
     assert len(ids) == len(set(ids))
-    assert "cdq-e08q-s17" not in ids and "cdq-e08q-s17" in [j["id"] for j in J.jobs({"E05.lambda_D": 0.3, "E07.solver": "scale"})]
+    assert "cdq-e08q-s17" not in ids and "cdq-e08q-s17" in [j["id"] for j in J.jobs({"E05.lambda_D": 3.0, "E07.solver": "scale"})]
     for j in js:
         if j["node"].startswith(("E08", "E09", "E12", "E14", "E15")):
             assert j["needs"] == ["E05.lambda_D", "E07.solver"] and j["cfg"]["solver"] == "code"
         if j["node"].endswith("_L"):
             assert "qtri-asset-llama32-3b" in j["assets"] and j["cfg"]["model"] == "unsloth/Llama-3.2-3B-Instruct"
+
+
+def test_v13_objective_inheritance():
+    from cdq.nodes import arm_spec
+    t = arm_spec({"name": "true", "lamD": "sel"}, 3.0, None, "v13")
+    assert (t["diff"], t["edge_types"], t["primary"], t["lamD"]) == ("sq", ["relevant"], True, 3.0)
+    assert arm_spec({"name": "d", "lamD": "sel", "diff": "diag"}, 3.0, None, "v13")["diff"] == "sqdiag"
+    assert arm_spec({"name": "x", "lamD": "sel", "edges": "dense"}, 3.0, None, "v13")["primary"] is False
+    assert arm_spec({"name": "e", "lamD": 0.0}, 3.0, None, "v13")["diff"] == "delta"
+    import jobs as J
+    e05 = [j for j in J.jobs() if j["node"] == "E05"]
+    assert [j["id"] for j in e05] == ["cdq-e05v2-pw", "cdq-e05v2-ld1", "cdq-e05v2-ld3", "cdq-e05v2-ld10"]
+    assert all(j["cfg"]["arms"][0]["diff"] == "sq" and j["cfg"]["arms"][0]["primary"] for j in e05)

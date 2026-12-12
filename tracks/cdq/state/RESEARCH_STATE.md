@@ -55,3 +55,9 @@ measured LLM result / negative / blocked. **No LLM experiment has been run yet. 
   (revise generator on fit/dev, re-register).
 - CN (novelty audit) preliminary PASS for the scoped joint claim (coordinator note); Fair-GPTQ-style layerwise pair
   Hessian is NOT novel → built as a control in E06.
+
+## 2026-12-12 — E05-v1 FAIL → graph revision (PREREG v1.3, single pivot)
+E05-v1 FAILED (no bug found; objective/metric mismatch). Graph revision: E05 node re-pointed to shards
+cdq-e05v2-{pw,ld1,ld3,ld10} (unscaled δ² on DNR-primary relevant edges, λD ∈ {1,3,10}, same budget, same criteria,
+dev only). E06/E07/E08/E09/E12/E14/E15/CG stay blocked on E05; they inherit `E05.objective=v13` if it PASSes.
+E05-v1 shards/evidence retained as negative results. E05-v2 FAIL ⇒ method claim ends, path E.

@@ -63,7 +63,7 @@ def shard_outputs(node, root, sel):
 
 
 def evidence(node, status, th_ver, hashes, refs, summary, cis, reason, extra=None):
-    ev = {"track": "CDQ", "job_id": node, "candidate_version": "cdq-wave1-v1", "status": status,
+    ev = {"track": "CDQ", "job_id": node, "candidate_version": "cdq-wave1-v1.3", "status": status,
           "threshold_version": th_ver, "input_hashes": hashes, "run_manifest_refs": refs, "metric_summary": summary,
           "confidence_intervals": cis, "decision_reason": reason, "reviewer": "gates.py (automated)",
           "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -199,7 +199,7 @@ def g_e05(outs, th):
     near = [v for v in viable if (best[0] - v[0]) * 100 <= t["tie_retention_pp"]]
     choice = max(near, key=lambda v: v[1])  # smallest lamD among ties
     lam = arms[choice[2]]["spec"]["lamD"]
-    return "PASS", summ, cis, f"selected lambda_D={lam} ({choice[2]}) by dev retention gain among viable", {"E05.lambda_D": lam}
+    return "PASS", summ, cis, f"selected lambda_D={lam} ({choice[2]}) by dev retention gain among viable", {"E05.lambda_D": lam, "E05.objective": "v13"}
 
 
 def g_e06(outs, th):
@@ -311,11 +311,11 @@ def collect_e08(fam, root, sel, split):
     if fam == "Q" and 17 not in pairs and sel.get("E07.solver") == "code" and sel.get("E05.lambda_D") is not None:
         lam = sel["E05.lambda_D"]
         cand = [(k, a) for k, a in J.E05_ARMS.items() if a["lamD"] == lam]
-        dp, dc = os.path.join(root, "cdq-e05-pw", "out"), os.path.join(root, f"cdq-e05-{cand[0][0]}", "out") if cand else ""
+        dp, dc = os.path.join(root, "cdq-e05v2-pw", "out"), os.path.join(root, f"cdq-e05v2-{cand[0][0]}", "out") if cand else ""
         if cand and _done(dp) and _done(dc):
             a, b = _pe(dp, "pointwise", split), _pe(dc, cand[0][1]["name"], split)
             if a is not None and b is not None:
-                pairs[17], src[17] = (a, b), f"reuse:cdq-e05-pw+cdq-e05-{cand[0][0]}"
+                pairs[17], src[17] = (a, b), f"reuse:cdq-e05v2-pw+cdq-e05v2-{cand[0][0]}"
     return pairs, src
 
 

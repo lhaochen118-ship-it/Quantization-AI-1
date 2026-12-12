@@ -27,7 +27,7 @@ def results(tmp_path_factory):
     sel = {"E05.lambda_D": 0.3}
     js = {j["id"]: j for j in J.jobs(sel)}
     # E01 is exercised in test_math (fast pieces); here write a valid E01 output via the real runner pieces
-    for jid in ["cdq-e02-m0", "cdq-e03q-w3", "cdq-e05-pw", "cdq-e05-ld03", "cdq-e07-code"]:
+    for jid in ["cdq-e02-m0", "cdq-e03q-w3", "cdq-e05v2-pw", "cdq-e05v2-ld3", "cdq-e07-code"]:
         run(js[jid]["cfg"], str(root / jid / "out"))
     # all E06 arms in one smoke process (same code path as the per-arm shards)
     arms = [a for k in J.E06_ARMS for a in J.E06_ARMS[k]]

@@ -201,5 +201,25 @@
   "state": "RUNNING",
   "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/nhtnguyn1234/qv02-a02-1212174824",
   "checked_utc": "2026-12-12T19:17:55Z"
+ },
+ {
+  "job": "L02",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-l02-1212191815",
+  "kind": "gpu",
+  "commit": "6974f3b60883e9cf0cd123082c5d3830a29d4dac",
+  "entry": "jobs/L02/chain_rtx.py",
+  "args": [],
+  "sources": [
+   "qtri-asset-data",
+   "qtri-asset-qwen-small"
+  ],
+  "datasets": [
+   "qv02-assets"
+  ],
+  "machine": "rtx",
+  "pushed_utc": "2026-12-12T19:18:17Z",
+  "state": "PUSHED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-l02-1212191815"
  }
 ]

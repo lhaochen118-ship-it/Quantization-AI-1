@@ -1,0 +1,79 @@
+[{"stream_name":"stdout","time":0.67044118,"data":"QTRI_START 2026-12-12T22:15:33Z\n"}
+,{"stream_name":"stdout","time":0.68807243,"data":"QTRI_GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB\n"}
+,{"stream_name":"stderr","time":0.693669716,"data":"/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.693673106,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stderr","time":57.618149514,"data":"\rLoading weights:   0%|          | 0/338 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 1/338 [00:02\u003c13:20,  2.38s/it]\rLoading weights:   1%|▏         | 5/338 [00:02\u003c02:09,  2.57it/s]\rLoading weights:   2%|▏         | 8/338 [00:02\u003c01:21,  4.05it/s]\rLoading weights:   3%|▎         | 11/338 [00:03\u003c00:58,  5.58it/s]\rLoading weights:   4%|▍         | 14/338 [00:03\u003c00:49,  6.52it/s]\rLoading weights:   5%|▍         | 16/338 [00:03\u003c00:46,  6.90it/s]\rLoading weights:   5%|▌         | 18/338 [00:03\u003c00:42,  7.47it/s]\rLoading weights:   6%|▌         | 21/338 [00:04\u003c00:36,  8.66it/s]\rLoading weights:   7%|▋         | 23/338 [00:04\u003c00:46,  6.80it/s]\rLoading weights:   7%|▋         | 25/338 [00:05\u003c01:02,  4.97it/s]\rLoading weights:   8%|▊         | 28/338 [00:05\u003c00:46,  6.62it/s]\rLoading weights:   9%|▉         | 32/338 [00:05\u003c00:31,  9.59it/s]\rLoading weights:  10%|█         | 34/338 [00:06\u003c00:39,  7.79it/s]\rLoading weights:  11%|█         | 36/338 [00:06\u003c00:42,  7.15it/s]\rLoading weights:  11%|█         | 37/338 [00:06\u003c00:54,  5.50it/s]\rLoading weights:  11%|█         | 38/338 [00:06\u003c00:54,  5.47it/s]\rLoading weights:  12%|█▏        | 39/338 [00:07\u003c01:05,  4.60it/s]\rLoading weights:  12%|█▏        | 41/338 [00:07\u003c00:52,  5.66it/s]\rLoading weights:  13%|█▎        | 44/338 [00:07\u003c00:34,  8.51it/s]\rLoading weights:  14%|█▍        | 48/338 [00:08\u003c00:38,  7.49it/s]\rLoading weights:  15%|█▌        | 51/338 [00:08\u003c00:45,  6.30it/s]\rLoading weights:  17%|█▋        | 57/338 [00:09\u003c00:25, 10.99it/s]\rLoading weights:  18%|█▊        | 60/338 [00:09\u003c00:23, 11.86it/s]\rLoading weights:  19%|█▊        | 63/338 [00:10\u003c00:39,  6.92it/s]\rLoading weights:  19%|█▉        | 65/338 [00:10\u003c00:34,  7.87it/s]\rLoading weights:  22%|██▏       | 73/338 [00:10\u003c00:24, 10.89it/s]\rLoading weights:  22%|██▏       | 75/338 [00:10\u003c00:25, 10.47it/s]\rLoading weights:  24%|██▍       | 81/338 [00:11\u003c00:16, 15.70it/s]\rLoading weights:  25%|██▍       | 84/338 [00:11\u003c00:14, 17.48it/s]\rLoading weights:  26%|██▌       | 87/338 [00:11\u003c00:24, 10.11it/s]\rLoading weights:  27%|██▋       | 90/338 [00:12\u003c00:24,  9.93it/s]\rLoading weights:  29%|██▊       | 97/338 [00:12\u003c00:16, 14.48it/s]\rLoading weights:  30%|██▉       | 100/338 [00:13\u003c00:26,  8.90it/s]\rLoading weights:  31%|███       | 105/338 [00:13\u003c00:20, 11.58it/s]\rLoading weights:  32%|███▏      | 109/338 [00:13\u003c00:22, 10.15it/s]\rLoading weights:  33%|███▎      | 111/338 [00:14\u003c00:22,  9.90it/s]\rLoading weights:  33%|███▎      | 113/338 [00:14\u003c00:23,  9.56it/s]\rLoading weights:  36%|███▌      | 120/338 [00:14\u003c00:20, 10.39it/s]\rLoading weights:  36%|███▋      | 123/338 [00:15\u003c00:17, 12.18it/s]\rLoading weights:  37%|███▋      | 125/338 [00:15\u003c00:19, 11.06it/s]\rLoading weights:  38%|███▊      | 128/338 [00:15\u003c00:15, 13.21it/s]\rLoading weights:  39%|███▉      | 131/338 [00:15\u003c00:15, 13.64it/s]\rLoading weights:  39%|███▉      | 133/338 [00:15\u003c00:18, 11.35it/s]\rLoading weights:  40%|███▉      | 135/338 [00:16\u003c00:18, 10.82it/s]\rLoading weights:  41%|████      | 137/338 [00:16\u003c00:17, 11.82it/s]\rLoading weights:  42%|████▏     | 141/338 [00:16\u003c00:12, 16.40it/s]\rLoading weights:  43%|████▎     | 144/338 [00:16\u003c00:12, 15.51it/s]\rLoading weights:  43%|████▎     | 146/338 [00:17\u003c00:20,  9.40it/s]\rLoading weights:  44%|████▍     | 148/338 [00:17\u003c00:20,  9.49it/s]\rLoading weights:  46%|████▌     | 156/338 [00:17\u003c00:11, 15.78it/s]\rLoading weights:  47%|████▋     | 158/338 [00:17\u003c00:12, 13.98it/s]\rLoading weights:  47%|████▋     | 160/338 [00:18\u003c00:18,  9.84it/s]\rLoading weights:  49%|████▉     | 165/338 [00:18\u003c00:12, 13.58it/s]\rLoading weights:  49%|████▉     | 167/338 [00:18\u003c00:12, 13.62it/s]\rLoading weights:  50%|█████     | 169/338 [00:18\u003c00:14, 12.07it/s]\rLoading weights:  51%|█████     | 171/338 [00:19\u003c00:17,  9.73it/s]\rLoading weights:  51%|█████     | 173/338 [00:19\u003c00:20,  8.24it/s]\rLoading weights:  54%|█████▎    | 181/338 [00:19\u003c00:11, 14.14it/s]\rLoading weights:  54%|█████▍    | 183/338 [00:20\u003c00:14, 10.85it/s]\rLoading weights:  55%|█████▍    | 185/338 [00:20\u003c00:14, 10.51it/s]\rLoading weights:  56%|█████▌    | 189/338 [00:20\u003c00:11, 12.62it/s]\rLoading weights:  57%|█████▋    | 192/338 [00:21\u003c00:14, 10.01it/s]\rLoading weights:  57%|█████▋    | 194/338 [00:21\u003c00:15,  9.27it/s]\rLoading weights:  58%|█████▊    | 196/338 [00:21\u003c00:18,  7.50it/s]\rLoading weights:  60%|█████▉    | 202/338 [00:21\u003c00:10, 13.01it/s]\rLoading weights:  61%|██████    | 205/338 [00:22\u003c00:12, 10.63it/s]\rLoading weights:  61%|██████    | 207/338 [00:23\u003c00:19,  6.66it/s]\rLoading weights:  62%|██████▏   | 209/338 [00:23\u003c00:18,  6.86it/s]\rLoading weights:  63%|██████▎   | 212/338 [00:23\u003c00:15,  8.39it/s]\rLoading weights:  64%|██████▎   | 215/338 [00:23\u003c00:11, 10.76it/s]\rLoading weights:  64%|██████▍   | 217/338 [00:23\u003c00:10, 11.54it/s]\rLoading weights:  65%|██████▍   | 219/338 [00:23\u003c00:10, 11.00it/s]\rLoading weights:  65%|██████▌   | 221/338 [00:24\u003c00:15,  7.67it/s]\rLoading weights:  67%|██████▋   | 225/338 [00:24\u003c00:10, 10.91it/s]\rLoading weights:  68%|██████▊   | 229/338 [00:25\u003c00:11,  9.77it/s]\rLoading weights:  68%|██████▊   | 231/338 [00:25\u003c00:15,  6.76it/s]\rLoading weights:  71%|███████   | 240/338 [00:26\u003c00:10,  9.18it/s]\rLoading weights:  72%|███████▏  | 243/338 [00:26\u003c00:09,  9.87it/s]\rLoading weights:  72%|███████▏  | 245/338 [00:26\u003c00:09, 10.10it/s]\rLoading weights:  74%|███████▍  | 251/338 [00:27\u003c00:06, 13.64it/s]\rLoading weights:  75%|███████▌  | 255/338 [00:27\u003c00:06, 13.13it/s]\rLoading weights:  77%|███████▋  | 260/338 [00:27\u003c00:04, 16.17it/s]\rLoading weights:  78%|███████▊  | 262/338 [00:27\u003c00:05, 14.36it/s]\rLoading weights:  78%|███████▊  | 264/338 [00:28\u003c00:09,  8.05it/s]\rLoading weights:  79%|███████▉  | 267/338 [00:28\u003c00:07,  9.37it/s]\rLoading weights:  80%|███████▉  | 269/338 [00:28\u003c00:07,  9.44it/s]\rLoading weights:  81%|████████  | 273/338 [00:29\u003c00:04, 13.18it/s]\rLoading weights:  81%|████████▏ | 275/338 [00:29\u003c00:05, 12.15it/s]\rLoading weights:  82%|████████▏ | 277/338 [00:29\u003c00:05, 10.75it/s]\rLoading weights:  83%|████████▎ | 279/338 [00:29\u003c00:05,  9.89it/s]\rLoading weights:  83%|████████▎ | 281/338 [00:29\u003c00:05,  9.75it/s]\rLoading weights:  86%|████████▌ | 289/338 [00:30\u003c00:02, 17.00it/s]\rLoading weights:  86%|████████▌ | 291/338 [00:30\u003c00:03, 12.19it/s]\rLoading weights:  88%|████████▊ | 296/338 [00:31\u003c00:03, 10.60it/s]\rLoading weights:  89%|████████▉ | 301/338 [00:31\u003c00:03, 10.77it/s]\rLoading weights:  90%|████████▉ | 304/338 [00:31\u003c00:02, 11.66it/s]\rLoading weights:  91%|█████████ | 306/338 [00:31\u003c00:02, 11.05it/s]\rLoading weights:  92%|█████████▏| 311/338 [00:32\u003c00:01, 15.10it/s]\rLoading weights:  93%|█████████▎| 313/338 [00:32\u003c00:01, 14.14it/s]\rLoading weights:  93%|█████████▎| 315/338 [00:32\u003c00:02, 10.46it/s]\rLoading weights:  94%|█████████▍| 317/338 [00:32\u003c00:01, 10.63it/s]\rLoading weights:  95%|█████████▍| 320/338 [00:32\u003c00:01, 13.20it/s]\rLoading weights:  95%|█████████▌| 322/338 [00:33\u003c00:01, 10.26it/s]\rLoading weights:  96%|█████████▌| 325/338 [00:33\u003c00:01,  9.84it/s]\rLoading weights:  97%|█████████▋| 327/338 [00:34\u003c00:01,  6.21it/s]\rLoading weights: 100%|██████████| 338/338 [00:34\u003c00:00,  9.84it/s]\n"}
+,{"stream_name":"stdout","time":58.025731997,"data":"QTRI_LOAD Qwen/Qwen2.5-1.5B 37.4s\n"}
+,{"stream_name":"stdout","time":76.844092169,"data":"QTRI_PROGRESS k05_b2 1/64 71\n"}
+,{"stream_name":"stdout","time":83.660593883,"data":"QTRI_PROGRESS k05_b2 2/64 78\n"}
+,{"stream_name":"stdout","time":90.474769318,"data":"QTRI_PROGRESS k05_b2 3/64 85\n"}
+,{"stream_name":"stdout","time":97.289436793,"data":"QTRI_PROGRESS k05_b2 4/64 91\n"}
+,{"stream_name":"stdout","time":104.130567169,"data":"QTRI_PROGRESS k05_b2 5/64 98\n"}
+,{"stream_name":"stdout","time":110.953973522,"data":"QTRI_PROGRESS k05_b2 6/64 105\n"}
+,{"stream_name":"stdout","time":117.76798039,"data":"QTRI_PROGRESS k05_b2 7/64 112\n"}
+,{"stream_name":"stdout","time":124.56576698800001,"data":"QTRI_PROGRESS k05_b2 8/64 119\n"}
+,{"stream_name":"stdout","time":131.378660477,"data":"QTRI_PROGRESS k05_b2 9/64 126\n"}
+,{"stream_name":"stdout","time":138.178902364,"data":"QTRI_PROGRESS k05_b2 10/64 132\n"}
+,{"stream_name":"stdout","time":144.987461396,"data":"QTRI_PROGRESS k05_b2 11/64 139\n"}
+,{"stream_name":"stdout","time":151.793958619,"data":"QTRI_PROGRESS k05_b2 12/64 146\n"}
+,{"stream_name":"stdout","time":158.598074073,"data":"QTRI_PROGRESS k05_b2 13/64 153\n"}
+,{"stream_name":"stdout","time":165.414164581,"data":"QTRI_PROGRESS k05_b2 14/64 160\n"}
+,{"stream_name":"stdout","time":172.219642664,"data":"QTRI_PROGRESS k05_b2 15/64 166\n"}
+,{"stream_name":"stdout","time":179.026096207,"data":"QTRI_PROGRESS k05_b2 16/64 173\n"}
+,{"stream_name":"stdout","time":185.83313031,"data":"QTRI_PROGRESS k05_b2 17/64 180\n"}
+,{"stream_name":"stdout","time":192.637376874,"data":"QTRI_PROGRESS k05_b2 18/64 187\n"}
+,{"stream_name":"stdout","time":199.47279118,"data":"QTRI_PROGRESS k05_b2 19/64 194\n"}
+,{"stream_name":"stdout","time":206.300481311,"data":"QTRI_PROGRESS k05_b2 20/64 200\n"}
+,{"stream_name":"stdout","time":213.121547525,"data":"QTRI_PROGRESS k05_b2 21/64 207\n"}
+,{"stream_name":"stdout","time":219.945047878,"data":"QTRI_PROGRESS k05_b2 22/64 214\n"}
+,{"stream_name":"stdout","time":226.754738179,"data":"QTRI_PROGRESS k05_b2 23/64 221\n"}
+,{"stream_name":"stdout","time":233.527717302,"data":"QTRI_PROGRESS k05_b2 24/64 228\n"}
+,{"stream_name":"stdout","time":240.302552084,"data":"QTRI_PROGRESS k05_b2 25/64 234\n"}
+,{"stream_name":"stdout","time":247.078922335,"data":"QTRI_PROGRESS k05_b2 26/64 241\n"}
+,{"stream_name":"stdout","time":253.83374318,"data":"QTRI_PROGRESS k05_b2 27/64 248\n"}
+,{"stream_name":"stdout","time":260.605071227,"data":"QTRI_PROGRESS k05_b2 28/64 255\n"}
+,{"stream_name":"stdout","time":267.382339419,"data":"QTRI_PROGRESS k05_b2 29/64 262\n"}
+,{"stream_name":"stdout","time":274.16230477,"data":"QTRI_PROGRESS k05_b2 30/64 268\n"}
+,{"stream_name":"stdout","time":280.939923192,"data":"QTRI_PROGRESS k05_b2 31/64 275\n"}
+,{"stream_name":"stdout","time":287.726577018,"data":"QTRI_PROGRESS k05_b2 32/64 282\n"}
+,{"stream_name":"stdout","time":294.500632673,"data":"QTRI_PROGRESS k05_b2 33/64 289\n"}
+,{"stream_name":"stdout","time":301.275391164,"data":"QTRI_PROGRESS k05_b2 34/64 295\n"}
+,{"stream_name":"stdout","time":308.046727668,"data":"QTRI_PROGRESS k05_b2 35/64 302\n"}
+,{"stream_name":"stdout","time":314.819066112,"data":"QTRI_PROGRESS k05_b2 36/64 309\n"}
+,{"stream_name":"stdout","time":321.593099294,"data":"QTRI_PROGRESS k05_b2 37/64 316\n"}
+,{"stream_name":"stdout","time":328.360477371,"data":"QTRI_PROGRESS k05_b2 38/64 323\n"}
+,{"stream_name":"stdout","time":335.136999542,"data":"QTRI_PROGRESS k05_b2 39/64 329\n"}
+,{"stream_name":"stdout","time":341.909730525,"data":"QTRI_PROGRESS k05_b2 40/64 336\n"}
+,{"stream_name":"stdout","time":348.683436098,"data":"QTRI_PROGRESS k05_b2 41/64 343\n"}
+,{"stream_name":"stdout","time":355.469198632,"data":"QTRI_PROGRESS k05_b2 42/64 350\n"}
+,{"stream_name":"stdout","time":362.25462552,"data":"QTRI_PROGRESS k05_b2 43/64 356\n"}
+,{"stream_name":"stdout","time":369.047622562,"data":"QTRI_PROGRESS k05_b2 44/64 363\n"}
+,{"stream_name":"stdout","time":375.84745409,"data":"QTRI_PROGRESS k05_b2 45/64 370\n"}
+,{"stream_name":"stdout","time":382.649120966,"data":"QTRI_PROGRESS k05_b2 46/64 377\n"}
+,{"stream_name":"stdout","time":389.431249657,"data":"QTRI_PROGRESS k05_b2 47/64 384\n"}
+,{"stream_name":"stdout","time":396.204257153,"data":"QTRI_PROGRESS k05_b2 48/64 390\n"}
+,{"stream_name":"stdout","time":402.996212826,"data":"QTRI_PROGRESS k05_b2 49/64 397\n"}
+,{"stream_name":"stdout","time":409.790431808,"data":"QTRI_PROGRESS k05_b2 50/64 404\n"}
+,{"stream_name":"stdout","time":416.588951047,"data":"QTRI_PROGRESS k05_b2 51/64 411\n"}
+,{"stream_name":"stdout","time":423.379663551,"data":"QTRI_PROGRESS k05_b2 52/64 418\n"}
+,{"stream_name":"stdout","time":430.142659086,"data":"QTRI_PROGRESS k05_b2 53/64 424\n"}
+,{"stream_name":"stdout","time":436.911624629,"data":"QTRI_PROGRESS k05_b2 54/64 431\n"}
+,{"stream_name":"stdout","time":443.677651135,"data":"QTRI_PROGRESS k05_b2 55/64 438\n"}
+,{"stream_name":"stdout","time":450.456790781,"data":"QTRI_PROGRESS k05_b2 56/64 445\n"}
+,{"stream_name":"stdout","time":457.238883076,"data":"QTRI_PROGRESS k05_b2 57/64 451\n"}
+,{"stream_name":"stdout","time":464.022648159,"data":"QTRI_PROGRESS k05_b2 58/64 458\n"}
+,{"stream_name":"stdout","time":470.802462275,"data":"QTRI_PROGRESS k05_b2 59/64 465\n"}
+,{"stream_name":"stdout","time":477.593004634,"data":"QTRI_PROGRESS k05_b2 60/64 472\n"}
+,{"stream_name":"stdout","time":484.379361436,"data":"QTRI_PROGRESS k05_b2 61/64 479\n"}
+,{"stream_name":"stdout","time":491.165133633,"data":"QTRI_PROGRESS k05_b2 62/64 485\n"}
+,{"stream_name":"stdout","time":497.952650423,"data":"QTRI_PROGRESS k05_b2 63/64 492\n"}
+,{"stream_name":"stdout","time":504.737983475,"data":"QTRI_PROGRESS k05_b2 64/64 499\n"}
+,{"stream_name":"stdout","time":504.761951581,"data":"QTRI_DONE K05_Q 498.9s\n"}
+,{"stream_name":"stdout","time":507.270273807,"data":"QTRI_EXIT 0\n"}
+,{"stream_name":"stderr","time":508.34896661,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":508.34898437,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":508.470985967,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":508.470997657,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":508.852170179,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":509.375755535,"data":"[NbConvertApp] Writing 345952 bytes to __results__.html\n"}
+]

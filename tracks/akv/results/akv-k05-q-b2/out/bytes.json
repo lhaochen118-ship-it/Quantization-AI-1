@@ -1,0 +1,1 @@
+{"payload_bytes_all_arms": {"codes": 3211264, "meta": 1605632, "residual": 3670016, "probe": 0, "total": 8486912, "eff_bits": 4.625}, "note": "all arms share codec grid layout, code count and fp16 scale/zero count; only code values differ"}

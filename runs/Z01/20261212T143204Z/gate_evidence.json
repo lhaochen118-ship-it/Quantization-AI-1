@@ -1,0 +1,80 @@
+{
+ "job_id": "Z01",
+ "gate": "G1 - novelty screen",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "Z01-C1",
+   "desc": "every new track (SOQ,KCQ,CQS) has a decision GO/NO-GO/GO-WITH-REVISION",
+   "passed": true
+  },
+  {
+   "id": "Z01-C2",
+   "desc": "each non-NO-GO track states >=1 mechanism not equivalent to closest work",
+   "passed": true
+  },
+  {
+   "id": "Z01-C3",
+   "desc": "equivalent sub-mechanisms explicitly listed as not novel",
+   "passed": true
+  },
+  {
+   "id": "Z01-C4",
+   "desc": "TC-Z01-01..04 covered; read levels recorded; unread items marked",
+   "passed": true
+  },
+  {
+   "id": "Z01-C5",
+   "desc": "required comparisons and unresolved questions listed per track",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "matrix_rows": 49,
+  "read_level_counts": {
+   "abstract": 33,
+   "code": 3,
+   "fulltext": 11,
+   "unread": 2
+  },
+  "notes": 18,
+  "decisions": {
+   "SOQ": "GO-WITH-REVISION",
+   "KCQ": "GO-WITH-REVISION",
+   "CQS": "GO-WITH-REVISION"
+  },
+  "equivalent_rows": [
+   "InvarExplore (Wen, Cao, Mou): Exploring Model Invariance with Discrete Search for Ultra-Low-Bit Quantization"
+  ]
+ },
+ "rationale": "Audit complete; all three tracks GO-WITH-REVISION on narrowed mechanisms with kill criteria; original broad formulations not novel (InvarExplore equivalent for SOQ MLP permutation; llama.cpp/AXE/DRQ cover storage/accumulator/code-refinement parts of KCQ; Budzinskiy et al./QEBVerif/auto_LiRPA cover CQS components). Gate PASS means audit completeness, not novelty confirmation.",
+ "artifact_sha256": {
+  "PRIOR_ART_MATRIX.csv": "eb13569dfb560df321fa453b55e9e96059d04a465a5b18a4c3fa77b027cfe2a1",
+  "novelty_gate.json": "52e9e55d7337ef7f9ce7dc71457c7e563d294717569f2207e0dc86ec165c8c1d",
+  "Z01_GATE.md": "53a523c8425b33c65be41952fa37b7598dec8fb9942b33c092d375afb52f14d0",
+  "search_log.md": "6989d1c9fe606873fc1316787a1a8233e72e4c9510c58882697e589c2ccc4625",
+  "sources_retrieved.csv": "041bcb0946b0b6a0797c32fd80a7485c6cbc19c06b8648f5e7d8c8ce0774d735",
+  "job_manifest.json": "118b9773061f039090b83ba22464efa16ba8e8201be72b51d00606a0b8874e1f",
+  "closest_work_notes/ALL_TC03_DPQ.md": "afe2d7e1a9d1e96a520a434f941c53376ef06b78d106194ed48ea959047cae8e",
+  "closest_work_notes/CQS_01_Budzinskiy_numerical_stability.md": "42af0692f212f153486d4e83005eda1052617db34599c4208d03601ebb9f988d",
+  "closest_work_notes/CQS_02_QEBVerif_and_Zonotopes.md": "e1b55196122f05ea9090193c3d956d28b49caa166c150dc8e7d250bf61e0765a",
+  "closest_work_notes/CQS_03_RuntimeCertifiedAttention.md": "adf29003c1c4f11c260f243684f638ab51c1dc9806a6760a782d384cf907e562",
+  "closest_work_notes/CQS_04_autoLiRPA_transformer_verification.md": "784f10131f97d6f26f2d37689269d915cb0ae4cd5053894972587074969cb626",
+  "closest_work_notes/KCQ_01_llamacpp_kquant_quantizer.md": "09865ad2db4bada52febff538a757d412905f384c51e907b42aa9454cb352cba",
+  "closest_work_notes/KCQ_02_Marlin_kernel.md": "6882dbed20a7bdd2cbd3798879cf56bc510040da96b51873e89b43bf28f0ed78",
+  "closest_work_notes/KCQ_03_A2Q_AXE.md": "269c4434c82cd44ab4a03a0bff7e3e1882b80840b71ec174e82f9bb8c7a96b60",
+  "closest_work_notes/KCQ_04_IntegerAlibi.md": "f8d2099d4c095f184d2eb782046a2801cffce522866ee45779bc003c75747e1e",
+  "closest_work_notes/KCQ_05_DRQ.md": "4ed406c59925cfab4e825152841e951bf8e3bc3c69b52fa4de327b6bc2ea6b04",
+  "closest_work_notes/KCQ_06_TC02_exclusions_SRR_LCQAT_MixNLQ_Beyond4.md": "11e66a8658050a637ff2dc8fe67cce1311e3e021bb894a7f00f0be016a50f826",
+  "closest_work_notes/SOQ_01_InvarExplore.md": "fac63985e85737409214860cd44960cc25bac4fb81bc56397af02045d37061af",
+  "closest_work_notes/SOQ_02_FPTQuant.md": "740d748303284af70c0b379ef0713cdff02a89cae65f48e65e55cda1873fbf18",
+  "closest_work_notes/SOQ_03_SpinQuant.md": "6e26f6e10d64667f7fcb1eb9029a532c49028a39ef202117d4a0c76783389104",
+  "closest_work_notes/SOQ_04_PermuQuant.md": "95fd250e23104833a662b54b4ef40e011d00fe9061804cc9408f30f209dd589e",
+  "closest_work_notes/SOQ_05_TPAwareDequant.md": "6c42fb087acb16c33c9a78e46f51f6728e277e6e35e43b3e0d504a8cf5aedd03",
+  "closest_work_notes/SOQ_06_PQF.md": "31b3ec119873df3750c79aa79340f85cacf790b2ae4c9b9ac853907d66cb2fb0",
+  "closest_work_notes/SOQ_07_DuQuant.md": "eb96004f1d7d99e8037614d22df30f4bc5794935cb051243b990f26ecb803b09"
+ },
+ "source_commit": "1a8920417cf4d5daaa975f88e1ca66899ee1fe42",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:37:15Z"
+}

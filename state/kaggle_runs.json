@@ -1,0 +1,19 @@
+[
+ {
+  "job": "Z03",
+  "user": "dangnguyenngoc",
+  "ref": "dangnguyenngoc/qv02-z03-1212143647",
+  "kind": "gpu",
+  "commit": "1a8920417cf4d5daaa975f88e1ca66899ee1fe42",
+  "entry": "jobs/Z03/run.py",
+  "args": [],
+  "sources": [
+   "qtri-asset-qwen-small",
+   "qtri-asset-data"
+  ],
+  "pushed_utc": "2026-12-12T14:36:49Z",
+  "state": "QUEUED",
+  "push_out": "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/dangnguyenngoc/qv02-z03-1212143647",
+  "checked_utc": "2026-12-12T14:40:03Z"
+ }
+]

@@ -430,3 +430,7 @@
 2026-12-12T13:35:29Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k10 (rtx) code e6ef03166ed0-99c7a92b9a56
 2026-12-12T13:35:33Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k13 (rtx) code e6ef03166ed0-99c7a92b9a56
 2026-12-12T13:35:37Z PUSH req-r02-q [REQ/R02_Q] -> k11 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T13:42:54Z QUEUE-TIMEOUT req-r03-o-s29 on k03 cancelled (rc=0); miss 1 on this account
+2026-12-12T13:43:03Z QUEUE-TIMEOUT req-r03-o-s43 on k04 cancelled (rc=0); miss 1 on this account
+2026-12-12T13:43:23Z PUSH req-r03-o-s29 [REQ/R03_O] -> k07 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T13:43:27Z PUSH req-r03-o-s43 [REQ/R03_O] -> k12 (rtx) code 2b45de8291fa-99c7a92b9a56

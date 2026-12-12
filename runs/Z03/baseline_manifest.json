@@ -1,0 +1,36 @@
+{
+ "model": "Qwen__Qwen2.5-0.5B",
+ "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+ "harness_commit": "e7cf452223d581f8c8556437c819145b37182e71",
+ "fp_wikitext_ppl": 13.069886259964354,
+ "baselines": {
+  "rtn_w4g128": {
+   "wikitext_ppl": 15.543048627552146,
+   "c4_ppl": 24.246788075356797,
+   "n_linears": 168,
+   "quant_seconds": 24.9,
+   "checkpoint_sha256": "03c5d2f72ffdf1e00ec439815ccda89d1b4e127270089f5ddb4d2e5e1cb54cb0"
+  },
+  "gptq_w4g128": {
+   "wikitext_ppl": 14.267005593111854,
+   "c4_ppl": 22.00644655725585,
+   "n_linears": 168,
+   "quant_seconds": 46.8,
+   "checkpoint_sha256": "35e64092604411675e3f0a645c0f44df079f02e4afd491f5bffea3018fca5c9a"
+  },
+  "rtn_w3g128": {
+   "wikitext_ppl": 51.616532656646065,
+   "c4_ppl": 70.51014247320416,
+   "n_linears": 168,
+   "quant_seconds": 24.8,
+   "checkpoint_sha256": "330efe10bce15b96b6f0f83a8662abff469ae202a6407cf7fb3f5a27e8cbb4fc"
+  },
+  "gptq_w3g128": {
+   "wikitext_ppl": 21.775097172983862,
+   "c4_ppl": 30.550433759385342,
+   "n_linears": 168,
+   "quant_seconds": 46.9,
+   "checkpoint_sha256": "4a34f3b4cff77595f5b283e107622887091652e924bc03b6c94c874dc8813729"
+  }
+ }
+}

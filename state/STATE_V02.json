@@ -86,8 +86,13 @@
   "deps": [
    "Z00"
   ],
-  "runs": [],
-  "status": "RUNNING"
+  "runs": [
+   [
+    "runs/Z03/20261212T173909Z",
+    "PASS"
+   ]
+  ],
+  "status": "PASS"
  },
  "Z04": {
   "job_id": "W1-03",
@@ -181,7 +186,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "READY"
  },
  "B02": {
   "job_id": "W2-02",
@@ -192,7 +197,7 @@
    "Z03"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "READY"
  },
  "C02": {
   "job_id": "W2-03",
@@ -215,7 +220,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "READY"
  },
  "L03": {
   "job_id": "W2-05",
@@ -227,7 +232,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "READY"
  },
  "L04": {
   "job_id": "W2-06",
@@ -239,7 +244,7 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "READY"
  },
  "A03": {
   "job_id": "W3-01",

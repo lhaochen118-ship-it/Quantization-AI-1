@@ -1,0 +1,111 @@
+[{"stream_name":"stdout","time":0.623557208,"data":"QV02_START\n"}
+,{"stream_name":"stdout","time":1.2606066980000001,"data":"/kaggle/input\n"}
+,{"stream_name":"stdout","time":1.260617538,"data":"/kaggle/input/notebooks\n"}
+,{"stream_name":"stdout","time":1.260618968,"data":"/kaggle/input/notebooks/dangnguyenngoc\n"}
+,{"stream_name":"stdout","time":1.260619848,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small\n"}
+,{"stream_name":"stdout","time":1.260620768,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B\n"}
+,{"stream_name":"stdout","time":1.260621618,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/LICENSE\n"}
+,{"stream_name":"stdout","time":1.2606226280000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/config.json\n"}
+,{"stream_name":"stdout","time":1.260623448,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.260624268,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/merges.txt\n"}
+,{"stream_name":"stdout","time":1.260625028,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.260625808,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.260626638,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.2606274179999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B/vocab.json\n"}
+,{"stream_name":"stdout","time":1.260628188,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.260628968,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.260629738,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.2606306680000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.260631448,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.260632208,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.260632958,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.260633718,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.260634478,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-0.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.260635248,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B\n"}
+,{"stream_name":"stdout","time":1.260636498,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/LICENSE\n"}
+,{"stream_name":"stdout","time":1.260637328,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/config.json\n"}
+,{"stream_name":"stdout","time":1.2606380879999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.260643148,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/merges.txt\n"}
+,{"stream_name":"stdout","time":1.260644198,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.2606449880000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.260645748,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.260646518,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B/vocab.json\n"}
+,{"stream_name":"stdout","time":1.260647278,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct\n"}
+,{"stream_name":"stdout","time":1.2606480279999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/LICENSE\n"}
+,{"stream_name":"stdout","time":1.260648798,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/config.json\n"}
+,{"stream_name":"stdout","time":1.260649558,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/generation_config.json\n"}
+,{"stream_name":"stdout","time":1.260650348,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/merges.txt\n"}
+,{"stream_name":"stdout","time":1.260651108,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/model.safetensors\n"}
+,{"stream_name":"stdout","time":1.2606518580000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/tokenizer.json\n"}
+,{"stream_name":"stdout","time":1.260652618,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":1.260653418,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/Qwen__Qwen2.5-1.5B-Instruct/vocab.json\n"}
+,{"stream_name":"stdout","time":1.260654188,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__output__.json\n"}
+,{"stream_name":"stdout","time":1.260654938,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__results__.html\n"}
+,{"stream_name":"stdout","time":1.2606556979999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":1.260656438,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/__script__.py\n"}
+,{"stream_name":"stdout","time":1.260657178,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/custom.css\n"}
+,{"stream_name":"stdout","time":1.2606580379999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-qwen-small/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.260658848,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data\n"}
+,{"stream_name":"stdout","time":1.260659588,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/EleutherAI__lambada_openai\n"}
+,{"stream_name":"stdout","time":1.260660348,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/EleutherAI__lambada_openai/default\n"}
+,{"stream_name":"stdout","time":1.260661088,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Rowan__hellaswag\n"}
+,{"stream_name":"stdout","time":1.260662378,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Rowan__hellaswag/data\n"}
+,{"stream_name":"stdout","time":1.260663338,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Salesforce__wikitext\n"}
+,{"stream_name":"stdout","time":1.260665368,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Salesforce__wikitext/wikitext-2-raw-v1\n"}
+,{"stream_name":"stdout","time":1.2606661479999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__output__.json\n"}
+,{"stream_name":"stdout","time":1.260666898,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__results__.html\n"}
+,{"stream_name":"stdout","time":1.260667638,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":1.260668378,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__script__.py\n"}
+,{"stream_name":"stdout","time":1.260669108,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc\n"}
+,{"stream_name":"stdout","time":1.260669858,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc/ARC-Challenge\n"}
+,{"stream_name":"stdout","time":1.260670608,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc/ARC-Easy\n"}
+,{"stream_name":"stdout","time":1.260671348,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__c4\n"}
+,{"stream_name":"stdout","time":1.260672078,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__c4/en\n"}
+,{"stream_name":"stdout","time":1.2606728280000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande\n"}
+,{"stream_name":"stdout","time":1.2606735580000001,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande/winogrande_debiased\n"}
+,{"stream_name":"stdout","time":1.260674298,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande/winogrande_xl\n"}
+,{"stream_name":"stdout","time":1.260675058,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/baber__piqa\n"}
+,{"stream_name":"stdout","time":1.260675798,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/baber__piqa/piqa_validation.parquet\n"}
+,{"stream_name":"stdout","time":1.260676538,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/cais__mmlu\n"}
+,{"stream_name":"stdout","time":1.260677298,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/cais__mmlu/all\n"}
+,{"stream_name":"stdout","time":1.260678108,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/custom.css\n"}
+,{"stream_name":"stdout","time":1.260678838,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/openai__gsm8k\n"}
+,{"stream_name":"stdout","time":1.260679648,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/openai__gsm8k/main\n"}
+,{"stream_name":"stdout","time":1.260680548,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":1.260681318,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia\n"}
+,{"stream_name":"stdout","time":1.2606820779999999,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia/20231101.de\n"}
+,{"stream_name":"stdout","time":1.260682838,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia/20231101.vi\n"}
+,{"stream_name":"stdout","time":1.260683608,"data":"/kaggle/input/competitions\n"}
+,{"stream_name":"stdout","time":1.260684338,"data":"/kaggle/input/competitions/generalist-gaming-agent\n"}
+,{"stream_name":"stdout","time":1.260685088,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets\n"}
+,{"stream_name":"stdout","time":1.260685858,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Racing\n"}
+,{"stream_name":"stdout","time":1.260686658,"data":"\n"}
+,{"stream_name":"stdout","time":6.493469829,"data":"QV02_GPU True NVIDIA RTX PRO 6000 Blackwell Server Edition 2.11.0+cu130\n"}
+,{"stream_name":"stderr","time":6.494065169,"data":"/kaggle/src/script.py:26: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":6.4940774789999995,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(B64)), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stderr","time":16.622522102,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":16.622544022,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":26.720781393,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":27.964723471,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4211.47it/s]\n"}
+,{"stream_name":"stderr","time":29.330042558,"data":"[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (299078 \u003e 131072). Running this sequence through the model will result in indexing errors\n"}
+,{"stream_name":"stdout","time":73.26562883,"data":"17:40:15 FP {'wikitext_ppl_run1': 13.069886259964354, 'wikitext_ppl_run2': 13.069886259964354, 'c4_ppl': 20.35347206358562, 'max_abs_logit_diff': 0.0}\n"}
+,{"stream_name":"stderr","time":73.564412642,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4485.97it/s]\n"}
+,{"stream_name":"stdout","time":125.872685921,"data":"17:41:08 rtn_w4g128 {'wikitext_ppl': 15.543048627552146, 'c4_ppl': 24.246788075356797, 'n_linears': 168, 'quant_seconds': 24.9, 'checkpoint_sha256': '03c5d2f72ffdf1e00ec439815ccda89d1b4e127270089f5ddb4d2e5e1cb54cb0'}\n"}
+,{"stream_name":"stderr","time":126.126922028,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4421.38it/s]\n"}
+,{"stream_name":"stdout","time":200.157101206,"data":"17:42:22 gptq_w4g128 {'wikitext_ppl': 14.267005593111854, 'c4_ppl': 22.00644655725585, 'n_linears': 168, 'quant_seconds': 46.8, 'checkpoint_sha256': '35e64092604411675e3f0a645c0f44df079f02e4afd491f5bffea3018fca5c9a'}\n"}
+,{"stream_name":"stderr","time":200.381406263,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4705.43it/s]\n"}
+,{"stream_name":"stdout","time":251.376034707,"data":"17:43:14 rtn_w3g128 {'wikitext_ppl': 51.616532656646065, 'c4_ppl': 70.51014247320416, 'n_linears': 168, 'quant_seconds': 24.8, 'checkpoint_sha256': '330efe10bce15b96b6f0f83a8662abff469ae202a6407cf7fb3f5a27e8cbb4fc'}\n"}
+,{"stream_name":"stderr","time":251.62277022,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4345.44it/s]\n"}
+,{"stream_name":"stdout","time":324.607586285,"data":"17:44:27 gptq_w3g128 {'wikitext_ppl': 21.775097172983862, 'c4_ppl': 30.550433759385342, 'n_linears': 168, 'quant_seconds': 46.9, 'checkpoint_sha256': '4a34f3b4cff77595f5b283e107622887091652e924bc03b6c94c874dc8813729'}\n"}
+,{"stream_name":"stderr","time":329.617778206,"data":"\rLoading weights:   0%|          | 0/290 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 290/290 [00:00\u003c00:00, 4668.01it/s]\n"}
+,{"stream_name":"stderr","time":334.974691063,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":334.974728373,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":334.975016473,"data":"17:44:37 GATE PASS\n"}
+,{"stream_name":"stdout","time":337.651105628,"data":"QV02_EXIT 0\n"}
+,{"stream_name":"stderr","time":338.912562146,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":338.912581156,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":339.040739869,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":339.040754529,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":339.450236165,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":339.987011045,"data":"[NbConvertApp] Writing 559819 bytes to __results__.html\n"}
+]

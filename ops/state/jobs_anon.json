@@ -164,6 +164,8 @@
   "alias": "k03",
   "code_sha": "78f46922b98d-99c7a92b9a56",
   "est_h": 1.5,
+  "finished_at": 1797048507.8079274,
+  "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {},
   "node": "E05",
@@ -171,9 +173,10 @@
   "shape": "rtx",
   "slug": "cdq-e05-pw",
   "started_at": 1797048123.4974387,
-  "status": "RUNNING",
+  "status": "DONE",
   "track": "CDQ",
-  "tries": 1
+  "tries": 1,
+  "wall_h": 0.11
  },
  "req-r01": {
   "code_sha": "9830d3483cea-99c7a92b9a56",

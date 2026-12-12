@@ -1,0 +1,206 @@
+QTRI_START 2026-12-12T20:38:03Z
+QTRI_GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+/kaggle/src/script.py:16: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<07:47,  1.39s/it]Loading weights:   1%|          | 4/338 [00:01<01:37,  3.44it/s]Loading weights:   2%|▏         | 6/338 [00:01<01:01,  5.36it/s]Loading weights:   3%|▎         | 10/338 [00:01<00:35,  9.23it/s]Loading weights:   4%|▍         | 13/338 [00:02<00:38,  8.41it/s]Loading weights:   4%|▍         | 15/338 [00:02<00:35,  9.06it/s]Loading weights:   5%|▌         | 17/338 [00:02<00:36,  8.77it/s]Loading weights:   7%|▋         | 22/338 [00:02<00:22, 13.83it/s]Loading weights:   7%|▋         | 24/338 [00:03<00:27, 11.53it/s]Loading weights:   8%|▊         | 26/338 [00:03<00:40,  7.71it/s]Loading weights:   8%|▊         | 28/338 [00:03<00:40,  7.57it/s]Loading weights:   9%|▉         | 30/338 [00:04<00:37,  8.24it/s]Loading weights:   9%|▉         | 32/338 [00:04<00:38,  7.96it/s]Loading weights:  10%|█         | 34/338 [00:04<00:34,  8.84it/s]Loading weights:  11%|█         | 36/338 [00:04<00:35,  8.62it/s]Loading weights:  11%|█         | 37/338 [00:05<00:45,  6.67it/s]Loading weights:  11%|█         | 38/338 [00:05<00:47,  6.31it/s]Loading weights:  12%|█▏        | 39/338 [00:05<00:45,  6.54it/s]Loading weights:  12%|█▏        | 40/338 [00:05<00:42,  6.97it/s]Loading weights:  13%|█▎        | 45/338 [00:05<00:21, 13.58it/s]Loading weights:  14%|█▍        | 49/338 [00:06<00:32,  8.84it/s]Loading weights:  15%|█▌        | 51/338 [00:06<00:30,  9.57it/s]Loading weights:  16%|█▌        | 53/338 [00:06<00:28, 10.01it/s]Loading weights:  17%|█▋        | 57/338 [00:06<00:19, 14.50it/s]Loading weights:  18%|█▊        | 60/338 [00:06<00:18, 15.25it/s]Loading weights:  18%|█▊        | 62/338 [00:07<00:32,  8.40it/s]Loading weights:  19%|█▉        | 64/338 [00:07<00:31,  8.78it/s]Loading weights:  21%|██        | 71/338 [00:07<00:16, 16.68it/s]Loading weights:  22%|██▏       | 74/338 [00:08<00:21, 12.46it/s]Loading weights:  23%|██▎       | 77/338 [00:08<00:25, 10.17it/s]Loading weights:  24%|██▎       | 80/338 [00:08<00:22, 11.27it/s]Loading weights:  25%|██▍       | 84/338 [00:09<00:24, 10.30it/s]Loading weights:  26%|██▌       | 88/338 [00:09<00:29,  8.40it/s]Loading weights:  29%|██▊       | 97/338 [00:10<00:16, 15.02it/s]Loading weights:  30%|██▉       | 100/338 [00:10<00:18, 12.62it/s]Loading weights:  31%|███       | 104/338 [00:10<00:18, 12.79it/s]Loading weights:  31%|███▏      | 106/338 [00:10<00:17, 13.03it/s]Loading weights:  33%|███▎      | 110/338 [00:11<00:15, 14.45it/s]Loading weights:  33%|███▎      | 112/338 [00:11<00:16, 13.84it/s]Loading weights:  36%|███▌      | 120/338 [00:11<00:10, 20.42it/s]Loading weights:  36%|███▋      | 123/338 [00:12<00:21, 10.11it/s]Loading weights:  37%|███▋      | 125/338 [00:12<00:20, 10.40it/s]Loading weights:  38%|███▊      | 128/338 [00:12<00:16, 12.41it/s]Loading weights:  39%|███▉      | 132/338 [00:12<00:16, 12.40it/s]Loading weights:  40%|███▉      | 134/338 [00:13<00:15, 12.88it/s]Loading weights:  40%|████      | 136/338 [00:13<00:21,  9.47it/s]Loading weights:  42%|████▏     | 141/338 [00:13<00:13, 14.65it/s]Loading weights:  43%|████▎     | 144/338 [00:13<00:13, 14.73it/s]Loading weights:  43%|████▎     | 147/338 [00:14<00:17, 11.05it/s]Loading weights:  44%|████▍     | 149/338 [00:14<00:17, 10.91it/s]Loading weights:  46%|████▋     | 157/338 [00:14<00:10, 18.08it/s]Loading weights:  47%|████▋     | 160/338 [00:15<00:18,  9.49it/s]Loading weights:  49%|████▉     | 165/338 [00:15<00:13, 12.77it/s]Loading weights:  50%|████▉     | 168/338 [00:15<00:14, 11.59it/s]Loading weights:  50%|█████     | 170/338 [00:16<00:17,  9.52it/s]Loading weights:  51%|█████     | 172/338 [00:16<00:15, 10.46it/s]Loading weights:  52%|█████▏    | 177/338 [00:16<00:12, 13.15it/s]Loading weights:  53%|█████▎    | 179/338 [00:16<00:13, 11.68it/s]Loading weights:  54%|█████▍    | 183/338 [00:17<00:11, 14.09it/s]Loading weights:  55%|█████▍    | 185/338 [00:17<00:11, 13.03it/s]Loading weights:  56%|█████▌    | 188/338 [00:17<00:09, 15.64it/s]Loading weights:  56%|█████▌    | 190/338 [00:17<00:10, 13.99it/s]Loading weights:  57%|█████▋    | 193/338 [00:18<00:16,  8.74it/s]Loading weights:  58%|█████▊    | 195/338 [00:18<00:14,  9.61it/s]Loading weights:  58%|█████▊    | 197/338 [00:18<00:17,  8.28it/s]Loading weights:  60%|█████▉    | 202/338 [00:19<00:11, 11.34it/s]Loading weights:  61%|██████    | 205/338 [00:19<00:14,  9.24it/s]Loading weights:  62%|██████▏   | 208/338 [00:19<00:11, 10.88it/s]Loading weights:  62%|██████▏   | 210/338 [00:19<00:11, 11.41it/s]Loading weights:  63%|██████▎   | 212/338 [00:19<00:10, 11.56it/s]Loading weights:  63%|██████▎   | 214/338 [00:20<00:14,  8.73it/s]Loading weights:  64%|██████▍   | 218/338 [00:20<00:12,  9.87it/s]Loading weights:  65%|██████▌   | 220/338 [00:20<00:10, 10.99it/s]Loading weights:  66%|██████▌   | 222/338 [00:20<00:09, 12.06it/s]Loading weights:  67%|██████▋   | 225/338 [00:21<00:07, 15.18it/s]Loading weights:  67%|██████▋   | 227/338 [00:21<00:12,  8.66it/s]Loading weights:  69%|██████▊   | 232/338 [00:21<00:08, 12.67it/s]Loading weights:  71%|███████   | 239/338 [00:22<00:07, 12.88it/s]Loading weights:  72%|███████▏  | 243/338 [00:22<00:06, 14.37it/s]Loading weights:  72%|███████▏  | 245/338 [00:22<00:09, 10.16it/s]Loading weights:  74%|███████▍  | 250/338 [00:23<00:06, 14.31it/s]Loading weights:  75%|███████▍  | 253/338 [00:23<00:06, 13.02it/s]Loading weights:  75%|███████▌  | 255/338 [00:23<00:07, 11.04it/s]Loading weights:  76%|███████▌  | 257/338 [00:24<00:09,  8.41it/s]Loading weights:  77%|███████▋  | 261/338 [00:24<00:06, 11.82it/s]Loading weights:  78%|███████▊  | 263/338 [00:24<00:05, 12.72it/s]Loading weights:  78%|███████▊  | 265/338 [00:24<00:07,  9.40it/s]Loading weights:  79%|███████▉  | 267/338 [00:24<00:07,  9.81it/s]Loading weights:  80%|███████▉  | 269/338 [00:25<00:09,  7.45it/s]Loading weights:  81%|████████▏ | 275/338 [00:25<00:05, 11.53it/s]Loading weights:  82%|████████▏ | 277/338 [00:26<00:07,  7.69it/s]Loading weights:  83%|████████▎ | 280/338 [00:26<00:07,  7.46it/s]Loading weights:  85%|████████▍ | 287/338 [00:26<00:04, 11.77it/s]Loading weights:  86%|████████▌ | 289/338 [00:27<00:05,  9.69it/s]Loading weights:  86%|████████▌ | 291/338 [00:27<00:04, 10.29it/s]Loading weights:  88%|████████▊ | 297/338 [00:27<00:02, 15.46it/s]Loading weights:  89%|████████▉ | 300/338 [00:28<00:04,  9.13it/s]Loading weights:  90%|████████▉ | 304/338 [00:28<00:03, 10.99it/s]Loading weights:  91%|█████████ | 306/338 [00:28<00:02, 10.74it/s]Loading weights:  93%|█████████▎| 313/338 [00:29<00:01, 13.79it/s]Loading weights:  93%|█████████▎| 315/338 [00:29<00:02,  9.21it/s]Loading weights:  94%|█████████▍| 317/338 [00:29<00:02,  9.59it/s]Loading weights:  95%|█████████▍| 320/338 [00:29<00:01, 11.78it/s]Loading weights:  96%|█████████▌| 323/338 [00:30<00:01,  9.26it/s]Loading weights:  96%|█████████▌| 325/338 [00:30<00:01,  9.77it/s]Loading weights:  97%|█████████▋| 327/338 [00:30<00:01,  8.58it/s]Loading weights:  97%|█████████▋| 329/338 [00:31<00:00,  9.30it/s]Loading weights: 100%|██████████| 338/338 [00:31<00:00, 10.87it/s]
+QTRI_LOAD Qwen/Qwen2.5-1.5B 33.7s
+QTRI_PROGRESS k03_b3 1/192 51
+QTRI_PROGRESS k03_b3 2/192 51
+QTRI_PROGRESS k03_b3 3/192 51
+QTRI_PROGRESS k03_b3 4/192 51
+QTRI_PROGRESS k03_b3 5/192 51
+QTRI_PROGRESS k03_b3 6/192 51
+QTRI_PROGRESS k03_b3 7/192 51
+QTRI_PROGRESS k03_b3 8/192 51
+QTRI_PROGRESS k03_b3 9/192 52
+QTRI_PROGRESS k03_b3 10/192 52
+QTRI_PROGRESS k03_b3 11/192 52
+QTRI_PROGRESS k03_b3 12/192 52
+QTRI_PROGRESS k03_b3 13/192 52
+QTRI_PROGRESS k03_b3 14/192 52
+QTRI_PROGRESS k03_b3 15/192 52
+QTRI_PROGRESS k03_b3 16/192 52
+QTRI_PROGRESS k03_b3 17/192 52
+QTRI_PROGRESS k03_b3 18/192 53
+QTRI_PROGRESS k03_b3 19/192 53
+QTRI_PROGRESS k03_b3 20/192 53
+QTRI_PROGRESS k03_b3 21/192 53
+QTRI_PROGRESS k03_b3 22/192 53
+QTRI_PROGRESS k03_b3 23/192 53
+QTRI_PROGRESS k03_b3 24/192 53
+QTRI_PROGRESS k03_b3 25/192 53
+QTRI_PROGRESS k03_b3 26/192 53
+QTRI_PROGRESS k03_b3 27/192 54
+QTRI_PROGRESS k03_b3 28/192 54
+QTRI_PROGRESS k03_b3 29/192 54
+QTRI_PROGRESS k03_b3 30/192 54
+QTRI_PROGRESS k03_b3 31/192 54
+QTRI_PROGRESS k03_b3 32/192 54
+QTRI_PROGRESS k03_b3 33/192 54
+QTRI_PROGRESS k03_b3 34/192 54
+QTRI_PROGRESS k03_b3 35/192 54
+QTRI_PROGRESS k03_b3 36/192 55
+QTRI_PROGRESS k03_b3 37/192 55
+QTRI_PROGRESS k03_b3 38/192 55
+QTRI_PROGRESS k03_b3 39/192 55
+QTRI_PROGRESS k03_b3 40/192 55
+QTRI_PROGRESS k03_b3 41/192 55
+QTRI_PROGRESS k03_b3 42/192 55
+QTRI_PROGRESS k03_b3 43/192 55
+QTRI_PROGRESS k03_b3 44/192 55
+QTRI_PROGRESS k03_b3 45/192 56
+QTRI_PROGRESS k03_b3 46/192 56
+QTRI_PROGRESS k03_b3 47/192 56
+QTRI_PROGRESS k03_b3 48/192 56
+QTRI_PROGRESS k03_b3 49/192 56
+QTRI_PROGRESS k03_b3 50/192 56
+QTRI_PROGRESS k03_b3 51/192 56
+QTRI_PROGRESS k03_b3 52/192 56
+QTRI_PROGRESS k03_b3 53/192 56
+QTRI_PROGRESS k03_b3 54/192 57
+QTRI_PROGRESS k03_b3 55/192 57
+QTRI_PROGRESS k03_b3 56/192 57
+QTRI_PROGRESS k03_b3 57/192 57
+QTRI_PROGRESS k03_b3 58/192 57
+QTRI_PROGRESS k03_b3 59/192 57
+QTRI_PROGRESS k03_b3 60/192 57
+QTRI_PROGRESS k03_b3 61/192 57
+QTRI_PROGRESS k03_b3 62/192 57
+QTRI_PROGRESS k03_b3 63/192 58
+QTRI_PROGRESS k03_b3 64/192 58
+QTRI_PROGRESS k03_b3 65/192 58
+QTRI_PROGRESS k03_b3 66/192 58
+QTRI_PROGRESS k03_b3 67/192 58
+QTRI_PROGRESS k03_b3 68/192 58
+QTRI_PROGRESS k03_b3 69/192 58
+QTRI_PROGRESS k03_b3 70/192 58
+QTRI_PROGRESS k03_b3 71/192 58
+QTRI_PROGRESS k03_b3 72/192 59
+QTRI_PROGRESS k03_b3 73/192 59
+QTRI_PROGRESS k03_b3 74/192 59
+QTRI_PROGRESS k03_b3 75/192 59
+QTRI_PROGRESS k03_b3 76/192 59
+QTRI_PROGRESS k03_b3 77/192 59
+QTRI_PROGRESS k03_b3 78/192 59
+QTRI_PROGRESS k03_b3 79/192 59
+QTRI_PROGRESS k03_b3 80/192 59
+QTRI_PROGRESS k03_b3 81/192 60
+QTRI_PROGRESS k03_b3 82/192 60
+QTRI_PROGRESS k03_b3 83/192 60
+QTRI_PROGRESS k03_b3 84/192 60
+QTRI_PROGRESS k03_b3 85/192 60
+QTRI_PROGRESS k03_b3 86/192 60
+QTRI_PROGRESS k03_b3 87/192 60
+QTRI_PROGRESS k03_b3 88/192 60
+QTRI_PROGRESS k03_b3 89/192 60
+QTRI_PROGRESS k03_b3 90/192 61
+QTRI_PROGRESS k03_b3 91/192 61
+QTRI_PROGRESS k03_b3 92/192 61
+QTRI_PROGRESS k03_b3 93/192 61
+QTRI_PROGRESS k03_b3 94/192 61
+QTRI_PROGRESS k03_b3 95/192 61
+QTRI_PROGRESS k03_b3 96/192 61
+QTRI_PROGRESS k03_b3 97/192 61
+QTRI_PROGRESS k03_b3 98/192 61
+QTRI_PROGRESS k03_b3 99/192 62
+QTRI_PROGRESS k03_b3 100/192 62
+QTRI_PROGRESS k03_b3 101/192 62
+QTRI_PROGRESS k03_b3 102/192 62
+QTRI_PROGRESS k03_b3 103/192 62
+QTRI_PROGRESS k03_b3 104/192 62
+QTRI_PROGRESS k03_b3 105/192 62
+QTRI_PROGRESS k03_b3 106/192 62
+QTRI_PROGRESS k03_b3 107/192 62
+QTRI_PROGRESS k03_b3 108/192 63
+QTRI_PROGRESS k03_b3 109/192 63
+QTRI_PROGRESS k03_b3 110/192 63
+QTRI_PROGRESS k03_b3 111/192 63
+QTRI_PROGRESS k03_b3 112/192 63
+QTRI_PROGRESS k03_b3 113/192 63
+QTRI_PROGRESS k03_b3 114/192 63
+QTRI_PROGRESS k03_b3 115/192 63
+QTRI_PROGRESS k03_b3 116/192 63
+QTRI_PROGRESS k03_b3 117/192 64
+QTRI_PROGRESS k03_b3 118/192 64
+QTRI_PROGRESS k03_b3 119/192 64
+QTRI_PROGRESS k03_b3 120/192 64
+QTRI_PROGRESS k03_b3 121/192 64
+QTRI_PROGRESS k03_b3 122/192 64
+QTRI_PROGRESS k03_b3 123/192 64
+QTRI_PROGRESS k03_b3 124/192 64
+QTRI_PROGRESS k03_b3 125/192 64
+QTRI_PROGRESS k03_b3 126/192 65
+QTRI_PROGRESS k03_b3 127/192 65
+QTRI_PROGRESS k03_b3 128/192 65
+QTRI_PROGRESS k03_b3 129/192 65
+QTRI_PROGRESS k03_b3 130/192 65
+QTRI_PROGRESS k03_b3 131/192 65
+QTRI_PROGRESS k03_b3 132/192 65
+QTRI_PROGRESS k03_b3 133/192 65
+QTRI_PROGRESS k03_b3 134/192 65
+QTRI_PROGRESS k03_b3 135/192 66
+QTRI_PROGRESS k03_b3 136/192 66
+QTRI_PROGRESS k03_b3 137/192 66
+QTRI_PROGRESS k03_b3 138/192 66
+QTRI_PROGRESS k03_b3 139/192 66
+QTRI_PROGRESS k03_b3 140/192 66
+QTRI_PROGRESS k03_b3 141/192 66
+QTRI_PROGRESS k03_b3 142/192 66
+QTRI_PROGRESS k03_b3 143/192 66
+QTRI_PROGRESS k03_b3 144/192 67
+QTRI_PROGRESS k03_b3 145/192 67
+QTRI_PROGRESS k03_b3 146/192 67
+QTRI_PROGRESS k03_b3 147/192 67
+QTRI_PROGRESS k03_b3 148/192 67
+QTRI_PROGRESS k03_b3 149/192 67
+QTRI_PROGRESS k03_b3 150/192 67
+QTRI_PROGRESS k03_b3 151/192 67
+QTRI_PROGRESS k03_b3 152/192 67
+QTRI_PROGRESS k03_b3 153/192 68
+QTRI_PROGRESS k03_b3 154/192 68
+QTRI_PROGRESS k03_b3 155/192 68
+QTRI_PROGRESS k03_b3 156/192 68
+QTRI_PROGRESS k03_b3 157/192 68
+QTRI_PROGRESS k03_b3 158/192 68
+QTRI_PROGRESS k03_b3 159/192 68
+QTRI_PROGRESS k03_b3 160/192 68
+QTRI_PROGRESS k03_b3 161/192 68
+QTRI_PROGRESS k03_b3 162/192 69
+QTRI_PROGRESS k03_b3 163/192 69
+QTRI_PROGRESS k03_b3 164/192 69
+QTRI_PROGRESS k03_b3 165/192 69
+QTRI_PROGRESS k03_b3 166/192 69
+QTRI_PROGRESS k03_b3 167/192 69
+QTRI_PROGRESS k03_b3 168/192 69
+QTRI_PROGRESS k03_b3 169/192 69
+QTRI_PROGRESS k03_b3 170/192 69
+QTRI_PROGRESS k03_b3 171/192 70
+QTRI_PROGRESS k03_b3 172/192 70
+QTRI_PROGRESS k03_b3 173/192 70
+QTRI_PROGRESS k03_b3 174/192 70
+QTRI_PROGRESS k03_b3 175/192 70
+QTRI_PROGRESS k03_b3 176/192 70
+QTRI_PROGRESS k03_b3 177/192 70
+QTRI_PROGRESS k03_b3 178/192 70
+QTRI_PROGRESS k03_b3 179/192 70
+QTRI_PROGRESS k03_b3 180/192 71
+QTRI_PROGRESS k03_b3 181/192 71
+QTRI_PROGRESS k03_b3 182/192 71
+QTRI_PROGRESS k03_b3 183/192 71
+QTRI_PROGRESS k03_b3 184/192 71
+QTRI_PROGRESS k03_b3 185/192 71
+QTRI_PROGRESS k03_b3 186/192 71
+QTRI_PROGRESS k03_b3 187/192 71
+QTRI_PROGRESS k03_b3 188/192 71
+QTRI_PROGRESS k03_b3 189/192 72
+QTRI_PROGRESS k03_b3 190/192 72
+QTRI_PROGRESS k03_b3 191/192 72
+QTRI_PROGRESS k03_b3 192/192 72
+QTRI_DONE K03_Q 71.9s
+QTRI_EXIT 0
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 343709 bytes to __results__.html

@@ -19,12 +19,12 @@
 | W2-03 | C02 | 2 | CQS | C01,Z03 | **BLOCKED** | - |
 | W2-04 | L02 | 2 | CDQ | L01,Z03,Z04 | **BLOCKED** | runs/L02/20261212T201335Z_rtx/20261212T202825Z_aggregate (BLOCKED) |
 | W2-05 | L03 | 2 | AKV | L01,Z03,Z04 | **BLOCKED** | runs/L03/20261212T190852Z/aggregate (BLOCKED) |
-| W2-06 | L04 | 2 | REQ | L01,Z03,Z04 | **RUNNING** | - |
+| W2-06 | L04 | 2 | REQ | L01,Z03,Z04 | **BLOCKED** | runs/L04/20261212T210433Z_rtx/work (BLOCKED) |
 | W3-01 | A03 | 3 | SOQ | A02,Z03,Z04 | **BLOCKED** | - |
 | W3-02 | B03 | 3 | KCQ | B02,Z03,Z04 | **READY** | - |
 | W3-03 | C03 | 3 | CQS | C02,Z03,Z04 | **BLOCKED** | - |
 | W3-04 | L05 | 3 | CDQ | L02,Z03,Z04 | **BLOCKED** | - |
 | W3-05 | L06 | 3 | AKV | L03,Z03,Z04 | **BLOCKED** | - |
-| W3-06 | L07 | 3 | REQ | L04,Z03,Z04 | **PENDING** | - |
+| W3-06 | L07 | 3 | REQ | L04,Z03,Z04 | **BLOCKED** | - |
 
 A PASS requires gate_evidence.json with every criterion passed. Where several runs exist, see the job's *_DECISION.md.

@@ -1,0 +1,21 @@
+{
+ "stage": "preflight",
+ "key": "all",
+ "seconds": 119.64,
+ "peak_mem": {
+  "cuda:0": {
+   "reserved_gb": 15.400390625,
+   "allocated_gb": 14.632060050964355
+  }
+ },
+ "argv": [
+  "jobs/L04/run.py",
+  "all",
+  "--z03",
+  "runs/Z03/20261212T173909Z/gate_evidence.json"
+ ],
+ "utc": "2026-12-12T21:06:32Z",
+ "commit": "b1f58e8b8ba7c1c4e2f74898139d2b7408eea7e9",
+ "device": "cuda:0",
+ "pass": false
+}

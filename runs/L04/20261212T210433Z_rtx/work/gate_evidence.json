@@ -1,0 +1,142 @@
+{
+ "job_id": "L04",
+ "gate": "L-REQ-1 \u2014 REQ oracle-to-learned-router gap",
+ "status": "BLOCKED",
+ "criteria": [
+  {
+   "id": "V-Z03",
+   "desc": "Z03 G2 gate evidence present with status PASS",
+   "passed": true
+  },
+  {
+   "id": "P1",
+   "desc": "hooked fp16 MoE block output == module output (rel<=1e-3); routes identical except ties",
+   "passed": false
+  },
+  {
+   "id": "P2",
+   "desc": "fp16 suffix NLL on 16 docs finite and P-fp16 holds",
+   "passed": true
+  },
+  {
+   "id": "P3",
+   "desc": "peak memory <= 14 GB per GPU",
+   "passed": false
+  }
+ ],
+ "measured": {
+  "spec_sha256_preregistration": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+  "spec": "L01-SPEC-1.0 section L04",
+  "smoke": false,
+  "z03": {
+   "ok": true,
+   "path": "runs/Z03/20261212T173909Z/gate_evidence.json",
+   "sha256": "2c67152fada99da687051cbb387fb8b80bcba1a2897f194057243bfe5b6c6ef7",
+   "status": "PASS",
+   "job_id": "Z03",
+   "reason": null
+  },
+  "secondary_label": "Entries under measured.secondary_* are NOT part of gate L-REQ-1.",
+  "preflight": {
+   "config": {
+    "norm_topk_prob": false,
+    "num_experts": 64,
+    "top_k": 8,
+    "layers": 16,
+    "hidden": 2048,
+    "intermediate": 1024,
+    "act": "silu",
+    "gain_policy": "native gain g=sum(top-k probs) held fixed"
+   },
+   "p1": {
+    "pass": false
+   },
+   "p2": {
+    "teacher_suffix_nll": [
+     2.063607628390656,
+     2.2869402353701105,
+     1.523633223208689,
+     3.2655514501088874,
+     3.2234512219613443,
+     3.4792975521025937,
+     2.218429755623575,
+     1.8195803338073802,
+     2.478571084007285,
+     2.3548704349111063,
+     1.659625702897475,
+     2.3533504879899283,
+     2.535281143132437,
+     2.6280434341181973,
+     2.3650204266532455,
+     2.3789193807126594
+    ],
+    "student_suffix_nll": [
+     2.104839334347105,
+     2.323360921171499,
+     1.6351823806680539,
+     3.3335141707457296,
+     3.323320241913038,
+     3.5529829226388756,
+     2.270286993277068,
+     1.8160143151894772,
+     2.498616230170228,
+     2.369071452945434,
+     1.7291203118097656,
+     2.4262854230032644,
+     2.6192953592721437,
+     2.7555807527531897,
+     2.4126975560523647,
+     2.470523779749783
+    ],
+    "pass": true
+   },
+   "p3": {
+    "limit_gb": 14.0,
+    "peaks": {
+     "cuda:0": {
+      "reserved_gb": 15.400390625,
+      "allocated_gb": 14.632060050964355
+     }
+    },
+    "pass": false,
+    "note": "max_memory_reserved per GPU during load+preflight"
+   },
+   "pfp16": {
+    "teacher_scan": {
+     "all_finite": true,
+     "n_nonfinite_states": 0,
+     "nonfinite_kinds": [],
+     "examples": {}
+    },
+    "teacher_scan_after_policy": {
+     "all_finite": true,
+     "n_nonfinite_states": 0,
+     "nonfinite_kinds": [],
+     "examples": {}
+    },
+    "student_scan": {
+     "all_finite": true,
+     "n_nonfinite_states": 0,
+     "nonfinite_kinds": [],
+     "examples": {}
+    },
+    "policy": {
+     "upcast": []
+    },
+    "pass": true
+   },
+   "codes_ckpt_equals_live": true,
+   "p1_max_rel_err": 0.0013290419010445476
+  },
+  "stage_aggregate_utc": "2026-12-12T21:06:32Z"
+ },
+ "rationale": "Preflight failed: P1 failed; P3 failed",
+ "artifact_sha256": {
+  "preflight.json": "b0ef6c6492a6bb88b6e3df599f8f9c8e9e40f9be18ca8d0169f71a3396c0743c",
+  "report.md": "fa69a25aa99873ef7514006a6da65ede6c0aec699fc0aa4accd2afe4d3e8b044",
+  "job_manifest.json": "a260d796ddeab7ae95bf3d94ff82055f6b1bea43a8c02d7e81979bb040b4f32b"
+ },
+ "source_commit": "b1f58e8b8ba7c1c4e2f74898139d2b7408eea7e9",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T21:06:32Z"
+}

@@ -1,0 +1,116 @@
+{
+ "job_id": "L04",
+ "dependencies": [
+  "L01",
+  "Z03",
+  "Z04"
+ ],
+ "source_commit": "b1f58e8b8ba7c1c4e2f74898139d2b7408eea7e9",
+ "config": {
+  "spec": "L01-SPEC-1.0 section L04",
+  "gate": "L-REQ-1",
+  "model": "allenai__OLMoE-1B-7B-0924",
+  "quant": {
+   "what": "routed expert gate/up/down only",
+   "bits": 3,
+   "group": 128,
+   "scheme": "asymmetric RTN",
+   "scale_dtype": "fp16",
+   "zero": "integer code (3-bit)"
+  },
+  "dtype": "float16",
+  "layer_gpu_split": "layers 0-7 -> cuda:0, 8-15 -> cuda:1",
+  "seqlen": 512,
+  "pos_min": 64,
+  "tokens_per_doc": 32,
+  "trace_seed": 17,
+  "n_train": 384,
+  "n_val": 64,
+  "n_test": 128,
+  "n_shift": 64,
+  "pool_extra": 4,
+  "smoothing": 0.001,
+  "qp": {
+   "kkt_tol": 1e-06,
+   "max_iter": 6000,
+   "check_every": 50,
+   "exhaustive_tokens_total": 256
+  },
+  "recall_tokens_per_layer": 1024,
+  "ridge_lambda_coef": 0.01,
+  "e3": {
+   "hidden": 256,
+   "lr": 0.001,
+   "wd": 0.0001,
+   "batch": 512,
+   "steps": 2000
+  },
+  "gr_control": {
+   "what": "SECONDARY (Z04): router (affine dW,db) retrained on direct teacher-output loss",
+   "lr": 0.001,
+   "wd": 0.0001,
+   "batch": 512,
+   "steps": 2000
+  },
+  "seeds": [
+   17,
+   29,
+   43
+  ],
+  "suffix": [
+   256,
+   511
+  ],
+  "boot": {
+   "B": 10000,
+   "seed": 12345,
+   "ci": 0.95
+  },
+  "thresholds": {
+   "F_min": 0.25,
+   "nll_noninf_nats": 0.002,
+   "capacity_min": 0.02,
+   "p1_rel": 0.001,
+   "p3_peak_gb": 14.0
+  },
+  "pfp16_n_seq": 32,
+  "p2_n_docs": 16,
+  "p1_n_docs": 2,
+  "chunk": 256,
+  "smoke": false,
+  "resolutions": [
+   "Docs: eligible (>=512 tokens, text-dedup) docs taken in file order; train = first 384, val = next 64 of C4 train shard 0; test = first 128 of C4 validation shard 0; truncation to the first 512 tokens; no BOS added.",
+   "Shift: wikitext-2 validation has ~60 articles, so 64 windows = non-overlapping 512-token windows that never cross an article boundary (window 0 of every article first, then window 1, ...); bootstrap cluster = article.",
+   "Trace positions: per doc rng = default_rng([17, split_code, doc]); 32 positions from 64..511 w/o replacement.",
+   "E_layer||y||^2 = mean over the train-split tokens of that layer (fixed normaliser, not resampled).",
+   "Gain: norm_topk_prob=False -> g held fixed in every arm, incl. the deployed corrected router (weights = corrected softmax on the corrected top-k renormalised to native g; costs one top-k over native probs, no extra expert evaluation).",
+   "E1/E2 ridge target = centred log soft-label minus centred native logits (the delta-logit residual); intercept unpenalised; X centred; lambda = 0.01*tr(Xc'Xc)/p. E2 gaps = 11 consecutive gaps of the sorted top-12 logits.",
+   "E3: inputs standardised with train mean/std; output layer zero-initialised (starts at native routing); CE(z, softmax(r + delta)); minibatches = successive random permutations; per-layer seed = seed*1000+layer*10+3.",
+   "QP: FISTA projected gradient + exact face polish; KKT residual = ||b - P_simplex(b - grad)||_inf on the objective normalised by ||y||^2; exhaustive cross-check on 16 val tokens/layer x 16 layers = 256 tokens.",
+   "Recall: 1024 test tokens/layer = first 8 sampled positions of each of 128 test docs; best swap-in expert = swap-in of the best unrestricted one-swap support (k*(E-k) supports).",
+   "F, random-swap and NLL contrasts use seed-pooled per-document means (E1/E2 deterministic -> identical per seed); selection uses seed-pooled validation F, ties -> E1<E2<E3.",
+   "Suffix NLL = tokens 256..511 predicted from their prefixes; the native-quantised NLL used in C3 is re-measured in the deploy stage (same session as the learned arm).",
+   "Validity failures (Z03 not PASS, P1/P2/P3/P-fp16, split leak, QP KKT/exhaustive, route recompute) -> BLOCKED.",
+   "SECONDARY (Z04): gate-retraining control = affine dW,db (E1 parameterisation) trained on the direct block output loss to the teacher (pool-restricted during training, same AdamW budget as E3, seeds 17/29/43), deployed like the estimators; reported with its own CIs and the Z04 retire condition; never enters gate L-REQ-1."
+  ]
+ },
+ "config_hash": "4ab7ee21a33b6eb1bc22965ab698c40dba13f744bed271a03712d312843f42cf",
+ "environment": {
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "scipy": "1.16.3",
+  "cuda": "13.0",
+  "gpus": [
+   "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  ]
+ },
+ "created_utc": "2026-12-12T21:06:32Z",
+ "spec_path": "/kaggle/working/src/runs/L01/20261212T142331Z/legacy_reproduction_specs.md",
+ "spec_sha256": "52464ee48792dcd7c9ecd0ad79008098ebf3df88daa93186c22a06e1976e3d06",
+ "z04_decision": "/kaggle/working/src/runs/Z04/20261212T143800Z/NOVELTY_DECISION_V02.md",
+ "stage": "aggregate",
+ "inputs": []
+}

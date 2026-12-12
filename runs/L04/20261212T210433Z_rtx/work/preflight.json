@@ -1,0 +1,489 @@
+{
+ "blocked_reasons": [
+  "P1 failed",
+  "P3 failed"
+ ],
+ "z03": {
+  "ok": true,
+  "path": "runs/Z03/20261212T173909Z/gate_evidence.json",
+  "sha256": "2c67152fada99da687051cbb387fb8b80bcba1a2897f194057243bfe5b6c6ef7",
+  "status": "PASS",
+  "job_id": "Z03",
+  "reason": null
+ },
+ "config": {
+  "norm_topk_prob": false,
+  "num_experts": 64,
+  "top_k": 8,
+  "layers": 16,
+  "hidden": 2048,
+  "intermediate": 1024,
+  "act": "silu",
+  "gain_policy": "native gain g=sum(top-k probs) held fixed"
+ },
+ "model_file_sha256": {
+  "config.json": "3643aa880d2f1c9b418156269ae791c73e5612d6b6b6fde0724d927cf89b6335",
+  "generation_config.json": "d77272ffaa7e62a904e8e130bb25ab11585bd4a5026e388d6d682e4b82892ce2",
+  "model-00001-of-00003.safetensors": "5e3cff7e367794685c241169072c940d200918617d5e2813f1c387dff52d845e",
+  "model-00002-of-00003.safetensors": "15ef5c730ee3cfed7199498788cd2faf337203fc74b529625e7502cdd759f4a7",
+  "model-00003-of-00003.safetensors": "a9abac4ac1b55c9adabac721a02fa39971f103eea9a65c310972b1246de76e04",
+  "model.safetensors.index.json": "0e2e1e0d8d357ac7af817cff28410c3dbad398f060c517a433e4076b2aae5579",
+  "special_tokens_map.json": "b77491e270c6fcc5b2ecf22370f7318a6a18d3cabea09ba7bab92e9bf12656c2",
+  "tokenizer.json": "a094266ac6c4982efba277bc251349a5a6d6ad37efb39a2a90f53d8be2a40a40",
+  "tokenizer_config.json": "78a839c7851f14f9fb30e664c2b46166dc0628f2900679e5ec160656f702edff"
+ },
+ "device_map": {
+  "": 0
+ },
+ "transformers": "5.20.2",
+ "fused_experts": true,
+ "pfp16": {
+  "teacher_scan": {
+   "all_finite": true,
+   "n_nonfinite_states": 0,
+   "nonfinite_kinds": [],
+   "examples": {}
+  },
+  "teacher_scan_after_policy": {
+   "all_finite": true,
+   "n_nonfinite_states": 0,
+   "nonfinite_kinds": [],
+   "examples": {}
+  },
+  "student_scan": {
+   "all_finite": true,
+   "n_nonfinite_states": 0,
+   "nonfinite_kinds": [],
+   "examples": {}
+  },
+  "policy": {
+   "upcast": []
+  },
+  "pass": true
+ },
+ "p2": {
+  "teacher_suffix_nll": [
+   2.063607628390656,
+   2.2869402353701105,
+   1.523633223208689,
+   3.2655514501088874,
+   3.2234512219613443,
+   3.4792975521025937,
+   2.218429755623575,
+   1.8195803338073802,
+   2.478571084007285,
+   2.3548704349111063,
+   1.659625702897475,
+   2.3533504879899283,
+   2.535281143132437,
+   2.6280434341181973,
+   2.3650204266532455,
+   2.3789193807126594
+  ],
+  "student_suffix_nll": [
+   2.104839334347105,
+   2.323360921171499,
+   1.6351823806680539,
+   3.3335141707457296,
+   3.323320241913038,
+   3.5529829226388756,
+   2.270286993277068,
+   1.8160143151894772,
+   2.498616230170228,
+   2.369071452945434,
+   1.7291203118097656,
+   2.4262854230032644,
+   2.6192953592721437,
+   2.7555807527531897,
+   2.4126975560523647,
+   2.470523779749783
+  ],
+  "pass": true
+ },
+ "p1_teacher": {
+  "pass": false,
+  "tol": 0.001,
+  "per_layer": [
+   {
+    "layer": 0,
+    "rel_err_label_path_fp16_replica": 0.0005827501299791038,
+    "rel_err_label_path_fp32": 0.00045696229790337384,
+    "rel_err_patched_forward": 0.0004250143829267472,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 1,
+    "rel_err_label_path_fp16_replica": 0.000558961124625057,
+    "rel_err_label_path_fp32": 0.0004170551837887615,
+    "rel_err_patched_forward": 0.0010319071589037776,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 1,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 2,
+    "rel_err_label_path_fp16_replica": 0.0007469630800187588,
+    "rel_err_label_path_fp32": 0.0007755428086966276,
+    "rel_err_patched_forward": 0.0007468812400475144,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 3,
+    "rel_err_label_path_fp16_replica": 0.00034131412394344807,
+    "rel_err_label_path_fp32": 0.000390161614632234,
+    "rel_err_patched_forward": 0.00026620758580975235,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 4,
+    "rel_err_label_path_fp16_replica": 0.0005137210246175528,
+    "rel_err_label_path_fp32": 0.00027981799212284386,
+    "rel_err_patched_forward": 0.00018209594418294728,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 5,
+    "rel_err_label_path_fp16_replica": 0.0006307302974164486,
+    "rel_err_label_path_fp32": 0.0005161420558579266,
+    "rel_err_patched_forward": 0.00048612250247970223,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 6,
+    "rel_err_label_path_fp16_replica": 0.0006069976952858269,
+    "rel_err_label_path_fp32": 0.0004596012586262077,
+    "rel_err_patched_forward": 0.0004096798365935683,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 7,
+    "rel_err_label_path_fp16_replica": 0.0006543758790940046,
+    "rel_err_label_path_fp32": 0.0005416242638602853,
+    "rel_err_patched_forward": 0.0005207981448620558,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 8,
+    "rel_err_label_path_fp16_replica": 0.000668068416416645,
+    "rel_err_label_path_fp32": 0.0005134572857059538,
+    "rel_err_patched_forward": 0.0003621808427851647,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 9,
+    "rel_err_label_path_fp16_replica": 0.0007439340115524828,
+    "rel_err_label_path_fp32": 0.0004375278076622635,
+    "rel_err_patched_forward": 0.0003357236855663359,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 10,
+    "rel_err_label_path_fp16_replica": 0.0005700909532606602,
+    "rel_err_label_path_fp32": 0.00048707472160458565,
+    "rel_err_patched_forward": 0.0004526526900008321,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.00390625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 11,
+    "rel_err_label_path_fp16_replica": 0.000648566463496536,
+    "rel_err_label_path_fp32": 0.0005332886357791722,
+    "rel_err_patched_forward": 0.0005130668869242072,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 12,
+    "rel_err_label_path_fp16_replica": 0.000676330120768398,
+    "rel_err_label_path_fp32": 0.0005618875729851425,
+    "rel_err_patched_forward": 0.0005434291670098901,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 13,
+    "rel_err_label_path_fp16_replica": 0.0006767410668544471,
+    "rel_err_label_path_fp32": 0.000557588180527091,
+    "rel_err_patched_forward": 0.000535488361492753,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 14,
+    "rel_err_label_path_fp16_replica": 0.0006171758868731558,
+    "rel_err_label_path_fp32": 0.0004841369518544525,
+    "rel_err_patched_forward": 0.0004605667490977794,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 15,
+    "rel_err_label_path_fp16_replica": 0.0005531669012270868,
+    "rel_err_label_path_fp32": 0.00037940542097203434,
+    "rel_err_patched_forward": 0.00034795430838130414,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   }
+  ],
+  "criterion": "patched (hooked) forward and fp16-replica label path vs module output, rel err <= tol; the fp32 label-path error (fp32 instead of fp16 accumulation; reported) is a precision upgrade, not a check",
+  "max_rel_err": 0.0010319071589037776,
+  "max_rel_err_fp32_label_path": 0.0007755428086966276
+ },
+ "p1_student": {
+  "pass": false,
+  "tol": 0.001,
+  "per_layer": [
+   {
+    "layer": 0,
+    "rel_err_label_path_fp16_replica": 0.0005903315613977611,
+    "rel_err_label_path_fp32": 0.00046310792095027864,
+    "rel_err_patched_forward": 0.0004307323833927512,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 1,
+    "rel_err_label_path_fp16_replica": 0.00037813413655385375,
+    "rel_err_label_path_fp32": 0.0003502036561258137,
+    "rel_err_patched_forward": 0.00021253249724395573,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 2,
+    "rel_err_label_path_fp16_replica": 8.637718565296382e-05,
+    "rel_err_label_path_fp32": 0.00016907115059439093,
+    "rel_err_patched_forward": 5.970632264507003e-05,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.00048828125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 3,
+    "rel_err_label_path_fp16_replica": 0.0005923040444031358,
+    "rel_err_label_path_fp32": 0.0007300599827431142,
+    "rel_err_patched_forward": 0.0005269036628305912,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 4,
+    "rel_err_label_path_fp16_replica": 0.0005713776918128133,
+    "rel_err_label_path_fp32": 0.00028054448193870485,
+    "rel_err_patched_forward": 0.00024477887200191617,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 5,
+    "rel_err_label_path_fp16_replica": 0.0006555318832397461,
+    "rel_err_label_path_fp32": 0.0005367127014324069,
+    "rel_err_patched_forward": 0.0005156442639417946,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.0009765625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 6,
+    "rel_err_label_path_fp16_replica": 0.0006092633120715618,
+    "rel_err_label_path_fp32": 0.0004640069673769176,
+    "rel_err_patched_forward": 0.0004175750073045492,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 7,
+    "rel_err_label_path_fp16_replica": 0.000662814942188561,
+    "rel_err_label_path_fp32": 0.0005524142761714756,
+    "rel_err_patched_forward": 0.0005317212780937552,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 8,
+    "rel_err_label_path_fp16_replica": 0.0013290419010445476,
+    "rel_err_label_path_fp32": 0.001118717947974801,
+    "rel_err_patched_forward": 0.0009094573906622827,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 9,
+    "rel_err_label_path_fp16_replica": 0.0004960904479958117,
+    "rel_err_label_path_fp32": 0.0005408092983998358,
+    "rel_err_patched_forward": 0.0004012870485894382,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.00390625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 10,
+    "rel_err_label_path_fp16_replica": 0.0006419396377168596,
+    "rel_err_label_path_fp32": 0.0005370362778194249,
+    "rel_err_patched_forward": 0.0005092635983601213,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.00390625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 11,
+    "rel_err_label_path_fp16_replica": 0.0006620748899877071,
+    "rel_err_label_path_fp32": 0.0005592546076513827,
+    "rel_err_patched_forward": 0.0005262794438749552,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 12,
+    "rel_err_label_path_fp16_replica": 0.0006775177898816764,
+    "rel_err_label_path_fp32": 0.0005603872705250978,
+    "rel_err_patched_forward": 0.0005440564709715545,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.00390625,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 13,
+    "rel_err_label_path_fp16_replica": 0.0006661478546448052,
+    "rel_err_label_path_fp32": 0.0005448215524666011,
+    "rel_err_patched_forward": 0.0005192487733438611,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 14,
+    "rel_err_label_path_fp16_replica": 0.0006255421321839094,
+    "rel_err_label_path_fp32": 0.0005083929281681776,
+    "rel_err_patched_forward": 0.00048007414443418384,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.001953125,
+    "patched_expert_evals_per_token": 8.0
+   },
+   {
+    "layer": 15,
+    "rel_err_label_path_fp16_replica": 0.0005535182426683605,
+    "rel_err_label_path_fp32": 0.00039898071554489434,
+    "rel_err_patched_forward": 0.000355579104507342,
+    "route_mismatch_nontie": 0,
+    "route_mismatch_tie": 0,
+    "module_idx_vs_recomputed_from_logits": 0,
+    "logit_max_abs_diff_ckpt_router": 0.00390625,
+    "patched_expert_evals_per_token": 8.0
+   }
+  ],
+  "criterion": "patched (hooked) forward and fp16-replica label path vs module output, rel err <= tol; the fp32 label-path error (fp32 instead of fp16 accumulation; reported) is a precision upgrade, not a check",
+  "max_rel_err": 0.0013290419010445476,
+  "max_rel_err_fp32_label_path": 0.001118717947974801
+ },
+ "codes_ckpt_equals_live": true,
+ "p3": {
+  "limit_gb": 14.0,
+  "peaks": {
+   "cuda:0": {
+    "reserved_gb": 15.400390625,
+    "allocated_gb": 14.632060050964355
+   }
+  },
+  "pass": false,
+  "note": "max_memory_reserved per GPU during load+preflight"
+ },
+ "p1": {
+  "pass": false
+ },
+ "pass": false
+}

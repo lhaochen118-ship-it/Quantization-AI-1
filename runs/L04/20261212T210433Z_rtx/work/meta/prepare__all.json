@@ -1,0 +1,28 @@
+{
+ "stage": "prepare",
+ "key": "all",
+ "seconds": 7.97,
+ "peak_mem": {
+  "cuda:0": {
+   "reserved_gb": 0.0,
+   "allocated_gb": 0.0
+  }
+ },
+ "argv": [
+  "jobs/L04/run.py",
+  "all",
+  "--z03",
+  "runs/Z03/20261212T173909Z/gate_evidence.json"
+ ],
+ "utc": "2026-12-12T21:04:33Z",
+ "commit": "b1f58e8b8ba7c1c4e2f74898139d2b7408eea7e9",
+ "device": "cuda:0",
+ "disjoint": {
+  "train_val": true,
+  "train_test": true,
+  "val_test": true,
+  "windows_unique": true,
+  "within_split_unique_docs": true,
+  "all": true
+ }
+}

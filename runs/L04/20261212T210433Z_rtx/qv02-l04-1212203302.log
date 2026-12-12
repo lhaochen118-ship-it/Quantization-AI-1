@@ -1,0 +1,107 @@
+[{"stream_name":"stdout","time":1.5322205389999999,"data":"QV02_START\n"}
+,{"stream_name":"stdout","time":2.162891779,"data":"/kaggle/input\n"}
+,{"stream_name":"stdout","time":2.162913709,"data":"/kaggle/input/notebooks\n"}
+,{"stream_name":"stdout","time":2.162915529,"data":"/kaggle/input/notebooks/dangnguyenngoc\n"}
+,{"stream_name":"stdout","time":2.162916719,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe\n"}
+,{"stream_name":"stdout","time":2.162917879,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/__output__.json\n"}
+,{"stream_name":"stdout","time":2.162918799,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/__results__.html\n"}
+,{"stream_name":"stdout","time":2.162919689,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":2.162920549,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/__script__.py\n"}
+,{"stream_name":"stdout","time":2.162921309,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924\n"}
+,{"stream_name":"stdout","time":2.162922069,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/config.json\n"}
+,{"stream_name":"stdout","time":2.162922859,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/generation_config.json\n"}
+,{"stream_name":"stdout","time":2.162923719,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/model-00001-of-00003.safetensors\n"}
+,{"stream_name":"stdout","time":2.162924529,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/model-00002-of-00003.safetensors\n"}
+,{"stream_name":"stdout","time":2.162925409,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/model-00003-of-00003.safetensors\n"}
+,{"stream_name":"stdout","time":2.162926179,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/model.safetensors.index.json\n"}
+,{"stream_name":"stdout","time":2.162927039,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/special_tokens_map.json\n"}
+,{"stream_name":"stdout","time":2.162927829,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/tokenizer.json\n"}
+,{"stream_name":"stdout","time":2.162928689,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/allenai__OLMoE-1B-7B-0924/tokenizer_config.json\n"}
+,{"stream_name":"stdout","time":2.162929489,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/custom.css\n"}
+,{"stream_name":"stdout","time":2.162930269,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-olmoe/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":2.162931059,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data\n"}
+,{"stream_name":"stdout","time":2.162931919,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/EleutherAI__lambada_openai\n"}
+,{"stream_name":"stdout","time":2.162932699,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/EleutherAI__lambada_openai/default\n"}
+,{"stream_name":"stdout","time":2.162933549,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Rowan__hellaswag\n"}
+,{"stream_name":"stdout","time":2.162934329,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Rowan__hellaswag/data\n"}
+,{"stream_name":"stdout","time":2.162935869,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Salesforce__wikitext\n"}
+,{"stream_name":"stdout","time":2.162936669,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/Salesforce__wikitext/wikitext-2-raw-v1\n"}
+,{"stream_name":"stdout","time":2.162944059,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__output__.json\n"}
+,{"stream_name":"stdout","time":2.162945049,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__results__.html\n"}
+,{"stream_name":"stdout","time":2.162945859,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__script__.ipynb\n"}
+,{"stream_name":"stdout","time":2.162946619,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/__script__.py\n"}
+,{"stream_name":"stdout","time":2.1629473790000002,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc\n"}
+,{"stream_name":"stdout","time":2.162948149,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc/ARC-Challenge\n"}
+,{"stream_name":"stdout","time":2.162948939,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__ai2_arc/ARC-Easy\n"}
+,{"stream_name":"stdout","time":2.162949709,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__c4\n"}
+,{"stream_name":"stdout","time":2.162950459,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__c4/en\n"}
+,{"stream_name":"stdout","time":2.162951229,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande\n"}
+,{"stream_name":"stdout","time":2.162952109,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande/winogrande_debiased\n"}
+,{"stream_name":"stdout","time":2.162952889,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/allenai__winogrande/winogrande_xl\n"}
+,{"stream_name":"stdout","time":2.162953729,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/baber__piqa\n"}
+,{"stream_name":"stdout","time":2.162954519,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/baber__piqa/piqa_validation.parquet\n"}
+,{"stream_name":"stdout","time":2.162955299,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/cais__mmlu\n"}
+,{"stream_name":"stdout","time":2.162956059,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/cais__mmlu/all\n"}
+,{"stream_name":"stdout","time":2.162956819,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/custom.css\n"}
+,{"stream_name":"stdout","time":2.162957589,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/openai__gsm8k\n"}
+,{"stream_name":"stdout","time":2.162958429,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/openai__gsm8k/main\n"}
+,{"stream_name":"stdout","time":2.162959219,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/qtri_assets_manifest.json\n"}
+,{"stream_name":"stdout","time":2.162959979,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia\n"}
+,{"stream_name":"stdout","time":2.162960729,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia/20231101.de\n"}
+,{"stream_name":"stdout","time":2.162961499,"data":"/kaggle/input/notebooks/dangnguyenngoc/qtri-asset-data/wikimedia__wikipedia/20231101.vi\n"}
+,{"stream_name":"stdout","time":2.162962289,"data":"/kaggle/input/competitions\n"}
+,{"stream_name":"stdout","time":2.162963119,"data":"/kaggle/input/competitions/generalist-gaming-agent\n"}
+,{"stream_name":"stdout","time":2.162963879,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets\n"}
+,{"stream_name":"stdout","time":2.162964719,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Racing\n"}
+,{"stream_name":"stdout","time":2.162965519,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Racing/off-line\n"}
+,{"stream_name":"stdout","time":2.162966369,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Adventure\n"}
+,{"stream_name":"stdout","time":2.162968289,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Adventure/blarglike\n"}
+,{"stream_name":"stdout","time":2.162969119,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Strategy\n"}
+,{"stream_name":"stdout","time":2.162969879,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Strategy/cavebots\n"}
+,{"stream_name":"stdout","time":2.162970649,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Action\n"}
+,{"stream_name":"stdout","time":2.162971409,"data":"/kaggle/input/competitions/generalist-gaming-agent/assets/Action/asteroid-capitalist\n"}
+,{"stream_name":"stdout","time":2.162972199,"data":"/kaggle/input/competitions/generalist-gaming-agent/submission\n"}
+,{"stream_name":"stdout","time":2.162972969,"data":"/kaggle/input/competitions/generalist-gaming-agent/submission/agent.py\n"}
+,{"stream_name":"stdout","time":2.1629737589999998,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit\n"}
+,{"stream_name":"stdout","time":2.162974519,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers\n"}
+,{"stream_name":"stdout","time":2.162975279,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers/chromium_headless_shell-1223\n"}
+,{"stream_name":"stdout","time":2.162976079,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers/chromium-1223\n"}
+,{"stream_name":"stdout","time":2.1629768289999998,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/browsers/ffmpeg-1011\n"}
+,{"stream_name":"stdout","time":2.162977619,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs\n"}
+,{"stream_name":"stdout","time":2.162978479,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libnss3_2%3a3.98-1ubuntu0.3_amd64.deb\n"}
+,{"stream_name":"stdout","time":2.162979279,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libx11-6_2%3a1.8.7-1ubuntu0.1_amd64.deb\n"}
+,{"stream_name":"stdout","time":2.162980049,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/xfonts-scalable_1%3a1.0.3-1.3_all.deb\n"}
+,{"stream_name":"stdout","time":2.162980829,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-freefont-ttf_20211204+svn4273-2_all.deb\n"}
+,{"stream_name":"stdout","time":2.162981599,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-ipafont-gothic_00303-21ubuntu1_all.deb\n"}
+,{"stream_name":"stdout","time":2.162982369,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libatk1.0-0t64_2.52.0-1build1_amd64.deb\n"}
+,{"stream_name":"stdout","time":2.162983149,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libx11-data_2%3a1.8.7-1ubuntu0.1_all.deb\n"}
+,{"stream_name":"stdout","time":2.162983919,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/libxcomposite1_1%3a0.4.5-1build3_amd64.deb\n"}
+,{"stream_name":"stdout","time":2.162984699,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-unifont_1%3a15.1.01-1build1_all.deb\n"}
+,{"stream_name":"stdout","time":2.162985649,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/at-spi2-common_2.52.0-1build1_all.deb\n"}
+,{"stream_name":"stdout","time":2.162986469,"data":"/kaggle/input/competitions/generalist-gaming-agent/kit/debs/fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb\n"}
+,{"stream_name":"stdout","time":2.162987279,"data":"\n"}
+,{"stream_name":"stdout","time":17.785467572,"data":"QV02_GPU True NVIDIA RTX PRO 6000 Blackwell Server Edition 2.11.0+cu130\n"}
+,{"stream_name":"stderr","time":17.786278982,"data":"/kaggle/src/script.py:26: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":17.786291762,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(B64)), mode=\"r:gz\").extractall(SRC)\n"}
+,{"stream_name":"stderr","time":62.129050784,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":62.129076884,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":62.156150743,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":62.156171873,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":62.156337143,"data":"21:04:33 prepare: done {'train': 384, 'val': 64, 'test': 128, 'shift': 64} {'train_val': True, 'train_test': True, 'val_test': True, 'windows_unique': True, 'within_split_unique_docs': True, 'all': True}\n"}
+,{"stream_name":"stderr","time":143.826508262,"data":"\rLoading weights:   0%|          | 0/179 [00:00\u003c?, ?it/s]\rLoading weights:   8%|▊         | 15/179 [00:00\u003c00:01, 116.67it/s]\rLoading weights:  21%|██        | 37/179 [00:00\u003c00:00, 157.57it/s]\rLoading weights:  33%|███▎      | 59/179 [00:00\u003c00:00, 173.55it/s]\rLoading weights:  45%|████▌     | 81/179 [00:00\u003c00:00, 181.20it/s]\rLoading weights:  58%|█████▊    | 103/179 [00:00\u003c00:00, 187.31it/s]\rLoading weights:  70%|██████▉   | 125/179 [00:00\u003c00:00, 189.62it/s]\rLoading weights:  82%|████████▏ | 147/179 [00:00\u003c00:00, 189.90it/s]\rLoading weights:  94%|█████████▍| 169/179 [00:00\u003c00:00, 191.88it/s]\rLoading weights: 100%|██████████| 179/179 [00:00\u003c00:00, 193.17it/s]\n"}
+,{"stream_name":"stderr","time":181.805656565,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":181.805684405,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":181.805810955,"data":"21:06:32 preflight: BLOCKED ['P1 failed', 'P3 failed']\n"}
+,{"stream_name":"stderr","time":181.834280616,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":181.834291076,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stderr","time":181.835393756,"data":"fatal: not a git repository (or any parent up to mount point /kaggle)\n"}
+,{"stream_name":"stderr","time":181.835410746,"data":"Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"}
+,{"stream_name":"stdout","time":181.835598316,"data":"21:06:32 GATE BLOCKED\n"}
+,{"stream_name":"stdout","time":188.009792906,"data":"QV02_EXIT 0\n"}
+,{"stream_name":"stderr","time":189.766710814,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":189.766729284,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":190.075910243,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":190.075919893,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":190.649358759,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":191.78413764,"data":"[NbConvertApp] Writing 771523 bytes to __results__.html\n"}
+]

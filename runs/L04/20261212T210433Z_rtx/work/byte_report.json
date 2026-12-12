@@ -1,0 +1,578 @@
+{
+ "per_matrix": [
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 0
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 0
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 0
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 1
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 1
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 1
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 2
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 2
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 2
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 3
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 3
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 3
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 4
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 4
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 4
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 5
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 5
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 5
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 6
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 6
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 6
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 7
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 7
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 7
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 8
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 8
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 8
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 9
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 9
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 9
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 10
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 10
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 10
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 11
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 11
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 11
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 12
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 12
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 12
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 13
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 13
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 13
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 14
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 14
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 14
+  },
+  {
+   "matrix": "gate_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 15
+  },
+  {
+   "matrix": "up_proj",
+   "out": 1024,
+   "in": 2048,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 15
+  },
+  {
+   "matrix": "down_proj",
+   "out": 2048,
+   "in": 1024,
+   "experts": 64,
+   "codes_bytes": 50331648,
+   "scales_bytes": 2097152,
+   "zeros_bytes": 393216,
+   "fp16_bytes": 268435456,
+   "layer": 15
+  }
+ ],
+ "totals_routed_experts": {
+  "codes_bytes": 2415919104,
+  "scales_bytes": 100663296,
+  "zeros_bytes": 18874368,
+  "fp16_bytes": 12884901888
+ },
+ "physical_pack_layer0_expert0": {
+  "gate_proj": {
+   "shape": [
+    1024,
+    2048
+   ],
+   "codes_bytes": 786432,
+   "zeros_bytes": 6144,
+   "scales_bytes": 32768,
+   "size_formula_ok": true,
+   "roundtrip_exact": true
+  },
+  "up_proj": {
+   "shape": [
+    1024,
+    2048
+   ],
+   "codes_bytes": 786432,
+   "zeros_bytes": 6144,
+   "scales_bytes": 32768,
+   "size_formula_ok": true,
+   "roundtrip_exact": true
+  },
+  "down_proj": {
+   "shape": [
+    2048,
+    1024
+   ],
+   "codes_bytes": 786432,
+   "zeros_bytes": 6144,
+   "scales_bytes": 32768,
+   "size_formula_ok": true,
+   "roundtrip_exact": true
+  }
+ },
+ "unquantised_params": 476710912,
+ "unquantised_fp16_bytes": 953421824,
+ "quantised_model_bytes": 3488878592,
+ "fp16_model_bytes": 13838323712,
+ "note": "3-bit codes and 3-bit zero points bit-packed per matrix; scales fp16; router/attn/norm/emb fp16"
+}

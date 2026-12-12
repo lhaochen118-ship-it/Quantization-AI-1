@@ -271,8 +271,13 @@
    "Z03",
    "Z04"
   ],
-  "runs": [],
-  "status": "RUNNING"
+  "runs": [
+   [
+    "runs/L04/20261212T210433Z_rtx/work",
+    "BLOCKED"
+   ]
+  ],
+  "status": "BLOCKED"
  },
  "A03": {
   "job_id": "W3-01",
@@ -344,6 +349,6 @@
    "Z04"
   ],
   "runs": [],
-  "status": "PENDING"
+  "status": "BLOCKED"
  }
 }

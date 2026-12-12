@@ -114,7 +114,7 @@ def gen_rounding(A, idx):
                             "vectors_where_mode_differs_from_EXACT": mode_diff}})
 
 
-def gen_stochastic(A, idx):
+def gen_stochastic(A, idx, r_labels):
     us = [0.0, 2.0 ** -24, 0.25, 0.5 - 2.0 ** -24, 0.5, 0.5 + 2.0 ** -24, 0.75, 1.0 - 2.0 ** -24]
     x = A["R__x_fp64"]; s = A["R__s_fp64"]; f16 = A["R__is_fp16"]
     sel = [i for i in range(x.size) if not f16[i]][::2]       # fp32 operand subset
@@ -134,7 +134,7 @@ def gen_stochastic(A, idx):
                 "arrays": {"SR__x_fp32": "x", "SR__s_fp32": "s", "SR__u": "fixed dyadic u values",
                            "SR__expected_code": "int64 [n, mode, u] floor(Q_mode(x,s) + u)"},
                 "axes": {"mode": modes, "u": us}, "expected_by": "oracle_exact",
-                "labels": [A["_R_labels"][i] for i in sel],
+                "labels": [r_labels[i] for i in sel],
                 "classification_vocabulary": "label inherited from set R"})
 
 
@@ -278,7 +278,8 @@ def gen_extreme_scales(A, idx):
     for s0, slab in scales:
         s = float(np.float32(s0))
         for xm, xl in ((3, "X=3s"), (-3, "X=-3s"), (Fr(7, 2), "X=3.5s_TIE")):
-            x = float(np.float32(float(Fr(xm) * Fr(s))))
+            with np.errstate(over="ignore"):
+                x = float(np.float32(float(Fr(xm) * Fr(s))))
             if x == 0 or math.isinf(x):
                 continue
             rows.append((x, s)); labels.append(f"{slab}/{xl}")
@@ -617,8 +618,14 @@ def gen_invalid(A, idx):
     add("scales_one_group_extra", "validate", "ScaleCountError", packed=good,
         scales=np.ones((N, G + 1), np.float16))
     add("scales_wrong_rows", "validate", "ScaleCountError", packed=good, scales=sc[:3].copy())
-    add("scales_padded_count_under_ceil_rule", "validate", "ScaleCountError", packed=good,
-        scales=np.ones((N, Kp // 32), np.float16)) if Kp // 32 != G else None
+    sp3 = make_spec("P3_int4_c32_perm_le_offset", 3, 4)          # k_pad_multiple = lcm(3, 8) = 24
+    c3 = rng.integers(-8, 8, size=(2, 25))
+    r3, Kp3 = O.pack_matrix(c3.tolist(), sp3)
+    add("scales_padded_count_under_ceil_rule", "validate", "ScaleCountError", spec=sp3, n=2, k=25,
+        packed=np.array(r3, np.uint8), scales=np.ones((2, Kp3 // 3), np.float16))
+    add("valid_ceil_rule_g3", "validate", "NONE", spec=sp3, n=2, k=25, packed=np.array(r3, np.uint8),
+        scales=np.ones((2, -(-25 // 3)), np.float16))
+    cases[-1]["expected"] = "OK"
     add("zeros_shape_mismatch", "validate", "ScaleCountError", packed=good, scales=sc,
         zeros=np.zeros((N, G - 1), np.int8))
     add("packed_wrong_dtype", "validate", "DtypeError", packed=good.astype(np.uint16), scales=sc)
@@ -634,8 +641,7 @@ def gen_invalid(A, idx):
         spec=dict(base, group_size=3, k_pad_multiple=4, scale_count_rule="PADDED_K_OVER_G"), k=16)
     add("no_padding_allowed_k_not_multiple", "pack", "ShapeError", codes_=codes.copy(), spec=dict(base, pad_code=None))
     add("container_narrower_than_bits", "pack", "SpecError", codes_=codes[:, :16].copy(),
-        spec=dict(base, bits=8, container_bits=8, mode="CONTAINER", storage_encoding="TWOS_COMPLEMENT",
-                  container_bits_override=4) | {"container_bits": 4}, k=16)
+        spec=dict(base, bits=8, k_pad_multiple=1, container_bits=4), k=16)
     add("unknown_bit_order", "pack", "SpecError", codes_=codes[:, :16].copy(), spec=dict(base, bit_order="MIDDLE"), k=16)
     idx.append({"set": "LI", "tc": "TC-B00-04", "title": "invalid layouts that must be detected (raise)",
                 "n_vectors": len(cases), "n_expected_outcomes": len(cases), "cases": cases,
@@ -651,9 +657,7 @@ def gen_invalid(A, idx):
 def generate():
     A, idx = {}, []
     gen_rounding(A, idx)
-    A["_R_labels"] = idx[-1]["labels"]
-    gen_stochastic(A, idx)
-    del A["_R_labels"]
+    gen_stochastic(A, idx, idx[-1]["labels"])
     gen_codebook(A, idx)
     gen_clamp(A, idx)
     gen_policies(A, idx)

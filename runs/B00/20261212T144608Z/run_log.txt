@@ -1,0 +1,5 @@
+14:46:10 run dir /home/user/Quantization-AI-1/runs/B00/20261212T144608Z
+14:46:10 schema fields 121 example validation errors [] UNKNOWN in example 63
+14:46:12 determinism {'npz_sha256_run': 'aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854', 'npz_sha256_inprocess_regen': 'aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854', 'npz_sha256_subprocess_regen': 'aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854', 'index_sha256_run': '25d28d761dc45d808a07d34181c565b3cdd88071c8f6b24dce765dd5532657ea', 'index_sha256_inprocess_regen': '25d28d761dc45d808a07d34181c565b3cdd88071c8f6b24dce765dd5532657ea', 'index_content_identical': True, 'npz_bytes_identical': True}
+14:46:16 pytest exit 0 summary {'tests': 23, 'failures': 0, 'errors': 0, 'skipped': 0, 'time_s': 3.617}
+14:46:16 oracle imports ['fractions', 'math'] generator imports ['fractions', 'io', 'json', 'math', 'numpy', 'oracle_exact', 'os', 'statistics', 'sys', 'zipfile']

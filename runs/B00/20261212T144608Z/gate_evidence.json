@@ -1,0 +1,191 @@
+{
+ "job_id": "B00",
+ "gate": "B-G0 \u2014 executable contract specification",
+ "status": "PASS",
+ "criteria": [
+  {
+   "id": "TC-B00-01",
+   "desc": "kernel_contract.schema.json is valid JSON Schema 2020-12; example instance validates; every section and leaf accepts \"UNKNOWN\"; invalid instances are rejected; all required concepts present (tests test_tc01_*)",
+   "passed": true
+  },
+  {
+   "id": "TC-B00-02",
+   "desc": "rounding tie / +-1ulp / straddle vectors (fp16, fp32, several scales, 10 rules, 5 quotient modes, stochastic, codebook ties) with Fraction-computed expected codes; reference matches all (tests test_tc02_*)",
+   "passed": true
+  },
+  {
+   "id": "TC-B00-03",
+   "desc": "range/overflow vectors (clamp, wrap, zero/negative/NaN/Inf scale+input policies, subnormal/huge scales, scale casts, scale computation, dequant order, int32/int16 accumulator overflow with long K) each with expected result + classification; reference matches (tests test_tc03_*)",
+   "passed": true
+  },
+  {
+   "id": "TC-B00-04",
+   "desc": "pack/unpack round trip exact for 10 packings incl. LSB/MSB nibble order, 32-bit interleave permutations (LE/BE), 3-bit bitstreams; tile-boundary shapes 15..257; odd groups; invalid layouts raise the specified error (tests test_tc04_*)",
+   "passed": true
+  },
+  {
+   "id": "DETERMINISM",
+   "desc": "adversarial_vectors.npz regenerates byte-identically (in-process and fresh process) and the JSON index is identical",
+   "passed": true
+  },
+  {
+   "id": "ALL_TESTS",
+   "desc": "every reference test passes (no failures, errors or skips)",
+   "passed": true
+  },
+  {
+   "id": "NO_BACKEND_CLAIM",
+   "desc": "no concrete backend/library/kernel-format name appears in the contract artifacts, vector index or code",
+   "passed": true
+  },
+  {
+   "id": "ORACLE_INDEPENDENT",
+   "desc": "expected values come from oracle_exact.py (Fraction/int only, no numpy, does not import reference_arithmetic); generator never imports the reference",
+   "passed": true
+  }
+ ],
+ "measured": {
+  "per_test_case": {
+   "TC-B00-02": {
+    "vectors": 821,
+    "expected_outcomes": 29692,
+    "sets": {
+     "R": 542,
+     "SR": 135,
+     "CB": 144
+    }
+   },
+   "TC-B00-03": {
+    "vectors": 1838,
+    "expected_outcomes": 7957,
+    "sets": {
+     "CL": 140,
+     "PO": 24,
+     "XS": 45,
+     "SC": 61,
+     "SCC": 17,
+     "DQ": 1536,
+     "AC": 15
+    }
+   },
+   "TC-B00-04": {
+    "vectors": 286,
+    "expected_outcomes": 810,
+    "sets": {
+     "PK": 262,
+     "LI": 24
+    }
+   },
+   "TC-B00-01": {
+    "schema_property_paths": 121,
+    "example_unknown_fields": 63
+   }
+  },
+  "tests": {
+   "tests": 23,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time_s": 3.617,
+   "cases": {
+    "test_tc01_schema_is_valid_draft_2020_12": "passed",
+    "test_tc01_example_validates": "passed",
+    "test_tc01_every_field_accepts_UNKNOWN": "passed",
+    "test_tc01_invalid_instances_rejected": "passed",
+    "test_tc01_schema_covers_required_concepts": "passed",
+    "test_oracle_hand_values": "passed",
+    "test_oracle_matches_ieee_casts_on_random_values": "passed",
+    "test_tc02_rounding_boundaries": "passed",
+    "test_tc02_tie_coverage": "passed",
+    "test_tc02_stochastic": "passed",
+    "test_tc02_codebook": "passed",
+    "test_tc03_clamp": "passed",
+    "test_tc03_policies_zero_scale_nan_inf": "passed",
+    "test_tc03_extreme_scales": "passed",
+    "test_tc03_scale_casts": "passed",
+    "test_tc03_scale_compute": "passed",
+    "test_tc03_dequant_order": "passed",
+    "test_tc03_accumulator_overflow": "passed",
+    "test_tc03_every_case_classified": "passed",
+    "test_tc04_pack_unpack_roundtrip": "passed",
+    "test_tc04_tile_and_group_coverage": "passed",
+    "test_tc04_invalid_layouts_detected": "passed",
+    "test_generation_deterministic_in_process": "passed"
+   }
+  },
+  "determinism": {
+   "npz_sha256_run": "aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854",
+   "npz_sha256_inprocess_regen": "aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854",
+   "npz_sha256_subprocess_regen": "aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854",
+   "index_sha256_run": "25d28d761dc45d808a07d34181c565b3cdd88071c8f6b24dce765dd5532657ea",
+   "index_sha256_inprocess_regen": "25d28d761dc45d808a07d34181c565b3cdd88071c8f6b24dce765dd5532657ea",
+   "index_content_identical": true,
+   "npz_bytes_identical": true
+  },
+  "backend_term_hits": {},
+  "example_validation_errors": [],
+  "findings": {
+   "R_vectors_where_quotient_mode_changes_code_vs_EXACT": {
+    "EXACT": 0,
+    "FP32_DIV": 16,
+    "FP32_MUL_RECIP": 16,
+    "FP16_DIV": 70,
+    "FP16_MUL_RECIP": 78
+   },
+   "R_vectors_where_FLOOR_ADD_HALF_FP32_differs_from_RNE": 64,
+   "DQ_classification_counts": {
+    "ALL_OVERFLOW": 72,
+    "ORDER_INSENSITIVE": 899,
+    "ORDER_SENSITIVE_OVERFLOW": 120,
+    "ORDER_SENSITIVE_ROUNDING": 445
+   },
+   "AC_classes": {
+    "int8xint8_at_limit": "NO_OVERFLOW",
+    "int8xint8_overflow_pos_by_1": "OVERFLOW_POS",
+    "int8xint8_neg_fits": "NO_OVERFLOW",
+    "int8xint8_overflow_neg": "OVERFLOW_NEG",
+    "int8xint8_transient": "TRANSIENT_OVERFLOW",
+    "int8xint8_saturate_then_zero_then_neg": "TRANSIENT_OVERFLOW",
+    "int8xint8_multi_saturation": "TRANSIENT_OVERFLOW",
+    "int4xint4_at_limit": "NO_OVERFLOW",
+    "int4xint4_overflow_pos": "OVERFLOW_POS",
+    "int4xint8_overflow_pos": "OVERFLOW_POS",
+    "int4xint8_overflow_neg": "OVERFLOW_NEG",
+    "int4xint4_acc16_at_limit": "NO_OVERFLOW",
+    "int4xint4_acc16_overflow": "OVERFLOW_POS",
+    "int4xint4_acc16_transient": "TRANSIENT_OVERFLOW",
+    "int8xint8_random_k4096": "NO_OVERFLOW"
+   },
+   "XS_mode_dependent": 9
+  },
+  "timing_s": {
+   "schema": 1.54,
+   "vectors": 2.37,
+   "tests": 3.97,
+   "total": 8.07
+  }
+ },
+ "rationale": "Backend-neutral contract schema plus deterministic adversarial vectors whose expectations are computed with exact rational arithmetic independently of the vectorised reference; PASS only if every criterion holds. No native kernel was inspected (that is B01/B02).",
+ "artifact_sha256": {
+  "kernel_contract.schema.json": "6659edb98815bffc76ad4facd0da7c69c120532508df5a303e14b00c141abfb1",
+  "example_contract_affine_int4_g128.json": "abede61932f227d889345d6c878a3d71d868c18a3ce7f63dc94f983339aa7c27",
+  "adversarial_vectors.npz": "aef98c998c5899ea129afbb820e603b7a6661c0b5ed4f1180524629185e17854",
+  "adversarial_vectors.json": "25d28d761dc45d808a07d34181c565b3cdd88071c8f6b24dce765dd5532657ea",
+  "reference_arithmetic.py": "8c394be9e95fd6afdbac68519365534808df3d4e58a80acd01d7c082eeddaa82",
+  "test_log.txt": "874bc96bf28c427e31748027dd435a5d47e630a5b6a053c23112e1f598790cb9",
+  "test_junit.xml": "7a04b80cc374dafcefb64d6dc7dcfce50bb18a52355a3769809e7af541e7d172",
+  "B00_GATE.md": "e3352b30986d1ecee9ccd0fd97ed36e6c45816700e2ed6f2b8e8fa3166a2e854",
+  "report.md": "e3352b30986d1ecee9ccd0fd97ed36e6c45816700e2ed6f2b8e8fa3166a2e854",
+  "run_log.txt": "bbf3242a017e3187ec986e94fd098689be4b643282e23860679d495807e4ce5e",
+  "job_manifest.json": "40c57de9251b5d452e8b71fa45f7057ee2004fd2d14ecc1bd910ababd1f66a2c",
+  "src/reference_arithmetic.py": "8c394be9e95fd6afdbac68519365534808df3d4e58a80acd01d7c082eeddaa82",
+  "src/oracle_exact.py": "5d447b52b15866df22d23c5daf768e278db330a32411ad1fdf603012e62b9b9d",
+  "src/contract_schema.py": "2005c279d23735e3ff55571cbd0322c025a62d644a87c6928a21b82ac3e78402",
+  "src/vectors.py": "c20d2411f5c7b3d779b179a21df6b920058f37460b773b06d3bd5950995814ca",
+  "src/test_b00.py": "ddc4d62ed781ae35595af02fdf6a174e630fc7419767a0577e3d55530ba40257",
+  "src/run.py": "37a245f4174592ff112fb05a2f26ab6530bf154958f99d83fb0d8d58b867cb7f"
+ },
+ "source_commit": "3599c5d5c384e00e355a5282284d3e30fe162845",
+ "threshold_version": "V0.2",
+ "decided_utc": "2026-12-12T14:46:16Z"
+}

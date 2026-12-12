@@ -259,21 +259,22 @@ def quantize(x, s, z, qmin, qmax, rule="RNE", mode="EXACT", clamp="SATURATE", ze
 
 
 def nearest_codebook(v, codebook, tie="LOW_INDEX"):
-    """Index of nearest codebook entry (codebook ascending). Distances are compared exactly in float64
-    (entries and inputs are fp16/fp32 values, so differences are exact)."""
-    v = np.asarray(v, dtype=np.float64)[..., None]
+    """Index of nearest codebook entry (codebook strictly ascending). Implemented by comparing v with the
+    midpoints of adjacent entries (exact in float64 for fp16/fp32 entries) - never by subtracting, since
+    |v - c| is inexact when v is tiny relative to c."""
+    v = np.asarray(v, dtype=np.float64)
     cb = np.asarray(codebook, dtype=np.float64)
-    d = np.abs(v - cb)
-    m = d.min(axis=-1, keepdims=True)
-    hit = d == m
-    idx = np.arange(cb.size)
+    if np.any(np.diff(cb) <= 0):
+        raise ValueError("codebook must be strictly ascending")
+    mids = (cb[:-1] + cb[1:]) / 2
+    lo = np.searchsorted(mids, v, side="left")      # number of midpoints < v  -> ties go to the lower index
+    hi = np.searchsorted(mids, v, side="right")     # number of midpoints <= v -> ties go to the higher index
     if tie == "LOW_INDEX":
-        return np.argmax(hit, axis=-1)
+        return lo
     if tie == "HIGH_INDEX":
-        return cb.size - 1 - np.argmax(hit[..., ::-1], axis=-1)
+        return hi
     if tie == "EVEN_INDEX":
-        ev = hit & (idx % 2 == 0)
-        return np.where(ev.any(-1), np.argmax(ev, -1), np.argmax(hit, -1))
+        return np.where((lo != hi) & (lo % 2 == 1), hi, lo)
     raise ValueError(tie)
 
 

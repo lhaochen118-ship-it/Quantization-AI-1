@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/user/Quantization-AI-1
+plugins: anyio-4.15.1, platformdirs-4.14.10
+collecting ... collected 23 items
+
+../../../jobs/B00/test_b00.py::test_tc01_schema_is_valid_draft_2020_12 PASSED [  4%]
+../../../jobs/B00/test_b00.py::test_tc01_example_validates PASSED        [  8%]
+../../../jobs/B00/test_b00.py::test_tc01_every_field_accepts_UNKNOWN PASSED [ 13%]
+../../../jobs/B00/test_b00.py::test_tc01_invalid_instances_rejected PASSED [ 17%]
+../../../jobs/B00/test_b00.py::test_tc01_schema_covers_required_concepts PASSED [ 21%]
+../../../jobs/B00/test_b00.py::test_oracle_hand_values PASSED            [ 26%]
+../../../jobs/B00/test_b00.py::test_oracle_matches_ieee_casts_on_random_values PASSED [ 30%]
+../../../jobs/B00/test_b00.py::test_tc02_rounding_boundaries PASSED      [ 34%]
+../../../jobs/B00/test_b00.py::test_tc02_tie_coverage PASSED             [ 39%]
+../../../jobs/B00/test_b00.py::test_tc02_stochastic PASSED               [ 43%]
+../../../jobs/B00/test_b00.py::test_tc02_codebook PASSED                 [ 47%]
+../../../jobs/B00/test_b00.py::test_tc03_clamp PASSED                    [ 52%]
+../../../jobs/B00/test_b00.py::test_tc03_policies_zero_scale_nan_inf PASSED [ 56%]
+../../../jobs/B00/test_b00.py::test_tc03_extreme_scales PASSED           [ 60%]
+../../../jobs/B00/test_b00.py::test_tc03_scale_casts PASSED              [ 65%]
+../../../jobs/B00/test_b00.py::test_tc03_scale_compute PASSED            [ 69%]
+../../../jobs/B00/test_b00.py::test_tc03_dequant_order PASSED            [ 73%]
+../../../jobs/B00/test_b00.py::test_tc03_accumulator_overflow PASSED     [ 78%]
+../../../jobs/B00/test_b00.py::test_tc03_every_case_classified PASSED    [ 82%]
+../../../jobs/B00/test_b00.py::test_tc04_pack_unpack_roundtrip PASSED    [ 86%]
+../../../jobs/B00/test_b00.py::test_tc04_tile_and_group_coverage PASSED  [ 91%]
+../../../jobs/B00/test_b00.py::test_tc04_invalid_layouts_detected PASSED [ 95%]
+../../../jobs/B00/test_b00.py::test_generation_deterministic_in_process PASSED [100%]
+
+- generated xml file: /home/user/Quantization-AI-1/runs/B00/20261212T144608Z/test_junit.xml -
+============================== 23 passed in 3.62s ==============================
+
+--- stderr ---

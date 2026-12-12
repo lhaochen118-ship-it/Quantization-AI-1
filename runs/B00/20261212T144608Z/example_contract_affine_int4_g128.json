@@ -1,0 +1,154 @@
+{
+ "schema_version": "0.2-b00",
+ "contract_id": "generic-affine-int4-g128",
+ "status": "TEMPLATE",
+ "description": "Generic asymmetric (affine) 4-bit weight format, one fp16 scale and one integer zero-point per 128 consecutive weights along K. Not tied to any backend.",
+ "backend": "UNKNOWN",
+ "weight_code": {
+  "bits": 4,
+  "signedness": "UNSIGNED",
+  "storage_encoding": "UNSIGNED",
+  "value_kind": "AFFINE_INT",
+  "qmin": 0,
+  "qmax": 15,
+  "restricted_symmetric_range": false,
+  "codebook": "UNKNOWN",
+  "codebook_dtype": "UNKNOWN",
+  "minifloat": "UNKNOWN"
+ },
+ "code_rounding": {
+  "rule": "UNKNOWN",
+  "quotient_computation": "UNKNOWN",
+  "zero_point_added": "UNKNOWN",
+  "stochastic": "UNKNOWN",
+  "codebook_tie_break": "NOT_APPLICABLE",
+  "quantization_is_offline": true
+ },
+ "code_clamp": {
+  "behaviour": "SATURATE",
+  "clamp_before_or_after_zero_point": "AFTER_ZERO_POINT"
+ },
+ "scale": {
+  "dtype": "FP16",
+  "rounding_to_dtype": "UNKNOWN",
+  "overflow": "UNKNOWN",
+  "underflow": "UNKNOWN",
+  "computation": {
+   "statistic": "MINMAX_INCLUDE_ZERO",
+   "divisor": "QMAX_MINUS_QMIN",
+   "computed_in_dtype": "FP32",
+   "expression": "s = (max(w,0) - min(w,0)) / 15"
+  },
+  "zero_scale_policy": "UNKNOWN",
+  "epsilon": "UNKNOWN",
+  "hierarchy": "UNKNOWN",
+  "granularity": "PER_GROUP"
+ },
+ "zero_point": {
+  "kind": "INT",
+  "dtype": "UNKNOWN",
+  "bits": 4,
+  "rounding": "UNKNOWN",
+  "range": [
+   0,
+   15
+  ],
+  "packed_like_codes": "UNKNOWN"
+ },
+ "dequant": {
+  "formula": "(q-z)*s",
+  "operation_order": "UNKNOWN",
+  "compute_dtype": "UNKNOWN",
+  "fused_multiply_add": "UNKNOWN",
+  "output_dtype": "FP16",
+  "location": "UNKNOWN"
+ },
+ "activation_quantization": {
+  "enabled": false,
+  "bits": "UNKNOWN",
+  "signedness": "UNKNOWN",
+  "granularity": "NONE",
+  "dynamic": "UNKNOWN",
+  "scale_dtype": "UNKNOWN",
+  "rounding": "UNKNOWN",
+  "clamp": "UNKNOWN"
+ },
+ "accumulation": {
+  "product_dtype": "UNKNOWN",
+  "accumulator_dtype": "UNKNOWN",
+  "accumulator_bits": "UNKNOWN",
+  "overflow": "NOT_APPLICABLE",
+  "reduction_order": "UNKNOWN",
+  "split_k": "UNKNOWN",
+  "partial_sum_dtype": "UNKNOWN",
+  "scale_application_point": "UNKNOWN"
+ },
+ "epilogue": {
+  "steps": "UNKNOWN",
+  "activation_fn": "UNKNOWN",
+  "bias_dtype": "UNKNOWN",
+  "output_dtype": "FP16",
+  "output_cast_rounding": "UNKNOWN",
+  "output_saturation": "UNKNOWN"
+ },
+ "packing": {
+  "mode": "UNKNOWN",
+  "container_bits": "UNKNOWN",
+  "elements_per_container": "UNKNOWN",
+  "bit_order": "UNKNOWN",
+  "endianness": "UNKNOWN",
+  "permutation": "UNKNOWN",
+  "permutation_scope": "UNKNOWN",
+  "axis_order": "UNKNOWN"
+ },
+ "grouping": {
+  "group_size": 128,
+  "group_axis": "K",
+  "groups_may_straddle_containers": false
+ },
+ "padding": {
+  "rule": "UNKNOWN",
+  "k_multiple": "UNKNOWN",
+  "n_multiple": "UNKNOWN",
+  "pad_code": "UNKNOWN",
+  "pad_scale": "UNKNOWN",
+  "scale_count_rule": "UNKNOWN"
+ },
+ "tiling": "UNKNOWN",
+ "alignment": {
+  "base_pointer_bytes": "UNKNOWN",
+  "row_stride_bytes": "UNKNOWN",
+  "scale_alignment_bytes": "UNKNOWN"
+ },
+ "metadata_layout": {
+  "scale_tensor_shape": "[N, ceil(K/128)]",
+  "scale_order": "UNKNOWN",
+  "zero_point_shape": "[N, ceil(K/128)]",
+  "block_struct": "UNKNOWN",
+  "block_bytes": "UNKNOWN"
+ },
+ "nonfinite_policy": {
+  "nan_weight": "UNKNOWN",
+  "inf_weight": "UNKNOWN",
+  "nan_activation": "UNKNOWN"
+ },
+ "provenance": {
+  "/weight_code/bits": {
+   "kind": "ASSUMED",
+   "ref": "definition of the generic template"
+  },
+  "/grouping/group_size": {
+   "kind": "ASSUMED",
+   "ref": "definition of the generic template"
+  },
+  "/code_rounding/rule": {
+   "kind": "NONE",
+   "ref": "to be determined by B01 for a concrete backend"
+  }
+ },
+ "test_vector_refs": [
+  "TC-B00-02",
+  "TC-B00-03",
+  "TC-B00-04"
+ ]
+}

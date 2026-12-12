@@ -577,3 +577,126 @@
 2026-12-12T16:48:29Z API 429: pause 90 s
 2026-12-12T16:50:00Z API 429: pause 90 s
 2026-12-12T16:51:32Z API 429: pause 90 s
+2026-12-12T17:43:38Z START accounts=18 rtx=18 t4=0 pid=427
+2026-12-12T17:43:53Z QUEUE-TIMEOUT req-r03-q-s17 on k13 cancelled (rc=0); miss 1 on this account
+2026-12-12T17:44:02Z QUEUE-TIMEOUT req-r03-q-s29 on k09 cancelled (rc=0); miss 1 on this account
+2026-12-12T17:44:10Z QUEUE-TIMEOUT req-r03-q-s43 on k03 cancelled (rc=0); miss 1 on this account
+2026-12-12T17:44:13Z ASSET k14/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T17:44:15Z ASSET k14/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T17:44:18Z ASSET k17/qtri-asset-qmoe-p0 COMPLETE
+2026-12-12T17:44:21Z ASSET k17/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T17:44:24Z ASSET k17/qtri-asset-qwen-small COMPLETE
+2026-12-12T17:44:26Z ASSET k18/qtri-asset-qmoe-p1 COMPLETE
+2026-12-12T17:44:29Z ASSET k18/qtri-asset-qwen-small COMPLETE
+2026-12-12T17:44:33Z PUSH req-r03-q-s17 [REQ/R03_Q] -> k06 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T17:44:37Z PUSH req-r03-q-s29 [REQ/R03_Q] -> k08 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T17:44:41Z PUSH req-r03-q-s43 [REQ/R03_Q] -> k12 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T17:46:46Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k16 cancelled (rc=0); miss 1 on this account
+2026-12-12T17:46:54Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k11 cancelled (rc=0); miss 1 on this account
+2026-12-12T17:47:03Z QUEUE-TIMEOUT akv-k03-q-b3 on k15 cancelled (rc=0); miss 1 on this account
+2026-12-12T17:47:15Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k14 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T17:47:19Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k13 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T17:47:23Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k15 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T18:44:54Z QUEUE-TIMEOUT req-r03-q-s17 on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T18:45:02Z QUEUE-TIMEOUT req-r03-q-s29 on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T18:45:11Z QUEUE-TIMEOUT req-r03-q-s43 on k12 cancelled (rc=0); miss 1 on this account
+2026-12-12T18:45:15Z PUSH req-r03-q-s17 [REQ/R03_Q] -> k16 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T18:45:19Z PUSH req-r03-q-s29 [REQ/R03_Q] -> k06 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T18:45:23Z PUSH req-r03-q-s43 [REQ/R03_Q] -> k08 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T18:47:28Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k13 cancelled (rc=0); miss 1 on this account
+2026-12-12T18:47:36Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k15 cancelled (rc=0); miss 1 on this account
+2026-12-12T18:47:45Z QUEUE-TIMEOUT akv-k03-q-b3 on k14 cancelled (rc=0); miss 1 on this account
+2026-12-12T18:47:56Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k17 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T18:48:01Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k14 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T18:48:05Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k18 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T19:45:31Z QUEUE-TIMEOUT req-r03-q-s17 on k16 cancelled (rc=0); miss 1 on this account
+2026-12-12T19:45:39Z QUEUE-TIMEOUT req-r03-q-s29 on k06 cancelled (rc=0); miss 1 on this account
+2026-12-12T19:45:47Z QUEUE-TIMEOUT req-r03-q-s43 on k08 cancelled (rc=0); miss 1 on this account
+2026-12-12T19:45:51Z PUSH req-r03-q-s17 [REQ/R03_Q] -> k12 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T19:45:55Z PUSH req-r03-q-s29 [REQ/R03_Q] -> k13 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T19:45:59Z PUSH req-r03-q-s43 [REQ/R03_Q] -> k06 (rtx) code 2b45de8291fa-99c7a92b9a56
+2026-12-12T19:48:09Z QUEUE-TIMEOUT akv-k03-q-b3 on k17 cancelled (rc=0); miss 1 on this account
+2026-12-12T19:48:21Z PUSH akv-k03-q-b3 [AKV/K03_Q] -> k16 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T19:48:57Z QUEUE-TIMEOUT cdq-e05v2-ld1 on k14 cancelled (rc=0); miss 1 on this account
+2026-12-12T19:49:06Z QUEUE-TIMEOUT cdq-e05v2-ld3 on k18 cancelled (rc=0); miss 1 on this account
+2026-12-12T19:49:20Z PUSH cdq-e05v2-ld1 [CDQ/E05] -> k15 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T19:49:24Z PUSH cdq-e05v2-ld3 [CDQ/E05] -> k14 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:31:15Z RUNNING req-r03-q-s17 on k12 (queued 45 min)
+2026-12-12T20:31:18Z RUNNING req-r03-q-s29 on k13 (queued 45 min)
+2026-12-12T20:32:49Z RUNNING req-r03-q-s43 on k06 (queued 46 min)
+2026-12-12T20:37:05Z RUNNING akv-k03-q-b3 on k16 (queued 48 min)
+2026-12-12T20:39:12Z RUNNING cdq-e05v2-ld1 on k15 (queued 49 min)
+2026-12-12T20:39:15Z RUNNING cdq-e05v2-ld3 on k14 (queued 49 min)
+2026-12-12T20:40:06Z DONE akv-k03-q-b3 (COMPLETE, DONE) on k16
+2026-12-12T20:40:16Z GATE AKV/K03_Q -> PASS
+2026-12-12T20:40:18Z PUSH akv-k04-q-b2 [AKV/K04_Q] -> k08 (rtx) code eb7779f7b51d-99c7a92b9a56
+2026-12-12T20:46:56Z DONE cdq-e05v2-ld3 (COMPLETE, DONE) on k14
+2026-12-12T20:49:51Z DONE cdq-e05v2-ld1 (COMPLETE, DONE) on k15
+2026-12-12T20:50:06Z DONE req-r03-q-s17 (COMPLETE, DONE) on k12
+2026-12-12T20:50:20Z DONE req-r03-q-s29 (COMPLETE, DONE) on k13
+2026-12-12T20:50:27Z GATE CDQ/E05 -> PASS
+2026-12-12T20:50:30Z PUSH cdq-e06-rand [CDQ/E06] -> k17 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:34Z PUSH cdq-e06-dense [CDQ/E06] -> k18 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:38Z PUSH cdq-e06-true [CDQ/E06] -> k03 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:42Z PUSH cdq-e06-shuf [CDQ/E06] -> k04 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:46Z PUSH cdq-e06-endp [CDQ/E06] -> k07 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:50Z PUSH cdq-e06-diag [CDQ/E06] -> k09 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:54Z PUSH cdq-e06-nuis0 [CDQ/E06] -> k10 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:50:58Z PUSH cdq-e06-marg [CDQ/E06] -> k12 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:51:02Z PUSH cdq-e06-gptqv [CDQ/E06] -> k13 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:51:06Z PUSH cdq-e07-code [CDQ/E07] -> k14 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:51:10Z PUSH cdq-e07-scale [CDQ/E07] -> k15 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:51:14Z PUSH cdq-e07-both [CDQ/E07] -> k16 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T20:52:19Z RUNNING cdq-e06-marg on k12 (queued 1 min)
+2026-12-12T20:53:13Z DONE req-r03-q-s43 (COMPLETE, DONE) on k06
+2026-12-12T20:53:47Z GATE REQ/R03_Q -> FAIL
+2026-12-12T21:01:05Z DONE cdq-e06-marg (COMPLETE, DONE) on k12
+2026-12-12T21:04:47Z RUNNING akv-k04-q-b2 on k08 (queued 24 min)
+2026-12-12T21:14:47Z DONE akv-k04-q-b2 (COMPLETE, DONE) on k08
+2026-12-12T21:15:16Z GATE AKV/K04_Q -> FAIL
+2026-12-12T21:16:47Z RUNNING cdq-e06-rand on k17 (queued 26 min)
+2026-12-12T21:16:50Z RUNNING cdq-e06-dense on k18 (queued 26 min)
+2026-12-12T21:17:49Z RUNNING cdq-e06-true on k03 (queued 27 min)
+2026-12-12T21:17:52Z RUNNING cdq-e06-shuf on k04 (queued 27 min)
+2026-12-12T21:17:55Z RUNNING cdq-e06-endp on k07 (queued 27 min)
+2026-12-12T21:17:57Z RUNNING cdq-e06-diag on k09 (queued 27 min)
+2026-12-12T21:18:00Z RUNNING cdq-e06-nuis0 on k10 (queued 27 min)
+2026-12-12T21:18:03Z RUNNING cdq-e06-gptqv on k13 (queued 27 min)
+2026-12-12T21:18:05Z RUNNING cdq-e07-code on k14 (queued 26 min)
+2026-12-12T21:20:02Z RUNNING cdq-e07-scale on k15 (queued 28 min)
+2026-12-12T21:20:05Z RUNNING cdq-e07-both on k16 (queued 28 min)
+2026-12-12T21:25:39Z DONE cdq-e06-endp (COMPLETE, DONE) on k07
+2026-12-12T21:25:48Z DONE cdq-e06-diag (COMPLETE, DONE) on k09
+2026-12-12T21:26:46Z DONE cdq-e06-true (COMPLETE, DONE) on k03
+2026-12-12T21:26:57Z DONE cdq-e06-nuis0 (COMPLETE, DONE) on k10
+2026-12-12T21:27:50Z DONE cdq-e06-dense (COMPLETE, DONE) on k18
+2026-12-12T21:27:59Z DONE cdq-e06-shuf (COMPLETE, DONE) on k04
+2026-12-12T21:28:09Z DONE cdq-e06-gptqv (COMPLETE, DONE) on k13
+2026-12-12T21:30:14Z DONE cdq-e06-rand (COMPLETE, DONE) on k17
+2026-12-12T21:30:33Z GATE CDQ/E06 -> PASS
+2026-12-12T21:34:17Z DONE cdq-e07-code (COMPLETE, DONE) on k14
+2026-12-12T21:36:11Z DONE cdq-e07-scale (COMPLETE, DONE) on k15
+2026-12-12T21:36:23Z DONE cdq-e07-both (COMPLETE, DONE) on k16
+2026-12-12T21:36:23Z GATE CDQ/E07 -> PASS
+2026-12-12T21:36:23Z ATTENTION nocode-CDQ-E13B_Q: node READY but jobs.py has no shards (phase-2 code needed)
+2026-12-12T21:36:27Z PUSH cdq-e08q-s29 [CDQ/E08_Q] -> k06 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:31Z PUSH cdq-e08q-s43 [CDQ/E08_Q] -> k08 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:35Z PUSH cdq-e08q-s17 [CDQ/E08_Q] -> k17 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:39Z PUSH cdq-e04q [CDQ/E04_Q] -> k18 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:43Z PUSH cdq-e03l-w2 [CDQ/E03_L] -> k03 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:51Z PUSH cdq-e03l-w3 [CDQ/E03_L] -> k04 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:55Z PUSH cdq-e03l-w4 [CDQ/E03_L] -> k05 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:36:59Z PUSH cdq-e12q-w2 [CDQ/E12_Q] -> k07 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:03Z PUSH cdq-e12q-w4 [CDQ/E12_Q] -> k09 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:07Z PUSH cdq-e14q-pw [CDQ/E14_Q] -> k10 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:11Z PUSH cdq-e14q-comb [CDQ/E14_Q] -> k11 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:15Z PUSH cdq-e14q-a0 [CDQ/E14_Q] -> k12 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:19Z PUSH cdq-e14q-m01 [CDQ/E14_Q] -> k13 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:23Z PUSH cdq-e14q-pwm01 [CDQ/E14_Q] -> k14 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:27Z PUSH cdq-e14q-rel [CDQ/E14_Q] -> k15 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:31Z PUSH cdq-e14q-nui [CDQ/E14_Q] -> k16 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:35Z PUSH cdq-e15q-n256 [CDQ/E15_Q] -> k06 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:39Z PUSH cdq-e15q-n512 [CDQ/E15_Q] -> k08 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:43Z PUSH cdq-e15q-n1024 [CDQ/E15_Q] -> k17 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:37:47Z PUSH cdq-e15q-n2048 [CDQ/E15_Q] -> k18 (rtx) code e6ef03166ed0-99c7a92b9a56
+2026-12-12T21:38:42Z RUNNING cdq-e12q-w4 on k09 (queued 1 min)

@@ -17,3 +17,7 @@ uncalibrated"). Per rules, no threshold change and no rescue without owner appro
 4. Before any C2-01: AWQ reimplementation is -6.2% PPL vs official Qwen AWQ (outside the 5% validity band;
    GPTQ -4.7% inside). Re-check with C4 calibration or get an owner ruling, else the C-G3 AWQ arm is INVALID.
 5. If C2-01 is ever approved: stage `qtri-asset-ccipq` (spec in `code/jobs.py: CCIPQ_ASSET_SPEC`), ~1.5 GPU-h.
+
+## 2026-12-13 ~08:15Z — OWNER DECISION: BRANCH CLOSED (NO-GO)
+- PREREG v1.1 addendum rejected → C-G1 = FAIL (v1). C-G2 = FAIL. All downstream nodes NOT_APPLICABLE.
+- No further actions. See `../REPORT_NEGATIVE.md`, `audit_C1_01.md`.

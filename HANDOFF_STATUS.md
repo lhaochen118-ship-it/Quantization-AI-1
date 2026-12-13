@@ -1317,3 +1317,15 @@ REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3);
 - Rescue/pivot chỉ khi plan cho phép, **ghi PREREG addendum trước khi chạy**, chọn tham số chỉ bằng dev.
 - **Commit:** state tự ghi `ops/state/{events_anon.log,jobs_anon.json}` đang `--skip-worktree`; khi có gate mới: `--no-skip-worktree` → `git add` → grep rò rỉ (`KGAT_` + danh sách username thật, giữ NGOÀI repo) phải = 0 → commit/push → đặt lại `--skip-worktree`. Repo remote là public.
 - Sau mỗi sửa orchestrator: đối chiếu cfg trong `/tmp/qtri_work/kernels/*/script.py` với `jobs.py` hiện tại.
+
+## 10. V0.4 ba nhánh (CSGC / FQGQ / CCIPQ) — trạng thái 2026-12-13 ~08:20Z
+- Gói: `handoff_v0.4/`. DAG được nối vào `ops/qtri.py` (`V04`, `v04_graph`). `QTRI_HOLD` giữ các node cần chủ dự án duyệt; danh sách mặc định nằm trong `ops/start_qtri.sh`. Batch-size fallback: `ops/shared/bs_fallback.py`.
+- **A — CSGC-KV:**
+  - A-G0 PASS. A-G1 PASS dạng NARROWED-GO, rủi ro hiển nhiên CAO; chủ dự án đã ratify. A-G2 PASS (CPU synthetic: +7.40%, LCB +6.74%).
+  - A2-01 (Qwen2.5-0.5B, KV 2-bit) đã đẩy lên k04 RTX lúc 07:31Z.
+  - Báo cáo: `tracks/csgc/REPORT_A0_A1.md`.
+- **B — FQGQ:** agent đang chạy đợt 0–1 trên CPU. Mọi node B đang bị giữ.
+- **C — CCIPQ: ĐÃ ĐÓNG (NO-GO, chủ dự án quyết 08:15Z).**
+  - PREREG v1.1 bị bác, nên C-G1 = FAIL (v1). C-G2 = FAIL (coverage 0.13, false-safe khi dịch nguồn 0.085).
+  - Chi tiết: `tracks/ccipq/REPORT_NEGATIVE.md`, `tracks/ccipq/state/audit_C1_01.md`.
+- Wave-1 cũ: K17_L chạy lại trên k06 sau khi hết hạn chờ ở k03; R04_O còn 2/3 job CPU.

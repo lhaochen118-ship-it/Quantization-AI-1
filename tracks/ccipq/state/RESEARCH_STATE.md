@@ -38,3 +38,5 @@ official AWQ 21.84; ours 20.49 (-6.2%: outside the 5% band, ours is better); RTN
 Likely cause: our calibration is WikiText-2 train, i.e. in-domain. Under the C-G3 rule this would make an AWQ arm
 INVALID. Needs review before any GPU run: either calibrate on C4 as the GPU job does, or have the owner rule on it.
 New asset qtri-asset-ccipq (CounterFact parquet + the two official checkpoints); about 1.5 GPU-h.
+
+## FINAL STATE (2026-12-13): CLOSED — NO-GO by owner; PREREG v1.1 rejected. See ../REPORT_NEGATIVE.md.

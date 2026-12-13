@@ -1,10 +1,10 @@
-[{"stream_name":"stdout","time":0.77135866,"data":"QTRI_START 2026-12-13T13:49:50Z\n"}
-,{"stream_name":"stdout","time":0.814131873,"data":"QTRI_GPU 2 Tesla T4, 15360 MiB|Tesla T4, 15360 MiB\n"}
-,{"stream_name":"stdout","time":0.8141638,"data":"QTRI_NO_GPU wrong tier l4\n"}
-,{"stream_name":"stderr","time":3.711788055,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":3.7118180819999997,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":3.973530296,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":3.9735768780000003,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":5.568797806,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":6.504250543,"data":"[NbConvertApp] Writing 356666 bytes to __results__.html\n"}
+[{"stream_name":"stdout","time":0.764898907,"data":"QTRI_START 2026-12-13T14:11:53Z\n"}
+,{"stream_name":"stdout","time":0.806230992,"data":"QTRI_GPU 2 Tesla T4, 15360 MiB|Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":0.806298002,"data":"QTRI_NO_GPU wrong tier l4\n"}
+,{"stream_name":"stderr","time":3.209726155,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3.20975453,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3.472904616,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3.472931286,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5.127024755,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6.006884277,"data":"[NbConvertApp] Writing 356666 bytes to __results__.html\n"}
 ]

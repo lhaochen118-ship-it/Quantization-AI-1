@@ -35,6 +35,48 @@
   "tries": 13,
   "wall_h": 0.12
  },
+ "akv-k03-l-b2": {
+  "alias": "k11",
+  "code_sha": "83432a9109df-99c7a92b9a56",
+  "est_h": 0.8,
+  "kind": "gpu",
+  "misses": {},
+  "node": "K03_L",
+  "pushed_at": 1797130752.108459,
+  "shape": "rtx",
+  "slug": "akv-k03-l-b2",
+  "status": "QUEUED",
+  "track": "AKV",
+  "tries": 1
+ },
+ "akv-k03-l-b3": {
+  "alias": "k05",
+  "code_sha": "83432a9109df-99c7a92b9a56",
+  "est_h": 0.8,
+  "kind": "gpu",
+  "misses": {},
+  "node": "K03_L",
+  "pushed_at": 1797130756.0909412,
+  "shape": "rtx",
+  "slug": "akv-k03-l-b3",
+  "status": "QUEUED",
+  "track": "AKV",
+  "tries": 1
+ },
+ "akv-k03-l-b4": {
+  "alias": "k07",
+  "code_sha": "83432a9109df-99c7a92b9a56",
+  "est_h": 0.8,
+  "kind": "gpu",
+  "misses": {},
+  "node": "K03_L",
+  "pushed_at": 1797130760.147275,
+  "shape": "rtx",
+  "slug": "akv-k03-l-b4",
+  "status": "QUEUED",
+  "track": "AKV",
+  "tries": 1
+ },
  "akv-k03-q-b2": {
   "alias": "k11",
   "code_sha": "eb7779f7b51d-99c7a92b9a56",
@@ -163,6 +205,20 @@
   "track": "AKV",
   "tries": 1,
   "wall_h": 0.14
+ },
+ "akv-k17-q-b2": {
+  "alias": "k08",
+  "code_sha": "83432a9109df-99c7a92b9a56",
+  "est_h": 0.8,
+  "kind": "gpu",
+  "misses": {},
+  "node": "K17_Q",
+  "pushed_at": 1797130764.3255725,
+  "shape": "rtx",
+  "slug": "akv-k17-q-b2",
+  "status": "QUEUED",
+  "track": "AKV",
+  "tries": 1
  },
  "cdq-e01": {
   "code_sha": "a939d80ecb5b-99c7a92b9a56",
@@ -857,6 +913,34 @@
   "track": "CDQ",
   "tries": 1,
   "wall_h": 0.29
+ },
+ "cdq-e09l": {
+  "alias": "k17",
+  "code_sha": "e6ef03166ed0-99c7a92b9a56",
+  "est_h": 5.4,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E09_L",
+  "pushed_at": 1797130829.7802312,
+  "shape": "rtx",
+  "slug": "cdq-e09l",
+  "status": "QUEUED",
+  "track": "CDQ",
+  "tries": 1
+ },
+ "cdq-e09q": {
+  "alias": "k10",
+  "code_sha": "e6ef03166ed0-99c7a92b9a56",
+  "est_h": 3.0,
+  "kind": "gpu",
+  "misses": {},
+  "node": "E09_Q",
+  "pushed_at": 1797130825.7382753,
+  "shape": "rtx",
+  "slug": "cdq-e09q",
+  "status": "QUEUED",
+  "track": "CDQ",
+  "tries": 1
  },
  "cdq-e12l-w2": {
   "alias": "k18",

@@ -404,7 +404,9 @@ def dispatchable_nodes(st):
     for tr in TRACKS:
         g, p = PS.validate_policy(tr)
         for i in g:
-            if f"{tr}/{i}" in force:   # scientific DAG only (priority overlay waived by owner decision)
+            if f"{tr}/{i}!" in force:  # owner-approved descriptive run despite FAILed parent (2026-12-13; cannot unblock gates)
+                v = "READY" if st["nodes"][tr].get(i, {}).get("status") == "PENDING" else "DONE"
+            elif f"{tr}/{i}" in force:   # scientific DAG only (priority overlay waived by owner decision)
                 v, _ = PS.check_node(g, st["nodes"][tr], i)
             else:
                 v, _ = PS.dispatch(tr, g, p, st["nodes"][tr], i)

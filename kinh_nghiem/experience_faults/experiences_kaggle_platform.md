@@ -1,7 +1,7 @@
 # Lỗi đã mắc — Cơ chế nền tảng Kaggle: metadata, API, rate limit, logs, dataset, offline
 
 > Định dạng và cách thêm mục: [`README.md`](README.md). Thêm mục mới vào cuối nhóm phù hợp, ID duy nhất.
-> Tổng: 54 mục.
+> Tổng: 61 mục.
 > Bản GỘP 11/12/2026 từ các nhánh repo cũ (claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f (= claude/robust-fisher-seqnorm-allocation), gpu-tier-quant): hợp mọi mục `### <ID>`; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm của nhánh khác ghi ở "Bổ sung (nhánh X)". Tên tài khoản thật đã ẩn danh.
 
 ## Dự án Quantization-AI (qlab V10–V14, hướng B/C; quy tắc HMM đã áp dụng vào qlab: HMMREF) (18 mục)
@@ -306,3 +306,29 @@
 
 ### NEW-20261212-Q11 — Lệnh CLI chạy không có token làm lộ tên tài khoản trong state ẩn danh
 - **Quy tắc:** ẩn danh cả khóa dict; không ghi bản ẩn danh khi không có bảng alias; grep tên/token trước mỗi commit.
+
+### NEW-20261213-Q12 — Container bị thu hồi khi phiên không còn tác vụ nền → orchestrator chết
+- **Nguồn:** 12/12: chết ~16:21Z (watcher vừa kết thúc ~16:17Z), ~16:52Z (không có tác vụ nền); 13/12 trước 01:30Z. Với một watcher nền đang chạy, orchestrator sống liên tục 17:43Z→19:40Z (uptime 1:57) và 19:40Z→23:30Z.
+- **Quy tắc:** khi có job sống, LUÔN giữ một tác vụ nền `while kill -0 <PID>; do sleep 60; done` (timeout tối đa 2 h) làm keep-alive; check-in định kỳ ≤ 2 h để gia hạn nó. Khi không còn job, có thể để container nghỉ (state trên đĩa).
+
+### NEW-20261213-Q13 — `KeyError: 'status'` khi PUSHFAIL job chưa từng đẩy → orchestrator crash
+- **Nguồn:** 12/12 21:56Z, `cdq-e15l-n256` PUSHFAIL "Maximum batch GPU session count of 2 reached" → `setdefault` tạo entry không có `status` → `n_done` crash.
+- **Quy tắc:** mọi entry job mới phải có `status` mặc định (`TODO`); sau PUSHFAIL do giới hạn phiên, cool-down tài khoản 300 s, không tính là một lần thử.
+
+### NEW-20261213-Q14 — Tắc nghẽn RTX toàn Kaggle theo khung giờ (thứ Bảy)
+- **Bằng chứng:** 12/12 10:10Z→12:43Z và 17:43Z→20:30Z không job nào chạy trên bất kỳ tài khoản nào (kể cả probe RTX nhỏ và 5 tài khoản mới); sau đó hàng loạt job chạy sau 24–49 phút chờ. Một số tài khoản (k05) thường được cấp máy ngay.
+- **Quy tắc:** không đổi code khi mọi tài khoản cùng kẹt; giữ timeout 60 phút + rải job; báo chủ dự án nếu > 3 h không job nào chạy. Thêm tài khoản mới giúp khi tắc nghẽn theo tài khoản, không giúp khi tắc nghẽn toàn cục.
+
+### NEW-20261213-Q15 — Tài khoản mới được chủ dự án dùng song song → "Maximum batch CPU session count of 5"
+- **Nguồn:** k14/k17/k18 lúc 16:17Z khi đẩy asset.
+- **Quy tắc:** asset push tự thử lại sau cool-down; báo chủ dự án nếu kẹt quá lâu; giữ 1/5 phiên CPU trống mỗi tài khoản.
+
+### NEW-20261213-Q16 — Subagent không được phép ghi file báo cáo (REPORT*.md)
+- **Nguồn:** REQ agent 12/12 ~21:00Z: công cụ từ chối ghi `tracks/req/REPORT_NEGATIVE.md`.
+- **Quy tắc:** yêu cầu subagent trả bản nháp trong câu trả lời; agent chính ghi file và commit.
+
+### NEW-20261213-Q17 — File state tự ghi liên tục làm stop-hook đòi commit sau mỗi lượt (tốn token)
+- **Quy tắc:** (chủ dự án duyệt) `git update-index --skip-worktree ops/state/events_anon.log ops/state/jobs_anon.json`; chỉ bật lại (`--no-skip-worktree`), grep rò rỉ, commit khi có kết quả gate mới.
+
+### NEW-20261213-Q18 — Chạy node có cha FAIL để mô tả (không mở khoá gate)
+- **Quy tắc:** `QTRI_FORCE="TR/NODE!"` (dấu `!`) = owner-approved descriptive run bỏ qua DAG; không có `!` = chỉ bỏ qua priority overlay, vẫn theo DAG khoa học. Kết quả mô tả không thể mở khoá gate phía sau.

@@ -9,6 +9,6 @@ export QTRI_WORK="${QTRI_WORK:-/tmp/qtri_work}"
 export QTRI_NO_RTX="${QTRI_NO_RTX:-}"
 export QTRI_T4_ONLY="${QTRI_T4_ONLY-}"         # k11: T4 x2 only (owner, 2026-12-11); re-test RTX at 21:00 UTC
 export QTRI_RETIRE="${QTRI_RETIRE:-k01 k02}"   # owner 2026-12-12: finish running jobs, no new pushes
-export QTRI_FORCE="${QTRI_FORCE:-REQ/R02_Q REQ/R03_Q}"   # owner 2026-12-12: run Q family as 2nd H1 test after R03_O FAIL
+export QTRI_FORCE="${QTRI_FORCE:-AKV/K03_L AKV/K17_Q CDQ/E09_Q! CDQ/E09_L!}"   # owner 2026-12-13: K03_L (L family, frozen candidate, no rescue), K17_Q diag, CDQ E09 descriptive despite E08 FAIL
 export QTRI_QUIET="${QTRI_QUIET:-nocode-,rules-,nogpu-}"  # informational attention keys that must not trigger an exit
 exec python3 -u ops/qtri.py loop

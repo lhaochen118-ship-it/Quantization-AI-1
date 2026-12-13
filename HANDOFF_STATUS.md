@@ -12,6 +12,8 @@
 
 ### 0.1 Ba câu chốt
 
+> **⚠ ĐÃ LỖI THỜI — xem §8 (kết quả cuối đợt 1, 13/12): REQ dừng (H1 trượt cả 2 họ), CDQ rút claim phương pháp (E08 FAIL, atlas còn), AKV dừng claim họ Q (K05_Q FAIL; đang chạy K03_L/K17_Q).**
+
 1. **CDQ** (lượng tử hoá trọng số giữ chênh lệch biên quyết định trên cặp phản thực): *hiện tượng* đã được xác nhận trên LLM (E03_Q PASS, 8 cặp quantizer tách được R_cov với CI loại 0). *Phương pháp*: E05-v1 FAIL (không có hàm mục tiêu vi phân nào khả thi). Chủ dự án duyệt **một lần pivot duy nhất** (PREREG v1.3: δ² không chuẩn hoá, λD ∈ {1,3,10}). E05-v2 đang chạy: 1/4 shard xong (λD=10), 3 shard đang xếp hàng. **E05-v2 FAIL ⇒ kết thúc claim phương pháp, chuyển path E (atlas khám phá).**
 2. **AKV** (bù sai số K–V đối kháng trong KV cache): K01, K02 và K08 (novelty, sơ bộ) đều PASS. K02 phải chạy 3 lần: bf16 FAIL, fp32 one-pass FAIL, rồi `simc` PASS lúc 10:04Z. Sau đó K03_Q (3 shard) đã được đẩy và đang xếp hàng. **Chưa có bằng chứng LLM nào về cơ chế AKV.**
 3. **REQ** (trao đổi route chuyên gia cho MoE lượng tử hoá): R03_O FAIL H1. Phần trao đổi gộp 3 seed = **3.20%** [CI 3.10%, 3.33%], dưới ngưỡng 5%. Chủ dự án duyệt chạy họ Q (Qwen1.5-MoE) làm phép thử H1 thứ hai với cùng ngưỡng (`QTRI_FORCE`). R02_Q đã bị đẩy lại 10 lần vì hàng đợi và vẫn đang xếp hàng. **Phát hiện mới trong lúc viết tài liệu (F-REQ-1, §3.6):** R03_O chạy bằng quantizer **GPTQ**, trong khi R02_O đã chọn và khoá **RTN**. Nguyên nhân là một race trong `ops/qtri.py`. Phát hiện này cần chủ dự án quyết định trước khi coi R03_O FAIL là phán quyết cuối.
@@ -1163,8 +1165,95 @@ QTRI_TRACK_ROOT=/tmp/x/<t> python3 ops/releases/<t>/code/gates.py <NODE> tracks/
 - **R03_O (gptq) bị đánh dấu không hợp lệ** về mặt giao thức → node về PENDING; kết quả gptq giữ ở `tracks/req/results_superseded/req-r03-o-s*-gptq-race/` làm dữ liệu chẩn đoán (exchange_frac ≈ 0.032). Ba shard đã được đẩy lại với `rtn` lúc 10:40Z (k11, k04, k05). Quyết định D1/D2 coi như đã xử lý: chạy lại R03_O đúng giao thức; R02_Q/R03_Q vẫn chạy song song như owner đã duyệt.
 - Lưu ý: `gates.py` ghi đè `tracks/*/state/evidence/<NODE>.json`; bằng chứng E05-v1 FAIL còn trong git (commit 3094d07).
 
-## Cập nhật 2026-12-12 23:45Z — kết thúc wave 1 cả 3 track
-- **REQ:** R02_Q PASS; R03_O và R03_Q FAIL thật (exchange ≈3%, ngưỡng 5%) → H1 trượt cả 2 họ → REQ dừng. Báo cáo: `tracks/req/REPORT_NEGATIVE.md`; audit `tracks/req/state/audit_R03_{O,Q}.md`.
-- **CDQ:** E05-v2, E06, E07, E04_Q/L, E12_Q/L, E14_Q/L, E15_Q/L, E03_L PASS; E08_Q/L FAIL thật (ΔDNR ≈0, mục tiêu ≥10%) → rút tuyên bố phương pháp, chuyển path E (atlas). Phát hiện phụ: pair-sign retention +2.6pp (Q) / +0.7pp (L). Báo cáo: `tracks/cdq/REPORT_NEGATIVE.md`; audit `tracks/cdq/state/audit_E08.md`. E09 chỉ còn là kiểm tra chi phí mô tả.
-- **AKV:** K03_Q PASS; K04_Q v1 FAIL (bộ giải λ=0 overfit) → dùng lần cứu §09 duy nhất (λ=0.01, akv-v2-regsolver) → K04_Q PASS; K05_Q FAIL thật (static_calib thắng 14.8%) → dừng tuyên bố chính họ Q. Báo cáo: `tracks/akv/REPORT_NEGATIVE.md`; audit `tracks/akv/state/audit_K0{4,5}_Q.md`. Chờ chủ quyết: có chạy K03_L (họ L) với candidate đóng băng hay không; K17_Q chẩn đoán.
-- **Ops:** sửa crash `KeyError: 'status'` khi PUSHFAIL job mới (mặc định TODO). Container bị thu hồi khi phiên không có tác vụ nền → giữ một watcher nền 2h làm keep-alive. Thêm k14–k18.
+## 8. KẾT QUẢ CUỐI ĐỢT 1 (cập nhật 2026-12-13 ~03:20Z) — phần này THAY THẾ mọi trạng thái "đang chạy/PENDING" ở §0–§3
+
+> Đọc phần này trước. §0–§3 ghi trạng thái tới 12/12 ~10:40Z và giữ nguyên làm lịch sử (giả thuyết, lập luận, PREREG, kết quả bị thay thế). Mọi FAIL dưới đây đều đã được track agent **audit** (không tìm thấy bug). **Không ngưỡng / PREREG nào bị đổi sau khi thấy kết quả.** Trạng thái chính thức: `ops/state/nodes.json`; bằng chứng: `tracks/*/state/evidence/<NODE>.json`.
+
+### 8.0 Kết luận ba câu
+1. **REQ — DỪNG (negative).** H1 trượt trên **cả hai** họ pilot: OLMoE 2.95% và Qwen1.5-MoE 3.29% (ngưỡng ≥ 5%). Mọi kiểm tra khác của H1 đều đạt; chỉ cỡ hiệu ứng không đủ. Báo cáo: `tracks/req/REPORT_NEGATIVE.md`.
+2. **CDQ — rút claim phương pháp, chuyển path E (atlas).** E05-v2 (lần pivot duy nhất) PASS trên dev, nhưng E08 (mech holdout, 2 họ × 3 seed) FAIL: ΔDNR ≈ 0. Hiện tượng (E03) và các chẩn đoán (E04/E06/E07/E12/E14/E15) PASS và báo cáo được. Báo cáo: `tracks/cdq/REPORT_NEGATIVE.md`.
+3. **AKV — dừng claim chính họ Q.** Cơ chế bù K–V có thật (K03_Q, K04_Q sau lần rescue duy nhất), nhưng K05_Q FAIL vì *static range calibration* (chi phí runtime 0) thắng AKV 14.8%. Đang chạy (chủ dự án duyệt 13/12): K03_L (họ Llama, candidate đóng băng, KHÔNG rescue mới), K17_Q (chẩn đoán). Báo cáo: `tracks/akv/REPORT_NEGATIVE.md`.
+
+### 8.1 Bảng trạng thái node (13/12 ~03:00Z)
+| Track | PASS | FAIL | Đang chạy / sắp chạy | Ghi chú |
+|---|---|---|---|---|
+| CDQ | E01, E02, CN, E03_Q, E03_L, E04_Q, E04_L, E05 (v2), E06, E07, E12_Q, E12_L, E14_Q, E14_L, E15_Q, E15_L | E08_Q, E08_L | E09_Q, E09_L (mô tả, `QTRI_FORCE ...!`) | CG_Q/CG_L/CG_ALL bị chặn vĩnh viễn bởi E08 |
+| AKV | K01, K02, K08, K03_Q, K04_Q (rescue) | K05_Q | K03_L (b2/b3/b4), K17_Q (b2) | K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K10, K13/14/15_Q bị chặn |
+| REQ | R01, R03N, R02_O, R02_Q | R03_O (rtn, hợp lệ), R03_Q | — | Mọi node R04+ cả 2 họ, cả 2 đợt bị chặn; RG_O/RG_Q nên đóng FAIL |
+
+Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q gen-v1, E05-v1; AKV K02 run1 (bf16) và run2 (fp32 one-pass), K04_Q v1 (λ=0); REQ R03_O bản GPTQ (race, INVALID).
+
+### 8.2 REQ — chi tiết cuối
+**Câu hỏi H1:** với lượng tử W3 g128 cho expert (router, k giữ nguyên), đổi 1 expert trong pool top-(k+4) có thắng tái tối ưu trọng số trên expert gốc? Thước đo (D_weight − D_swap)/D_native ở gain gốc cố định, trạng thái ẩn prefix lượng tử hoá so với teacher prefix sạch. PASS cần ≥ 5% (TB 6 layer), CI > 0, mọi seed > 0, ≥ 4/6 layer CI > 0, solver hợp lệ.
+
+| | OLMoE-1B-7B (E=64, k=8, RTN) | Qwen1.5-MoE-A2.7B (E=60, k=4, shared expert, GPTQ) |
+|---|---|---|
+| H1 gộp | **2.95%** CI [2.87, 3.04] | **3.29%** CI [2.86, 3.80] |
+| theo seed 17/29/43 | 3.03 / 2.95 / 2.86 | 4.04 / 2.97 / 2.85 |
+| theo layer | L0 0.1, L3 2.7, L6 5.0, L9 3.9, L12 3.3, L15 2.7 | L0 1.2, L5 6.3, L9 4.7, L14 3.8, L18 2.9, L23 0.9 |
+| exchange trên prefix sạch | 0.1–0.4% | 0.6–1.5% |
+| gain chỉ tái tối ưu trọng số | 5.9–47% (sạch ≈ 5%) | 5.2–15% |
+| gain replay route FP | 6.8–15% | 5.5–12% |
+| tỉ lệ token oracle đổi expert | 44–51% | 22–47% |
+| expert teacher nằm trong pool | ≥ 99% | ≥ 99% |
+
+- **Audit (R03_O, R03_Q):** cfg đúng (RTN 3-bit g128 cho O = lựa chọn R02_O dev NLL 2.822 vs GPTQ 2.917; GPTQ cho Q = R02_Q), protocol khớp PREREG (qprefix; layer O [0,3,6,9,12,15], Q [0,5,9,14,18,23]; 8192 token/128 doc; pool O 12 expert/33 tập, Q 8 expert/17 tập), oracle giải lại bằng SciPy độc lập khớp ≤ 3e-6, KKT ≤ 2.4e-9, 0 vi phạm, số học gate tính tay khớp. Bản GPTQ (race) của O cho 3.2% → kết luận không phụ thuộc quantizer. Cho oracle dùng mọi tập con của pool cũng không tăng.
+- **Suy luận vì sao trượt:** (1) linh hoạt thành viên expert có thật nhưng chỉ ~3%; (2) sai số trọng số áp đảo, tái tối ưu trọng số thu hồi gấp 2–15× so với đổi expert; (3) trên prefix sạch gain ≤ ~1%, chỉ lớn lên dưới *route drift* của prefix lượng tử — mà replay route FP đã thu hồi nhiều hơn ⇒ phần lớn gain là "sửa lệch route" (kiểu OPERA), không phải hình học expert mới; (4) oracle đổi expert thường xuyên nhưng mỗi lần lợi ít ⇒ các expert gần tương đương.
+- **Hệ quả theo PREREG:** kill criterion đạt (H1 trượt cả 2 pilot) → REQ dừng trước R05. Không có rescue áp dụng (R18 cần R05 fail, R19 cần load fail; cấm đổi bit-width; fallback discovery-only cần H1 PASS). R12B sẵn sàng về khoa học nhưng vô nghĩa và chưa code → không chạy. Chẩn đoán tuỳ chọn chưa chạy: R04_O mô tả trên trace sẵn có (CPU ~0.2 h).
+- **Phát hiện mô tả còn dùng được (không claim novelty):** phân rã chính xác có CI sai số khối lượng tử W3 trên 2 họ MoE (trọng số áp đảo; thành viên ~1% sạch, ~3% dưới prefix lượng tử); route drift lớn nhưng chi phí khối phần lớn thu hồi được bằng trọng số hoặc replay route FP (đối chứng âm cho các claim "sửa routing"); bộ công cụ đã kiểm thử: oracle simplex-QP chính xác có chứng chỉ KKT, adapter MoE, RTN/GPTQ tái hiện với packing/đếm byte chính xác, lấy mẫu Horvitz–Thompson, bootstrap theo document.
+- **Chưa kiểm:** distillation (R05+), W2/W4 (bị loại từ trước). Biến thể mới cần PREREG mới + dữ liệu mới.
+
+### 8.3 CDQ — chi tiết cuối
+- **E05-v2 (dev, pivot δ² không chuẩn hoá):** pointwise DNR .392 / retention .826 / PPL 36.5; λD=1 không khả thi (DNR .495, PPL 130); λD=3 .266/.909; **λD=10 .210/.934/PPL 36.1 → chọn λD=10, PASS.** (E05-v1: pw .358, ld0.1 .503, ld0.3 .435, ld1 .377 → FAIL; lý do: mục tiêu chuẩn hoá không khớp thước đo.)
+- **E06 (control, mech, Holm):** true DNR .248/ret .954 thắng shuffled .308, endpoint_only .446, diag_matched .330, random_edit 1.0 (ret .016); mọi Holm p ≈ 0 → PASS (đặc hiệu theo cặp phản thực).
+- **E07 (chọn solver, dev) — PHÁT HIỆN QUAN TRỌNG:** DNR_dev: GPTQ init .902; code λ0 .376 → code λsel .210; **scale λ0 .189 → scale λsel .157**; both λ0 **.139** → both λsel .283. Solver được chọn = scale. ⇒ *Chỉ riêng việc tăng sức chứa solver (scale/both) ở λD=0 đã cho phần lớn lợi ích*; λD thêm ít và có thể hại (both). Đây là giải thích hợp lý nhất cho E08 null: so sánh công bằng "cùng solver λ0 vs λ10" loại bỏ lợi thế solver.
+- **E08 (mech holdout, quyết định):** Q ΔDNR −.0026 [−.0094, +.0038], giảm tương đối 1.1% (mục tiêu ≥ 10%), seed 29 đảo (.198→.254); L ΔDNR +.0026 [−.0002, +.0055], −1.4%, seed 17 đảo (.175→.193). Retention cặp: Q +2.64 pp [+2.09, +3.23], L +0.74 pp [+0.45, +1.04] (CI > 0, nhưng mục tiêu ≥ 2 pp chỉ Q đạt). Audit: đúng split mech, cùng code_sha e6ef03166ed0 với E05-v2, cùng init codes và ngân sách (896 grad eval), bootstrap cụm theo world đúng; λD=10 chọn với code solver rồi dùng với scale solver là ĐÚNG theo PREREG ("selected solver + λD") — nhưng đây là điểm yếu thiết kế đáng ghi nhận.
+- **E03_L (atlas họ Llama):** teacher dev eligibility .924, mech .840, pair-correct .956/.866; ví dụ AWQ W2 DNR .999 (retention .03), AWQ W3 DNR .568 (retention .66) — hiện tượng mất biên quyết định khi lượng tử xác nhận trên họ thứ hai.
+- **E04_Q/L:** mọi tiêu chí hợp lệ (null khớp RMS, khôi phục block, null xáo cặp, n_primary, hữu hạn) PASS.
+- **E12 (W2/W4, dev; Δ = CDQ − pointwise):** W2 Q ΔDNR +.282 [.247,.320], Δret −51 pp; L +.063 [.028,.099], −18 pp ⇒ **CDQ hại nặng ở W2**; W4 Q +.021 [−.003,.044], +3.5 pp; L +.010 [.0001,.021], −4.1 pp. Không setting nào đủ điều kiện release.
+- **E14 (factorial, dev; Δ = arm − combined, dương = arm kém hơn combined):** Q: pointwise +.026 (combined tốt hơn), relevant_only −.015 (tốt hơn combined), nuisance_only +.312 (rất kém), anchor0/margin01 ≈ 0. **L: mọi arm tốt hơn combined** (pointwise −.028, anchor0 −.045, margin01 −.045, relevant_only −.058) ⇒ trên Llama mục tiêu CDQ đầy đủ là cấu hình tệ nhất. Gợi ý: thành phần "nuisance" gây hại; "relevant-only" là ứng viên đáng thử nếu có PREREG mới.
+- **E15 (cỡ tập hiệu chỉnh, dev; Δ = CDQ − pointwise):** Q n256 +.019, n512 +.025, n1024 −.0005, **n2048 +.334 (sụp, ret −10.8 pp)**; L +.015, +.002, +.018, −.004. CDQ không thắng pointwise ở cỡ nào; Q có bất ổn ở n2048 (cần điều tra nếu tiếp tục).
+- **Hệ quả theo PREREG v1.3:** pivot đã dùng; cấm đổi mục tiêu/λ/tập cạnh → claim phương pháp rút, path E (atlas). E09 chỉ là kiểm tra chi phí mô tả (PPL WikiText-2 ≤ +2%, macro acc ≤ −1 pp, worst ≤ −5 pp, byte giống hệt), không cứu được CG.
+- **Phát hiện phụ (không phải primary):** CDQ giữ *dấu* quyết định tốt hơn (retention CI > 0 cả 2 họ) mà không giảm *độ lớn* sai lệch vi phân.
+
+### 8.4 AKV — chi tiết cuối
+- **K03_Q (PASS):** đẳng thức phân rã sai số relerr 1.3e-8; tỉ lệ (head, doc) có cross term âm: b2 .36/.37 (dev/mech), b3 .48/.47, b4 .48/.48 ⇒ có chỗ cho bù K–V.
+- **K04_Q v1 (FAIL, λ=0):** discrete coupled kém RTN −54%/−32%/−15% (m=8/16/32); ridge λ=1e-2 tốt hơn RTN +38/+43/+46%. Nguyên nhân: solver rời rạc không điều chuẩn overfit probe — m=16 lỗi probe .016→.006 nhưng lỗi V held-out ×3 (.022→.064); hàng probe erank ~3/32, cond median 576–7284; ~6.5M move/doc chấp nhận dọc hướng gần-null. Caveat: ridge tâm ở V chưa lượng tử nên một phần gain là "không lượng tử V".
+- **Rescue §09 duy nhất (PREREG addendum 2026-12-12 b, `akv-v2-regsolver`):** cùng solver rời rạc + regularizer plan §02, λ ∈ {0.01, 0.1} (từ danh sách arm K05), chọn λ theo m trên nửa dev chẵn, chấm A04 trên nửa lẻ (32 doc), ngưỡng giữ nguyên; thêm arm `ridge_rtn` (tâm ở điểm lưới RTN) chỉ báo cáo.
+- **K04_Q rescue (PASS):** λ* m8=0.1, m16=0.1, m32=0.01; gain chọn m32 .131 (λ.01)/.126 (λ.1); oracle gap .30/.32/.33.
+- **K05_Q (FAIL, quyết định):** đối chứng mạnh nhất static_calib (nmse .0482) thắng coupled (.0553): gain −14.8% [−15.7, −14.0], p_le0 = 1.0; joint không thắng coupled; 0 probe violation.
+
+| Arm | nmse | K err | V err | cross |
+|---|---|---|---|---|
+| rtn | .0632 | .0404 | .0223 | +.0005 |
+| coupled (λ=.01) | .0553 | .0404 | .0311 | −.0162 |
+| static_calib | .0482 | .0395 | .0123 | −.0037 |
+
+  Coupled thắng RTN +12.4% [11.8, 13.0], separate (OptR) +9.7% [9.3, 10.2] (< ngưỡng .10 kể cả khi bỏ static_calib), shuffled placebo +8.6%, joint STE +13.5% (STE −1.3% vs RTN). Encode ~0.73 s/doc (coupled) vs 0.03 s (rtn/static).
+- **Suy luận:** AKV thắng nhờ cross term âm nhưng *tăng* lỗi V; static clipping gần như *giảm một nửa* lỗi V ở cùng số byte ⇒ ở 2-bit trên codec này, *chọn lưới* quan trọng hơn *định hình mã*. Kết hợp hai cái chưa tiền đăng ký → không được claim/rescue.
+- **Hệ quả:** Q main claim dừng. Plan chỉ dừng claim chính hoàn toàn khi không cải thiện ở cả 2 họ ⇒ chủ dự án duyệt chạy **K03_L** (Llama-3.2-3B, cùng candidate đóng băng, không rescue mới) và **K17_Q** (chẩn đoán). Dự đoán trước (ghi trước khi có kết quả): K03_L nhiều khả năng PASS (chỉ đo cấu trúc cross term), nhưng chuỗi K04_L→K05_L có khả năng cao gặp cùng vấn đề static_calib.
+
+### 8.5 Hướng phát triển đề xuất (mỗi hướng cần PREREG MỚI + dữ liệu mới, không tái dùng kết quả cũ)
+1. **AKV-on-calibrated-grid:** bắt đầu từ static per-(layer, head) range calibration, rồi mới áp bù K–V có điều chuẩn; đối chứng bắt buộc: static_calib đơn thuần, static_calib + OptR-separate. Câu hỏi: cross term âm còn khai thác được trên lưới đã hiệu chỉnh không?
+2. **CDQ "relevant-only" + solver mạnh:** E14 cho thấy relevant_only tốt hơn combined ở cả 2 họ, nuisance gây hại; E07 cho thấy solver both/scale ở λ0 đã mạnh. Thiết kế mới: so sánh trong cùng solver (both), mục tiêu chỉ trên cạnh relevant, chọn λ với *chính solver đó* (sửa điểm yếu E05→E08), mục tiêu primary = pair-sign retention (hiện là tín hiệu dương duy nhất ổn định).
+3. **CDQ atlas (path E, đang hợp lệ):** viết báo cáo hiện tượng mất biên quyết định theo quantizer/bit (E03_Q/L, E04, E12, E14, E15) — có thể công bố như benchmark/phân tích.
+4. **REQ:** không tiếp tục exchange; nếu muốn, hướng "route-drift repair" đã có tiền lệ (OPERA) — chỉ dùng phân rã sai số làm đối chứng âm/benchmark.
+5. **Điều tra bất ổn CDQ Q n2048 (E15)** trước mọi tiếp tục CDQ.
+
+### 8.6 Vận hành — phát hiện mới 12/12 tối → 13/12 (chi tiết trong `kinh_nghiem/.../experiences_kaggle_platform.md` Q12–Q18)
+- **Thời gian thực tế:** RTX toàn Kaggle nghẽn 10:10Z→12:43Z và 17:43Z→20:30Z (thứ Bảy); sau 20:30Z ~50 job chạy trong ~2 h (CDQ wave 2 chạy song song 11+ job). Wall time thực tế bị chi phối bởi hàng đợi, không phải compute (job 1–30 phút).
+- **Container bị thu hồi khi không có tác vụ nền** → orchestrator chết (3 lần). Fix: watcher nền 2 h làm keep-alive + check-in ≤ 2 h.
+- **Crash `KeyError: 'status'`** khi PUSHFAIL job chưa từng đẩy → entry mới mặc định `TODO` (`ops/qtri.py` push_job).
+- **`QTRI_FORCE` thêm cú pháp `TR/NODE!`** = chạy mô tả bất chấp cha FAIL (dùng cho CDQ E09). Hiện `ops/start_qtri.sh` mặc định: `AKV/K03_L AKV/K17_Q CDQ/E09_Q! CDQ/E09_L!`.
+- **Tài khoản:** 18 alias k01–k18 (k01, k02 nghỉ hưu; k14–k18 thêm 12/12 ~16:15Z, đã có asset). Mỗi tài khoản 2 GPU + 5 CPU; giữ 1 CPU trống. Tài khoản chủ dự án dùng song song CPU → "Maximum batch CPU session count of 5" khi đẩy asset (tự thử lại).
+- **Hạ token:** `ops/state/{events_anon.log, jobs_anon.json}` đặt `--skip-worktree` (chủ dự án duyệt); chỉ commit khi có gate mới. Subagent không ghi được file REPORT*.md → agent chính ghi.
+- **Bảo mật:** repo remote là **public**; mọi commit đã grep tên tài khoản thật + `KGAT_`; token chỉ qua env `QTRI_ACC`. Commit cũ có tên một tài khoản trong comment `ops/start_qtri.sh` — chủ dự án quyết định KHÔNG viết lại lịch sử.
+
+### 8.7 Quyết định của chủ dự án trong phiên (theo thứ tự)
+REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3); rải job; timeout hàng đợi RTX 60 phút; k11 chuyển RTX; nghỉ hưu k01/k02; không viết lại lịch sử git; chạy tự động 8 h không hỏi (12/12 15:45Z→23:40Z) — trong khung này agent đã dùng lần rescue §09 của AKV (đúng PREREG, ghi addendum trước khi chạy); thêm k14–k18; 13/12: chạy K03_L, K17_Q, E09 (mô tả).
+
+### 8.8 Việc tiếp theo
+1. Chờ K03_L, K17_Q, E09_Q/L → gate → cập nhật §8.1 và 3 báo cáo. Nếu K03_L PASS, theo DAG sẽ mở K04_L → K05_L (vẫn candidate đóng băng, không rescue): cần chủ dự án xác nhận có chạy tiếp chuỗi L không.
+2. Đóng RG_O/RG_Q, CG_Q/CG_L/CG_ALL, KG_Q bằng review FAIL có lý do (hiện để PENDING trong nodes.json).
+3. Viết báo cáo tổng hợp cuối (3 track) từ 3 file REPORT_NEGATIVE.md + atlas CDQ.
+4. Nếu muốn tiếp tục nghiên cứu: chọn 1 hướng ở §8.5, viết PREREG mới.

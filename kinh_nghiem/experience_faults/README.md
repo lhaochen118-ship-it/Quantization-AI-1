@@ -2,7 +2,7 @@
 
 Mỗi mục là một lỗi đã xảy ra thật, kèm nguyên nhân, chi phí và quy tắc phòng tránh. Thư mục anh em: [`../experience_good/`](../experience_good/README.md).
 
-> **Bản gộp (11/12/2026, chuyển sang Quantization-AI-1):** hợp mọi mục `### <ID>` của các nhánh repo cũ `17`, `claude/adoring-knuth-kq9at3`, `claude/focused-sagan-wln53f` (= `claude/robust-fisher-seqnorm-allocation`), `gpu-tier-quant` (`origin/main` không có thư mục này). Tổng **223 mục** (thêm NEW-20261212-Q6…Q11 ngày 12/12/2026). Mục có ở một số nhánh ghi "_Có ở nhánh: …_"; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm ghi "Bổ sung (nhánh X)". Mục V15–V17 mà nhánh cũ đặt cuối nhóm HMM được gom vào nhóm "Dự án Quantization-AI — mục bổ sung V15–V17" ở cuối file. Tên tài khoản thật đã ẩn danh `accNN`.
+> **Bản gộp (11/12/2026, chuyển sang Quantization-AI-1):** hợp mọi mục `### <ID>` của các nhánh repo cũ `17`, `claude/adoring-knuth-kq9at3`, `claude/focused-sagan-wln53f` (= `claude/robust-fisher-seqnorm-allocation`), `gpu-tier-quant` (`origin/main` không có thư mục này). Tổng **230 mục** (thêm NEW-20261212-Q6…Q11 ngày 12/12/2026, NEW-20261213-Q12…Q18 ngày 13/12/2026). Mục có ở một số nhánh ghi "_Có ở nhánh: …_"; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm ghi "Bổ sung (nhánh X)". Mục V15–V17 mà nhánh cũ đặt cuối nhóm HMM được gom vào nhóm "Dự án Quantization-AI — mục bổ sung V15–V17" ở cuối file. Tên tài khoản thật đã ẩn danh `accNN`.
 > Đường dẫn trong dòng **Nguồn** trỏ về repo CŨ (`Quantization-AI-`), không phải repo mới; các file `positive_findings/`, `negative_findings/`, `experiments/results/` KHÔNG được chuyển (clean-room, xem `../README.md`).
 
 ## File theo chủ đề
@@ -13,7 +13,7 @@ Mỗi mục là một lỗi đã xảy ra thật, kèm nguyên nhân, chi phí v
 | [`experiences_CPU.md`](experiences_CPU.md) | phiên CPU Kaggle, song song tiến trình, RAM host, CPU container Claude | 14 |
 | [`experiences_accounts.md`](experiences_accounts.md) | chia tài khoản, quota, quyền cuộc thi, quy tắc theo tài khoản, ẩn danh, token | 10 |
 | [`experiences_threads.md`](experiences_threads.md) | chia luồng/chia việc: điều phối job, lập lịch, retry, watchdog, nhiều agent/khung chat | 18 |
-| [`experiences_kaggle_platform.md`](experiences_kaggle_platform.md) | metadata kernel, API/CLI, rate limit, logs/output, dataset, offline | 54 |
+| [`experiences_kaggle_platform.md`](experiences_kaggle_platform.md) | metadata kernel, API/CLI, rate limit, logs/output, dataset, offline | 61 |
 | [`experiences_data.md`](experiences_data.md) | dữ liệu, dataset, cache, provenance, định dạng file | 21 |
 | [`experiences_research_method.md`](experiences_research_method.md) | protocol, preregistration, thống kê, baseline, novelty, viết paper | 32 |
 | [`experiences_process.md`](experiences_process.md) | bàn giao, tài liệu, giao tiếp với chủ dự án, git, vận hành phiên Claude | 21 |

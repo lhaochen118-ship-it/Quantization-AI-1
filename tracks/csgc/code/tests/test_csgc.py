@@ -104,3 +104,25 @@ def test_a2_smoke_end_to_end(tmp_path):
                        text=True, env=env, timeout=120)
     last = json.loads(g.stdout.strip().splitlines()[-1])
     assert last["status"] in ("PASS", "FAIL", "BLOCKED") and "primary" in last["evidence"]["metric_summary"]
+
+
+def test_a2_multiworker_identical(tmp_path):
+    """owner 2026-12-13 (L4x4): units spread over workers must give byte-identical results to one worker."""
+    IGN = {"encode_s", "bs_capture", "bs_used", "workers"}
+    res = {}
+    for w in (1, 3):
+        out = tmp_path / f"w{w}" / "out"
+        env = dict(os.environ, BS_CACHE=str(tmp_path / f"bs{w}.json"), OMP_NUM_THREADS="1")
+        cfg = {"node": "A2_01", "job_id": "x", "smoke": True, "n_per_split": 3, "out": str(out), "workers": w}
+        r = subprocess.run([sys.executable, os.path.join(CODE, "run.py"), json.dumps(cfg)], capture_output=True, text=True,
+                           env=env, timeout=900)
+        assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+        assert not (out / "_par").exists()
+        got = {}
+        for f in ("a2_traces.jsonl", "a2_nll.jsonl", "a2_nll_audit.jsonl"):
+            got[f] = [{k: v for k, v in json.loads(x).items() if k not in IGN} for x in open(out / f)]
+        for f in ("static_calib.json", "a2_invariants.json"):
+            got[f] = {k: v for k, v in json.load(open(out / f)).items() if k not in IGN}
+        res[w] = got
+        assert json.load(open(out / "meta.json"))["timings"]["workers"] == w
+    assert res[1] == res[3]

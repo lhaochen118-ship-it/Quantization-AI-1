@@ -348,24 +348,38 @@ def metrics(y, yk, yq, Wo=None):
     return out
 
 
-def static_calibration(fit_traces, cfg, grid=None, Wo=None):
-    """Static per-(layer, kv-head) range factors (aK, aV) from a fixed grid, fitted OFFLINE on fit documents only to
-    the head-local future-query output error with nearest-code runtime (procedure of akv/nodes.py
-    static_calibration, the control that beat AKV in K05). fit_traces: iterable of (Qg, K, V)."""
+def calib_errors(Qg, K, V, cfg, grid=None):
+    """One fit document's normalized head-local error per grid cell {(aK, aV): [L, H]} (unit of static_calibration;
+    independent per document, so A2 spreads documents over GPUs)."""
     grid = grid or cfg["clip_grid"]
+    L, H = K.shape[0], K.shape[1]
     acc = {}
-    for Qg, K, V in fit_traces:
-        L, H = K.shape[0], K.shape[1]
-        for ak in grid:
-            for av in grid:
-                cl = (torch.full((L, H), ak, device=K.device, dtype=K.dtype), torch.full((L, H), av, device=K.device, dtype=K.dtype))
-                s = simulate(Qg, K, V, "static_calib", cfg, clip=cl)
-                mt, _ = evaluate(Qg, K, V, s)
-                e = mt["_lh"]["err"] / mt["_lh"]["sig"].clamp_min(1e-30)
-                acc[(ak, av)] = acc.get((ak, av), 0) + e
+    for ak in grid:
+        for av in grid:
+            cl = (torch.full((L, H), ak, device=K.device, dtype=K.dtype), torch.full((L, H), av, device=K.device, dtype=K.dtype))
+            s = simulate(Qg, K, V, "static_calib", cfg, clip=cl)
+            mt, _ = evaluate(Qg, K, V, s)
+            acc[(ak, av)] = mt["_lh"]["err"] / mt["_lh"]["sig"].clamp_min(1e-30)
+    return acc
+
+
+def calib_select(per_doc):
+    """Sum per-document errors in document order (bit-identical to the serial loop) and take the per-(layer, head)
+    argmin over the grid."""
+    acc = {}
+    for e in per_doc:
+        for k, v in e.items():
+            acc[k] = acc.get(k, 0) + v
     keys = list(acc)
     stack = torch.stack([acc[k] for k in keys])
     best = stack.argmin(0)
     aK = torch.tensor([k[0] for k in keys], device=stack.device, dtype=stack.dtype)[best]
     aV = torch.tensor([k[1] for k in keys], device=stack.device, dtype=stack.dtype)[best]
     return (aK, aV), {"aK": aK.tolist(), "aV": aV.tolist()}
+
+
+def static_calibration(fit_traces, cfg, grid=None, Wo=None):
+    """Static per-(layer, kv-head) range factors (aK, aV) from a fixed grid, fitted OFFLINE on fit documents only to
+    the head-local future-query output error with nearest-code runtime (procedure of akv/nodes.py
+    static_calibration, the control that beat AKV in K05). fit_traces: iterable of (Qg, K, V)."""
+    return calib_select([calib_errors(Qg, K, V, cfg, grid) for Qg, K, V in fit_traces])

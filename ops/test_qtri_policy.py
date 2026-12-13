@@ -86,14 +86,16 @@ def test_assets_required():
     assert qtri.pick_account(st, accs(), "gpu", job) is None
 
 
-def test_queue_timeout_moves_after_5():
+def test_queue_timeout_moves_after_3():
     st = qtri.load_state()
     a = accs()[0]
     st["jobs"]["j"] = {"owner": "u1", "slug": "j", "status": "QUEUED", "shape": "rtx", "pushed_at": 0, "track": "CDQ", "node": "E02", "kind": "gpu", "tries": 1}
-    for _ in range(5):
+    for i in range(3):
         st["jobs"]["j"]["status"] = "QUEUED"
         qtri.cancel_requeue(st, a, "j", "QUEUE-TIMEOUT")
-    assert st["jobs"]["j"]["avoid"] == ["u1"] and st["jobs"]["j"]["status"] == "TODO"
+        if i < 2:
+            assert st["jobs"]["j"]["sticky"] == "u1" and "avoid" not in st["jobs"]["j"]   # same account again
+    assert st["jobs"]["j"]["avoid"] == ["u1"] and st["jobs"]["j"]["status"] == "TODO" and "sticky" not in st["jobs"]["j"]
     STATUS["u1/j"] = "RUNNING"
     st["jobs"]["j"]["status"] = "QUEUED"
     qtri.cancel_requeue(st, a, "j", "QUEUE-TIMEOUT")             # never cancel a RUNNING kernel
@@ -106,6 +108,46 @@ def test_classify():
     assert qtri.classify("torch.OutOfMemoryError", "ERROR", False) == "OOM"
     assert qtri.classify("", "COMPLETE", True) == "DONE"
     assert qtri.classify("", "ERROR", False) == "INFRA_FAIL"
+
+
+def test_l4_first_sticky_and_kernel_meta():
+    st = qtri.load_state()
+    a = accs()
+    a[3]["l4"] = True                                            # k04 has L4x4
+    for x in a:
+        st["assets"][f"{x['user']}/qtri-asset-qwen-small"] = {"status": "COMPLETE"}
+    job = {"id": "csgc-a2-x", "track": "CSGC", "node": "A2_01", "kind": "gpu", "assets": ["qtri-asset-qwen-small"], "cfg": {}}
+    assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k04"          # L4x4 preferred
+    st["jobs"]["csgc-a2-x"] = {"sticky": "u2", "misses": {"u2": 1}}
+    assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k02"          # back to the same account after a miss
+    qtri.WORK = tempfile.mkdtemp()
+    for shape, ms, comp in [("l4", "NvidiaL4", ["gemma-4-developer-agent"]), ("rtx", "NvidiaRtxPro6000", ["generalist-gaming-agent"])]:
+        d = qtri.build_kernel(job, "u4", shape, "sha", st)
+        m = json.load(open(os.path.join(d, "kernel-metadata.json")))
+        assert m["machine_shape"] == ms and m["competition_sources"] == comp and m["enable_internet"] is False and m["enable_gpu"]
+        src = open(os.path.join(d, "script.py")).read()
+        assert f"SHAPE = {shape!r}" in src and "QTRI_NGPU" in src
+        compile(src, "script.py", "exec")
+
+
+def test_pushfail_moves_after_3():
+    st = qtri.load_state()
+    a = accs()
+    for x in a:
+        st["assets"][f"{x['user']}/qtri-asset-qwen-small"] = {"status": "COMPLETE"}
+    job = {"id": "pf", "track": "CSGC", "node": "A2_01", "kind": "gpu", "assets": ["qtri-asset-qwen-small"], "cfg": {}}
+    qtri.WORK = tempfile.mkdtemp()
+    old = qtri.FAKE_KG
+    qtri.FAKE_KG = lambda t, *args: (1, "500 server error") if args[:2] == ("kernels", "push") else fake(t, *args)
+    try:
+        for _ in range(3):
+            st["acc"].clear()                                     # skip the 2-min cool-down in the test
+            assert qtri.push_job(st, a, job, "sha") is False
+        assert st["jobs"]["pf"]["avoid"] == ["u1"]
+        st["acc"].clear()
+        assert qtri.pick_account(st, a, "gpu", job)["alias"] == "k02"
+    finally:
+        qtri.FAKE_KG = old
 
 
 if __name__ == "__main__":

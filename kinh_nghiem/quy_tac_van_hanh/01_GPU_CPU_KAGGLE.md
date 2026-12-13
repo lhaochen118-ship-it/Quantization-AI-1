@@ -5,6 +5,28 @@
 
 ## 0. Quy tắc hiện hành — mới nhất trước (tóm tắt có dẫn ID)
 
+**0.0 Tầng GPU và hàng đợi (lần 5, 13/12/2026, chủ dự án) — THAY THẾ các mục 0.1 về thời gian chờ và số lần chuyển tài khoản:**
+- Tài khoản có **L4 ×4** thì **ưu tiên dùng L4 ×4**. Metadata: `machine_shape: "NvidiaL4"` + `competition_sources: ["gemma-4-developer-agent"]` + `enable_internet: false` (tên `NvidiaL4X4` không tồn tại; HMM-OPS-01). Probe 13/12 11:5xZ: k14–k18 đã tham gia cuộc thi L4, k03–k13 chưa. Danh sách nằm trong `QTRI_L4` (`ops/start_qtri.sh`).
+- Code phải **tận dụng cả 4 GPU / 96 GB**:
+  - Mỗi GPU chạy một tiến trình độc lập (HMM-OPS-48).
+  - Phần chung chạy một lần (HMM-OPS-50); sau đó các worker nhận việc qua hàng đợi file `os.rename` theo LPT (HMM-OPS-49).
+  - Worker khởi động trước, để thời gian nạp model chồng lên phần chung.
+  - Mỗi worker có `OMP_NUM_THREADS = số CPU / số worker` (Q20) và `BS_CACHE` riêng.
+  - Kết quả được gộp theo đúng thứ tự chạy tuần tự. Test bắt buộc: chạy 1 worker và nhiều worker phải ra kết quả byte-identical.
+  - Đã áp dụng cho CSGC A2 (`csgc/a2.py`, tách cả bước static calibration theo tài liệu) và AKV K17 (`akv/nodes3.py::_doc_parallel`).
+- Tài khoản không có L4 ×4 thì dùng **RTX PRO 6000** (`NvidiaRtxPro6000` + `generalist-gaming-agent`).
+- **Hàng đợi:**
+  - QUEUED quá **20 phút (L4 ×4)** hoặc **40 phút (RTX)** thì huỷ (chỉ khi chắc chắn đang QUEUED) → kiểm tra code → đẩy lại **trên chính tài khoản đó** (`sticky`).
+  - Sau **3 lần** như vậy thì đổi sang tài khoản khác.
+  - **Đẩy lỗi 3 lần** trên một tài khoản thì đổi sang tài khoản khác. Lỗi "Maximum batch GPU session" không tính là một lần.
+- **Guard tầng trong kernel:** bootstrap kiểm `nvidia-smi`.
+  - L4 phải có đủ 4 GPU "L4"; RTX phải là "RTX PRO 6000".
+  - Sai tầng thì in `QTRI_NO_GPU wrong tier` và thoát mã 3 để job được xếp lại, không chạy chậm trên máy sai.
+  - Hai lần NO_GPU trên một tài khoản → tài khoản đó không được giao GPU trong 2 giờ.
+  - 13/12: k16 xin L4 nhưng bị Kaggle âm thầm cấp T4 ×2, và guard đã chặn đúng.
+- Trước khi chạy: test unit của track phải pass (release từ chối nếu fail), và test bootstrap sinh ra phải chạy được end-to-end trên CPU với `nvidia-smi` giả.
+- Kernel in `QTRI_GPU_UTIL gpuN:mean…%/peak…GB`, lấy mẫu `nvidia-smi` mỗi 30 s (HMM-OPS-57), để chứng minh cả 4 GPU đều làm việc.
+
 **0.1 Hàng đợi và vòng GPU (lần 4, 11/12/2026, chủ dự án):**
 - RTX PRO 6000: metadata `machine_shape: "NvidiaRtxPro6000"` + `competition_sources: ["generalist-gaming-agent"]` + `enable_internet: false` + `enable_gpu: true` (QL-A17, QL-A18, QL-A20, HMM-OPS-02/04). Sai tên shape → Kaggle âm thầm cấp T4/CPU: luôn kiểm `nvidia-smi` trong log (guard GPU là bước đầu của mọi kernel GPU).
 - Job nằm QUEUED quá **35 phút** → huỷ (**chỉ khi status xác nhận QUEUED**; không huỷ RUNNING hoặc trạng thái không rõ/429, QL-B10) → kiểm tra TOÀN BỘ code → sửa triệt để (cả file anh em, QL-A41) → release xanh → đẩy lại.
@@ -152,3 +174,4 @@ VÒNG L4   (L4 ×4, machine_shape NvidiaL4 + competition_sources ["gemma-4-devel
   - `rtx_only` (ví dụ model 8B: L4 24 GB làm đổi ctx của Fisher): chỉ lặp vòng RTX, vẫn kiểm tra code sau mỗi 5 lần.
 - **Lưu ý (QL-A30):** khi hàng đợi RTX nghẽn, từng đo được 10–32 phút từ lúc đẩy tới output đầu tiên. Huỷ ở phút 15 làm mất vị trí trong hàng. Chủ dự án đã chọn ngưỡng 15 phút; muốn đổi thì đặt biến môi trường `QLAB_QUEUE_TIMEOUT`.
 ```
+- **Lần 5 (13/12/2026, chủ dự án):** ưu tiên L4 ×4 (code tận dụng 4 GPU); chờ 20 phút (L4) / 40 phút (RTX); 3 lần hết hạn chờ hoặc 3 lần đẩy lỗi trên một tài khoản → đổi tài khoản; đẩy lại trên cùng tài khoản trước khi đủ 3 lần. Bỏ "Không dùng L4" của lần 4.

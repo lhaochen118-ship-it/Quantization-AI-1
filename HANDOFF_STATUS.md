@@ -1329,3 +1329,9 @@ REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3);
   - PREREG v1.1 bị bác, nên C-G1 = FAIL (v1). C-G2 = FAIL (coverage 0.13, false-safe khi dịch nguồn 0.085).
   - Chi tiết: `tracks/ccipq/REPORT_NEGATIVE.md`, `tracks/ccipq/state/audit_C1_01.md`.
 - Wave-1 cũ: K17_L chạy lại trên k06 sau khi hết hạn chờ ở k03; R04_O còn 2/3 job CPU.
+- **Quy tắc GPU lần 5 (chủ dự án, 13/12 ~11:50Z):**
+  - Tài khoản có L4 ×4 (k14–k18) được ưu tiên dùng L4 ×4; tài khoản còn lại dùng RTX.
+  - Hết hạn chờ: 20 phút với L4, 40 phút với RTX. Hết hạn thì đẩy lại trên cùng tài khoản; sau 3 lần hết hạn hoặc 3 lần đẩy lỗi thì đổi tài khoản.
+  - Code CSGC A2 và AKV K17 chạy song song trên mọi GPU. Kết quả 1 worker và nhiều worker byte-identical (có test).
+  - Chi tiết: `kinh_nghiem/quy_tac_van_hanh/01_GPU_CPU_KAGGLE.md` §0.0.
+  - 12:03Z: đã huỷ A2-01 (k06 RTX) và K17_L (k14 RTX) để đẩy lại lên L4 ×4. Lúc 12:05Z: A2-01 → k14, K17_L → k18. k16 bị cấp nhầm T4 ×2 và guard đã chặn.

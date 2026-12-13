@@ -341,3 +341,7 @@
 ### NEW-20261213-Q20 — Nhiều agent chạy CPU song song trong cùng container, BLAS đa luồng tranh nhau → chậm ~100×
 - **Nguồn:** 13/12, nhánh V0.4 B (FQGQ) và C (CCIPQ) chạy job CPU cùng lúc trên container chung; nhánh C báo đặt OMP/OPENBLAS/MKL threads = 1 làm job nhanh ~100×.
 - **Quy tắc:** khi ≥2 tiến trình nặng CPU chạy chung máy (agent song song, local fallback), đặt `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1` (hoặc chia số luồng theo số tiến trình) trước khi chạy. Kaggle CPU kernel 1 job/kernel thì giữ mặc định.
+
+### NEW-20261213-Q21 — Tài khoản "đã tham gia" cuộc thi L4 vẫn bị Kaggle âm thầm cấp T4 ×2
+- **Nguồn:** 13/12 12:04Z, K17_L đẩy lên k16 với `NvidiaL4` + `gemma-4-developer-agent` (k16 có `userHasEntered=True`); `nvidia-smi` trong kernel: 2× Tesla T4. Guard mới in `QTRI_NO_GPU wrong tier l4`, thoát mã 3 sau 40 s; job được xếp lại sang k18. Trùng hiện tượng QL-A19 (acc29/acc16 cũ).
+- **Quy tắc:** `userHasEntered` chưa đủ để coi là có L4 ×4; chỉ `nvidia-smi` trong kernel là bằng chứng. Guard tầng (đủ 4 GPU tên chứa "L4") bắt buộc với mọi kernel L4; hai lần sai tầng trên một tài khoản → không giao GPU 2 h; nếu một tài khoản lặp lại nhiều lần, gỡ khỏi `QTRI_L4` (nó vẫn dùng RTX).

@@ -180,3 +180,23 @@ def test_lambda_regularises_solver_and_propagates():
     assert "akv-k04-q-b2" not in J and J["akv-k04-q-b2-r1"]["cfg"]["rescue_lams"] == [0.01, 0.1]
     for jid in ("akv-k05-q-b2", "akv-k06-q-mech", "akv-k07-q-2k", "akv-k09r-q-s17", "akv-k14-q-b2"):
         assert J[jid]["cfg"]["lam"] == 0.1 and "K04_Q.lam" in J[jid]["needs"]
+
+
+def test_k17_multiworker_identical(tmp_path):
+    """owner 2026-12-13 (L4x4): documents spread over workers give a byte-identical k17 jsonl."""
+    import subprocess
+    import sys
+    code = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    got = {}
+    for w in (1, 3):
+        out = tmp_path / f"w{w}"
+        out.mkdir()
+        cfg = {"node": "K17_L", "job_id": "x", "model": "M2", "bits": 2, "m": 8, "smoke": True, "n_dev": 12, "n_synth": 2,
+               "out": str(out), "workers": w}
+        env = dict(os.environ, BS_CACHE=str(tmp_path / f"bs{w}.json"), OMP_NUM_THREADS="1")
+        r = subprocess.run([sys.executable, "run.py", json.dumps(cfg)], cwd=code, env=env, capture_output=True, text=True,
+                           timeout=900)
+        assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+        assert not (out / "_par").exists() and json.load(open(out / "meta.json"))["timings"]["workers"] == w
+        got[w] = open(out / "k17_b2.jsonl").read()
+    assert got[1] == got[3] and got[1]

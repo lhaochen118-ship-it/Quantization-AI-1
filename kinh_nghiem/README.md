@@ -11,7 +11,7 @@ Toàn bộ **kinh nghiệm vận hành** (Kaggle CPU/GPU, tài khoản/slot/quot
 
 | Thư mục / file | Nội dung | Số file |
 |---|---|---:|
-| [`experience_faults/`](experience_faults/README.md) | 239 lỗi đã mắc (9 file chủ đề), bản gộp mọi nhánh | 10 |
+| [`experience_faults/`](experience_faults/README.md) | 240 lỗi đã mắc (9 file chủ đề), bản gộp mọi nhánh | 10 |
 | [`experience_good/`](experience_good/README.md) | 202 cách làm hay (9 file chủ đề), bản gộp mọi nhánh | 10 |
 | [`quy_tac_van_hanh/01_GPU_CPU_KAGGLE.md`](quy_tac_van_hanh/01_GPU_CPU_KAGGLE.md) | Quy tắc vận hành Kaggle: **mục 0 = quy tắc hiện hành mới nhất**, mục 1–7 nguyên văn bản cuối, mục 8 lịch sử cập nhật | 1 |
 | [`quy_tac_toi_uu/`](quy_tac_toi_uu/README.md) | T1–T10 (token, code, giờ máy, slot, thời gian chủ dự án) + CHECKLIST, kèm lịch sử | 2 |

@@ -4,12 +4,14 @@
 Scientific readiness = handoff_v3.1/scheduler_reference.py + priority_scheduler.py (unchanged, imported).
 Resource dispatch = this file. Rules implemented (kinh_nghiem/quy_tac_van_hanh/01_GPU_CPU_KAGGLE.md + experience IDs):
   * tokens ONLY from env QTRI_ACC (space separated, owner's order); never written anywhere; repo copies use aliases kNN
-  * RTX PRO 6000 only for GPU: machine_shape NvidiaRtxPro6000 + competition grant, internet OFF (QL-A17/A18/A20)
+  * GPU tiers (owner 2026-12-13): accounts with L4x4 (QTRI_L4) -> NvidiaL4 + gemma-4-developer-agent grant (4x L4, 96 GB),
+    others -> RTX PRO 6000 (NvidiaRtxPro6000 + generalist-gaming-agent); internet OFF; bootstrap verifies the tier (QL-A17/A18/A20)
   * 2 GPU + 5 CPU sessions per account, fill one account before the next (T6/T7); push as soon as a slot frees
   * >= 1.6 s between Kaggle API calls, 429 -> 90 s pause, never treated as job failure (QL-A49, QL-B10, HMM-OPS-13)
-  * QUEUED > 35 min -> cancel only when status surely QUEUED, full code check, re-push; 5 misses on one account ->
-    move job to another account (rule update 4, QL-A56/A57); "Maximum batch GPU session" -> cool account 5 min, not a try
-  * NO_GPU twice on one account -> that account gets no RTX for 2 h (QL-A51)
+  * QUEUED > 20 min (L4x4) / 40 min (RTX) -> cancel only when status surely QUEUED, full code check, re-push on the SAME
+    account; 3 such misses or 3 failed pushes on one account -> move job to another account (owner 2026-12-13);
+    "Maximum batch GPU session" -> cool account 5 min, not a try
+  * NO_GPU / wrong tier twice on one account -> that account gets no GPU for 2 h (QL-A51)
   * failure classes: INFRA (re-push once), CODE (hold node + siblings until code changes, QL-A58), OOM (hold)
   * offline assets per account (private asset kernels, HMM-OPS-18); jobs only go to accounts whose assets are COMPLETE;
     missing assets are pushed automatically (QL-A54, QR-A03)
@@ -31,7 +33,12 @@ NODE_STATE = os.path.join(ROOT, "ops", "state", "nodes.json")
 EVLOG_REPO = os.path.join(ROOT, "ops", "state", "events_anon.log")
 GAP = float(os.environ.get("QTRI_API_GAP", "1.6"))
 MAXG, MAXC = 2, 5
-RTX_QUEUE_TIMEOUT = int(os.environ.get("QTRI_RTX_QUEUE_TIMEOUT", "3600"))     # 60 min (owner 2026-12-12; was 35)
+RTX_QUEUE_TIMEOUT = int(os.environ.get("QTRI_RTX_QUEUE_TIMEOUT", "2400"))     # 40 min (owner 2026-12-13; was 60)
+L4_QUEUE_TIMEOUT = int(os.environ.get("QTRI_L4_QUEUE_TIMEOUT", "1200"))       # 20 min (owner 2026-12-13)
+MISS_MOVE, PUSHFAIL_MOVE = 3, 3        # owner 2026-12-13: 3 queue-timeouts or 3 push failures on one account -> other account
+GPU_SHAPES = ("rtx", "t4", "l4")
+TIERS = {"l4": ("NvidiaL4", ["gemma-4-developer-agent"]), "rtx": ("NvidiaRtxPro6000", ["generalist-gaming-agent"]),
+         "t4": ("NvidiaTeslaT4", [])}  # HMM-OPS-01: one table for shape + grant ("NvidiaL4X4" does not exist)
 CPU_QUEUE_TIMEOUT = int(os.environ.get("QTRI_CPU_QUEUE_TIMEOUT", "2100"))
 POLL_S = int(os.environ.get("QTRI_POLL_S", "30"))
 ATTN_WINDOW = int(os.environ.get("QTRI_ATTN_WINDOW", "1200"))
@@ -144,6 +151,7 @@ def accounts():
     os.makedirs(WORK, exist_ok=True)
     cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
     no_rtx = set(os.environ.get("QTRI_NO_RTX", "").split())          # aliases without competition acceptance
+    l4 = set(os.environ.get("QTRI_L4", "").split())                   # aliases entered in the L4x4 competition (probe 2026-12-13)
     t4_only = set(os.environ.get("QTRI_T4_ONLY", "").split())        # aliases that only get T4 x2 (owner info)
     retired = set(os.environ.get("QTRI_RETIRE", "").split())         # polled, never given new jobs (QL-A50)
     accs = []
@@ -155,7 +163,7 @@ def accounts():
             cache[key] = m.group(1) if m else None
         alias = f"k{i + 1:02d}"
         accs.append({"alias": alias, "user": cache[key], "token": t, "rtx": alias not in no_rtx and alias not in t4_only,
-                     "t4": alias in t4_only, "retired": alias in retired})
+                     "t4": alias in t4_only, "l4": alias in l4, "retired": alias in retired})
         _ALIAS[cache[key]] = alias
     json.dump(cache, open(cache_f, "w"))
     bad = [a["alias"] for a in accs if not a["user"]]
@@ -291,15 +299,20 @@ def bundle(tr):
 BOOT = r'''# qtri bootstrap (auto-generated) job __JID__ code __SHA__
 import os, sys, json, base64, io, tarfile, subprocess, time
 print("QTRI_START", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), flush=True)
-if __GPU__:
+SHAPE = __SHAPE__
+ngpu = 0
+if SHAPE in ("rtx", "t4", "l4"):
     try:
         r = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"], capture_output=True, text=True, timeout=60)
         gpu = r.stdout.strip() if r.returncode == 0 else ""
     except Exception:
         gpu = ""
-    print("QTRI_GPU", gpu, flush=True)
-    if not gpu:
-        print("QTRI_NO_GPU", flush=True); sys.exit(3)
+    names = [g for g in gpu.splitlines() if g.strip()]
+    ngpu = len(names)
+    print("QTRI_GPU", ngpu, "|".join(names), flush=True)
+    want = {"l4": ("L4", 4), "rtx": ("RTX PRO 6000", 1), "t4": ("T4", 1)}[SHAPE]
+    if ngpu < want[1] or not all(want[0] in g for g in names):      # silent downgrade (QL-A17) -> requeue, never run slow
+        print("QTRI_NO_GPU wrong tier", SHAPE, flush=True); sys.exit(3)
 src = "/kaggle/working/src"
 os.makedirs(src, exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
@@ -307,8 +320,22 @@ cfg = json.loads(__CFG__)
 cfg["out"] = "/kaggle/working/out"; cfg["job_id"] = __JID_R__
 os.makedirs(cfg["out"], exist_ok=True)
 env = dict(os.environ, PYTHONPATH=os.pathsep.join([os.path.join(src, "tracks/shared"), os.path.join(src, __CODE__)]),
-           QTRI_CODE_SHA=__SHA_R__, PYTHONUNBUFFERED="1")
+           QTRI_CODE_SHA=__SHA_R__, PYTHONUNBUFFERED="1", QTRI_NGPU=str(ngpu), QTRI_SHAPE=SHAPE)
+mon = None
+if ngpu:                                              # GPU utilisation every 30 s (HMM-OPS-57): proves all GPUs work
+    mon = subprocess.Popen(["nvidia-smi", "--query-gpu=index,utilization.gpu,memory.used", "--format=csv,noheader,nounits",
+                            "-l", "30"], stdout=open("/kaggle/working/gpu_util.csv", "w"), stderr=subprocess.DEVNULL)
 rc = subprocess.call([sys.executable, os.path.join(src, __CODE__, "run.py"), json.dumps(cfg)], env=env, cwd=os.path.join(src, __CODE__))
+if mon is not None:
+    mon.kill()
+    try:
+        agg = {}
+        for ln in open("/kaggle/working/gpu_util.csv"):
+            i, u, m = [x.strip() for x in ln.split(",")]
+            a = agg.setdefault(i, [0, 0.0, 0.0]); a[0] += 1; a[1] += float(u); a[2] = max(a[2], float(m))
+        print("QTRI_GPU_UTIL", " ".join(f"gpu{i}:mean{a[1] / a[0]:.0f}%/peak{a[2] / 1024:.1f}GB" for i, a in sorted(agg.items())), flush=True)
+    except Exception as e:
+        print("QTRI_GPU_UTIL n/a", e, flush=True)
 print("QTRI_EXIT", rc, flush=True)
 import shutil; shutil.rmtree(src, ignore_errors=True)
 sys.exit(rc)
@@ -319,7 +346,7 @@ def build_kernel(job, owner, shape, code_sha, st):
     d = os.path.join(WORK, "kernels", job["id"])
     os.makedirs(d, exist_ok=True)
     code = f"tracks/{TRACKS[job['track']]}/code"
-    src = BOOT.replace("__JID__", job["id"]).replace("__SHA__", code_sha).replace("__GPU__", repr(shape in ("rtx", "t4"))) \
+    src = BOOT.replace("__JID__", job["id"]).replace("__SHA__", code_sha).replace("__SHAPE__", repr(shape)) \
         .replace("__CFG__", repr(json.dumps(job["cfg"]))).replace("__JID_R__", repr(job["id"])) \
         .replace("__CODE__", repr(code)).replace("__SHA_R__", repr(code_sha))
     src = "BUNDLE = " + repr(bundle(job["track"])) + "\n" + src
@@ -328,13 +355,11 @@ def build_kernel(job, owner, shape, code_sha, st):
     ks = [f"{owner}/{a}" for a in job.get("assets", [])]
     ks += [f"{owner}/{st['jobs'][p]['slug']}" for p in job.get("inputs_from", []) if p in st["jobs"]]
     meta = {"id": f"{owner}/{slug(job['id'])}", "title": slug(job["id"]), "code_file": "script.py", "language": "python",
-            "kernel_type": "script", "is_private": True, "enable_gpu": shape in ("rtx", "t4"), "enable_tpu": False,
-            "enable_internet": shape != "rtx", "dataset_sources": [], "kernel_sources": ks, "model_sources": [],
-            "competition_sources": ["generalist-gaming-agent"] if shape == "rtx" else []}
-    if shape == "rtx":
-        meta["machine_shape"] = "NvidiaRtxPro6000"
-    elif shape == "t4":
-        meta["machine_shape"] = "NvidiaTeslaT4"
+            "kernel_type": "script", "is_private": True, "enable_gpu": shape in GPU_SHAPES, "enable_tpu": False,
+            "enable_internet": shape not in ("rtx", "l4"), "dataset_sources": [], "kernel_sources": ks, "model_sources": [],
+            "competition_sources": TIERS[shape][1] if shape in TIERS else []}
+    if shape in TIERS:
+        meta["machine_shape"] = TIERS[shape][0]
     json.dump(meta, open(os.path.join(d, "kernel-metadata.json"), "w"), indent=1)
     return d
 
@@ -370,7 +395,7 @@ def kstatus(a, ref):
 def refresh_assets(st, accs, wanted):
     """Poll unfinished asset kernels; push wanted-but-missing ones (CPU slot permitting)."""
     for a in accs:
-        if a["retired"] or not (a["rtx"] or a.get("t4")):
+        if a["retired"] or not (a["rtx"] or a.get("t4") or a.get("l4")):
             continue
         for name in sorted(wanted):
             key = f"{a['user']}/{name}"
@@ -404,7 +429,7 @@ def cpu_used(st, a):
 
 
 def gpu_used(st, a):
-    return sum(1 for s in st["jobs"].values() if s.get("owner") == a["user"] and s.get("shape") in ("rtx", "t4")
+    return sum(1 for s in st["jobs"].values() if s.get("owner") == a["user"] and s.get("shape") in GPU_SHAPES
                and s["status"] in ("PUSHED", "QUEUED", "RUNNING"))
 
 
@@ -469,7 +494,7 @@ def pick_account(st, accs, kind, job):
     cands = [a for a in accs if not a["retired"] and (pinned is None or a["user"] == pinned)]
     if kind == "gpu":
         t4 = [a for a in cands if a.get("t4")] if job.get("t4_ok") and not job.get("no_t4") else []
-        cands = t4 + [a for a in cands if a["rtx"] and st["acc"].get(a["user"], {}).get("rtx_cool_until", 0) < now()]
+        cands = t4 + [a for a in cands if (a["rtx"] or a.get("l4")) and st["acc"].get(a["user"], {}).get("rtx_cool_until", 0) < now()]
     if len(avoid) < len(cands):            # only go back to avoided accounts when all are avoided (rule update 4)
         cands = [a for a in cands if a["user"] not in avoid]
     miss = js.get("misses", {})
@@ -479,7 +504,10 @@ def pick_account(st, accs, kind, job):
         for s in st["jobs"].values():
             if s.get("owner") and now() - s.get("pushed_at", 0) < 43200:
                 recent[s["owner"]] = recent.get(s["owner"], 0) + 1
-        cands = sorted(cands, key=lambda a: (miss.get(a["user"], 0), gpu_used(st, a), recent.get(a["user"], 0)))
+        # owner 2026-12-13: L4x4 accounts first; a job that timed out goes back to the same account (sticky) until 3 misses
+        sticky = js.get("sticky")
+        cands = sorted(cands, key=lambda a: (a["user"] != sticky, not a.get("l4"), miss.get(a["user"], 0),
+                                             gpu_used(st, a), recent.get(a["user"], 0)))
     else:
         cands = sorted(cands, key=lambda a: miss.get(a["user"], 0))
     for a in cands:
@@ -500,7 +528,7 @@ def push_job(st, accs, job, code_sha):
     a = pick_account(st, accs, kind, job)
     if a is None:
         return False
-    shape = ("t4" if a.get("t4") else "rtx") if kind == "gpu" else "cpu"
+    shape = ("t4" if a.get("t4") else "l4" if a.get("l4") else "rtx") if kind == "gpu" else "cpu"
     d = build_kernel(job, a["user"], shape, code_sha, st)
     rc, out = kg(a["token"], "kernels", "push", "-p", d, timeout=900)
     s = st["jobs"].setdefault(job["id"], {"track": job["track"], "node": job["node"], "kind": kind, "tries": 0, "misses": {}, "status": "TODO"})
@@ -511,12 +539,18 @@ def push_job(st, accs, job, code_sha):
         if "Maximum" in out and "session" in out:
             acc["cool_until"] = now() + 300                 # slot drift (QL-A59): not a try
         elif "accept this competition" in out:
-            a["rtx"] = False
-            attn(st, f"rules-{a['alias']}", f"{a['alias']} has not accepted competition rules: RTX disabled for this account")
+            a["l4" if shape == "l4" else "rtx"] = False
+            attn(st, f"rules-{a['alias']}", f"{a['alias']} has not accepted competition rules: {shape} disabled for this account")
         else:
             acc["cool_until"] = now() + 120
             s["pushfails"] = s.get("pushfails", 0) + 1
-            if s["pushfails"] >= 5:
+            pf = s.setdefault("pushfails_acc", {})
+            pf[a["user"]] = pf.get(a["user"], 0) + 1
+            if pf[a["user"]] >= PUSHFAIL_MOVE:             # owner 2026-12-13: 3 failed pushes -> other account
+                s.setdefault("avoid", []).append(a["user"])
+                s.pop("sticky", None)
+                ev(f"MOVE-ACC {job['id']} away from {a['alias']} after {PUSHFAIL_MOVE} push failures")
+            if s["pushfails"] >= 3 * PUSHFAIL_MOVE:
                 s["status"] = "NEEDS_FIX"
                 attn(st, f"pushfail-{job['id']}", msg)
         return False
@@ -567,7 +601,7 @@ def poll_job(st, accs, jid, job):
             s["started_at"] = t
             ev(f"RUNNING {jid} on {a['alias']} (queued {int((t - s['pushed_at']) / 60)} min)")
         s["status"] = stt
-        limit = RTX_QUEUE_TIMEOUT if s["shape"] in ("rtx", "t4") else CPU_QUEUE_TIMEOUT
+        limit = L4_QUEUE_TIMEOUT if s["shape"] == "l4" else RTX_QUEUE_TIMEOUT if s["shape"] in GPU_SHAPES else CPU_QUEUE_TIMEOUT
         if stt == "QUEUED" and t - s["pushed_at"] > limit:
             cancel_requeue(st, a, jid, "QUEUE-TIMEOUT")
         if stt == "RUNNING" and s.get("est_h") and t - s["started_at"] > max(2 * s["est_h"], s["est_h"] + 2) * 3600:
@@ -586,9 +620,12 @@ def cancel_requeue(st, a, jid, why):
     rc, out = kg(a["token"], "kernels", "delete", f"{s['owner']}/{s['slug']}", "-y")
     m = s.setdefault("misses", {})
     m[a["user"]] = m.get(a["user"], 0) + 1
-    if m[a["user"]] >= 5:
+    if m[a["user"]] >= MISS_MOVE:
         s.setdefault("avoid", []).append(a["user"])
-        ev(f"MOVE-ACC {jid} away from {a['alias']} after 5 misses")
+        ev(f"MOVE-ACC {jid} away from {a['alias']} after {MISS_MOVE} misses")
+        s.pop("sticky", None)
+    else:
+        s["sticky"] = a["user"]                           # owner 2026-12-13: re-push on the SAME account until 3 misses
     s["status"] = "TODO"
     s["needs_codecheck"] = True
     ev(f"{why} {jid} on {a['alias']} cancelled (rc={rc}); miss {m[a['user']]} on this account")
@@ -643,7 +680,7 @@ def download(st, a, jid, job, stt):
         acc["no_gpu"] = acc.get("no_gpu", 0) + 1
         if acc["no_gpu"] >= 2:
             acc["rtx_cool_until"] = now() + 7200
-            ev(f"TIER-COOL {a['alias']}: NO_GPU twice -> no RTX for 2 h")
+            ev(f"TIER-COOL {a['alias']}: NO_GPU/wrong tier twice -> no GPU for 2 h")
             attn(st, f"nogpu-{a['alias']}", f"{a['alias']} got a machine without GPU twice on RTX (verify/accept competition rules?)")
         s["status"] = "TODO"
     elif c == "INFRA_FAIL" and s.get("infra", 0) < 1:
@@ -862,7 +899,7 @@ def main():
                 st["attn"].pop(f"code-{jid}", None)
         save_state(st)
         return
-    ev(f"START accounts={len(accs)} rtx={sum(a['rtx'] for a in accs)} t4={sum(bool(a.get('t4')) for a in accs)} pid={os.getpid()}")
+    ev(f"START accounts={len(accs)} l4={sum(bool(a.get('l4')) for a in accs)} rtx={sum(a['rtx'] for a in accs)} t4={sum(bool(a.get('t4')) for a in accs)} pid={os.getpid()}")
     last_sync = 0
     while True:
         n_done_before = sum(1 for s in st["jobs"].values() if s["status"] == "DONE")

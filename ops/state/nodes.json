@@ -546,6 +546,7 @@
    "status": "PASS"
   },
   "A2_01": {
+   "active": true,
    "status": "PENDING"
   },
   "A3_01": {

@@ -444,30 +444,36 @@ def run_c2_01(cfg, out):
         items, aud = bench.build(bench.load_cf(cf_path))
         write_json(os.path.join(out, "bench_audit.json"), aud)
         assert aud["total_overlap"] == 0 and aud["calib_name_in_heldout_prompt"] == 0
+    # pair groups: P<->X counterfactual pairs span two strata (PREREG v1.1); C and M pairs are within-stratum
+    GRP = {"P": "PX", "X": "PX", "C": "C", "M": "M"}
     pairs = {}
     for it in items:
-        pairs.setdefault((it["split"], it["stratum"]), {}).setdefault(it["pair_id"], []).append(it)
-    need = {"calib": n_cal // 2, "eval": int(cfg.get("n_eval_pairs", N_EVAL_PAIRS))}
+        pairs.setdefault((it["split"], GRP[it["stratum"]]), {}).setdefault(it["pair_id"], []).append(it)
+    n_ev = int(cfg.get("n_eval_pairs", N_EVAL_PAIRS))
+    need = {("calib", "PX"): n_cal, ("calib", "C"): n_cal // 2, ("calib", "M"): n_cal // 2,
+            ("eval", "PX"): 2 * n_ev, ("eval", "C"): n_ev, ("eval", "M"): n_ev}   # = n_cal / 64 prompts per stratum
     pools = {}
-    for split in ("calib", "eval"):
-        for st in bench.STRATA:
-            pids = sorted(pairs.get((split, st), {}), key=lambda p: sha16(f"{SEED}:{split}:{p}"))
-            chosen, i = [], 0
-            while len(chosen) < need[split] and i < len(pids):
-                chunk = pids[i:i + 4 * need[split]]
-                i += len(chunk)
-                its = [x for p in chunk for x in sorted(pairs[(split, st)][p], key=lambda z: z["member"])]
-                S, _ = R.score(its, "ccipq-q05-score")
-                ok = {}
-                for x, srow in zip(its, S):
-                    ok.setdefault(x["pair_id"], []).append(int(np.argmax(srow)) == x["y"])
-                elig = [p for p in chunk if (all(ok[p]) and len(ok[p]) == 2) or smoke]   # smoke: random model
-                chosen += elig[:need[split] - len(chosen)]
-            pools[(split, st)] = chosen
-            append_jsonl(os.path.join(out, "pools.jsonl"), {"split": split, "stratum": st, "n_pairs": len(chosen),
-                                                            "scanned_pairs": i, "pair_ids_sha": sha16("|".join(chosen))})
-    cal = [x for st in bench.STRATA for p in pools[("calib", st)] for x in pairs[("calib", st)][p]]
-    ev = [x for st in bench.STRATA for p in pools[("eval", st)] for x in pairs[("eval", st)][p]]
+    for (split, grp), k_need in sorted(need.items()):
+        pids = sorted(pairs.get((split, grp), {}), key=lambda p: sha16(f"{SEED}:{split}:{p}"))
+        chosen, i = [], 0
+        while len(chosen) < k_need and i < len(pids):
+            chunk = pids[i:i + 4 * k_need]
+            i += len(chunk)
+            its = [x for p in chunk for x in sorted(pairs[(split, grp)][p], key=lambda z: z["member"])]
+            S, _ = R.score(its, "ccipq-q05-score")
+            ok = {}
+            for x, srow in zip(its, S):
+                ok.setdefault(x["pair_id"], []).append(int(np.argmax(srow)) == x["y"])
+            elig = [p for p in chunk if (all(ok[p]) and len(ok[p]) == 2) or smoke]   # smoke: random model
+            chosen += elig[:k_need - len(chosen)]
+        pools[(split, grp)] = chosen
+        append_jsonl(os.path.join(out, "pools.jsonl"), {"split": split, "group": grp, "n_pairs": len(chosen),
+                                                        "needed": k_need, "scanned_pairs": i,
+                                                        "pair_ids_sha": sha16("|".join(chosen))})
+        if len(chosen) < k_need and not smoke:
+            lmio.fail(f"BLOCKED: only {len(chosen)}/{k_need} eligible pairs for {split}:{grp}")
+    cal = [x for g in ("PX", "C", "M") for p in pools[("calib", g)] for x in pairs[("calib", g)][p]]
+    ev = [x for g in ("PX", "C", "M") for p in pools[("eval", g)] for x in pairs[("eval", g)][p]]
     assert not ({x["pair_id"] for x in cal} & {x["pair_id"] for x in ev})
     ycal = np.array([x["y"] for x in cal])
     scal = np.array([x["stratum"] for x in cal])

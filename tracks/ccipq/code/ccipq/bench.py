@@ -50,11 +50,15 @@ FIRST_NAMES = ["Anna", "Boris", "Carla", "Dmitri", "Elena", "Felix", "Greta", "H
                "Nora", "Oskar", "Petra", "Rafael", "Sonja", "Tobias", "Ursula", "Vera", "Walter", "Xenia", "Yara",
                "Zoran", "Agnes", "Bruno", "Celia", "Dario", "Edith", "Fabian", "Gloria", "Hector", "Ilse", "Joel",
                "Karin", "Lukas"]
-M2_MENTOR = ["{a}'s mentor is {b}.", "{a} was trained by {b}."]
-M2_LIVES = ["{b} lives in the city of {c}.", "{b} has a home in the city of {c}."]
-M2_REGION = ["The city of {c} is in the region of {d}.", "{c} lies in the region of {d}."]
-M2_Q2 = ["{a}'s mentor lives in the city of", "The mentor of {a} lives in the city of"]
-M2_Q3 = ["{a}'s mentor lives in a city in the region of", "The mentor of {a} lives in a city in the region of"]
+M2_MENTOR = ["{a}'s mentor is {b}.", "{a} was trained by {b}.", "The mentor of {a} is {b}.", "{a} learned from {b}."]
+M2_LIVES = ["{b} lives in the city of {c}.", "{b} has a home in the city of {c}.", "{b} resides in the city of {c}.",
+            "{b} is a resident of the city of {c}."]
+M2_REGION = ["The city of {c} is in the region of {d}.", "{c} lies in the region of {d}.",
+             "The city of {c} belongs to the region of {d}.", "{c} is located in the region of {d}."]
+M2_Q2 = ["{a}'s mentor lives in the city of", "The person who trained {a} lives in the city of",
+         "The mentor of {a} resides in the city of", "The teacher of {a} lives in the city of"]
+M2_Q3 = ["{a}'s mentor lives in a city in the region of", "The person who trained {a} lives in a city in the region of",
+         "The mentor of {a} resides in a city in the region of", "The teacher of {a} lives in a city in the region of"]
 
 SYL = ["ka", "lo", "mir", "ven", "tal", "dra", "quo", "sel", "brin", "zor", "fen", "ula", "rik", "mon", "vas", "eth",
        "pra", "gul", "nis", "thar", "ober", "yen", "cal", "dun", "ix", "wel", "sar", "plo", "jem", "hav"]
@@ -246,8 +250,8 @@ def person_split():
 
 
 def build_m_v11(split, n, names, ws):
-    """Ordered 2/3-hop chains, one distractor chain; template variant ids reuse the 'hop' split (2 variants used
-    per relation: ids mod 2), persons from the split's first-name pool, places coined per split."""
+    """Ordered 2/3-hop chains, one distractor chain; phrasing ids follow the 'hop' template split (4 variants:
+    calib 2 / dev 1 / eval 1), persons from the split's first-name pool, places coined per split."""
     pool = sorted(k for k, v in person_split().items() if v == split)
     hop_ids = _ids(ws["hop"], split)
     ctx_ids = _ids(ws["ctx"], split)
@@ -259,7 +263,7 @@ def build_m_v11(split, n, names, ws):
         used = set()
         cit = [names.take(split, f"city_s:{split}", "m11", i, k, avoid=used) for k in range(4)]
         reg = [names.take(split, f"region_s:{split}", "m11", i, k, avoid=used) for k in range(4)]
-        tv = hop_ids[int(r.integers(len(hop_ids)))] % 2
+        tv = hop_ids[int(r.integers(len(hop_ids)))]      # 4 phrasings per relation, split-disjoint ids
         cw = ctx_ids[int(r.integers(len(ctx_ids)))]
         target_first = bool(r.random() < 0.5)
         pid = f"M11:{split}:{i}"

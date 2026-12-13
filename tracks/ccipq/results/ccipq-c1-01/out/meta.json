@@ -1,0 +1,45 @@
+{
+ "status": "DONE",
+ "node": "C1-01",
+ "job_id": "ccipq-c1-01",
+ "cfg": {
+  "node": "C1-01",
+  "job_id": "ccipq-c1-01",
+  "workers": 3,
+  "lam": {
+   "onehot": 0.01,
+   "ord": 0.001,
+   "pair": 0.01
+  },
+  "out": "/home/user/Quantization-AI-1/tracks/ccipq/results/ccipq-c1-01/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "worlds_s": 1243.6,
+  "total_s": 1243.6
+ },
+ "wall_s": 1245.0,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "cells.jsonl": "21f5e168872f56890abbaa7ee3a5694157ff0eab7ee6828a1da3162000151542",
+  "decisions.jsonl": "a16abc330140a2760859f8e09ef5a9dc891e626b39457d9148f94016109dd4ea",
+  "null.jsonl": "0e48a0bbc64d79a315e04aef368bc1df5b1b8cc28110eb4ef7b00bbbb1734f44",
+  "template_shift.jsonl": "24705f251bbd4197f79d094f5ed2a0705961356500afcc609030ae4eb8067d2c",
+  "worlds.jsonl": "345dcf833fb06ee51e696557313277e639a17ac055297af5d9b7b82c552ed2d4"
+ },
+ "code_sha": null,
+ "utc": "2026-12-13T07:27:20Z",
+ "lam": {
+  "onehot": 0.01,
+  "ord": 0.001,
+  "pair": 0.01
+ }
+}

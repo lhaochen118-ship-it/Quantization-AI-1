@@ -173,3 +173,9 @@ QTRI_PROGRESS heldout 33/36 1186
 [c1] world 9034 n=2048 44s
 [c1] world 9033 done 67s
 QTRI_PROGRESS heldout 34/36 1219
+[c1] world 9034 done 69s
+QTRI_PROGRESS heldout 35/36 1225
+[c1] world 9035 n=2048 41s
+[c1] world 9035 done 56s
+QTRI_PROGRESS heldout 36/36 1243
+QTRI_DONE C1-01 1243.6s

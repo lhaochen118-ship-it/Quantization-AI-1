@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:00<03:33,  1.35it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 423.86it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 324.23it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (2518423 > 131072). Running this sequence through the model will result in indexing errors

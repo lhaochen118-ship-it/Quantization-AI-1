@@ -28,14 +28,15 @@ def _items():
     r = random.Random(0)
     items = []
     for split in ("calib", "eval"):
-        for st in ("P", "C", "X", "M"):
-            for p in range(6):
+        for grp in ("PX", "C", "M"):
+            for p in range(12):
                 cands = [f"w{r.randrange(300)}" for _ in range(4)]
                 for member in (0, 1):
+                    st = grp[member] if grp == "PX" else grp
                     prompt = " ".join(f"w{r.randrange(300)}" for _ in range(12)) + " is"
-                    items.append({"id": f"{split}{st}{p}:{member}", "pair_id": f"{split}{st}{p}", "stratum": st,
+                    items.append({"id": f"{split}{grp}{p}:{member}", "pair_id": f"{split}{grp}{p}", "stratum": st,
                                   "split": split, "member": member, "prompt": prompt, "cands": cands,
-                                  "y": member, "prompt_sha": f"{split}{st}{p}{member}"})
+                                  "y": member, "prompt_sha": f"{split}{grp}{p}{member}"})
     return items
 
 

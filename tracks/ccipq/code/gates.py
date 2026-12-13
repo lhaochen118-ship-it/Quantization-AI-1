@@ -181,13 +181,22 @@ def g_c1_01(dirs):
                         "n128": false_safe([r for r in main if r["n"] == 128])[0]}
     checks["false_safe"] = fs_main <= th["false_safe_max"] and fs_shift <= th["false_safe_max"]
     # bias / variance (reported)
-    ev["bias"] = {n: float(np.mean([r["l_hat"] - r["exact_l"] for r in main if r["n"] == n])) for n in (128, 512, 2048)}
+    # reported only; l_hat is a ratio that explodes when I_fp_hat ~ 0 (n=128), so bias is reported on D and as a median
+    ev["bias"] = {n: {"mean_D_hat_minus_D": float(np.mean([r["D_hat"] - r["exact_D"] for r in main if r["n"] == n])),
+                      "frac_D_hat_below_D": float(np.mean([r["D_hat"] < r["exact_D"] for r in main if r["n"] == n])),
+                      "median_l_hat_minus_l": float(np.median([r["l_hat"] - r["exact_l"] for r in main
+                                                               if r["n"] == n])),
+                      "mean_I_fp_hat_minus_I_fp": float(np.mean([r["I_fp_hat"] - r["exact_I_fp"] for r in main
+                                                                 if r["n"] == n])),
+                      "frac_I_fp_hat_le0": float(np.mean([r["I_fp_hat"] <= 0 for r in main if r["n"] == n]))}
+                  for n in (128, 512, 2048)}
+    ev["ci_halfwidth_D_median_n2048"] = float(np.median([(r["D_hi"] - r["D_lo"]) / 2 for r in m2])) if m2 else None
     reps = [r for r in cells if r["variant"].startswith("rep")]
     if reps:
         g = {}
         for r in reps:
-            g.setdefault((r["world"], r["source"], tuple(r["alloc"])), []).append(r["l_hat"])
-        ev["replicate_sd_l_hat_n512"] = float(np.mean([np.std(v, ddof=1) for v in g.values() if len(v) > 1]))
+            g.setdefault((r["world"], r["source"], tuple(r["alloc"])), []).append(r["D_hat"])
+        ev["replicate_sd_D_hat_n512"] = float(np.median([np.std(v, ddof=1) for v in g.values() if len(v) > 1]))
     # leakage
     worlds = {r["world"] for r in cells}
     checks["seed_sets_disjoint"] = not (set(c1.DEV_SEEDS) & set(c1.HELDOUT_SEEDS)) and worlds <= set(c1.HELDOUT_SEEDS)

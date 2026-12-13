@@ -1,0 +1,6 @@
+{"world": 1003, "probe": "ord", "lam": 0.0001, "mean_ce": 0.8702631840935228, "n_cells": 68}
+{"world": 1003, "probe": "ord", "lam": 0.001, "mean_ce": 0.8686223776091032, "n_cells": 68}
+{"world": 1003, "probe": "ord", "lam": 0.01, "mean_ce": 0.9021568562776513, "n_cells": 68}
+{"world": 1003, "probe": "onehot", "lam": 0.0001, "mean_ce": 0.8586995242574368, "n_cells": 68}
+{"world": 1003, "probe": "onehot", "lam": 0.001, "mean_ce": 0.8286452601167688, "n_cells": 68}
+{"world": 1003, "probe": "onehot", "lam": 0.01, "mean_ce": 0.81434957640594, "n_cells": 68}

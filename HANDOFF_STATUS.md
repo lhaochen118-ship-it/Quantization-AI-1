@@ -1264,6 +1264,8 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 - **Hạ token:** `ops/state/{events_anon.log, jobs_anon.json}` đặt `--skip-worktree` (chủ dự án duyệt); chỉ commit khi có gate mới. Subagent không ghi được file REPORT*.md → agent chính ghi.
 - **Bảo mật:** repo remote là **public**; mọi commit đã grep tên tài khoản thật + `KGAT_`; token chỉ qua env `QTRI_ACC`. Commit cũ có tên một tài khoản trong comment `ops/start_qtri.sh` — chủ dự án quyết định KHÔNG viết lại lịch sử.
 
+- **Bài học phương pháp (kinh_nghiem):** lỗi `experience_faults/experiences_research_method.md` NEW-20261213-R1…R5 (chọn λ với solver khác solver test; thiếu baseline rẻ mạnh; solver không điều chuẩn overfit probe hạng thấp; baseline tự cài có thể hỏng — GPTQ PPL 376; headroom có ý nghĩa nhưng dưới ngưỡng); cách làm hay `experience_good/experiences_research_method.md` NEW-20261213-G1…G3.
+
 ### 8.7 Quyết định của chủ dự án trong phiên (theo thứ tự)
 REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3); rải job; timeout hàng đợi RTX 60 phút; k11 chuyển RTX; nghỉ hưu k01/k02; không viết lại lịch sử git; chạy tự động 8 h không hỏi (12/12 15:45Z→23:40Z) — trong khung này agent đã dùng lần rescue §09 của AKV (đúng PREREG, ghi addendum trước khi chạy); thêm k14–k18; 13/12: chạy K03_L, K17_Q, E09 (mô tả).
 

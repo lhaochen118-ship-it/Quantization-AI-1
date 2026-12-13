@@ -1,0 +1,18 @@
+{
+ "job_id": "ccipq-c2-prevalidation-cpu",
+ "node": "(pre-C2 validation, not a gate)",
+ "script": "code/tools/validate_quant_cpu.py",
+ "script_sha256": "82b9352d06f2f1c26a2a1f7ffef22037409c5ebf02001850d1f5afa86733f9a9",
+ "quant_sha256": "9e423da32b7933dd6f4d4d27178764b7f3fb10231d2dc56041298d1ca582efc4",
+ "bs_fallback_sha256": "24a3b69dbc230d2a15534e1ab61c2899144f539eee8ba81864e33583ff3ea71f",
+ "models": [
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4",
+  "Qwen/Qwen2.5-0.5B-Instruct-AWQ"
+ ],
+ "data": "WikiText-2 raw (train 16x512 calib; test 40x512 windows)",
+ "wall_s": 2716,
+ "hardware": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "validation_sha256": "8735398ca1095aec6bc16a4386ec8988f87ae715a8bde97f10a8b0bccfe7c71e",
+ "note": "exit code 0 is not PASS; AWQ reimpl differs -6.2% from official (>5% band) -> review"
+}

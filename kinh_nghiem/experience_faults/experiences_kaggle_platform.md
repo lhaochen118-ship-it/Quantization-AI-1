@@ -337,3 +337,7 @@
 ### NEW-20261213-Q19 — Khẳng định với chủ dự án rằng policy "giữ" node mà không kiểm → orchestrator đã tự chạy
 - **Nguồn:** 13/12 03:14Z: sau K03_L PASS, orchestrator tự dispatch K04_L rồi K05_L (PS.dispatch trả READY); agent đã báo chủ dự án rằng K04_L bị priority policy giữ lại và hỏi có chạy không. Phát hiện ~3 h sau khi rà nodes.json. Nguyên nhân chính xác vì sao policy thả K04_L chưa kiểm.
 - **Quy tắc:** trước khi nói một node "đang bị giữ"/"chưa chạy", chạy `PS.dispatch` hoặc xem events/nodes.json; nếu cần chủ dự án duyệt một node, thêm nó vào danh sách chặn tường minh (chưa có cơ chế — nên thêm `QTRI_HOLD`), đừng dựa vào priority overlay. Orchestrator cũng tự commit kết quả (`qtri: results/state sync`), nên kiểm `git log` để biết kết quả mới.
+
+### NEW-20261213-Q20 — Nhiều agent chạy CPU song song trong cùng container, BLAS đa luồng tranh nhau → chậm ~100×
+- **Nguồn:** 13/12, nhánh V0.4 B (FQGQ) và C (CCIPQ) chạy job CPU cùng lúc trên container chung; nhánh C báo đặt OMP/OPENBLAS/MKL threads = 1 làm job nhanh ~100×.
+- **Quy tắc:** khi ≥2 tiến trình nặng CPU chạy chung máy (agent song song, local fallback), đặt `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1` (hoặc chia số luồng theo số tiến trình) trước khi chạy. Kaggle CPU kernel 1 job/kernel thì giữ mặc định.

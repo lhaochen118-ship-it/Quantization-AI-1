@@ -1,0 +1,66 @@
+{
+ "job_id": "ccipq-c0-01",
+ "node": "C0-01",
+ "status_process": "DONE",
+ "superseded": false,
+ "cfg": {
+  "node": "C0-01",
+  "job_id": "ccipq-c0-01",
+  "out": "/home/user/Quantization-AI-1/tracks/ccipq/results/ccipq-c0-01/out"
+ },
+ "timings": {
+  "total_s": 0.0
+ },
+ "wall_s": 1.4,
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "hardware": {
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "cpus": 4,
+  "python": "3.13.18",
+  "note": "local container CPU shared with other branches' jobs (timings are contended wall-clock)"
+ },
+ "utc": "2026-12-13T07:06:41Z",
+ "artifacts_sha256": {
+  "c0_01_audit.json": "fd7f42d420bfca575f010116cc3b908de83afc49b32a4f081b687e68ec85985b"
+ },
+ "code_sha256": {
+  "code/bs_fallback.py": "24a3b69dbc230d2a15534e1ab61c2899144f539eee8ba81864e33583ff3ea71f",
+  "code/ccipq/audit.py": "c1f8febc831e7c8e9b7f6353e78e92253ca1dc38e034ce94b4d8f0ce4619d64d",
+  "code/ccipq/bench.py": "b11670f6ce31a161876259753a888d11c8127d364e170fc229245e35e9b33351",
+  "code/ccipq/c0.py": "21afcaa816799d1d51f6f48cf545a6c9a2b5f74891181708d7d27db5e4b26f2a",
+  "code/ccipq/c1.py": "d14bb17891c61b2deb901027146c4593ec08bf6bf1aca46eff7f0e4d50907d87",
+  "code/ccipq/common.py": "0ae81daac88b3f7882ae2aa1539fc007b1b7bee35b21d3b14e5ff3cc3f341c46",
+  "code/ccipq/estimator.py": "9e489d34d999e977d81310c1f5c0e0669482959839d54e2398c58a73389bd145",
+  "code/ccipq/llm.py": "fb675ae64c50fd211d74aed262cb3c2a0472e21f3b460a4e5a8d25b30a59fdff",
+  "code/ccipq/pilot.py": "703a558dc3f83a11e8e7b84277bb0ffb673555082e7876c260cac5dacc7e67f3",
+  "code/ccipq/quant.py": "9e423da32b7933dd6f4d4d27178764b7f3fb10231d2dc56041298d1ca582efc4",
+  "code/ccipq/synth.py": "a61303e5f766f82fa361f701d8c191ff7755311eed2c30ae2bf4c98e847e3fa0",
+  "code/gates.py": "4a050b331ead42e97e728a5a2ca4e91ccb27162a12e123512978bb0ea712c482",
+  "code/jobs.py": "645d3cdfceba1332535a17fa3e28e9841a85993b3b6a7fac95b0d1a53471a348",
+  "code/run.py": "056538797cfb316ba550ecc79a6afb5841fb06d5ec23d495030e1689691f776c",
+  "code/tests/conftest.py": "01cc320fe6890d7dd3d1bfd76441bea3bb34fdff3da1d65a7ab5cb85bb8b96c6",
+  "code/tests/test_ccipq.py": "34f44b76265ea82608c20aa4671bc6d50b5a67d0138a9cc13617da216da43bbc",
+  "code/tests/test_pilot_smoke.py": "7def8fa6a14325dccd99d807e1bc8b69799012df714ad5173f428005e58bddcb",
+  "code/tools/make_manifests.py": "70c97b7f0108526a111f5d3cd962c86b33892fa7e7884883ed116fb8d7856d22",
+  "code/tools/validate_quant_cpu.py": "82b9352d06f2f1c26a2a1f7ffef22037409c5ebf02001850d1f5afa86733f9a9"
+ },
+ "prereg_sha256": "8cdafad4368d6c9b6d8533ac6ec35e98cbf05601cabae944bfc1ae2e846d66f4",
+ "prereg_hash_history": [
+  "v1   de4b1a2c5d6885b8f553cfd1b4d84119d6e52f39834ea14862d989b7c2592352 2026-12-13T06:42Z initial freeze",
+  "v1.1 8cdafad4368d6c9b6d8533ac6ec35e98cbf05601cabae944bfc1ae2e846d66f4 addendum (P/X pairing bug fix; M instrument v1.1), before any eval/C2 data"
+ ],
+ "external_inputs_sha256": {
+  "counterfact-tracing/train-00000-of-00001-36693f2cad948c42.parquet": "e271168e2173195b0c6a5d7cd4083f1c6e2ee1432b57e62e54073cbe823dc64b"
+ },
+ "stdout_sha256": "96745af9294623e2b0014c786867b568de08c2d3f233291cc2e3468b4fe09f71",
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "note": "exit code 0 is not a scientific PASS; see gate_evidence.json"
+}

@@ -1,0 +1,59 @@
+{
+ "status": "OK",
+ "model_path_basename": "Qwen__Qwen2.5-0.5B-Instruct",
+ "strata": {
+  "P": {
+   "n_prompts": 48,
+   "acc": 0.6875,
+   "wilson_lb95": 0.5699572524782096,
+   "model_nll": 0.9015402586452493,
+   "I_hat_model_head": 0.48475410247464124,
+   "pair_group": "P+X",
+   "n_pairs_measured": 48,
+   "pair_eligible_rate": 0.6875,
+   "projected_eligible_calib_pairs": 8352.4375,
+   "projected_eligible_eval_pairs": 3711.125,
+   "measurable": true
+  },
+  "X": {
+   "n_prompts": 48,
+   "acc": 1.0,
+   "wilson_lb95": 0.9466392097356006,
+   "model_nll": 0.004402005723473986,
+   "I_hat_model_head": 1.3818923553964166,
+   "pair_group": "P+X",
+   "n_pairs_measured": 48,
+   "pair_eligible_rate": 0.6875,
+   "projected_eligible_calib_pairs": 8352.4375,
+   "projected_eligible_eval_pairs": 3711.125,
+   "measurable": true
+  },
+  "C": {
+   "n_prompts": 96,
+   "acc": 0.9479166666666666,
+   "wilson_lb95": 0.8968558875290078,
+   "model_nll": 0.2101099181695335,
+   "I_hat_model_head": 1.176184442950357,
+   "pair_group": "C",
+   "n_pairs_measured": 48,
+   "pair_eligible_rate": 0.9375,
+   "projected_eligible_calib_pairs": 3840.0,
+   "projected_eligible_eval_pairs": 480.0,
+   "measurable": true
+  },
+  "M": {
+   "n_prompts": 96,
+   "acc": 0.7395833333333334,
+   "wilson_lb95": 0.6600595824803941,
+   "model_nll": 0.47457818312220185,
+   "I_hat_model_head": 0.9117161779976888,
+   "pair_group": "M",
+   "n_pairs_measured": 48,
+   "pair_eligible_rate": 0.6041666666666666,
+   "projected_eligible_calib_pairs": 2474.6666666666665,
+   "projected_eligible_eval_pairs": 309.3333333333333,
+   "measurable": true
+  }
+ },
+ "all_measurable": true
+}

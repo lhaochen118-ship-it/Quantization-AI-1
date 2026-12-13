@@ -200,3 +200,7 @@
 - **Nguồn:** `tracks/req/REPORT_NEGATIVE.md` · 12/12/2026.
 - **Chuyện gì xảy ra:** mọi kiểm tra H1 (CI > 0, mọi seed > 0, ≥ 4/6 layer) đạt, chỉ cỡ hiệu ứng trượt; phần lớn gain là sửa route drift mà replay route FP đã làm tốt hơn.
 - **Quy tắc:** pilot "oracle headroom" phải so với oracle của baseline đơn giản hơn (replay route FP, tái tối ưu trọng số) ngay trong cùng node; kill sớm khi headroom < ngưỡng thay vì xây tiếp pipeline.
+
+### NEW-20261213-R6 — Báo con số tiêu đề ở cỡ mẫu lớn nhất, che việc phương pháp hỏng ở cỡ mẫu nhỏ/khi dịch phân phối (CCIPQ C-G2)
+- **Nguồn:** báo cáo nhánh C nêu rank ρ 0.939 (n=2048); evidence cho thấy median ρ 0.34 ở n128, 0.80 ở n512, 0.63 khi dịch nguồn; false-safe 0.163 ở n128.
+- **Quy tắc:** mọi chỉ số ước lượng phải báo theo cả dải cỡ mẫu và điều kiện dịch phân phối đã prereg; khoảng tin cậy phải gồm cả sai lệch hệ thống (bias), không chỉ phương sai lấy mẫu — kiểm `bias / half-width` trước khi tin coverage.

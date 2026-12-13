@@ -1,0 +1,176 @@
+{
+ "track": "CCIPQ",
+ "node": "C0-02",
+ "gate": "C-G1",
+ "job_id": [
+  "ccipq-c0-02-r1"
+ ],
+ "candidate_version": "ccipq-v1",
+ "status": "PASS",
+ "threshold_version": "ccipq-prereg-v1",
+ "thresholds": {
+  "lb_slack": 0.02,
+  "lb_frac": 0.9,
+  "dev_rho": 0.8,
+  "wilson_chance": 0.25,
+  "calib_pairs": 1024,
+  "eval_pairs": 32
+ },
+ "input_hashes": {
+  "ccipq-c0-02-r1": {
+   "bench_audit.json": "999524b63050192f56309a0863be49481f6deae78fc82c89a8aa247d54c45055",
+   "bench_examples.json": "5bdf87b73b614bc911bd717e017c63cff40e9f41bfb55ecdd85c0046dcbbdd9e",
+   "bench_manifest.jsonl.gz": "269c3a5312f1f2b20e143b9a0ba0ee5f90ddd2b104673e74e5dde320a957dada",
+   "cells.jsonl": "da8bfa022de94eb3c32f9979d16dd0833ec8f1ea1debf770e914c1555833d158",
+   "lam_selection.json": "733a6a9d30fa07210c4668eadadb69198c587d7ebd0770dfd5c87e9053378f2f",
+   "lamsel.jsonl": "13d371b200dd1120a17351d46db5b6dc39dd17e63458d39c1ad6ebda9ab7485b",
+   "meas_scores.jsonl": "1bccce6140f17d8fabe1ddc97bef495a164c21085a8a02a597a70d7253b8c86f",
+   "measurability.json": "fcba128e990196404d5916f294d4f30e0efcb74023155a964ff54a9939ade0fa",
+   "worlds.jsonl": "716ea9e9943f5b069d9d2a30948ef95de5c62fc92f91be112bf63d9d799d3634"
+  }
+ },
+ "run_manifest_refs": [
+  "results/ccipq-c0-02-r1/out/meta.json"
+ ],
+ "metric_summary": {
+  "bench": {
+   "status": "OK",
+   "total_overlap": 0,
+   "calib_name_in_heldout_prompt": 0,
+   "counts": {
+    "calib:P": 12159,
+    "calib:X": 12159,
+    "calib:C": 8192,
+    "calib:M": 8192,
+    "dev:P": 3850,
+    "dev:X": 3850,
+    "dev:C": 1024,
+    "dev:M": 1024,
+    "eval:P": 5398,
+    "eval:X": 5398,
+    "eval:C": 1024,
+    "eval:M": 1024
+   },
+   "split_hash": {
+    "calib": "9d3a7773b6fab96b",
+    "dev": "19dd4ea9d275207c",
+    "eval": "bae5bf593ca5e560"
+   },
+   "cf_sha256": "e271168e2173195b0c6a5d7cd4083f1c6e2ee1432b57e62e54073cbe823dc64b"
+  },
+  "estimator_dev": {
+   "n_worlds": 12,
+   "lb_frac": 1.0,
+   "per_world_rho": {
+    "1000": 0.9592235888865077,
+    "1001": 0.9640568280340538,
+    "1002": 0.9582780191706242,
+    "1003": 0.9893179730578658,
+    "1004": 0.9705791681630119,
+    "1005": 0.9739046370565068,
+    "1006": 0.9484987325165644,
+    "1007": 0.9519516919414476,
+    "1008": 0.964841839711602,
+    "1009": 0.9623916143684201,
+    "1010": 0.9723301266318907,
+    "1011": 0.9612097038803077
+   },
+   "median_rho": 0.963224221201237,
+   "lam": {
+    "lam": {
+     "onehot": 0.01,
+     "ord": 0.001,
+     "pair": 0.01
+    },
+    "mean_ce": {
+     "onehot": {
+      "0.0001": 0.9883500321798321,
+      "0.001": 0.9581487760854794,
+      "0.01": 0.9419091612935254
+     },
+     "ord": {
+      "0.0001": 0.9890322115717253,
+      "0.001": 0.9875663704037523,
+      "0.01": 1.0150660181310045
+     },
+     "pair": {
+      "0.0001": 2.3770564875170543,
+      "0.001": 1.383492730223895,
+      "0.01": 1.0122803705604324
+     }
+    },
+    "rule": "argmin mean cross-fitted CE over dev cells at n=512"
+   }
+  },
+  "measurability": {
+   "status": "OK",
+   "model_path_basename": "Qwen__Qwen2.5-0.5B-Instruct",
+   "strata": {
+    "P": {
+     "n_prompts": 48,
+     "acc": 0.6875,
+     "wilson_lb95": 0.5699572524782096,
+     "model_nll": 0.9015402586452493,
+     "I_hat_model_head": 0.48475410247464124,
+     "pair_group": "P+X",
+     "n_pairs_measured": 48,
+     "pair_eligible_rate": 0.6875,
+     "projected_eligible_calib_pairs": 8352.4375,
+     "projected_eligible_eval_pairs": 3711.125,
+     "measurable": true
+    },
+    "X": {
+     "n_prompts": 48,
+     "acc": 1.0,
+     "wilson_lb95": 0.9466392097356006,
+     "model_nll": 0.004402005723473986,
+     "I_hat_model_head": 1.3818923553964166,
+     "pair_group": "P+X",
+     "n_pairs_measured": 48,
+     "pair_eligible_rate": 0.6875,
+     "projected_eligible_calib_pairs": 8352.4375,
+     "projected_eligible_eval_pairs": 3711.125,
+     "measurable": true
+    },
+    "C": {
+     "n_prompts": 96,
+     "acc": 0.9479166666666666,
+     "wilson_lb95": 0.8968558875290078,
+     "model_nll": 0.2101099181695335,
+     "I_hat_model_head": 1.176184442950357,
+     "pair_group": "C",
+     "n_pairs_measured": 48,
+     "pair_eligible_rate": 0.9375,
+     "projected_eligible_calib_pairs": 3840.0,
+     "projected_eligible_eval_pairs": 480.0,
+     "measurable": true
+    },
+    "M": {
+     "n_prompts": 96,
+     "acc": 0.7395833333333334,
+     "wilson_lb95": 0.6600595824803941,
+     "model_nll": 0.47457818312220185,
+     "I_hat_model_head": 0.9117161779976888,
+     "pair_group": "M",
+     "n_pairs_measured": 48,
+     "pair_eligible_rate": 0.6041666666666666,
+     "projected_eligible_calib_pairs": 2474.6666666666665,
+     "projected_eligible_eval_pairs": 309.3333333333333,
+     "measurable": true
+    }
+   },
+   "all_measurable": true
+  },
+  "checks": {
+   "bench_built": true,
+   "leak_free": true,
+   "lower_bound": true,
+   "dev_rank": true,
+   "measurable": true,
+   "prereg_frozen": true
+  }
+ },
+ "decision_reason": "bench_built=True; leak_free=True; lower_bound=True; dev_rank=True; measurable=True; prereg_frozen=True",
+ "reviewer": "ccipq-branch-agent (automated gate; coordinator review pending)",
+ "timestamp_utc": "2026-12-13T08:05:31Z"
+}

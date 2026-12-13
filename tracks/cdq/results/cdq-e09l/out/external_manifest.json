@@ -1,0 +1,34 @@
+{
+ "arc_easy": {
+  "n": 500,
+  "sha": "04784e3be8c1eb0f",
+  "source": "allenai/ai2_arc/ARC-Easy/validation-00000-of-00001.parquet"
+ },
+ "arc_challenge": {
+  "n": 299,
+  "sha": "5be9cbc5449dcc2f",
+  "source": "allenai/ai2_arc/ARC-Challenge/validation-00000-of-00001.parquet"
+ },
+ "hellaswag": {
+  "n": 500,
+  "sha": "9089b5c0a826f762",
+  "source": "Rowan/hellaswag/data/validation-00000-of-00001.parquet"
+ },
+ "piqa": {
+  "n": 500,
+  "sha": "299a88d394fe08ae",
+  "source": "baber/piqa/piqa_validation.parquet"
+ },
+ "winogrande": {
+  "n": 500,
+  "sha": "1fdb8ba90636095d",
+  "source": "allenai/winogrande/winogrande_xl/validation-00000-of-00001.parquet"
+ },
+ "wikitext": {
+  "source": "Salesforce/wikitext/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+  "n_tokens": 252852,
+  "sha": "12e9d07cba783212"
+ },
+ "ppl_len": 1024,
+ "n_windows": 246
+}

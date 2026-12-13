@@ -1,0 +1,88 @@
+{
+ "status": "DONE",
+ "node": "E09_L",
+ "job_id": "cdq-e09l",
+ "cfg": {
+  "model": "unsloth/Llama-3.2-3B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "solver": "scale",
+  "external_eval": true,
+  "arms": [
+   {
+    "name": "gptq_init",
+    "solver": "none",
+    "lamD": "sel"
+   },
+   {
+    "name": "pointwise",
+    "solver": "sel",
+    "lamD": 0.0
+   },
+   {
+    "name": "finalist",
+    "solver": "sel",
+    "lamD": "sel"
+   }
+  ],
+  "node": "E09_L",
+  "job_id": "cdq-e09l",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.161,
+  "model_load": 42.9,
+  "tokenize": 0.517,
+  "teacher_pairs": 23.603,
+  "text_load": 0.375,
+  "teacher_text": 2.584,
+  "external_load": 1.984,
+  "init_gptq": 73.098,
+  "pack_gptq_init": 78.03,
+  "eval_gptq_init": 21.287,
+  "external_gptq_init": 15.938,
+  "solve_pointwise": 718.812,
+  "pack_pointwise": 77.258,
+  "eval_pointwise": 21.273,
+  "external_pointwise": 15.933,
+  "solve_finalist": 718.934,
+  "pack_finalist": 76.979,
+  "eval_finalist": 21.298,
+  "external_finalist": 15.951,
+  "total_s": 1951.2
+ },
+ "wall_s": 1957.2,
+ "peak_vram_gb": 50.7,
+ "artifacts": {
+  "arms.jsonl": "2f26159624eb617766bc504f6fab3221ed083c696e5d7b9dde82efd0a3541d6a",
+  "cells.jsonl": "86f342e8b66ffdd91d38410e955ed3d4a5896328a6bb107943109f1aa424ea8a",
+  "edges_finalist_dev.parquet": "d71ad485eded31fac87d4b29ac42040159fcd8ae9630167aaf537162e61d12ec",
+  "edges_finalist_mech.parquet": "3b71dc2c1c3d50f3b81580843831695a9f4fdec42a3749f9fee2c2de8f9aeaed",
+  "edges_gptq_init_dev.parquet": "66430fc38c4f67438e4d70e81c1030eef75dbc16b32bad32a53ebce861a0dbe8",
+  "edges_gptq_init_mech.parquet": "a214f03f65101907ca66113e24f2526042a789fdca07cd5a552ce8e0f71a3c61",
+  "edges_pointwise_dev.parquet": "ebdc0c0f57ecb985e0505097963474e2fe9a67215d6da1a3a00c60e22aebd895",
+  "edges_pointwise_mech.parquet": "0215e9651aff5562cc0f6678fc685a30ed6ef1c92bbb9d823187dba3284733f1",
+  "external_manifest.json": "441fd9890a69583359659adb0627befaf819a3462a90ad2fe9e57784f8401bb1",
+  "graph.jsonl": "1ca9ca3666e03fdbf194097e96b3766bb2c8ad7598208270f0816ae4f6256f18",
+  "manifest.json": "e077eccba7f1f28d2a4938b4de31816e7e45818b2d80393bbb379cde4395f5a1",
+  "tasks_finalist.parquet": "ec8050bb7cf24514f0271bae87cfd89ef419e2aa313b3f88c375d12820052c0c",
+  "tasks_gptq_init.parquet": "7d2a448cee72318dc51f226cc7ecd364560056b9cdc6aa3401bc33694852b8f5",
+  "tasks_pointwise.parquet": "95dda8d6766280cec75d23a94a4ba8b9f39e4d8879ad5d7f3041b4a61cbb8db3",
+  "trace_finalist.jsonl": "ed1cbb77854e33d74916f2e60ed4357f8fe23220e92044e4f732699be9a09add",
+  "trace_pointwise.jsonl": "eb17740241fe99ee30fce69908e69b998f94afd17afce78b11132c1307d43143"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-13T03:48:37Z",
+ "track": "CDQ"
+}

@@ -1,0 +1,116 @@
+{
+ "track": "CDQ",
+ "job_id": "E09_L",
+ "candidate_version": "cdq-wave1-v1.3",
+ "status": "FAIL",
+ "threshold_version": "CDQ-PREREG-v1.3-2026-12-12",
+ "input_hashes": {
+  "cdq-e09l/meta.json": "8688fe4e81f3762818295fa14d61d4b7388392b69b3c96e25a3a868b51782467",
+  "PREREG.md": "d2234393efea67c2556a8f6e67b7d8f9dd2acdb3cbe9e4363a1c19c85b951e3b"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/cdq/results/cdq-e09l/out/meta.json"
+ ],
+ "metric_summary": {
+  "arms": {
+   "gptq_init": {
+    "external": {
+     "wikitext_val": {
+      "nll": 5.930590455932196,
+      "ppl": 376.3766820726745,
+      "n_tok": 251658
+     },
+     "arc_easy": 0.418,
+     "arc_challenge": 0.2809364548494983,
+     "hellaswag": 0.33,
+     "piqa": 0.656,
+     "winogrande": 0.578,
+     "macro": 0.4525872909698997
+    },
+    "bytes": {
+     "quant_payload_bytes": 1109262336,
+     "n_quant_weights": 2818572288,
+     "eff_bits_per_qweight": 3.1484375,
+     "nonquant_bytes_bf16": 788355072,
+     "checkpoint_bytes": 1897617408
+    }
+   },
+   "pointwise": {
+    "external": {
+     "wikitext_val": {
+      "nll": 2.7801742646479486,
+      "ppl": 16.121830168305113,
+      "n_tok": 251658
+     },
+     "arc_easy": 0.658,
+     "arc_challenge": 0.431438127090301,
+     "hellaswag": 0.656,
+     "piqa": 0.758,
+     "winogrande": 0.634,
+     "macro": 0.6274876254180601
+    },
+    "bytes": {
+     "quant_payload_bytes": 1109262336,
+     "n_quant_weights": 2818572288,
+     "eff_bits_per_qweight": 3.1484375,
+     "nonquant_bytes_bf16": 788355072,
+     "checkpoint_bytes": 1897617408
+    }
+   },
+   "finalist": {
+    "external": {
+     "wikitext_val": {
+      "nll": 3.0749029201034053,
+      "ppl": 21.64778024523122,
+      "n_tok": 251658
+     },
+     "arc_easy": 0.652,
+     "arc_challenge": 0.4280936454849498,
+     "hellaswag": 0.652,
+     "piqa": 0.748,
+     "winogrande": 0.632,
+     "macro": 0.62241872909699
+    },
+    "bytes": {
+     "quant_payload_bytes": 1109262336,
+     "n_quant_weights": 2818572288,
+     "eff_bits_per_qweight": 3.1484375,
+     "nonquant_bytes_bf16": 788355072,
+     "checkpoint_bytes": 1897617408
+    }
+   }
+  },
+  "criteria": {
+   "gptq_init": {
+    "ppl_rel": -0.9424837369679261,
+    "macro_drop_pp": -16.983143812709034,
+    "worst_task_drop_pp": -5.400000000000005,
+    "same_bytes": true,
+    "ok": true
+   },
+   "pointwise": {
+    "ppl_rel": 0.3427619581175039,
+    "macro_drop_pp": 0.5068896321070104,
+    "worst_task_drop_pp": 1.0000000000000009,
+    "same_bytes": true,
+    "ok": false
+   }
+  }
+ },
+ "confidence_intervals": {
+  "macro_finalist_minus_gptq_init": {
+   "est_pp": 16.9574864421911,
+   "lo_pp": 14.806139695399006,
+   "hi_pp": 19.039798278458072
+  },
+  "macro_finalist_minus_pointwise": {
+   "est_pp": -0.5065709070074219,
+   "lo_pp": -1.545786046449653,
+   "hi_pp": 0.5337959866220735
+  }
+ },
+ "decision_reason": "non-inferiority failed vs ['pointwise']",
+ "reviewer": "gates.py (automated)",
+ "timestamp_utc": "2026-12-13T03:49:04Z",
+ "code_commit": ""
+}

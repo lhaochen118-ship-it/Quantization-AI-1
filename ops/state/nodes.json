@@ -348,7 +348,12 @@
   },
   "E09_L": {
    "active": true,
-   "status": "PENDING"
+   "evidence_ref": "tracks/cdq/state/evidence/E09_L.json",
+   "gate_result": {
+    "status": "FAIL",
+    "utc": "2026-12-13T03:49:04Z"
+   },
+   "status": "FAIL"
   },
   "E09_Q": {
    "active": true,

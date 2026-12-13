@@ -41,3 +41,4 @@
 - Inference: AKV gains via negative K–V cross term while increasing V error; static per-(layer, head) range calibration halves V error at same bytes → grid choice dominates code shaping at 2-bit.
 - Q main claim stopped. L chain K04_L → K05_L would use the frozen candidate, no new rescue; prior expectation: same static_calib problem. Needs owner decision.
 - Report: `../REPORT_NEGATIVE.md`; audits: `audit_K04_Q.md`, `audit_K05_Q.md`; full analysis: repo `HANDOFF_STATUS.md` §8.4.
+- 2026-12-13: K04_L PASS (m=32, λ=0.01, +8.2%), K05_L FAIL (static_calib beats coupled −17.1%; coupled vs RTN +7.4%, vs separate +4.5%). A05 failed in both families → AKV main claim withdrawn (plan §09). Audit: `audit_K05_L.md`.

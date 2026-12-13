@@ -2,7 +2,7 @@
 
 Mỗi mục là một lỗi đã xảy ra thật, kèm nguyên nhân, chi phí và quy tắc phòng tránh. Thư mục anh em: [`../experience_good/`](../experience_good/README.md).
 
-> **Bản gộp (11/12/2026, chuyển sang Quantization-AI-1):** hợp mọi mục `### <ID>` của các nhánh repo cũ `17`, `claude/adoring-knuth-kq9at3`, `claude/focused-sagan-wln53f` (= `claude/robust-fisher-seqnorm-allocation`), `gpu-tier-quant` (`origin/main` không có thư mục này). Tổng **235 mục** (thêm NEW-20261212-Q6…Q11 ngày 12/12/2026, NEW-20261213-Q12…Q18 và R1…R5 ngày 13/12/2026). Mục có ở một số nhánh ghi "_Có ở nhánh: …_"; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm ghi "Bổ sung (nhánh X)". Mục V15–V17 mà nhánh cũ đặt cuối nhóm HMM được gom vào nhóm "Dự án Quantization-AI — mục bổ sung V15–V17" ở cuối file. Tên tài khoản thật đã ẩn danh `accNN`.
+> **Bản gộp (11/12/2026, chuyển sang Quantization-AI-1):** hợp mọi mục `### <ID>` của các nhánh repo cũ `17`, `claude/adoring-knuth-kq9at3`, `claude/focused-sagan-wln53f` (= `claude/robust-fisher-seqnorm-allocation`), `gpu-tier-quant` (`origin/main` không có thư mục này). Tổng **236 mục** (thêm NEW-20261212-Q6…Q11 ngày 12/12/2026, NEW-20261213-Q12…Q19 và R1…R5 ngày 13/12/2026). Mục có ở một số nhánh ghi "_Có ở nhánh: …_"; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm ghi "Bổ sung (nhánh X)". Mục V15–V17 mà nhánh cũ đặt cuối nhóm HMM được gom vào nhóm "Dự án Quantization-AI — mục bổ sung V15–V17" ở cuối file. Tên tài khoản thật đã ẩn danh `accNN`.
 > Đường dẫn trong dòng **Nguồn** trỏ về repo CŨ (`Quantization-AI-`), không phải repo mới; các file `positive_findings/`, `negative_findings/`, `experiments/results/` KHÔNG được chuyển (clean-room, xem `../README.md`).
 
 ## File theo chủ đề

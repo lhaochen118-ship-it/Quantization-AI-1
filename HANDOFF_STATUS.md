@@ -12,7 +12,7 @@
 
 ### 0.1 Ba câu chốt
 
-> **⚠ ĐÃ LỖI THỜI — xem §8 (kết quả cuối đợt 1, 13/12): REQ dừng (H1 trượt cả 2 họ), CDQ rút claim phương pháp (E08 FAIL, atlas còn), AKV dừng claim họ Q (K05_Q FAIL; đang chạy K03_L/K17_Q).**
+> **⚠ ĐÃ LỖI THỜI — xem §8 (kết quả cuối đợt 1, 13/12): REQ dừng (H1 trượt cả 2 họ), CDQ rút claim phương pháp (E08 FAIL, atlas còn), AKV dừng HẲN claim chính (K05_Q và K05_L đều FAIL — static calibration thắng ở cả 2 họ).**
 
 1. **CDQ** (lượng tử hoá trọng số giữ chênh lệch biên quyết định trên cặp phản thực): *hiện tượng* đã được xác nhận trên LLM (E03_Q PASS, 8 cặp quantizer tách được R_cov với CI loại 0). *Phương pháp*: E05-v1 FAIL (không có hàm mục tiêu vi phân nào khả thi). Chủ dự án duyệt **một lần pivot duy nhất** (PREREG v1.3: δ² không chuẩn hoá, λD ∈ {1,3,10}). E05-v2 đang chạy: 1/4 shard xong (λD=10), 3 shard đang xếp hàng. **E05-v2 FAIL ⇒ kết thúc claim phương pháp, chuyển path E (atlas khám phá).**
 2. **AKV** (bù sai số K–V đối kháng trong KV cache): K01, K02 và K08 (novelty, sơ bộ) đều PASS. K02 phải chạy 3 lần: bf16 FAIL, fp32 one-pass FAIL, rồi `simc` PASS lúc 10:04Z. Sau đó K03_Q (3 shard) đã được đẩy và đang xếp hàng. **Chưa có bằng chứng LLM nào về cơ chế AKV.**
@@ -1178,13 +1178,13 @@ QTRI_TRACK_ROOT=/tmp/x/<t> python3 ops/releases/<t>/code/gates.py <NODE> tracks/
 ### 8.0 Kết luận ba câu
 1. **REQ — DỪNG (negative).** H1 trượt trên **cả hai** họ pilot: OLMoE 2.95% và Qwen1.5-MoE 3.29% (ngưỡng ≥ 5%). Mọi kiểm tra khác của H1 đều đạt; chỉ cỡ hiệu ứng không đủ. Báo cáo: `tracks/req/REPORT_NEGATIVE.md`.
 2. **CDQ — rút claim phương pháp, chuyển path E (atlas).** E05-v2 (lần pivot duy nhất) PASS trên dev, nhưng E08 (mech holdout, 2 họ × 3 seed) FAIL: ΔDNR ≈ 0. Hiện tượng (E03) và các chẩn đoán (E04/E06/E07/E12/E14/E15) PASS và báo cáo được. Báo cáo: `tracks/cdq/REPORT_NEGATIVE.md`.
-3. **AKV — dừng claim chính họ Q.** Cơ chế bù K–V có thật (K03_Q, K04_Q sau lần rescue duy nhất), nhưng K05_Q FAIL vì *static range calibration* (chi phí runtime 0) thắng AKV 14.8%. Đang chạy (chủ dự án duyệt 13/12): K03_L (họ Llama, candidate đóng băng, KHÔNG rescue mới), K17_Q (chẩn đoán). Báo cáo: `tracks/akv/REPORT_NEGATIVE.md`.
+3. **AKV — dừng HẲN claim chính (plan §09: không cải thiện ở cả 2 họ).** Cơ chế bù K–V có thật và lặp lại (K03_Q/L, K04_Q/L, K17_Q), nhưng A05 trượt ở cả hai họ: *static range calibration* (chi phí runtime 0) thắng AKV 14.8% (Q) và 17.1% (L). Báo cáo: `tracks/akv/REPORT_NEGATIVE.md`.
 
 ### 8.1 Bảng trạng thái node (13/12 ~03:00Z)
 | Track | PASS | FAIL | Đang chạy / sắp chạy | Ghi chú |
 |---|---|---|---|---|
 | CDQ | E01, E02, CN, E03_Q, E03_L, E04_Q, E04_L, E05 (v2), E06, E07, E12_Q, E12_L, E14_Q, E14_L, E15_Q, E15_L | E08_Q, E08_L, E09_Q, E09_L (mô tả) | — | CG_Q/CG_L/CG_ALL bị chặn vĩnh viễn bởi E08 |
-| AKV | K01, K02, K08, K03_Q, K04_Q (rescue), **K03_L** (13/12 03:14Z), **K17_Q** (13/12 03:14Z) | K05_Q | K04_L chờ chủ dự án quyết | K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K10, K13/14/15_Q bị chặn |
+| AKV | K01, K02, K08, K03_Q, K04_Q (rescue), K03_L, K17_Q, K04_L (13/12 03:52Z) | K05_Q, K05_L (13/12 04:32Z) | — (KG_Q/KG_L/KG_ALL không thể PASS; chỉ còn K17_L chẩn đoán) | K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K10, K13/14/15_Q bị chặn |
 | REQ | R01, R03N, R02_O, R02_Q | R03_O (rtn, hợp lệ), R03_Q | — | Mọi node R04+ cả 2 họ, cả 2 đợt bị chặn; RG_O/RG_Q nên đóng FAIL |
 
 Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q gen-v1, E05-v1; AKV K02 run1 (bf16) và run2 (fp32 one-pass), K04_Q v1 (λ=0); REQ R03_O bản GPTQ (race, INVALID).
@@ -1242,7 +1242,24 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 - **Suy luận:** AKV thắng nhờ cross term âm nhưng *tăng* lỗi V; static clipping gần như *giảm một nửa* lỗi V ở cùng số byte ⇒ ở 2-bit trên codec này, *chọn lưới* quan trọng hơn *định hình mã*. Kết hợp hai cái chưa tiền đăng ký → không được claim/rescue.
 - **K03_L (PASS 13/12 03:14Z, Llama-3.2-3B):** identity 2.1e-8; tỉ lệ (head, doc) cross âm b2 .38/.38, b3 .47/.47, b4 .49/.49 (dev/mech) ⇒ cấu trúc cross term **lặp lại trên họ thứ hai** (đúng dự đoán ghi trước).
 - **K17_Q (PASS, chẩn đoán):** bù trừ **sống sót qua output projection / GQA**: nmse sau projection coupled .0569 vs rtn .0647 vs separate .0636; cross sau projection coupled −.0179 vs rtn +.0008; cross trong nhóm GQA −.0162; tỉ lệ cancel ≈ .94 ở mọi arm. ⇒ Cơ chế AKV không phải ảo giác của đo theo head; vấn đề duy nhất là đối chứng static_calib.
-- **Hệ quả:** Q main claim dừng. Plan chỉ dừng claim chính hoàn toàn khi không cải thiện ở cả 2 họ ⇒ chủ dự án duyệt chạy **K03_L** (Llama-3.2-3B, cùng candidate đóng băng, không rescue mới) và **K17_Q** (chẩn đoán). Dự đoán trước (ghi trước khi có kết quả): K03_L nhiều khả năng PASS (chỉ đo cấu trúc cross term), nhưng chuỗi K04_L→K05_L có khả năng cao gặp cùng vấn đề static_calib.
+- **K04_L (PASS 03:52Z, tự động dispatch sau K03_L — xem §8.6):** cùng protocol rescue-v2 đóng băng, không rescue mới; m8 trượt, m16/m32 đạt; λ* .1/.1/.01; erank 2.1–2.9; oracle gap .27–.29; chọn m=32, λ=0.01, gain nửa eval +8.2%.
+- **K05_L (FAIL 04:32Z, audit `tracks/akv/state/audit_K05_L.md`: không bug):** static_calib .0848 vs coupled .0992: −17.1% [−17.8, −16.4]; static_calib vs RTN +20.9%. Coupled vs RTN +7.4% [6.9, 7.9], vs separate +4.5% [4.2, 4.8] (< .10 kể cả bỏ static_calib), vs shuffled +4.3%, vs joint STE +11.8%.
+
+| Arm (L, 2-bit) | nmse | K err | V err | cross |
+|---|---|---|---|---|
+| rtn | .1072 | .0731 | .0335 | +.0006 |
+| static_calib | .0848 | .0730 | .0158 | −.0040 |
+| separate | .1039 | .0731 | .0307 | +.0002 |
+| origkey | .1044 | .0731 | .0312 | +.0002 |
+| coupled λ=.01 | .0992 | .0731 | .0399 | −.0137 |
+| coupled λ=.1 | .0994 | .0731 | .0366 | −.0103 |
+| ridgepolish | .0988 | .0731 | .0410 | −.0153 |
+| shuffled | .1037 | .0731 | .0352 | −.0046 |
+| joint STE | .1125 | .0776 | .0460 | −.0111 |
+
+  Cơ chế giống Q: cross âm nhưng V error tăng; calibration giảm một nửa V error, K error không đổi. Hiệu ứng trên L nhỏ hơn Q (+7.4% vs +12.4% so với RTN).
+- **Hệ quả:** A05 trượt ở CẢ HAI họ sau protocol rescue duy nhất → điều kiện dừng §09 đạt → **rút claim chính AKV**. KG_Q/KG_L/KG_ALL ghi FAIL/BLOCKED bằng review (trích 2 audit), không dispatch. Còn cho phép: K17_L (chẩn đoán), báo cáo âm. (Dự đoán ghi trước ở bản trước của mục này — "K05_L có khả năng cao gặp cùng vấn đề static_calib" — đã đúng.)
+- **Hệ quả cũ (họ Q):** Q main claim dừng. Plan chỉ dừng claim chính hoàn toàn khi không cải thiện ở cả 2 họ ⇒ chủ dự án duyệt chạy **K03_L** (Llama-3.2-3B, cùng candidate đóng băng, không rescue mới) và **K17_Q** (chẩn đoán). Dự đoán trước (ghi trước khi có kết quả): K03_L nhiều khả năng PASS (chỉ đo cấu trúc cross term), nhưng chuỗi K04_L→K05_L có khả năng cao gặp cùng vấn đề static_calib.
 
 ### 8.5 Hướng phát triển đề xuất (mỗi hướng cần PREREG MỚI + dữ liệu mới, không tái dùng kết quả cũ)
 1. **AKV-on-calibrated-grid:** bắt đầu từ static per-(layer, head) range calibration, rồi mới áp bù K–V có điều chuẩn; đối chứng bắt buộc: static_calib đơn thuần, static_calib + OptR-separate. Câu hỏi: cross term âm còn khai thác được trên lưới đã hiệu chỉnh không?
@@ -1267,11 +1284,11 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 - **Bài học phương pháp (kinh_nghiem):** lỗi `experience_faults/experiences_research_method.md` NEW-20261213-R1…R5 (chọn λ với solver khác solver test; thiếu baseline rẻ mạnh; solver không điều chuẩn overfit probe hạng thấp; baseline tự cài có thể hỏng — GPTQ PPL 376; headroom có ý nghĩa nhưng dưới ngưỡng); cách làm hay `experience_good/experiences_research_method.md` NEW-20261213-G1…G3.
 
 ### 8.7 Quyết định của chủ dự án trong phiên (theo thứ tự)
-REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3); rải job; timeout hàng đợi RTX 60 phút; k11 chuyển RTX; nghỉ hưu k01/k02; không viết lại lịch sử git; chạy tự động 8 h không hỏi (12/12 15:45Z→23:40Z) — trong khung này agent đã dùng lần rescue §09 của AKV (đúng PREREG, ghi addendum trước khi chạy); thêm k14–k18; 13/12: chạy K03_L, K17_Q, E09 (mô tả).
+REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3); rải job; timeout hàng đợi RTX 60 phút; k11 chuyển RTX; nghỉ hưu k01/k02; không viết lại lịch sử git; chạy tự động 8 h không hỏi (12/12 15:45Z→23:40Z) — trong khung này agent đã dùng lần rescue §09 của AKV (đúng PREREG, ghi addendum trước khi chạy); thêm k14–k18; 13/12: chạy K03_L, K17_Q, E09 (mô tả). K04_L/K05_L KHÔNG được chủ dự án duyệt tường minh — orchestrator tự dispatch sau K03_L PASS (agent đã nói nhầm với chủ dự án rằng policy giữ K04_L; xem kinh_nghiem NEW-20261213-Q19). 13/12: xoá lịch kiểm tra.
 
 ### 8.8 Việc tiếp theo
-1. K03_L, K17_Q đã PASS. E09_Q/L đã xong (FAIL mô tả, §8.3). Không còn job nào đang chạy. K04_L đã sẵn theo DAG nhưng priority policy giữ lại; chạy K04_L → K05_L (candidate đóng băng, không rescue) cần chủ dự án quyết.
-2. Đóng RG_O/RG_Q, CG_Q/CG_L/CG_ALL, KG_Q bằng review FAIL có lý do (hiện để PENDING trong nodes.json).
+1. Mọi job đã xong (13/12 04:32Z): K03_L, K17_Q, K04_L PASS; E09_Q/L, K05_L FAIL. Orchestrator đã dừng, **lịch kiểm tra tự động đã xoá theo yêu cầu chủ dự án (13/12)**. Không còn gì đang chạy. Tuỳ chọn: K17_L (chẩn đoán AKV), R04_O (mô tả REQ).
+2. Đóng RG_O/RG_Q, CG_Q/CG_L/CG_ALL, KG_Q/KG_L/KG_ALL bằng review FAIL có lý do (hiện để PENDING trong nodes.json).
 3. Viết báo cáo tổng hợp cuối (3 track) từ 3 file REPORT_NEGATIVE.md + atlas CDQ.
 4. Nếu muốn tiếp tục nghiên cứu: chọn 1 hướng ở §8.5, viết PREREG mới.
 

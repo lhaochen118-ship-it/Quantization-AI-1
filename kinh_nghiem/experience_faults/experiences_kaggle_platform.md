@@ -1,7 +1,7 @@
 # Lỗi đã mắc — Cơ chế nền tảng Kaggle: metadata, API, rate limit, logs, dataset, offline
 
 > Định dạng và cách thêm mục: [`README.md`](README.md). Thêm mục mới vào cuối nhóm phù hợp, ID duy nhất.
-> Tổng: 61 mục.
+> Tổng: 62 mục.
 > Bản GỘP 11/12/2026 từ các nhánh repo cũ (claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f (= claude/robust-fisher-seqnorm-allocation), gpu-tier-quant): hợp mọi mục `### <ID>`; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm của nhánh khác ghi ở "Bổ sung (nhánh X)". Tên tài khoản thật đã ẩn danh.
 
 ## Dự án Quantization-AI (qlab V10–V14, hướng B/C; quy tắc HMM đã áp dụng vào qlab: HMMREF) (18 mục)
@@ -333,3 +333,7 @@
 
 ### NEW-20261213-Q18 — Chạy node có cha FAIL để mô tả (không mở khoá gate)
 - **Quy tắc:** `QTRI_FORCE="TR/NODE!"` (dấu `!`) = owner-approved descriptive run bỏ qua DAG; không có `!` = chỉ bỏ qua priority overlay, vẫn theo DAG khoa học. Kết quả mô tả không thể mở khoá gate phía sau.
+
+### NEW-20261213-Q19 — Khẳng định với chủ dự án rằng policy "giữ" node mà không kiểm → orchestrator đã tự chạy
+- **Nguồn:** 13/12 03:14Z: sau K03_L PASS, orchestrator tự dispatch K04_L rồi K05_L (PS.dispatch trả READY); agent đã báo chủ dự án rằng K04_L bị priority policy giữ lại và hỏi có chạy không. Phát hiện ~3 h sau khi rà nodes.json. Nguyên nhân chính xác vì sao policy thả K04_L chưa kiểm.
+- **Quy tắc:** trước khi nói một node "đang bị giữ"/"chưa chạy", chạy `PS.dispatch` hoặc xem events/nodes.json; nếu cần chủ dự án duyệt một node, thêm nó vào danh sách chặn tường minh (chưa có cơ chế — nên thêm `QTRI_HOLD`), đừng dựa vào priority overlay. Orchestrator cũng tự commit kết quả (`qtri: results/state sync`), nên kiểm `git log` để biết kết quả mới.

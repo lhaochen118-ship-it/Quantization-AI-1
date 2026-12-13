@@ -19,3 +19,7 @@
 - K03_L PASS (cross-term structure replicates on Llama). K04_L is DAG-ready but held by priority policy; running K04_L/K05_L requires owner decision (frozen candidate akv-v2-regsolver, unchanged thresholds, no rescue).
 - K17_Q PASS (diagnostic): cancellation survives projection/GQA.
 - Close KG_Q as FAIL (reason K05_Q). Proposed new direction (new PREREG): AKV on top of static-calibrated grid; controls static_calib alone and static_calib + OptR-separate.
+
+## 2026-12-13 after K05_L FAIL (see audit_K05_L.md)
+- Genuine FAIL in the L family too. Plan §09 "no improvement across 2 families" is met, so the AKV main claim stops. KG_L and KG_ALL cannot pass.
+- Remaining work: optional K17_L diagnostic, then the negative report (draft in audit replies).

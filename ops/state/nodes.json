@@ -336,9 +336,11 @@
    "status": "FAIL"
   },
   "E09_L": {
+   "active": true,
    "status": "PENDING"
   },
   "E09_Q": {
+   "active": true,
    "status": "PENDING"
   },
   "E10": {

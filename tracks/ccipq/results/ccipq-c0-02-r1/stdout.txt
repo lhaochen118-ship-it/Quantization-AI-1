@@ -1,0 +1,48 @@
+[c1] devlam world 1001 done 242s
+QTRI_PROGRESS devlam 1/12 281
+[c1] devlam world 1002 done 246s
+QTRI_PROGRESS devlam 2/12 286
+[c1] devlam world 1000 done 258s
+QTRI_PROGRESS devlam 3/12 297
+[c1] devlam world 1003 done 294s
+QTRI_PROGRESS devlam 4/12 334
+[c1] devlam world 1004 done 209s
+QTRI_PROGRESS devlam 5/12 490
+[c1] devlam world 1005 done 225s
+QTRI_PROGRESS devlam 6/12 511
+[c1] devlam world 1006 done 236s
+QTRI_PROGRESS devlam 7/12 533
+[c1] devlam world 1007 done 235s
+QTRI_PROGRESS devlam 8/12 568
+[c1] devlam world 1008 done 227s
+QTRI_PROGRESS devlam 9/12 717
+[c1] devlam world 1009 done 218s
+QTRI_PROGRESS devlam 10/12 729
+[c1] devlam world 1010 done 203s
+QTRI_PROGRESS devlam 11/12 736
+[c1] devlam world 1011 done 175s
+QTRI_PROGRESS devlam 12/12 743
+[c1] dev world 1002 done 19s
+QTRI_PROGRESS dev 1/12 763
+[c1] dev world 1000 done 19s
+QTRI_PROGRESS dev 2/12 763
+[c1] dev world 1003 done 19s
+QTRI_PROGRESS dev 3/12 764
+[c1] dev world 1001 done 20s
+QTRI_PROGRESS dev 4/12 764
+[c1] dev world 1004 done 17s
+QTRI_PROGRESS dev 5/12 780
+[c1] dev world 1005 done 19s
+QTRI_PROGRESS dev 6/12 782
+[c1] dev world 1007 done 20s
+QTRI_PROGRESS dev 7/12 784
+[c1] dev world 1006 done 21s
+QTRI_PROGRESS dev 8/12 785
+[c1] dev world 1008 done 19s
+QTRI_PROGRESS dev 9/12 799
+[c1] dev world 1009 done 18s
+QTRI_PROGRESS dev 10/12 800
+[c1] dev world 1011 done 17s
+QTRI_PROGRESS dev 11/12 801
+[c1] dev world 1010 done 17s
+QTRI_PROGRESS dev 12/12 801

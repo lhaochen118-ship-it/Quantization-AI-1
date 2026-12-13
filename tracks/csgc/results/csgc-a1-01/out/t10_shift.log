@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    t=time.time(); a1.t10('.',dict(C.PREREG_V1)); print('t10',time.time()-t); t=time.time(); a1.t12_shift('.',dict(C.PREREG_V1)); print('shift',time.time()-t)
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Quantization-AI-1/tracks/csgc/code/csgc/a1.py", line 90, in t10
+    clip, _ = calib_for(M, c2, range(501, 509))
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Quantization-AI-1/tracks/csgc/code/csgc/a1.py", line 24, in calib_for
+    fit = [S.make_doc(model, s) for s in fit_seeds]
+           ~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/Quantization-AI-1/tracks/csgc/code/csgc/synth.py", line 86, in make_doc
+    base = c @ (h["Uk"][:, :r]).T * 1.5
+           ~~^~~~~~~~~~~~~~~~~~~~
+RuntimeError: mm: mat1 and mat2 shapes cannot be multiplied (512x32 and 16x64)

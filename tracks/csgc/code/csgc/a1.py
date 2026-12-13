@@ -81,9 +81,11 @@ T10_CELLS = [("r2_c1", {"r": 2, "cond": 1.0}, {}), ("r2_c1000", {"r": 2, "cond":
              ("vdom", {"beta": 1.0, "qmu": 0.15}, {})]
 
 
-def t10(out, cfg, docs=range(1, 13), model_seed=21):
-    path = os.path.join(out, "a1_t10.jsonl")
+def t10(out, cfg, docs=range(1, 13), model_seed=21, cells=None):
     for name, gp, cp in T10_CELLS:
+        if cells is not None and name not in cells:
+            continue
+        path = os.path.join(out, "a1_t10.jsonl" if cells is None else f"a1_t10_{name}.jsonl")
         p = dict(S.DEFAULT, **gp)
         c2 = dict(cfg, **cp)
         M = S.make_model(model_seed, p)

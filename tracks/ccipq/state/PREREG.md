@@ -124,4 +124,18 @@ windows. Ablations (C3): no conditional term (= infoq_style), no minimax (averag
 counterfactuals.
 
 ## 5. Change log
-- v1 (2026-12-13): initial freeze.
+- v1 (2026-12-13 06:42Z): initial freeze (sha256 de4b1a2c…2352).
+- **v1.1 addendum (2026-12-13, written after C0-02 v1 dev-split measurability, before any C2 / eval-split data;
+  thresholds UNCHANGED)** — C0-02 v1 is preserved in `results_superseded/ccipq-c0-02-v1` and
+  `state/evidence/C0-02_v1_superseded.json` (C-G1 v1 = FAIL).
+  1. *Bug fix (code, not science):* P↔X counterfactual pairs span two strata; v1 grouped pairs within a stratum, so
+     pair eligibility for P and X was computed as 0. Eligibility of a P↔X pair = teacher correct on its P prompt
+     AND its X prompt. Counting: "32 pairs (64 prompts) per stratum" means 64 prompts per stratum, i.e. 64 eligible
+     P↔X pairs (one P + one X prompt each) and 32 eligible C pairs and 32 eligible M pairs; the calib pool has n_cal
+     prompts per stratum (n_cal P↔X pairs; n_cal/2 C and M pairs). Measurability projection for P/X uses P↔X pairs.
+  2. *Instrument redesign of stratum M (genuine v1 failure: FP acc 0.281, Wilson LB 0.213 ≤ 0.25 on dev):*
+     M v1.1 = 2- or 3-hop chains with sentences in chain order, ONE distractor chain (target chain first or second by
+     hash), persons drawn from a first-name list split by SHA-256 rank across calib/dev/eval, short coined cities /
+     regions; pair = intervened intermediate link; fresh item namespace `ccipq-v1.1-m` for every split. Same
+     measurability threshold. This is a Wave-0 design iteration flagged NEEDS_REVIEW for the coordinator; if M v1.1
+     also fails, C-G1 = FAIL and Branch C stops before GPU (dropping M would need owner approval).

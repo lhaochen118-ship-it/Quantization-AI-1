@@ -222,6 +222,29 @@
    "status": "PENDING"
   }
  },
+ "CCIPQ": {
+  "C0_01": {
+   "status": "PENDING"
+  },
+  "C0_02": {
+   "status": "PENDING"
+  },
+  "C1_01": {
+   "status": "PENDING"
+  },
+  "C2_01": {
+   "status": "PENDING"
+  },
+  "C3_01": {
+   "status": "PENDING"
+  },
+  "C4_01": {
+   "status": "PENDING"
+  },
+  "C5_01": {
+   "status": "PENDING"
+  }
+ },
  "CDQ": {
   "CFREEZE": {
    "status": "PENDING"
@@ -491,6 +514,70 @@
    "status": "PENDING"
   },
   "E23": {
+   "status": "PENDING"
+  }
+ },
+ "CSGC": {
+  "A0_01": {
+   "evidence_ref": "tracks/csgc/state/evidence/A0_01.json",
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "Branch A agent wave0/1 local CPU gate; see tracks/csgc/state/evidence/A0_01.json",
+    "utc": "2026-12-13T07:26:38Z"
+   },
+   "status": "PASS"
+  },
+  "A0_02": {
+   "evidence_ref": "tracks/csgc/state/evidence/A0_02.json",
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "Branch A agent wave0/1 local CPU gate; see tracks/csgc/state/evidence/A0_02.json",
+    "utc": "2026-12-13T07:26:38Z"
+   },
+   "status": "PASS"
+  },
+  "A1_01": {
+   "evidence_ref": "tracks/csgc/state/evidence/A1_01.json",
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "Branch A agent wave0/1 local CPU gate; see tracks/csgc/state/evidence/A1_01.json",
+    "utc": "2026-12-13T07:26:38Z"
+   },
+   "status": "PASS"
+  },
+  "A2_01": {
+   "status": "PENDING"
+  },
+  "A3_01": {
+   "status": "PENDING"
+  },
+  "A4_01": {
+   "status": "PENDING"
+  },
+  "A5_01": {
+   "status": "PENDING"
+  }
+ },
+ "FQGQ": {
+  "B0_01": {
+   "status": "PENDING"
+  },
+  "B0_02": {
+   "status": "PENDING"
+  },
+  "B1_01": {
+   "status": "PENDING"
+  },
+  "B2_01": {
+   "status": "PENDING"
+  },
+  "B3_01": {
+   "status": "PENDING"
+  },
+  "B4_01": {
+   "status": "PENDING"
+  },
+  "B5_01": {
    "status": "PENDING"
   }
  },

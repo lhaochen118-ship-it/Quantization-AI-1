@@ -1,0 +1,49 @@
+{
+ "status": "DONE",
+ "node": "C0-02",
+ "job_id": "ccipq-c0-02",
+ "cfg": {
+  "node": "C0-02",
+  "job_id": "ccipq-c0-02",
+  "workers": 3,
+  "torch_threads": 2,
+  "cf_path": "/tmp/claude-0/s/695236570894/scratchpad/dl_cf/cf.parquet",
+  "model_path": "/tmp/claude-0/s/695236570894/scratchpad/models/Qwen__Qwen2.5-0.5B-Instruct",
+  "out": "/home/user/Quantization-AI-1/tracks/ccipq/results/ccipq-c0-02/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "bench_s": 33.2,
+  "synth_s": 686.1,
+  "meas_s": 999.0,
+  "total_s": 1718.6
+ },
+ "wall_s": 1718.6,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "bench_audit.json": "6471aab0dfac083188fb3a44fb24497a6e920428b782653d140a88c6f106c245",
+  "bench_examples.json": "f8e880383d1eb4fa0f21dd46c20ca4c9e0bf4bb345e522b0ec751e03ebdc5ebb",
+  "bench_manifest.jsonl.gz": "be4bf3b925757f35c3d234a6ff12a86dddda4d4bedda253ae0003b3cbd652827",
+  "cells.jsonl": "da8bfa022de94eb3c32f9979d16dd0833ec8f1ea1debf770e914c1555833d158",
+  "lam_selection.json": "733a6a9d30fa07210c4668eadadb69198c587d7ebd0770dfd5c87e9053378f2f",
+  "lamsel.jsonl": "13d371b200dd1120a17351d46db5b6dc39dd17e63458d39c1ad6ebda9ab7485b",
+  "meas_scores.jsonl": "3e8120e5beb70b11e3ccb5e524adad8033355d2568c3794a0b32fe21f37228c3",
+  "measurability.json": "814a7c45f79a4d02e54a59d17eee8f75a610bb2a110f8b0e81882ae44d886f55",
+  "worlds.jsonl": "716ea9e9943f5b069d9d2a30948ef95de5c62fc92f91be112bf63d9d799d3634"
+ },
+ "code_sha": null,
+ "utc": "2026-12-13T07:23:50Z",
+ "lam": {
+  "onehot": 0.01,
+  "ord": 0.001,
+  "pair": 0.01
+ }
+}

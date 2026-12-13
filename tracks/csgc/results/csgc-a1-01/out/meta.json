@@ -1,0 +1,60 @@
+{
+ "status": "DONE",
+ "node": "A1_01",
+ "job_id": "csgc-a1-01",
+ "cfg": {
+  "node": "A1_01",
+  "job_id": "csgc-a1-01",
+  "candidate": "csgc-v1",
+  "out": "/home/user/Quantization-AI-1/tracks/csgc/results/csgc-a1-01/out",
+  "executed": "local container CPU (4 vCPU shared with Branch B), parts run as parallel processes: t11+t12inv, t09 x3 knobs, t10 cells, t12 shift"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "t11_s": 1.0,
+  "t12inv_s": 38.3,
+  "t09_wall_s": 1080,
+  "t10_wall_s": 1900,
+  "shift_wall_s": 420,
+  "note": "wall estimates from logs/timestamps 06:48-07:20Z"
+ },
+ "wall_s": 1.7,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "a1_t09_calib_neg.json": "86cb8a8361420cb3a6c949078c243ea0086669ff1dc856b9b6108ffebe7c7b3c",
+  "a1_t09_calib_pos.json": "aca971a150fc324acff67b5d25afbc63d048668ec866b0953f4c7ecda4adba33",
+  "a1_t09_calib_zero.json": "5337c6d717d3a6acb65ce3868e7c28ad9dc33f5f447db0bcc5aa60b6c4dd4c52",
+  "a1_t09_neg.jsonl": "73661db10444eab795960e8ed5703117ecb7568a835071edd1a6fbda5ef59d95",
+  "a1_t09_pos.jsonl": "1a8028328d1fc959c42bf99e4c42460f8474471bdf9414ca0c0a5d76895d6d4f",
+  "a1_t09_zero.jsonl": "37eeba94444fd82f5abb95d440773492837f24c49294b8eb8b3b34aea736aff7",
+  "a1_t10.jsonl": "efa43cc7fb910786cee6095e16ca2c5cebaf95aefb5be18426dffe949899dfa3",
+  "a1_t10_m32.jsonl": "16a781f3ca525f494d9a7b48bf96d02614712d675744a0202d4cd53cda99b67c",
+  "a1_t10_m4.jsonl": "35a09c784d8eedf26ac0a3b61c94da6d7d89b3db99150851865be427b0674d59",
+  "a1_t10_r32_c1.jsonl": "7d8e8d2be7747d0e5f5d64a8fb1e4e8159d0920811d7b898f344793e1da577f1",
+  "a1_t10_r32_c1000.jsonl": "0d222686921e9104b39d9f1d3cb17294526d3a89510e417390d38b2fd2a902db",
+  "a1_t10_vdom.jsonl": "e6b2dad95090c0274d4f8e61cb48517478a524160f8d86d1f958e28ff41050a1",
+  "a1_t11_oracle.jsonl": "26dd158f3b828bdd0bf6ff34c56433fe7b36d91393c2c3b8d294721ade79907a",
+  "a1_t12_invariants.json": "72fe320391e8c63349ec65e2eec8e784514e245daa0cd50de94fcdc990a4f4d4",
+  "a1_t12_shift.jsonl": "36f6300fcd62f2d7b02dfba0da2c5f5ffb14715f7921f7af9359265c3690a6db",
+  "shift.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t09_neg.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t09_pos.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t09_zero.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t10_m32.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t10_m4.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t10_r32_c1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t10_r32_c1000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "t10_shift.log": "b4d3dddc932cd48f322ac7de008fb1cd98c5b612c328fe9ee30a1981531d820e",
+  "t10_vdom.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "code_sha": null,
+ "utc": "2026-12-13T07:20:29Z"
+}

@@ -426,7 +426,7 @@ def run_c2_01(cfg, out):
     if cf_path and sha256_file(cf_path) != bench.CF_SHA256 and not smoke:
         lmio.fail("missing asset counterfact sha256 mismatch")
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(mpath)
+    tok = AutoTokenizer.from_pretrained(cfg.get("tokenizer_path") or mpath)
     model = AutoModelForCausalLM.from_pretrained(mpath, dtype=torch.float32).to(device).eval()
     R = Runner(model, tok, device, log)
     T["load_s"] = round(time.time() - t0, 1)

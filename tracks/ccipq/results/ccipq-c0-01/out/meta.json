@@ -1,0 +1,30 @@
+{
+ "status": "DONE",
+ "node": "C0-01",
+ "job_id": "ccipq-c0-01",
+ "cfg": {
+  "node": "C0-01",
+  "job_id": "ccipq-c0-01",
+  "out": "/home/user/Quantization-AI-1/tracks/ccipq/results/ccipq-c0-01/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "total_s": 0.0
+ },
+ "wall_s": 1.4,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "c0_01_audit.json": "fd7f42d420bfca575f010116cc3b908de83afc49b32a4f081b687e68ec85985b"
+ },
+ "code_sha": null,
+ "utc": "2026-12-13T07:06:41Z",
+ "verdict": "NARROWED"
+}

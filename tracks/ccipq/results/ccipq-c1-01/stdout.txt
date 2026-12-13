@@ -1,0 +1,175 @@
+[c1] world 9000 n=128 4s
+[c1] world 9001 n=128 4s
+[c1] world 9002 n=128 5s
+[c1] world 9000 n=512 11s
+[c1] world 9001 n=512 12s
+[c1] world 9002 n=512 13s
+[c1] world 9000 n=2048 54s
+[c1] world 9001 n=2048 56s
+[c1] world 9002 n=2048 59s
+[c1] world 9000 done 112s
+QTRI_PROGRESS heldout 1/36 113
+[c1] world 9001 done 116s
+QTRI_PROGRESS heldout 2/36 117
+[c1] world 9003 n=128 8s
+[c1] world 9004 n=128 7s
+[c1] world 9002 done 125s
+QTRI_PROGRESS heldout 3/36 126
+[c1] world 9005 n=128 7s
+[c1] world 9004 n=512 17s
+[c1] world 9003 n=512 24s
+[c1] world 9005 n=512 20s
+[c1] world 9003 n=2048 71s
+[c1] world 9004 n=2048 68s
+[c1] world 9005 n=2048 69s
+[c1] world 9004 done 129s
+QTRI_PROGRESS heldout 4/36 247
+[c1] world 9006 n=128 6s
+[c1] world 9003 done 141s
+QTRI_PROGRESS heldout 5/36 254
+[c1] world 9007 n=128 5s
+[c1] world 9006 n=512 15s
+[c1] world 9005 done 142s
+QTRI_PROGRESS heldout 6/36 268
+[c1] world 9007 n=512 15s
+[c1] world 9008 n=128 7s
+[c1] world 9008 n=512 17s
+[c1] world 9006 n=2048 60s
+[c1] world 9007 n=2048 62s
+[c1] world 9008 n=2048 68s
+[c1] world 9006 done 103s
+QTRI_PROGRESS heldout 7/36 349
+[c1] world 9009 n=128 6s
+[c1] world 9007 done 107s
+QTRI_PROGRESS heldout 8/36 361
+[c1] world 9009 n=512 17s
+[c1] world 9010 n=128 7s
+[c1] world 9010 n=512 17s
+[c1] world 9008 done 117s
+QTRI_PROGRESS heldout 9/36 384
+[c1] world 9011 n=128 7s
+[c1] world 9011 n=512 19s
+[c1] world 9009 n=2048 64s
+[c1] world 9010 n=2048 67s
+[c1] world 9011 n=2048 69s
+[c1] world 9009 done 110s
+QTRI_PROGRESS heldout 10/36 460
+[c1] world 9012 n=128 7s
+[c1] world 9012 n=512 16s
+[c1] world 9010 done 117s
+QTRI_PROGRESS heldout 11/36 477
+[c1] world 9013 n=128 6s
+[c1] world 9013 n=512 17s
+[c1] world 9011 done 126s
+QTRI_PROGRESS heldout 12/36 510
+[c1] world 9014 n=128 7s
+[c1] world 9014 n=512 18s
+[c1] world 9012 n=2048 75s
+[c1] world 9013 n=2048 66s
+[c1] world 9014 n=2048 60s
+[c1] world 9012 done 116s
+QTRI_PROGRESS heldout 13/36 575
+[c1] world 9013 done 105s
+QTRI_PROGRESS heldout 14/36 582
+[c1] world 9015 n=128 9s
+[c1] world 9016 n=128 7s
+[c1] world 9015 n=512 20s
+[c1] world 9016 n=512 18s
+[c1] world 9014 done 110s
+QTRI_PROGRESS heldout 15/36 620
+[c1] world 9017 n=128 8s
+[c1] world 9017 n=512 22s
+[c1] world 9015 n=2048 73s
+[c1] world 9016 n=2048 73s
+[c1] world 9017 n=2048 79s
+[c1] world 9016 done 123s
+QTRI_PROGRESS heldout 16/36 705
+[c1] world 9015 done 134s
+QTRI_PROGRESS heldout 17/36 709
+[c1] world 9018 n=128 7s
+[c1] world 9019 n=128 7s
+[c1] world 9018 n=512 18s
+[c1] world 9019 n=512 18s
+[c1] world 9017 done 141s
+QTRI_PROGRESS heldout 18/36 761
+[c1] world 9020 n=128 6s
+[c1] world 9018 n=2048 71s
+[c1] world 9020 n=512 16s
+[c1] world 9019 n=2048 72s
+[c1] world 9018 done 117s
+QTRI_PROGRESS heldout 19/36 822
+[c1] world 9020 n=2048 65s
+[c1] world 9019 done 117s
+QTRI_PROGRESS heldout 20/36 826
+[c1] world 9021 n=128 5s
+[c1] world 9022 n=128 5s
+[c1] world 9021 n=512 14s
+[c1] world 9022 n=512 13s
+[c1] world 9020 done 108s
+QTRI_PROGRESS heldout 21/36 869
+[c1] world 9023 n=128 8s
+[c1] world 9021 n=2048 65s
+[c1] world 9022 n=2048 63s
+[c1] world 9023 n=512 21s
+[c1] world 9021 done 115s
+QTRI_PROGRESS heldout 22/36 938
+[c1] world 9023 n=2048 70s
+[c1] world 9022 done 114s
+QTRI_PROGRESS heldout 23/36 940
+[c1] world 9024 n=128 7s
+[c1] world 9025 n=128 7s
+[c1] world 9024 n=512 17s
+[c1] world 9025 n=512 18s
+[c1] world 9023 done 117s
+QTRI_PROGRESS heldout 24/36 986
+[c1] world 9026 n=128 4s
+[c1] world 9026 n=512 12s
+[c1] world 9024 n=2048 62s
+[c1] world 9025 n=2048 65s
+[c1] world 9024 done 97s
+QTRI_PROGRESS heldout 25/36 1035
+[c1] world 9026 n=2048 52s
+[c1] world 9027 n=128 4s
+[c1] world 9025 done 99s
+QTRI_PROGRESS heldout 26/36 1039
+[c1] world 9028 n=128 3s
+[c1] world 9027 n=512 9s
+[c1] world 9028 n=512 8s
+[c1] world 9026 done 76s
+QTRI_PROGRESS heldout 27/36 1062
+[c1] world 9029 n=128 3s
+[c1] world 9027 n=2048 36s
+[c1] world 9029 n=512 9s
+[c1] world 9028 n=2048 32s
+[c1] world 9028 done 54s
+QTRI_PROGRESS heldout 28/36 1094
+[c1] world 9027 done 59s
+QTRI_PROGRESS heldout 29/36 1094
+[c1] world 9030 n=128 3s
+[c1] world 9029 n=2048 36s
+[c1] world 9031 n=128 4s
+[c1] world 9030 n=512 8s
+[c1] world 9031 n=512 10s
+[c1] world 9029 done 59s
+QTRI_PROGRESS heldout 30/36 1122
+[c1] world 9032 n=128 3s
+[c1] world 9030 n=2048 33s
+[c1] world 9031 n=2048 35s
+[c1] world 9032 n=512 9s
+[c1] world 9030 done 58s
+QTRI_PROGRESS heldout 31/36 1152
+[c1] world 9031 done 62s
+QTRI_PROGRESS heldout 32/36 1156
+[c1] world 9033 n=128 4s
+[c1] world 9032 n=2048 37s
+[c1] world 9034 n=128 5s
+[c1] world 9033 n=512 11s
+[c1] world 9034 n=512 11s
+[c1] world 9032 done 64s
+QTRI_PROGRESS heldout 33/36 1186
+[c1] world 9035 n=128 4s
+[c1] world 9033 n=2048 39s
+[c1] world 9035 n=512 12s
+[c1] world 9034 n=2048 44s
+[c1] world 9033 done 67s
+QTRI_PROGRESS heldout 34/36 1219

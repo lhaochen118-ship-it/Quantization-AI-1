@@ -41,6 +41,20 @@ HOP_LIVES = ["{b} lives in {c}.", "{b} resides in the city of {c}.", "{b}'s home
 HOP_REGION = ["{c} is located in {d}.", "{c} lies in the region of {d}.", "{c} is a city in {d}.", "{c} belongs to {d}."]
 Q2 = "The city where {a}'s mentor lives is"
 Q3 = "The region that contains the city where {a}'s mentor lives is"
+# M v1.1 (PREREG addendum v1.1): ordered chains, one distractor chain, first names split by rank, short coined places
+M_VERSION = "v1.1"
+NS_M = "ccipq-v1.1-m"
+FIRST_NAMES = ["Anna", "Boris", "Carla", "Dmitri", "Elena", "Felix", "Greta", "Hugo", "Irene", "Jonas", "Klara", "Leon",
+               "Mara", "Nico", "Olga", "Pavel", "Rita", "Simon", "Tessa", "Victor", "Wanda", "Yuri", "Zelda", "Aron",
+               "Bianca", "Cyril", "Dora", "Emil", "Fiona", "Gustav", "Helga", "Ivo", "Jana", "Kurt", "Lina", "Milo",
+               "Nora", "Oskar", "Petra", "Rafael", "Sonja", "Tobias", "Ursula", "Vera", "Walter", "Xenia", "Yara",
+               "Zoran", "Agnes", "Bruno", "Celia", "Dario", "Edith", "Fabian", "Gloria", "Hector", "Ilse", "Joel",
+               "Karin", "Lukas"]
+M2_MENTOR = ["{a}'s mentor is {b}.", "{a} was trained by {b}."]
+M2_LIVES = ["{b} lives in the city of {c}.", "{b} has a home in the city of {c}."]
+M2_REGION = ["The city of {c} is in the region of {d}.", "{c} lies in the region of {d}."]
+M2_Q2 = ["{a}'s mentor lives in the city of", "The mentor of {a} lives in the city of"]
+M2_Q3 = ["{a}'s mentor lives in a city in the region of", "The mentor of {a} lives in a city in the region of"]
 
 SYL = ["ka", "lo", "mir", "ven", "tal", "dra", "quo", "sel", "brin", "zor", "fen", "ula", "rik", "mon", "vas", "eth",
        "pra", "gul", "nis", "thar", "ober", "yen", "cal", "dun", "ix", "wel", "sar", "plo", "jem", "hav"]
@@ -67,6 +81,11 @@ def coin(r, kind):
     if kind == "person":
         w2 = "".join(SYL[int(i)] for i in r.integers(0, len(SYL), size=2)).capitalize()
         return f"{w} {w2}"
+    if kind.startswith(("city_s", "region_s")):   # short coined places (M v1.1): 2 syllables + suffix;
+        split = kind.split(":")[1]                  # first syllable drawn from a split-specific SYL subset
+        first = sorted(k for k, v in rank_split(SYL, NS_M + "-syl", SPLIT_QUOTA["ctx"]).items() if v == split)
+        w = (first[int(r.integers(len(first)))] + SYL[int(r.integers(len(SYL)))]).capitalize()
+        return w + (["ford", "ville", "port"] if kind.startswith("city") else ["ia", "land", "mark"])[int(r.integers(3))]
     if kind == "city":
         return w + ["ford", "ville", "grad", "port", "holm"][int(r.integers(5))]
     if kind == "region":
@@ -80,11 +99,19 @@ class NamePool:
     def __init__(self):
         self.owner = {}
 
-    def take(self, split, kind, *seed):
+    def take(self, split, kind, *seed, avoid=None):
+        """avoid=None: unique within the split; avoid=set: only distinct from `avoid` (item-level), reuse allowed
+        across items of the same split. Never shared across splits."""
         r = rng(NS, "name", split, kind, *seed)
-        for _ in range(100):
+        for _ in range(200):
             nm = coin(r, kind)
-            if self.owner.get(nm, split) == split and nm not in self._taken_local:
+            if self.owner.get(nm, split) != split:
+                continue
+            if avoid is not None and nm not in avoid:
+                self.owner[nm] = split
+                avoid.add(nm)
+                return nm
+            if avoid is None and nm not in self._taken_local:
                 self.owner[nm] = split
                 self._taken_local.add(nm)
                 return nm
@@ -176,8 +203,9 @@ def build(cf, n_fict=None):
                 prompt = CTX_WRAPPERS[cw].format(ctx=" ".join(facts), q=tmpl.format(subj[0]))
                 items.append(_item(pid, "C", split, member, prompt, cands, gold,
                                    {"relation_id": rid, "subject_key": None, "names": subj, "wrapper": f"ctx{cw}"}))
-        # ---------------- M (2-3 hop fictional composition)
-        for i in range(n_fict[split]):
+        # ---------------- M (2-3 hop fictional composition), instrument v1.1
+        items += build_m_v11(split, n_fict[split], names, ws)
+        for i in range(0 if M_VERSION == "v1.1" else n_fict[split]):
             r = rng(NS, "m", split, i)
             hops = 2 if r.random() < 0.5 else 3
             per = [names.take(split, "person", "m", i, k) for k in range(6)]   # a0,b0,a1,b1,a2,b2
@@ -213,6 +241,53 @@ def build(cf, n_fict=None):
     return items, audit(items, rel_split, ws)
 
 
+def person_split():
+    return rank_split(FIRST_NAMES, NS_M + "-names", SPLIT_QUOTA["ctx"])
+
+
+def build_m_v11(split, n, names, ws):
+    """Ordered 2/3-hop chains, one distractor chain; template variant ids reuse the 'hop' split (2 variants used
+    per relation: ids mod 2), persons from the split's first-name pool, places coined per split."""
+    pool = sorted(k for k, v in person_split().items() if v == split)
+    hop_ids = _ids(ws["hop"], split)
+    ctx_ids = _ids(ws["ctx"], split)
+    out = []
+    for i in range(n):
+        r = rng(NS_M, split, i)
+        hops = 2 if r.random() < 0.5 else 3
+        a0, b0, a1, b1 = [pool[int(j)] for j in r.choice(len(pool), size=4, replace=False)]
+        used = set()
+        cit = [names.take(split, f"city_s:{split}", "m11", i, k, avoid=used) for k in range(4)]
+        reg = [names.take(split, f"region_s:{split}", "m11", i, k, avoid=used) for k in range(4)]
+        tv = hop_ids[int(r.integers(len(hop_ids)))] % 2
+        cw = ctx_ids[int(r.integers(len(ctx_ids)))]
+        target_first = bool(r.random() < 0.5)
+        pid = f"M11:{split}:{i}"
+
+        def chain(a, b, c, d):
+            s_ = [M2_MENTOR[tv].format(a=a, b=b), M2_LIVES[tv].format(b=b, c=c)]
+            if hops == 3:
+                s_.append(M2_REGION[tv].format(c=c, d=d))
+            return " ".join(s_)
+        if hops == 2:
+            cands, _ = _order(list(cit), pid)
+            q = M2_Q2[tv].format(a=a0)
+            variants = ((0, cit[0], None, cit[0]), (1, cit[2], None, cit[2]))
+        else:
+            cands, _ = _order(list(reg), pid)
+            q = M2_Q3[tv].format(a=a0)
+            variants = ((0, cit[0], reg[0], reg[0]), (1, cit[0], reg[2], reg[2]))
+        for member, c0, d0, gold in variants:
+            tgt = chain(a0, b0, c0, d0)
+            dis = chain(a1, b1, cit[1], reg[1])
+            ctx = f"{tgt} {dis}" if target_first else f"{dis} {tgt}"
+            out.append(_item(pid, "M", split, member, CTX_WRAPPERS[cw].format(ctx=ctx, q=q), cands, gold,
+                             {"relation_id": f"hop{hops}", "subject_key": None,
+                              "names": [a0, b0, a1, b1] + cit + reg, "wrapper": f"ctx{cw}",
+                              "hop_templates": [tv], "m_version": M_VERSION}))
+    return out
+
+
 def audit(items, rel_split, ws):
     """Zero-overlap leak audit across splits (PREREG §1 C-G1 item 2)."""
     keys = {"relation_id": lambda it: [it["relation_id"]] if it["stratum"] in "PX" else [],
@@ -236,9 +311,9 @@ def audit(items, rel_split, ws):
     cap = re.compile(r"[A-Z][a-z]+(?: [A-Z][a-z]+)?")
     name_leak = 0
     for it in items:
-        if it["split"] == "calib":
+        if it["split"] == "calib" or it["stratum"] not in ("C", "M"):   # real CounterFact prompts hold no fictional names
             continue
-        toks = set(cap.findall(it["prompt"]))
+        toks = set(cap.findall(it["prompt"])) | set(w for w in re.findall(r"[A-Z][a-z]+", it["prompt"]))
         other = sets["fictional_name"]["calib"]
         name_leak += len(toks & other)
     counts = {}

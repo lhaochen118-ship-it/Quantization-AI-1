@@ -46,6 +46,10 @@ def jl(dirs, pattern):
         for p in sorted(glob.glob(os.path.join(d, pattern))):
             with open(p) as f:
                 r += [json.loads(x) for x in f if x.strip()]
+    for x in r:  # A1 synthetic doc ids repeat across regimes/cells (same model/doc seeds): make them unique
+        tag = x.get("knob") or x.get("cell")
+        if tag and not str(x["doc"]).startswith(tag + ":"):
+            x["doc"] = f"{tag}:{x['doc']}"
     return r
 
 
@@ -150,7 +154,7 @@ def harmful(rows, arm="csgc"):
 def g_a1(dirs):
     th = TH["A-G2"]
     t09 = jl(dirs, "a1_t09_*.jsonl")
-    t10 = jl(dirs, "a1_t10.jsonl")
+    t10 = jl(dirs, "a1_t10*.jsonl")
     sh = jl(dirs, "a1_t12_shift.jsonl")
     orc = jl(dirs, "a1_t11_oracle.jsonl")
     inv = json.load(open(glob.glob(os.path.join(dirs[0], "a1_t12_invariants.json"))[0]))

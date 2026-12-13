@@ -83,7 +83,12 @@ def make_doc(model, doc_seed, dtype=torch.float64):
         K[i], V[i] = k, v
         for j in range(g):
             c = torch.randn(T, r, generator=gen, dtype=dtype) * sv
-            base = c @ (h["Uk"][:, :r]).T * 1.5
+            if r <= 16:
+                base = c @ (h["Uk"][:, :r]).T * 1.5
+            else:  # r > 16: extend the key latent basis by its deterministic orthogonal complement (no extra RNG)
+                Pc = torch.eye(d, dtype=dtype) - h["Uk"] @ h["Uk"].T
+                Uc = torch.linalg.svd(Pc)[0][:, : r - 16]
+                base = (c[:, :16] @ h["Uk"].T + c[:, 16:] @ Uc.T) * 1.5
             delta = torch.randint(1, 24, (T,), generator=gen)
             src = (torch.arange(T) - delta).clamp_min(0)
             q = base + p["rec"] * (k[src] - h["mu"]) + 0.6 * h["sink"] + p["qmu"] * h["mu"]

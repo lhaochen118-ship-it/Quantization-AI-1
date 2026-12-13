@@ -1,0 +1,40 @@
+{
+ "track": "CCIPQ",
+ "node": "C0-01",
+ "gate": "C-G0",
+ "job_id": [
+  "ccipq-c0-01"
+ ],
+ "candidate_version": "ccipq-v1",
+ "status": "NEEDS_REVIEW",
+ "threshold_version": "ccipq-prereg-v1",
+ "thresholds": {},
+ "input_hashes": {
+  "ccipq-c0-01": {
+   "c0_01_audit.json": "fd7f42d420bfca575f010116cc3b908de83afc49b32a4f081b687e68ec85985b"
+  }
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/ccipq/results/ccipq-c0-01/out/meta.json"
+ ],
+ "metric_summary": {
+  "verdict": "NARROWED",
+  "proposed_status": "PASS",
+  "claim_boundary": "Only the specific combination may be claimed, and only if C1-C4 gates pass: a fixed-byte-budget MINIMAX allocation over KNOWLEDGE-SOURCE strata defined by PAIRED COUNTERFACTUAL source interventions (closed-book / context-only / conflict / multi-hop), scored by a cross-fitted, leakage-audited conditional predictive-information proxy with calibrated uncertainty, shown to improve the WORST source over InfoQ-style pooled, FidelityQ-style and PRISM-style allocations at identical bytes without sacrificing another source. On LLMs the proxy with a candidate-logit probe is close to per-source recalibrated NLL, so CCIPQ is close to group-DRO over sources applied to bit allocation: obviousness risk is HIGH and the contribution is primarily empirical.",
+  "high_risk": [
+   "PRISM already defines the strata, conflict probes and an attention-high component allocation; if prism_style matches ccipq at equal bytes (C2-01/C3-01), the branch must stop.",
+   "Group DRO + mixed precision is a natural combination; no paper found doing it over knowledge sources, but reviewers may deem it obvious.",
+   "Information (refit probe) is invariant to recoverable distortions the deployed model does not undo; the gate must therefore also use the model's own accuracy/NLL (PREREG C-G3)."
+  ],
+  "n_prior_art": 11,
+  "unavailable": [
+   "PRISM full text (Springer JS client challenge; only search snippets)",
+   "FAMPWQ, FidelityQ, MABA, MODE, Mix-QVLA, TAQ, DRQ, Colla-Q full texts (abstracts / snippets only)",
+   "official code for InfoQ, FidelityQ, PRISM, FAMPWQ (no repository link found)",
+   "OpenReview not queried directly (general web search over arXiv / ACL / CVF / AAAI / Springer only)"
+  ]
+ },
+ "decision_reason": "novelty verdict NARROWED; proposed PASS; reviewer must confirm",
+ "reviewer": "ccipq-branch-agent (automated gate; coordinator review pending)",
+ "timestamp_utc": "2026-12-13T07:06:42Z"
+}

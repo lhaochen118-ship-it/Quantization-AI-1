@@ -5,7 +5,7 @@
  "sha256": {
   "state/PREREG.md": "7ee4c25705b4da1b006e277556947c3233f369bed30388cddf92dd04dbd558be",
   "code/csgc/codec.py": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
-  "code/csgc/synth.py": "c230f0eefcd879d85c9e827ad241cd0f005feca758598f9a2c43f0032bdc3916",
+  "code/csgc/synth.py": "556c77180e477293c71dcca586dcc76de20a737b9b49d71b2a9ac57f858a8ec2",
   "code/csgc/frozen_splits.json": "f6b6a013bd24b5cd2df114bf0037bba20654962b38b22fb8e148e6271d51397f",
   "code/csgc/data.py": "5c6de5a3cbee1e44bfba50144332e9a80c4c93f5641628753bb68f4eea4a8ced",
   "code/csgc/quant.py": "2f0e75bd120704894861b6a307dce3d9c8358cddca6a5247f5dabf2a2d97057d",
@@ -21,6 +21,13 @@
    "old_sha256": "8b636972dcd77080932e5c63c636eba24554f8493f8c9f76358d09e886af7c2d",
    "new_sha256": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
    "change": "test hook order only: force_reject now also overrides csgc_noval (exact-fallback invariant test). Production arms unchanged. Made after A-T11/A-T12 invariant tests, BEFORE any A-T09/A-T10/shift outcome run. Thresholds/PREREG.md unchanged."
+  },
+  {
+   "utc": "2026-12-13T07:16:03Z",
+   "file": "code/csgc/synth.py",
+   "old_sha256": "c230f0eefcd879d85c9e827ad241cd0f005feca758598f9a2c43f0032bdc3916",
+   "new_sha256": "556c77180e477293c71dcca586dcc76de20a737b9b49d71b2a9ac57f858a8ec2",
+   "change": "crash fix: A-T10 cells with r=32 > 16 latent key dims raised a shape error before producing any row. Query basis for r>16 extended by the deterministic orthogonal complement of U_k (no extra RNG draws), so every r<=16 doc is bit-identical to before. Cells r32_c1/r32_c1000 re-run from scratch; no threshold or design change."
   }
  ]
 }

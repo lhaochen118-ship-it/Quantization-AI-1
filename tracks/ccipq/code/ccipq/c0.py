@@ -103,33 +103,37 @@ def measurability(items, model_path, out, cfg):
     for it in items:
         split_pairs.setdefault((it["split"], it["stratum"]), set()).add(it["pair_id"])
     n_pairs = MEAS_PAIRS if not cfg.get("smoke") else 2
-    for st in bench.STRATA:
-        dev = [it for it in items if it["split"] == "dev" and it["stratum"] == st]
+    # P<->X counterfactual pairs span two strata (PREREG v1.1 fix): measured as one group, eligibility per pair
+    for grp in (("P", "X"), ("C",), ("M",)):
+        dev = [it for it in items if it["split"] == "dev" and it["stratum"] in grp]
         pids = sorted({it["pair_id"] for it in dev}, key=lambda p: bench.sha16("meas:" + p))[:n_pairs]
         sel = [it for it in dev if it["pair_id"] in set(pids)]
         S, N = llm.score_items(model, tok, sel, batch=8)
         correct = (S.argmax(1) == np.array([it["y"] for it in sel]))
         for it, s_, n_, c_ in zip(sel, S, N, correct):
-            append_jsonl(os.path.join(out, "meas_scores.jsonl"), {"id": it["id"], "stratum": st, "y": it["y"],
-                                                                  "S": s_.tolist(), "N": n_.tolist(), "correct": bool(c_)})
+            append_jsonl(os.path.join(out, "meas_scores.jsonl"), {"id": it["id"], "stratum": it["stratum"],
+                                                                  "y": it["y"], "S": s_.tolist(), "N": n_.tolist(),
+                                                                  "correct": bool(c_)})
         byp = {}
         for it, c_ in zip(sel, correct):
             byp.setdefault(it["pair_id"], []).append(bool(c_))
         elig = float(np.mean([all(v) and len(v) == 2 for v in byp.values()]))
-        y = np.array([it["y"] for it in sel])
-        nll = llm.model_nll(S, y)
-        k = int(correct.sum())
-        res["strata"][st] = {
-            "n_prompts": len(sel), "acc": k / len(sel), "wilson_lb95": llm.wilson_lb(k, len(sel)),
-            "model_nll": float(nll.mean()), "I_hat_model_head": float(np.log(4) - nll.mean()),
-            "pair_eligible_rate": elig,
-            "projected_eligible_calib_pairs": elig * len(split_pairs[("calib", st)]),
-            "projected_eligible_eval_pairs": elig * len(split_pairs[("eval", st)]),
-            "acc_member0": float(np.mean([c for it, c in zip(sel, correct) if it["member"] == 0])),
-            "acc_member1": float(np.mean([c for it, c in zip(sel, correct) if it["member"] == 1]))}
-        ok = (res["strata"][st]["wilson_lb95"] > 0.25 and
-              res["strata"][st]["projected_eligible_calib_pairs"] >= REQ_CALIB_PAIRS and
-              res["strata"][st]["projected_eligible_eval_pairs"] >= REQ_EVAL_PAIRS)
-        res["strata"][st]["measurable"] = bool(ok)
+        for st in grp:
+            m = np.array([it["stratum"] == st for it in sel])
+            y = np.array([it["y"] for it in sel])[m]
+            nll = llm.model_nll(S[m], y)
+            k = int(correct[m].sum())
+            n_calib_pairs = len(split_pairs[("calib", st)])
+            n_eval_pairs = len(split_pairs[("eval", st)])
+            res["strata"][st] = {
+                "n_prompts": int(m.sum()), "acc": k / int(m.sum()), "wilson_lb95": llm.wilson_lb(k, int(m.sum())),
+                "model_nll": float(nll.mean()), "I_hat_model_head": float(np.log(4) - nll.mean()),
+                "pair_group": "+".join(grp), "n_pairs_measured": len(byp), "pair_eligible_rate": elig,
+                "projected_eligible_calib_pairs": elig * n_calib_pairs,
+                "projected_eligible_eval_pairs": elig * n_eval_pairs}
+            ok = (res["strata"][st]["wilson_lb95"] > 0.25 and
+                  res["strata"][st]["projected_eligible_calib_pairs"] >= REQ_CALIB_PAIRS and
+                  res["strata"][st]["projected_eligible_eval_pairs"] >= REQ_EVAL_PAIRS)
+            res["strata"][st]["measurable"] = bool(ok)
     res["all_measurable"] = all(v["measurable"] for v in res["strata"].values())
     return res

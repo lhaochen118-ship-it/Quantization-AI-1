@@ -1,0 +1,36 @@
+{
+ "status": "DONE",
+ "node": "R04_O",
+ "job_id": "req-r04-o-s29",
+ "cfg": {
+  "node": "R04_O",
+  "seed": 29,
+  "inputs_from": [
+   "req-r03-o-s29"
+  ],
+  "out": "/kaggle/working/out",
+  "job_id": "req-r04-o-s29",
+  "family": "O"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": true,
+  "torch": "2.11.0+cpu",
+  "transformers": "5.20.2",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "total_s": 8.8
+ },
+ "wall_s": 20.1,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "r04_summary.json": "f00b96a4ae2a9f50e804dc919f38a40fa0167395c9dd5a4baf651321d0bb346c",
+  "results.jsonl": "63481bf20bb235a2bbb935ade2e15af3c4a5d09034187e0a86891811bf3234c8"
+ },
+ "code_sha": "2b45de8291fa-99c7a92b9a56",
+ "utc": "2026-12-13T06:29:30Z",
+ "prov": null
+}

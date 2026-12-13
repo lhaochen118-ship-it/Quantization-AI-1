@@ -170,6 +170,7 @@
    "status": "PENDING"
   },
   "K17_L": {
+   "active": true,
    "status": "PENDING"
   },
   "K17_Q": {
@@ -554,6 +555,7 @@
    "status": "FAIL"
   },
   "R04_O": {
+   "active": true,
    "status": "PENDING"
   },
   "R04_Q": {

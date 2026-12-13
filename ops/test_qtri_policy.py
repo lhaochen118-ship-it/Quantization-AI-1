@@ -31,8 +31,27 @@ def accs():
 def test_roots_dispatch():
     st = qtri.load_state()
     st["nodes"] = {t: {} for t in qtri.TRACKS}
-    got = {(tr, n) for _, tr, n, _ in qtri.dispatchable_nodes(st)}
+    got = {(tr, n) for _, tr, n, _ in qtri.dispatchable_nodes(st) if tr not in qtri.V04}
     assert {("CDQ", "E01"), ("CDQ", "CN"), ("AKV", "K01"), ("AKV", "K08"), ("REQ", "R01"), ("REQ", "R03N")} == got
+
+
+def test_v04_dag_and_hold():
+    import os
+    st = qtri.load_state()
+    st["nodes"] = {t: {} for t in qtri.TRACKS}
+    got = {(tr, n) for _, tr, n, _ in qtri.dispatchable_nodes(st) if tr in qtri.V04}
+    assert got == {(t, f"{b}0_0{k}") for t, b in qtri.V04.items() for k in (1, 2)}
+    st["nodes"]["CSGC"] = {"A0_01": {"status": "PASS"}, "A0_02": {"status": "PASS"}, "A1_01": {"status": "PASS"}}
+    got = {n for _, tr, n, _ in qtri.dispatchable_nodes(st) if tr == "CSGC"}
+    assert got == {"A2_01"}
+    os.environ["QTRI_HOLD"] = "CSGC/A2_01"
+    try:
+        assert not {n for _, tr, n, _ in qtri.dispatchable_nodes(st) if tr == "CSGC"}
+    finally:
+        os.environ.pop("QTRI_HOLD")
+    st["nodes"]["CSGC"]["A0_02"] = {"status": "FAIL"}
+    st["nodes"]["CSGC"]["A1_01"] = {"status": "PENDING"}
+    assert not {n for _, tr, n, _ in qtri.dispatchable_nodes(st) if tr == "CSGC"}
 
 
 def test_wave2_after_pass_only_its_prereqs():

@@ -35,7 +35,19 @@ RTX_QUEUE_TIMEOUT = int(os.environ.get("QTRI_RTX_QUEUE_TIMEOUT", "3600"))     # 
 CPU_QUEUE_TIMEOUT = int(os.environ.get("QTRI_CPU_QUEUE_TIMEOUT", "2100"))
 POLL_S = int(os.environ.get("QTRI_POLL_S", "30"))
 ATTN_WINDOW = int(os.environ.get("QTRI_ATTN_WINDOW", "1200"))
-TRACKS = {"CDQ": "cdq", "AKV": "akv", "REQ": "req"}
+TRACKS = {"CDQ": "cdq", "AKV": "akv", "REQ": "req", "CSGC": "csgc", "FQGQ": "fqgq", "CCIPQ": "ccipq"}
+V04 = {"CSGC": "A", "FQGQ": "B", "CCIPQ": "C"}   # V0.4 branches: DAG = handoff_v0.4/V04_THREE_BRANCH_DAG.csv
+
+
+def v04_graph(tr):
+    """{node: [deps]} for one V0.4 branch; job ids A0-01 -> node A0_01."""
+    out = {}
+    with open(os.path.join(ROOT, "handoff_v0.4", "V04_THREE_BRANCH_DAG.csv"), encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["job_id"].startswith(V04[tr]):
+                d = r["dependencies"].strip()
+                out[r["job_id"].replace("-", "_")] = [] if d in ("", "None") else [x.strip().replace("-", "_") for x in d.split(",")]
+    return out
 FAKE = os.environ.get("QTRI_FAKE") == "1"                                       # policy tests without Kaggle
 _last = [0.0]
 _lock = threading.Lock()
@@ -165,6 +177,10 @@ def load_state():
     else:
         tmpl = json.load(open(os.path.join(HO, "state_template.json")))["tracks"]
         st["nodes"] = {t: {i: {"status": v["status"]} for i, v in d.items()} for t, d in tmpl.items()}
+    for tr in V04:
+        nd = st["nodes"].setdefault(tr, {})
+        for i in v04_graph(tr):
+            nd.setdefault(i, {"status": "PENDING"})
     return st
 
 
@@ -401,9 +417,20 @@ def dispatchable_nodes(st):
     """[(type, track, node)] READY per scientific DAG + V3.1 priority overlay."""
     out = []
     force = set(os.environ.get("QTRI_FORCE", "").split())   # owner-approved overlay overrides "TR/NODE"
+    hold = set(os.environ.get("QTRI_HOLD", "").split())     # "TR/NODE": never dispatch until owner removes it (Q19)
     for tr in TRACKS:
+        if tr in V04:   # V0.4: strict DAG, all deps PASS; failure prunes only this branch
+            for i, dps in v04_graph(tr).items():
+                nd = st["nodes"][tr]
+                if f"{tr}/{i}" in hold or nd.get(i, {}).get("status", "PENDING") != "PENDING":
+                    continue
+                if all(nd.get(d, {}).get("status") == "PASS" for d in dps):
+                    out.append((1, tr, i, "READY"))
+            continue
         g, p = PS.validate_policy(tr)
         for i in g:
+            if f"{tr}/{i}" in hold:
+                continue
             if f"{tr}/{i}!" in force:  # owner-approved descriptive run despite FAILed parent (2026-12-13; cannot unblock gates)
                 v = "READY" if st["nodes"][tr].get(i, {}).get("status") == "PENDING" else "DONE"
             elif f"{tr}/{i}" in force:   # scientific DAG only (priority overlay waived by owner decision)
@@ -418,6 +445,9 @@ def dispatchable_nodes(st):
 CRIT = {  # critical-path order inside Type 1 / Type 2 (PRIORITY_POLICY primary lanes)
     "CDQ": ["E01", "E02", "CN", "E03_Q", "E05", "E06", "E07", "E08_Q", "E09_Q", "CG_Q", "E04_Q", "E03_L", "E04_L", "E08_L", "E09_L", "CG_L", "CG_ALL"],
     "AKV": ["K01", "K02", "K08", "K03_Q", "K04_Q", "K05_Q", "K06_Q", "K07_Q", "K09R_Q", "K09T_Q", "KG_Q", "K03_L", "K04_L", "K05_L", "K06_L", "K07_L", "K09R_L", "K09T_L", "KG_L", "KG_ALL"],
+    "CSGC": ["A0_01", "A0_02", "A1_01", "A2_01", "A3_01", "A4_01", "A5_01"],
+    "FQGQ": ["B0_01", "B0_02", "B1_01", "B2_01", "B3_01", "B4_01", "B5_01"],
+    "CCIPQ": ["C0_01", "C0_02", "C1_01", "C2_01", "C3_01", "C4_01", "C5_01"],
     "REQ": ["R01", "R03N", "R02_O", "R03_O", "R04_O", "R05_O", "R06_O", "R07_O", "R09_O", "R08_O", "RG_O", "R02_Q", "R03_Q", "R04_Q", "R05_Q", "R06_Q", "R07_Q", "R09_Q", "R08_Q", "RG_Q"],
 }
 

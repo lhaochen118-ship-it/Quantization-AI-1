@@ -596,25 +596,60 @@
  },
  "FQGQ": {
   "B0_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "narrowed GO, prior-art audit tracks/fqgq/state/novelty/B0-01_audit.md",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "PASS"
   },
   "B0_02": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "spec gate; checker-bug v0 record kept",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "PASS"
   },
   "B1_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "B-G2: G2a 0/36 nonlinear local, G2c LCB>0 in 0/14, mean gain -0.72; audit tracks/fqgq/state/audit_B1_01.md",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "FAIL"
   },
   "B2_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "pruned by B-G2 FAIL (plan)",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "B3_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "pruned by B-G2 FAIL (plan)",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "B4_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "pruned by B-G2 FAIL (plan)",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "B5_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "pruned by B-G2 FAIL (plan)",
+    "utc": "2026-12-13T08:26:16Z"
+   },
+   "status": "NOT_APPLICABLE"
   }
  },
  "REQ": {

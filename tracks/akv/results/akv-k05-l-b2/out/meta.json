@@ -1,0 +1,51 @@
+{
+ "status": "DONE",
+ "node": "K05_L",
+ "job_id": "akv-k05-l-b2",
+ "cfg": {
+  "model": "M2",
+  "bits": 2,
+  "m": 32,
+  "lam": 0.01,
+  "candidate": "akv-v2-regsolver",
+  "node": "K05_L",
+  "job_id": "akv-k05-l-b2",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 80.1,
+  "capture_s": 4.0,
+  "sim_s": 525.1,
+  "eval_s": 43.5,
+  "calib_s": 20.4,
+  "total_s": 689.2
+ },
+ "wall_s": 689.2,
+ "peak_vram_gb": 10.66,
+ "artifacts": {
+  "bytes.json": "e7781475707117b3ed8f66c38269d0d3cf819397c09c2baa9de476305af46fd5",
+  "docs.json": "c095c8f861ffb528337b6c4adb4e1b1930be110f995d9c5108f5f0f7a22a03fb",
+  "k05_b2.jsonl": "6586aede96a1ee90018c58ef53302a0b23f3e14cb8197f2aa92f29feda59f860",
+  "static_calib.json": "3fd5328439503bd66ae3f6e248f71b6900df4806cb7f609f4f04cedb7ab700e1"
+ },
+ "code_sha": "83432a9109df-99c7a92b9a56",
+ "utc": "2026-12-13T04:32:18Z",
+ "model": {
+  "repo": "unsloth/Llama-3.2-3B",
+  "src": "asset",
+  "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 80.1,
+  "config_sha": "132f0790a04aac05"
+ }
+}

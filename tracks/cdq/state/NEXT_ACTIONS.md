@@ -16,3 +16,8 @@
 ## 2026-12-12 (v1.3)
 1. Run cdq-e05v2-pw, cdq-e05v2-ld1, cdq-e05v2-ld3, cdq-e05v2-ld10 (est 1.5 h each, 6.0 h GPU), then gate E05.
 2. PASS → release E06/E07 with inherited v13 objective. FAIL → stop method claim, path E.
+
+## 2026-12-13 FINAL
+1. Gate E09_Q/E09_L (descriptive only; cannot unblock CG). Then close CG_Q/CG_L/CG_ALL as FAIL (reason E08).
+2. Write the atlas report (E03_Q/L, E04, E12, E14, E15).
+3. If continued (new PREREG): relevant-only objective, λ selected with the SAME solver used at test, both-solver, primary = pair-sign retention; investigate Q n2048 instability first.

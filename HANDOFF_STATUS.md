@@ -21,6 +21,8 @@
 
 ### 0.2 Bảng trạng thái 57 node đợt 1 (theo `handoff_v3.1/job_graph_all.csv`, wave=1)
 
+> **⚠ Trạng thái ở mục này là của 12/12 ~10:40Z — đã bị thay thế bởi §8 (kết quả cuối đợt 1).**
+
 Trạng thái "chính thức" lấy từ `ops/state/nodes.json`. Cột "Thực tế" ghi trạng thái theo nghĩa vận hành:
 - RUNNING: shard đang xếp hàng hoặc chạy trên Kaggle, theo `/tmp/qtri_work/state.json`.
 - BLOCKED: hậu duệ của một node FAIL, theo `handoff_v3.1/PRIORITY_POLICY.md` quy tắc 3.
@@ -115,6 +117,8 @@ Tổng 57 node (bản lúc ~10:30Z, trước khi xử lý F-REQ-1):
 Asset đã staging (`ops/assets/specs.json`): Qwen2.5-0.5B/1.5B (+Instruct), Llama-3.2-3B (+Instruct), OLMoE-1B-7B-0924, Qwen1.5-MoE-A2.7B (2 phần), dữ liệu C4/WikiText-2/ARC/… **Chưa có**: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Qwen3-30B-A3B-Base, Mixtral-8x7B, code baseline chính thức.
 
 ### 0.4 Dòng trạng thái từng node đợt 2 (91 node, kiểm toán 2026-12-12)
+
+> **⚠ Trạng thái ở mục này là của 12/12 ~10:40Z — đã bị thay thế bởi §8 (kết quả cuối đợt 1).**
 
 Nguồn: `handoff_v3.1/job_graph_all.csv` (wave=2), `handoff_v3.1/PRIORITY_ALL.csv` (cột `additional_dispatch_pass`), shard liệt kê bằng cách gọi `jobs({})` của `ops/releases/<t>/code/jobs.py`, gate trong `ops/releases/<t>/code/gates.py`. **Cả 91 node đều PENDING trong `ops/state/nodes.json`; không node nào READY/RUNNING/đã có kết quả**, vì mọi node đợt 2 đều phụ thuộc (trực tiếp hoặc gián tiếp) vào E05/E06/E07 (CDQ), K03–K07 (AKV) hoặc R03–R09 (REQ) chưa PASS. Tổng: **20 node đã code có shard**, 4 node chỉ có gate review (R18/R19), 4 node quyết định (CFREEZE/KFREEZE/RFREEZE/RALL), **63 node chưa code** (trong đó 13 bị chặn trực tiếp vì thiếu asset/code baseline). Tất cả loại ưu tiên = 2.
 
@@ -1078,6 +1082,8 @@ Review của orchestrator lúc 2026-12-11T17:02–17:04Z được ghi trong `ops
 
 ## 6. Việc tiếp theo ưu tiên và quyết định đang chờ chủ dự án
 
+> **⚠ Trạng thái ở mục này là của 12/12 ~10:40Z — đã bị thay thế bởi §8 (kết quả cuối đợt 1).**
+
 ### 6.1 Quyết định cần chủ dự án
 
 | # | Quyết định | Phương án | Khuyến nghị |
@@ -1178,7 +1184,7 @@ QTRI_TRACK_ROOT=/tmp/x/<t> python3 ops/releases/<t>/code/gates.py <NODE> tracks/
 | Track | PASS | FAIL | Đang chạy / sắp chạy | Ghi chú |
 |---|---|---|---|---|
 | CDQ | E01, E02, CN, E03_Q, E03_L, E04_Q, E04_L, E05 (v2), E06, E07, E12_Q, E12_L, E14_Q, E14_L, E15_Q, E15_L | E08_Q, E08_L | E09_Q, E09_L (mô tả, `QTRI_FORCE ...!`) | CG_Q/CG_L/CG_ALL bị chặn vĩnh viễn bởi E08 |
-| AKV | K01, K02, K08, K03_Q, K04_Q (rescue) | K05_Q | K03_L (b2/b3/b4), K17_Q (b2) | K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K10, K13/14/15_Q bị chặn |
+| AKV | K01, K02, K08, K03_Q, K04_Q (rescue), **K03_L** (13/12 03:14Z), **K17_Q** (13/12 03:14Z) | K05_Q | K04_L chờ chủ dự án quyết | K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K10, K13/14/15_Q bị chặn |
 | REQ | R01, R03N, R02_O, R02_Q | R03_O (rtn, hợp lệ), R03_Q | — | Mọi node R04+ cả 2 họ, cả 2 đợt bị chặn; RG_O/RG_Q nên đóng FAIL |
 
 Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q gen-v1, E05-v1; AKV K02 run1 (bf16) và run2 (fp32 one-pass), K04_Q v1 (λ=0); REQ R03_O bản GPTQ (race, INVALID).
@@ -1197,6 +1203,7 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 | tỉ lệ token oracle đổi expert | 44–51% | 22–47% |
 | expert teacher nằm trong pool | ≥ 99% | ≥ 99% |
 
+- **R02_Q (PASS, adapter Qwen):** hook parity 0.0; block rel err max 4.2e-3; route agreement (trừ tie) 1.0; FP NLL 2.500; logits rel err REQ-vs-native 0.044; oracle 0.33 s/1k token; peak VRAM 78.3 GB (sát giới hạn RTX PRO 6000 96 GB — họ lớn hơn cần chia layer).
 - **Audit (R03_O, R03_Q):** cfg đúng (RTN 3-bit g128 cho O = lựa chọn R02_O dev NLL 2.822 vs GPTQ 2.917; GPTQ cho Q = R02_Q), protocol khớp PREREG (qprefix; layer O [0,3,6,9,12,15], Q [0,5,9,14,18,23]; 8192 token/128 doc; pool O 12 expert/33 tập, Q 8 expert/17 tập), oracle giải lại bằng SciPy độc lập khớp ≤ 3e-6, KKT ≤ 2.4e-9, 0 vi phạm, số học gate tính tay khớp. Bản GPTQ (race) của O cho 3.2% → kết luận không phụ thuộc quantizer. Cho oracle dùng mọi tập con của pool cũng không tăng.
 - **Suy luận vì sao trượt:** (1) linh hoạt thành viên expert có thật nhưng chỉ ~3%; (2) sai số trọng số áp đảo, tái tối ưu trọng số thu hồi gấp 2–15× so với đổi expert; (3) trên prefix sạch gain ≤ ~1%, chỉ lớn lên dưới *route drift* của prefix lượng tử — mà replay route FP đã thu hồi nhiều hơn ⇒ phần lớn gain là "sửa lệch route" (kiểu OPERA), không phải hình học expert mới; (4) oracle đổi expert thường xuyên nhưng mỗi lần lợi ít ⇒ các expert gần tương đương.
 - **Hệ quả theo PREREG:** kill criterion đạt (H1 trượt cả 2 pilot) → REQ dừng trước R05. Không có rescue áp dụng (R18 cần R05 fail, R19 cần load fail; cấm đổi bit-width; fallback discovery-only cần H1 PASS). R12B sẵn sàng về khoa học nhưng vô nghĩa và chưa code → không chạy. Chẩn đoán tuỳ chọn chưa chạy: R04_O mô tả trên trace sẵn có (CPU ~0.2 h).
@@ -1231,6 +1238,8 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 
   Coupled thắng RTN +12.4% [11.8, 13.0], separate (OptR) +9.7% [9.3, 10.2] (< ngưỡng .10 kể cả khi bỏ static_calib), shuffled placebo +8.6%, joint STE +13.5% (STE −1.3% vs RTN). Encode ~0.73 s/doc (coupled) vs 0.03 s (rtn/static).
 - **Suy luận:** AKV thắng nhờ cross term âm nhưng *tăng* lỗi V; static clipping gần như *giảm một nửa* lỗi V ở cùng số byte ⇒ ở 2-bit trên codec này, *chọn lưới* quan trọng hơn *định hình mã*. Kết hợp hai cái chưa tiền đăng ký → không được claim/rescue.
+- **K03_L (PASS 13/12 03:14Z, Llama-3.2-3B):** identity 2.1e-8; tỉ lệ (head, doc) cross âm b2 .38/.38, b3 .47/.47, b4 .49/.49 (dev/mech) ⇒ cấu trúc cross term **lặp lại trên họ thứ hai** (đúng dự đoán ghi trước).
+- **K17_Q (PASS, chẩn đoán):** bù trừ **sống sót qua output projection / GQA**: nmse sau projection coupled .0569 vs rtn .0647 vs separate .0636; cross sau projection coupled −.0179 vs rtn +.0008; cross trong nhóm GQA −.0162; tỉ lệ cancel ≈ .94 ở mọi arm. ⇒ Cơ chế AKV không phải ảo giác của đo theo head; vấn đề duy nhất là đối chứng static_calib.
 - **Hệ quả:** Q main claim dừng. Plan chỉ dừng claim chính hoàn toàn khi không cải thiện ở cả 2 họ ⇒ chủ dự án duyệt chạy **K03_L** (Llama-3.2-3B, cùng candidate đóng băng, không rescue mới) và **K17_Q** (chẩn đoán). Dự đoán trước (ghi trước khi có kết quả): K03_L nhiều khả năng PASS (chỉ đo cấu trúc cross term), nhưng chuỗi K04_L→K05_L có khả năng cao gặp cùng vấn đề static_calib.
 
 ### 8.5 Hướng phát triển đề xuất (mỗi hướng cần PREREG MỚI + dữ liệu mới, không tái dùng kết quả cũ)
@@ -1245,6 +1254,9 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 - **Container bị thu hồi khi không có tác vụ nền** → orchestrator chết (3 lần). Fix: watcher nền 2 h làm keep-alive + check-in ≤ 2 h.
 - **Crash `KeyError: 'status'`** khi PUSHFAIL job chưa từng đẩy → entry mới mặc định `TODO` (`ops/qtri.py` push_job).
 - **`QTRI_FORCE` thêm cú pháp `TR/NODE!`** = chạy mô tả bất chấp cha FAIL (dùng cho CDQ E09). Hiện `ops/start_qtri.sh` mặc định: `AKV/K03_L AKV/K17_Q CDQ/E09_Q! CDQ/E09_L!`.
+- **Sử dụng tài khoản (12/12, đã báo chủ dự án):** k01, k02 không dùng cả CPU lẫn GPU (giao lại được). k03–k13 chỉ cần GPU; CPU giao lại cho chủ dự án nhưng giữ 1/5 phiên CPU trống mỗi tài khoản (để đẩy asset mô hình lớn đợt 2 lên chính tài khoản chạy GPU). Ước lượng dự phòng cho 8 h: ~6 tài khoản mới (12 GPU) — tài khoản mới/ít dùng thường được cấp máy ngay; thực tế nhận 5 (k14–k18) và chúng hấp thụ phần lớn job đợt 2. Không thêm tài khoản khi nghẽn toàn cục.
+- **Lịch check-in tiết kiệm token:** 90 phút → 60 phút (khi container hay chết) → 120 phút (khi đã có watcher keep-alive 2 h) → giãn 6 h khi không còn job. Tổng tác vụ nền tối đa 2 h/lượt.
+- **Asset đợt 2 chưa stage:** mô hình 7B/8B/30B/Mixtral (CDQ E10/E11, AKV K10/K11, REQ R10/R11) — không cần nữa nếu không tiếp tục claim; nếu làm atlas quy mô lớn thì stage tuần tự, tôn trọng giới hạn 5 CPU.
 - **Tài khoản:** 18 alias k01–k18 (k01, k02 nghỉ hưu; k14–k18 thêm 12/12 ~16:15Z, đã có asset). Mỗi tài khoản 2 GPU + 5 CPU; giữ 1 CPU trống. Tài khoản chủ dự án dùng song song CPU → "Maximum batch CPU session count of 5" khi đẩy asset (tự thử lại).
 - **Hạ token:** `ops/state/{events_anon.log, jobs_anon.json}` đặt `--skip-worktree` (chủ dự án duyệt); chỉ commit khi có gate mới. Subagent không ghi được file REPORT*.md → agent chính ghi.
 - **Bảo mật:** repo remote là **public**; mọi commit đã grep tên tài khoản thật + `KGAT_`; token chỉ qua env `QTRI_ACC`. Commit cũ có tên một tài khoản trong comment `ops/start_qtri.sh` — chủ dự án quyết định KHÔNG viết lại lịch sử.
@@ -1253,7 +1265,7 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3); rải job; timeout hàng đợi RTX 60 phút; k11 chuyển RTX; nghỉ hưu k01/k02; không viết lại lịch sử git; chạy tự động 8 h không hỏi (12/12 15:45Z→23:40Z) — trong khung này agent đã dùng lần rescue §09 của AKV (đúng PREREG, ghi addendum trước khi chạy); thêm k14–k18; 13/12: chạy K03_L, K17_Q, E09 (mô tả).
 
 ### 8.8 Việc tiếp theo
-1. Chờ K03_L, K17_Q, E09_Q/L → gate → cập nhật §8.1 và 3 báo cáo. Nếu K03_L PASS, theo DAG sẽ mở K04_L → K05_L (vẫn candidate đóng băng, không rescue): cần chủ dự án xác nhận có chạy tiếp chuỗi L không.
+1. K03_L, K17_Q đã PASS. Chờ E09_Q/L (đang chạy từ 03:14Z) → gate → cập nhật §8.1. K04_L đã sẵn theo DAG nhưng priority policy giữ lại; chạy K04_L → K05_L (candidate đóng băng, không rescue) cần chủ dự án quyết.
 2. Đóng RG_O/RG_Q, CG_Q/CG_L/CG_ALL, KG_Q bằng review FAIL có lý do (hiện để PENDING trong nodes.json).
 3. Viết báo cáo tổng hợp cuối (3 track) từ 3 file REPORT_NEGATIVE.md + atlas CDQ.
 4. Nếu muốn tiếp tục nghiên cứu: chọn 1 hướng ở §8.5, viết PREREG mới.

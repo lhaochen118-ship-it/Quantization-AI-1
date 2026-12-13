@@ -14,3 +14,8 @@
 - Genuine FAIL, no requeue. Q main claim stopped (rescue consumed).
 - Dispatchable: K17_Q (diagnostic). L family (K03_L…) awaits owner/coordinator decision.
 - Draft negative report is in the audit reply.
+
+## 2026-12-13 after K03_L PASS and K17_Q PASS
+- K03_L PASS (cross-term structure replicates on Llama). K04_L is DAG-ready but held by priority policy; running K04_L/K05_L requires owner decision (frozen candidate akv-v2-regsolver, unchanged thresholds, no rescue).
+- K17_Q PASS (diagnostic): cancellation survives projection/GQA.
+- Close KG_Q as FAIL (reason K05_Q). Proposed new direction (new PREREG): AKV on top of static-calibrated grid; controls static_calib alone and static_calib + OptR-separate.

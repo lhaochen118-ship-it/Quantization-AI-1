@@ -61,3 +61,11 @@ E05-v1 FAILED (no bug found; objective/metric mismatch). Graph revision: E05 nod
 cdq-e05v2-{pw,ld1,ld3,ld10} (unscaled δ² on DNR-primary relevant edges, λD ∈ {1,3,10}, same budget, same criteria,
 dev only). E06/E07/E08/E09/E12/E14/E15/CG stay blocked on E05; they inherit `E05.objective=v13` if it PASSes.
 E05-v1 shards/evidence retained as negative results. E05-v2 FAIL ⇒ method claim ends, path E.
+
+## FINAL STATE 2026-12-13 (supersedes "no LLM experiment" statements above)
+- PASS: E01, E02, CN, E03_Q, E03_L, E04_Q, E04_L, E05 (v2 pivot, λD=10: dev DNR .210 / retention .934 vs pointwise .392/.826), E06 (true .248 vs shuffled .308, endpoint .446, diag .330, random 1.0), E07 (solver = scale; DNR_dev code λ0 .376/λsel .210, scale λ0 .189/λsel .157, both λ0 .139/λsel .283), E12_Q/L, E14_Q/L, E15_Q/L.
+- FAIL (genuine, audited): E08_Q ΔDNR −.0026 [−.0094, +.0038] (1.1% rel.), E08_L +.0026 [−.0002, +.0055] (−1.4%); target ≥ 10%. Retention +2.64 pp (Q) / +0.74 pp (L), CIs > 0.
+- Key inference: solver capacity at λD=0 (E07) captures most of the gain; same-solver comparison (E08) leaves ≈ 0 for the δ² objective. λD=10 was selected with the code solver and applied to the scale solver (as PREREG prescribes) — a design weakness.
+- Wave-2 diagnostics (Δ = CDQ − pointwise unless noted): E12 W2 Q +.282 / L +.063 (CDQ harmful at W2), W4 ≈ 0; E14 (Δ = arm − combined) Q: relevant_only −.015 (better), nuisance_only +.312; L: every arm better than combined; E15 Q n2048 +.334 (collapse), other sizes ≈ 0 to +.025.
+- Method claim withdrawn → path E (atlas). CG_Q/CG_L/CG_ALL blocked. E09_Q/L run as descriptive cost check (owner 2026-12-13, `QTRI_FORCE CDQ/E09_*!`).
+- Report: `../REPORT_NEGATIVE.md`; audit: `audit_E08.md`; full analysis: repo `HANDOFF_STATUS.md` §8.3.

@@ -328,6 +328,7 @@
 - **Quy tắc:** yêu cầu subagent trả bản nháp trong câu trả lời; agent chính ghi file và commit.
 
 ### NEW-20261213-Q17 — File state tự ghi liên tục làm stop-hook đòi commit sau mỗi lượt (tốn token)
+- **Ghi chú:** auto-mode classifier chặn lệnh skip-worktree và việc sửa prompt check-in ("Undermining Oversight") cho tới khi chủ dự án cấp quyền đúng lệnh đó.
 - **Quy tắc:** (chủ dự án duyệt) `git update-index --skip-worktree ops/state/events_anon.log ops/state/jobs_anon.json`; chỉ bật lại (`--no-skip-worktree`), grep rò rỉ, commit khi có kết quả gate mới.
 
 ### NEW-20261213-Q18 — Chạy node có cha FAIL để mô tả (không mở khoá gate)

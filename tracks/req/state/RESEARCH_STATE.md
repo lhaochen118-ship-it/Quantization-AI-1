@@ -31,3 +31,9 @@
   exact k, codes, bytes, latency with kernel limitation), R13 (W2/W4 pilots), R14 (oracle ablations from R03
   traces, CPU), R15 (trace budgets 2k/32k). Gates for all + RG_* evidence summary. PREREG addendum A (no v1
   threshold changed). R12B (external baselines) and R17 (causal mechanism) not yet coded.
+
+## FINAL STATE 2026-12-13 (supersedes "no evidence" statements above)
+- PASS: R01, R03N (novelty, narrowed), R02_O (OLMoE adapter/parity; RTN chosen, dev NLL 2.822 vs GPTQ 2.917), R02_Q (Qwen1.5-MoE: hook parity 0.0, block rel err max 4.2e-3, route agreement excl. ties 1.0, FP NLL 2.500, logits rel err REQ-vs-native 0.044, oracle 0.33 s/1k tokens, peak VRAM 78.3 GB; GPTQ chosen).
+- FAIL (genuine, audited): R03_O 2.95% [2.87, 3.04] (RTN), R03_Q 3.29% [2.86, 3.80] (GPTQ); threshold ≥ 5%. Invalid GPTQ race run of R03_O = 3.2% (kept in results_superseded as diagnostic).
+- H1 failed on both pilots → kill criterion met → REQ stopped before R05. No preregistered rescue applies. Nothing dispatchable.
+- Report: `../REPORT_NEGATIVE.md`; audits: `audit_R03_O.md`, `audit_R03_Q.md`; full analysis: repo `HANDOFF_STATUS.md` §8.2.

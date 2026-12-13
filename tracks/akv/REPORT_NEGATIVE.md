@@ -18,3 +18,8 @@ Audits (no bug): `state/audit_K04_Q.md`, `state/audit_K05_Q.md`. Thresholds/PRER
 - **Takeaway:** at 2-bit on this codec, grid choice matters more than code shaping. Future AKV work must start from a calibrated grid under a new preregistration.
 
 Q main claim stops. Blocked: K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K13_Q, K14_Q, K15_Q. Still eligible: K17_Q (diagnostic). K03_L is DAG-eligible but awaits an owner decision (same frozen candidate and thresholds, no new rescue).
+
+## Addendum 2026-12-13 (owner-approved runs after the Q verdict)
+- **K03_L PASS (Llama-3.2-3B):** the negative-cross-term structure replicates on a second family (head-doc fraction with negative cross: b2 .38, b3 .47, b4 .49; identity 2.1e-8).
+- **K17_Q PASS (diagnostic):** cancellation survives the output projection and GQA mixing (projected nmse coupled .0569 vs RTN .0647 vs separate .0636; projected cross −.0179 vs +.0008). The mechanism is real end-to-end; the claim fails only against static range calibration.
+- K04_L/K05_L not run (owner decision pending; frozen candidate, no new rescue).

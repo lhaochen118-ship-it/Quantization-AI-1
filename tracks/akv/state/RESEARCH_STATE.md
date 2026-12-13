@@ -34,3 +34,10 @@
 ## Open risks
 - In the tiny random smoke models attention is near-uniform, so smoke gains are meaningless.
 - Target transformers version: the code needs `AttentionInterface` (≥4.48). The mask interface is registered if present.
+
+## FINAL STATE 2026-12-13 (supersedes "no LLM results yet" above)
+- PASS: K01, K02 (simc parity), K08, K03_Q (neg-cross head-doc fraction b2 .36/.37, b3 .48/.47, b4 .48/.48), K04_Q (single §09 rescue akv-v2-regsolver; λ* m8 .1, m16 .1, m32 .01; oracle gap .30/.32/.33), K03_L (Llama-3.2-3B: identity 2.1e-8; neg-cross fraction b2 .38/.38, b3 .47/.47, b4 .49/.49 — structure replicates on 2nd family), K17_Q (diagnostic: cancellation survives output projection/GQA — projected nmse coupled .0569 vs rtn .0647 vs separate .0636; projected cross coupled −.0179 vs rtn +.0008; within-GQA-group cross −.0162; cancel ratio ≈ .94 for all arms).
+- FAIL (genuine, audited): K04_Q v1 (λ=0 overfit: −54/−32/−15% vs RTN), K05_Q (static_calib nmse .0482 beats coupled .0553: −14.8% [−15.7, −14.0]; coupled vs RTN +12.4%, vs separate +9.7% < .10, vs shuffled +8.6%, vs joint STE +13.5%).
+- Inference: AKV gains via negative K–V cross term while increasing V error; static per-(layer, head) range calibration halves V error at same bytes → grid choice dominates code shaping at 2-bit.
+- Q main claim stopped. L chain K04_L → K05_L would use the frozen candidate, no new rescue; prior expectation: same static_calib problem. Needs owner decision.
+- Report: `../REPORT_NEGATIVE.md`; audits: `audit_K04_Q.md`, `audit_K05_Q.md`; full analysis: repo `HANDOFF_STATUS.md` §8.4.

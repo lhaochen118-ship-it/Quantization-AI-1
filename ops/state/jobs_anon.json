@@ -949,6 +949,8 @@
   "alias": "k17",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 5.4,
+  "finished_at": 1797133741.593468,
+  "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {},
   "node": "E09_L",
@@ -956,9 +958,10 @@
   "shape": "rtx",
   "slug": "cdq-e09l",
   "started_at": 1797131647.01111,
-  "status": "RUNNING",
+  "status": "DONE",
   "track": "CDQ",
-  "tries": 1
+  "tries": 1,
+  "wall_h": 0.58
  },
  "cdq-e09q": {
   "alias": "k10",

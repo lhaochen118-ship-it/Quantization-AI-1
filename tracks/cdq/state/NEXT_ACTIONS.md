@@ -21,3 +21,4 @@
 1. Gate E09_Q/E09_L (descriptive only; cannot unblock CG). Then close CG_Q/CG_L/CG_ALL as FAIL (reason E08).
 2. Write the atlas report (E03_Q/L, E04, E12, E14, E15).
 3. If continued (new PREREG): relevant-only objective, λ selected with the SAME solver used at test, both-solver, primary = pair-sign retention; investigate Q n2048 instability first.
+- 2026-12-13: E09_Q/L done (FAIL, descriptive). Before any reuse of the side finding, verify GPTQ init on Llama-3.2-3B W3 (PPL 376) against a standard GPTQ library.

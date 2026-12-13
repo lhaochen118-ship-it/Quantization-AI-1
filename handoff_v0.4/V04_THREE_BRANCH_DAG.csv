@@ -1,0 +1,22 @@
+﻿branch,job_id,wave,dependencies,same_wave_dependency_pct,prune_rule
+A · CSGC-KV,A0-01,0,None,0%,Failure prunes only descendants in this branch
+A · CSGC-KV,A0-02,0,None,0%,Failure prunes only descendants in this branch
+A · CSGC-KV,A1-01,1,"A0-01,A0-02",0%,Failure prunes only descendants in this branch
+A · CSGC-KV,A2-01,2,A1-01,0%,Failure prunes only descendants in this branch
+A · CSGC-KV,A3-01,3,A2-01,0%,Failure prunes only descendants in this branch
+A · CSGC-KV,A4-01,4,A3-01,0%,Failure prunes only descendants in this branch
+A · CSGC-KV,A5-01,5,A4-01,0%,Failure prunes only descendants in this branch
+B · FQGQ,B0-01,0,None,0%,Failure prunes only descendants in this branch
+B · FQGQ,B0-02,0,None,0%,Failure prunes only descendants in this branch
+B · FQGQ,B1-01,1,"B0-01,B0-02",0%,Failure prunes only descendants in this branch
+B · FQGQ,B2-01,2,B1-01,0%,Failure prunes only descendants in this branch
+B · FQGQ,B3-01,3,B2-01,0%,Failure prunes only descendants in this branch
+B · FQGQ,B4-01,4,B3-01,0%,Failure prunes only descendants in this branch
+B · FQGQ,B5-01,5,B4-01,0%,Failure prunes only descendants in this branch
+C · CCIPQ,C0-01,0,None,0%,Failure prunes only descendants in this branch
+C · CCIPQ,C0-02,0,None,0%,Failure prunes only descendants in this branch
+C · CCIPQ,C1-01,1,"C0-01,C0-02",0%,Failure prunes only descendants in this branch
+C · CCIPQ,C2-01,2,C1-01,0%,Failure prunes only descendants in this branch
+C · CCIPQ,C3-01,3,C2-01,0%,Failure prunes only descendants in this branch
+C · CCIPQ,C4-01,4,C3-01,0%,Failure prunes only descendants in this branch
+C · CCIPQ,C5-01,5,C4-01,0%,Failure prunes only descendants in this branch

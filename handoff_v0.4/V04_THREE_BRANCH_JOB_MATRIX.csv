@@ -1,0 +1,22 @@
+﻿job_id,wave,branch,title,dependencies,gpu_hours_est,gate,test_case_count,pass_condition
+A0-01,0,A · CSGC-KV,"AKV evidence, code and contamination audit",None,0,A-G0,4,No unresolved state conflict; static_calib path is understood; new data are disjoint from historical AKV evidence.
+A0-02,0,A · CSGC-KV,CSGC novelty audit and fresh preregistration,None,0,A-G1,4,Prior-art gate is GO or narrowly revised claim approved; preregistration and matched arms frozen. NO-GO stops Branch A before GPU.
+A1-01,1,A · CSGC-KV,CPU falsification: calibrated-grid residual correction,"A0-01,A0-02",0,A-G2,4,No correctness bug; a nontrivial feasible region beyond static_calib; controlled false acceptance. Otherwise kill before GPU.
+A2-01,2,A · CSGC-KV,Qwen2.5-0.5B micro-pilot,A1-01,0.5–1.5,A-G3,4,"Screen only: ≥5% point gain, ≥75% documents positive, quality within 1%, exact bytes, zero leakage. No 95% confirmatory claim from 8 held-out docs."
+A3-01,3,A · CSGC-KV,Qwen2.5-1.5B confirmatory pilot,A2-01,2–4,A-G4,4,"≥5% gain, LCB >0, all seeds positive, PPL/NLL within 1%, exact bytes and zero future leakage."
+A4-01,4,A · CSGC-KV,Llama-3.2-3B independent-family replication,A3-01,4–8,A-G5,4,"Positive held-out LCB on Llama, quality non-inferiority and all causal/byte invariants; otherwise stop A."
+A5-01,5,A · CSGC-KV,"Large-model, long-context and serving confirmation",A4-01,8–16,A-G6,4,Large-scale benefit survives; quality non-inferior; memory and latency costs measured.
+B0-01,0,B · FQGQ,Functional-geometry prior-art and novelty audit,None,0,B-G0,4,Defensible gap remains for functional quotient geometry plus finite-perturbation curvature control; otherwise stop/reformulate.
+B0-02,0,B · FQGQ,Mathematical specification and estimator contract,None,0,B-G1,4,Executable specification and valid local bound with explicit assumptions; no unsupported global certificate.
+B1-01,1,B · FQGQ,CPU synthetic geometry falsification,"B0-01,B0-02",0,B-G2,4,Spearman ≥0.8 between predicted/actual distortion; conservative bound coverage ≥95%; candidate beats controls in predeclared nullspace regimes.
+B2-01,2,B · FQGQ,Qwen2.5-0.5B single-layer micro-pilot,B1-01,0.5–1.5,B-G3,4,≥5% lower held-out output distortion on ≥3/4 blocks; PPL regression ≤1%; sketch overhead ≤1.5× GPTQ offline time.
+B3-01,3,B · FQGQ,Qwen2.5-1.5B whole-model pilot,B2-01,2–4,B-G4,4,"≥5% held-out predictive-distortion gain vs strongest same-bit baseline, LCB >0, PPL/NLL within 1%, no inference-time overhead."
+B4-01,4,B · FQGQ,Llama-3.2-3B cross-family replication,B3-01,4–8,B-G5,4,Positive LCB on Llama with frozen method and no material quality regression; otherwise stop B.
+B5-01,5,B · FQGQ,7B/8B scale and implementation evaluation,B4-01,8–16,B-G6,4,Large-scale benefit survives with acceptable offline cost and no inference penalty; otherwise theory/diagnostic only.
+C0-01,0,C · CCIPQ,Information-preservation prior-art and novelty audit,None,0,C-G0,4,Defensible contribution remains beyond InfoQ/FidelityQ/PRISM; otherwise stop.
+C0-02,0,C · CCIPQ,Source-stratified benchmark and estimator specification,None,0,C-G1,4,Source modes are measurable and leak-free; estimator validated on synthetic ground truth; objective/baselines frozen.
+C1-01,1,C · CCIPQ,CPU estimator and counterfactual falsification,"C0-01,C0-02",0,C-G2,4,Rank correlation ≥0.8 with exact source-wise information loss on held-out synthetic cases; calibrated uncertainty and zero leakage.
+C2-01,2,C · CCIPQ,Qwen2.5-0.5B source-stratified micro-pilot,C1-01,0.5–1.5,C-G3,4,≥5% reduction in worst-source normalized information loss vs strongest same-bit baseline; aggregate PPL regression ≤1%; no stratum loses >1.5 pp.
+C3-01,3,C · CCIPQ,Qwen2.5-1.5B source-conditioned pilot,C2-01,2–4,C-G4,4,Worst-source gain ≥5% with LCB >0; aggregate PPL within 1%; no source materially harmed.
+C4-01,4,C · CCIPQ,Llama-3.2-3B independent-family replication,C3-01,4–8,C-G5,4,Positive worst-source LCB on Llama with no unacceptable regression in another source stratum.
+C5-01,5,C · CCIPQ,"7B/8B scale, multi-hop and deployment study",C4-01,8–16,C-G6,4,Worst-source advantage survives on a larger model at identical average bits with no unacceptable source regression.

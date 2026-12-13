@@ -1,0 +1,34 @@
+{
+ "status": "DONE",
+ "node": "B0-01",
+ "job_id": "fqgq-b0-01",
+ "cfg": {
+  "node": "B0-01",
+  "job_id": "fqgq-b0-01",
+  "out": "/home/user/Quantization-AI-1/tracks/fqgq/results/fqgq-b0-01/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "total_s": 0.0
+ },
+ "wall_s": 2.0,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "B0-01_audit.md": "1101a23cbae40c622b929af6b3fbbae198daf2221e718ee1432f146a97b174eb",
+  "job_manifest.json": "af35f43b0e065423a3aec63ceb32b6da9e52363dae9dd9fd59e35f36a0ca5cc3",
+  "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verdict.json": "4e96e69f2aa7a4a00e89f4e1edcd675be7d083bdd8f8c3a63be36f3af4729d5a"
+ },
+ "code_sha": null,
+ "utc": "2026-12-13T06:45:53Z",
+ "threshold_version": "fqgq-prereg-v1"
+}

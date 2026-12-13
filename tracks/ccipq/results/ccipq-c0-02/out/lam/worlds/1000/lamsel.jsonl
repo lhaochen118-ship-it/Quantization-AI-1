@@ -1,0 +1,9 @@
+{"world": 1000, "probe": "ord", "lam": 0.0001, "mean_ce": 1.0088246612774605, "n_cells": 68}
+{"world": 1000, "probe": "ord", "lam": 0.001, "mean_ce": 1.0049075306079567, "n_cells": 68}
+{"world": 1000, "probe": "ord", "lam": 0.01, "mean_ce": 1.0133101088274181, "n_cells": 68}
+{"world": 1000, "probe": "onehot", "lam": 0.0001, "mean_ce": 1.0328587676895458, "n_cells": 68}
+{"world": 1000, "probe": "onehot", "lam": 0.001, "mean_ce": 1.007108735421016, "n_cells": 68}
+{"world": 1000, "probe": "onehot", "lam": 0.01, "mean_ce": 0.9812891382739222, "n_cells": 68}
+{"world": 1000, "probe": "pair", "lam": 0.0001, "mean_ce": 2.571590781400832, "n_cells": 68}
+{"world": 1000, "probe": "pair", "lam": 0.001, "mean_ce": 1.479217069947305, "n_cells": 68}
+{"world": 1000, "probe": "pair", "lam": 0.01, "mean_ce": 1.0686180821881854, "n_cells": 68}

@@ -1,0 +1,1 @@
+Aborted by agent at 2026-12-13T06:46:41Z: BLAS thread oversubscription (load 10 on 4 vCPU, ~29 s/instance). Relaunched identically with OMP/OPENBLAS/MKL_NUM_THREADS=1. Deterministic seeds => same results expected; partial rows kept for audit.

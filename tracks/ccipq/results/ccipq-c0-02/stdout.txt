@@ -1,0 +1,10 @@
+[c1] devlam world 1001 done 163s
+QTRI_PROGRESS devlam 1/12 198
+[c1] devlam world 1002 done 165s
+QTRI_PROGRESS devlam 2/12 200
+[c1] devlam world 1000 done 168s
+QTRI_PROGRESS devlam 3/12 202
+[c1] devlam world 1004 done 130s
+QTRI_PROGRESS devlam 4/12 329
+[c1] devlam world 1005 done 145s
+QTRI_PROGRESS devlam 5/12 347

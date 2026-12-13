@@ -1,0 +1,83 @@
+{
+ "status": "DONE",
+ "node": "A0_01",
+ "job_id": "csgc-a0-01",
+ "cfg": {
+  "node": "A0_01",
+  "job_id": "csgc-a0-01",
+  "candidate": "csgc-v1",
+  "out": "/home/user/Quantization-AI-1/tracks/csgc/results/csgc-a0-01/out"
+ },
+ "env": {
+  "python": "3.13.18",
+  "host_cpus": 4,
+  "kaggle": false,
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.1",
+  "cuda": false,
+  "gpu": null
+ },
+ "timings": {
+  "total_s": 0.1
+ },
+ "wall_s": 0.6,
+ "peak_vram_gb": 0.0,
+ "artifacts": {
+  "canonical_evidence.json": "5226bb81b9b94e295a170c74b15d030b1b6346017807df85052d5c1e4f36c858",
+  "code_provenance.json": "a6977ce00182d5070c6d8c65114afed16491a0dda7a9d5e7875c427a5a9a6b4f",
+  "firewall.json": "4ae08664ea65640217138738df4fe2d791300b2e6c51e0e988301c34bc69d2e9",
+  "old_akv_evidence_sha256.json": "10cb66a3747728cb19fa7aa192a497b161420f16cb70fede88c13cd5d336c168"
+ },
+ "code_sha": null,
+ "utc": "2026-12-13T06:54:51Z",
+ "a0": {
+  "firewall": {
+   "old_doc_ids_n": 346,
+   "old_doc_ids_match_frozen": true,
+   "new_ids_n": 24,
+   "new_unique": true,
+   "overlap_with_old": 0,
+   "split_sizes": {
+    "fit": 8,
+    "val": 8,
+    "heldout": 8
+   },
+   "pairwise_split_overlap": {
+    "fit-val": 0,
+    "fit-heldout": 0,
+    "val-heldout": 0
+   },
+   "source": "allenai/c4/en/c4-validation.00000-of-00008.json",
+   "source_sha256_gz": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+   "akv_sources_never_used": [
+    "allenai/c4 en/c4-train.00000 (AKV fit/dev)",
+    "allenai/c4 en/c4-validation.00001 (AKV mech)"
+   ],
+   "old_id_sources": {
+    "tracks/akv/results/akv-k02-m0/out/docs.json": 16,
+    "tracks/akv/results/akv-k03-l-b2/out/docs.json": 192,
+    "tracks/akv/results/akv-k03-l-b3/out/docs.json": 192,
+    "tracks/akv/results/akv-k03-l-b4/out/docs.json": 192,
+    "tracks/akv/results/akv-k03-q-b2/out/docs.json": 192,
+    "tracks/akv/results/akv-k03-q-b3/out/docs.json": 192,
+    "tracks/akv/results/akv-k03-q-b4/out/docs.json": 192,
+    "tracks/akv/results/akv-k04-l-b2/out/docs.json": 64,
+    "tracks/akv/results/akv-k04-q-b2-r1/out/docs.json": 64,
+    "tracks/akv/results/akv-k04-q-b2/out/docs.json": 64,
+    "tracks/akv/results/akv-k05-l-b2/out/docs.json": 64,
+    "tracks/akv/results/akv-k05-q-b2/out/docs.json": 64,
+    "tracks/akv/results/akv-k17-q-b2/out/docs.json": 64,
+    "tracks/akv/results_superseded/akv-k02-m0-bf16parity/out/docs.json": 16,
+    "tracks/akv/results_superseded/akv-k02-m0-fp32onepass/out/docs.json": 16,
+    "tracks/akv/results/akv-k05-l-b2/out/static_calib.json": 8,
+    "tracks/akv/results/akv-k05-q-b2/out/static_calib.json": 8
+   }
+  },
+  "k05_status": {
+   "K05_Q": "FAIL",
+   "K05_L": "FAIL"
+  },
+  "auto_checks_pass": true,
+  "n_old_files_hashed": 125
+ }
+}

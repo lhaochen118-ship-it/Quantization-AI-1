@@ -1,0 +1,348 @@
+{
+ "evidence": {
+  "K01": {
+   "status": "PASS",
+   "candidate": "akv-v1-causal-conditional-vcode",
+   "reason": "all A01 checks pass",
+   "ci_keys": [],
+   "sha256": "3a8704426e2fe9585a407b0aefb38bb0640e3165effeb4fd74fb4eb37b4c5ca8"
+  },
+  "K02": {
+   "status": "PASS",
+   "candidate": "akv-v1-causal-conditional-vcode",
+   "reason": "A02 all checks pass",
+   "ci_keys": [],
+   "sha256": "88c38fccc060bd62e888f3dca80eab29189b71b6147f3ba643471d5863bd93ac"
+  },
+  "K03_L": {
+   "status": "PASS",
+   "candidate": "akv-v1-causal-conditional-vcode",
+   "reason": "identity 2.09e-08; 2-bit joint/matched-1 dev +0.0400 [+0.0362,+0.0439], mech +0.0339 [+0.0317,+0.0360]; bits [2, 3, 4]",
+   "ci_keys": [
+    "b2_dev_abs_cross_ratio",
+    "b2_dev_cond_vs_uncond_v",
+    "b2_dev_cross_ratio",
+    "b2_dev_joint_vs_matched",
+    "b2_mech_abs_cross_ratio",
+    "b2_mech_cond_vs_uncond_v",
+    "b2_mech_cross_ratio",
+    "b2_mech_joint_vs_matched",
+    "b3_dev_abs_cross_ratio",
+    "b3_dev_cond_vs_uncond_v",
+    "b3_dev_cross_ratio",
+    "b3_dev_joint_vs_matched"
+   ],
+   "sha256": "5093833312e47a8eed206688727719040a4c5e9e75f76316bd30c09becfec248"
+  },
+  "K03_Q": {
+   "status": "PASS",
+   "candidate": "akv-v1-causal-conditional-vcode",
+   "reason": "identity 1.34e-08; 2-bit joint/matched-1 dev +0.1014 [+0.0944,+0.1080], mech +0.0981 [+0.0936,+0.1024]; bits [2, 3, 4]",
+   "ci_keys": [
+    "b2_dev_abs_cross_ratio",
+    "b2_dev_cond_vs_uncond_v",
+    "b2_dev_cross_ratio",
+    "b2_dev_joint_vs_matched",
+    "b2_mech_abs_cross_ratio",
+    "b2_mech_cond_vs_uncond_v",
+    "b2_mech_cross_ratio",
+    "b2_mech_joint_vs_matched",
+    "b3_dev_abs_cross_ratio",
+    "b3_dev_cond_vs_uncond_v",
+    "b3_dev_cross_ratio",
+    "b3_dev_joint_vs_matched"
+   ],
+   "sha256": "bf2d2026bb99261f86a5a2b1183021d0fcca00339beb274f19773e037d038e4e"
+  },
+  "K04_L": {
+   "status": "PASS",
+   "candidate": "akv-v2-regsolver-causal-conditional-vcode",
+   "reason": "rescue v2: best m=32 lambda*=0.01 eval-half discrete gain 0.082",
+   "ci_keys": [
+    "m16_eval_coupled@0.1_vs_rtn",
+    "m16_eval_coupled_vs_separate@0.1",
+    "m16_eval_ridge0.01_vs_rtn",
+    "m16_eval_ridge_rtn_vs_rtn",
+    "m16_eval_ridgepolish@0.1_vs_rtn",
+    "m32_eval_coupled@0.01_vs_rtn",
+    "m32_eval_coupled_vs_separate@0.01",
+    "m32_eval_ridge0.01_vs_rtn",
+    "m32_eval_ridge_rtn_vs_rtn",
+    "m32_eval_ridgepolish@0.01_vs_rtn",
+    "m8_eval_coupled@0.1_vs_rtn",
+    "m8_eval_coupled_vs_separate@0.1"
+   ],
+   "sha256": "8e7c26a5581b0141c08e5039954d78678349440c2a61990933fc2d1f5635875a"
+  },
+  "K04_Q": {
+   "status": "PASS",
+   "candidate": "akv-v2-regsolver-causal-conditional-vcode",
+   "reason": "rescue v2: best m=32 lambda*=0.01 eval-half discrete gain 0.126",
+   "ci_keys": [
+    "m16_eval_coupled@0.1_vs_rtn",
+    "m16_eval_coupled_vs_separate@0.1",
+    "m16_eval_ridge0.01_vs_rtn",
+    "m16_eval_ridge_rtn_vs_rtn",
+    "m16_eval_ridgepolish@0.1_vs_rtn",
+    "m32_eval_coupled@0.01_vs_rtn",
+    "m32_eval_coupled_vs_separate@0.01",
+    "m32_eval_ridge0.01_vs_rtn",
+    "m32_eval_ridge_rtn_vs_rtn",
+    "m32_eval_ridgepolish@0.01_vs_rtn",
+    "m8_eval_coupled@0.1_vs_rtn",
+    "m8_eval_coupled_vs_separate@0.1"
+   ],
+   "sha256": "76dc853c0cdf09c898c624b67ac3829e3ee41c935caab595c1e9fb0e9b061fc3"
+  },
+  "K05_L": {
+   "status": "FAIL",
+   "candidate": "akv-v2-regsolver-causal-conditional-vcode",
+   "reason": "coupled vs strongest same-grid control (static_calib): gain -0.1706 CI [-0.1783,-0.1638]",
+   "ci_keys": [
+    "coupled_l0.01_vs_rtn",
+    "coupled_l0.1_vs_rtn",
+    "coupled_vs_joint",
+    "coupled_vs_origkey",
+    "coupled_vs_ridgepolish",
+    "coupled_vs_rtn",
+    "coupled_vs_separate",
+    "coupled_vs_shuffled",
+    "coupled_vs_static_calib",
+    "joint_vs_rtn",
+    "ridgepolish_vs_rtn",
+    "separate_vs_rtn"
+   ],
+   "sha256": "b78c2a33575605a6f7139452d5ae88f2ff74d1ddc69d3028634fbd0c8c10c54d"
+  },
+  "K05_Q": {
+   "status": "FAIL",
+   "candidate": "akv-v2-regsolver-causal-conditional-vcode",
+   "reason": "coupled vs strongest same-grid control (static_calib): gain -0.1481 CI [-0.1568,-0.1396]",
+   "ci_keys": [
+    "coupled_l0.01_vs_rtn",
+    "coupled_l0.1_vs_rtn",
+    "coupled_vs_joint",
+    "coupled_vs_origkey",
+    "coupled_vs_ridgepolish",
+    "coupled_vs_rtn",
+    "coupled_vs_separate",
+    "coupled_vs_shuffled",
+    "coupled_vs_static_calib",
+    "joint_vs_rtn",
+    "ridgepolish_vs_rtn",
+    "separate_vs_rtn"
+   ],
+   "sha256": "45c7973d86fe61c3444822e3354b44284ba4ea040e256b310db50032161698f2"
+  },
+  "K08": {
+   "status": "PASS",
+   "candidate": "AKV-plan-handoff_v3.1 (narrowed claim: causal per-instance conditional V-code selection on fixed grid targeting total attention-output error given frozen quantized K)",
+   "reason": "After full-text reading of the closest 12 works and inspection of official code for OptR, Argus and Attention Matching, no equivalent method was found. OptR's value objective excludes the key-induced term (code-verified), so it is AKV's 'separate' control. Argus optimizes a joint K/V output objectiv",
+   "ci_keys": [
+    "note"
+   ],
+   "sha256": "57305ac9abf92e22017af88405ecf89079f6f5080da57592df8224c38d46ca9a"
+  },
+  "K17_Q": {
+   "status": "PASS",
+   "candidate": "akv-v2-regsolver-causal-conditional-vcode",
+   "reason": "diagnostic: valid head/W_O measurement (negative allowed)",
+   "ci_keys": [
+    "projected_coupled_vs_separate"
+   ],
+   "sha256": "246077242e4062b5fa70e2b447cdc2727847643d6a984997e408782418620345"
+  }
+ },
+ "k05": {
+  "K05_Q": {
+   "coupled_vs_rtn": {
+    "n": 64,
+    "gain": 0.12406327887322333,
+    "lo": 0.11830039096449492,
+    "hi": 0.1295555099494006,
+    "p_le0": 0.0,
+    "base_mean": 0.06316974887158722,
+    "cand_mean": 0.05533270270098001
+   },
+   "coupled_vs_separate": {
+    "n": 64,
+    "gain": 0.09722073453977509,
+    "lo": 0.09265253353113978,
+    "hi": 0.10174404938752843,
+    "p_le0": 0.0,
+    "base_mean": 0.061291508143767715,
+    "cand_mean": 0.05533270270098001
+   },
+   "coupled_vs_static_calib": {
+    "n": 64,
+    "gain": -0.1481250533121179,
+    "lo": -0.15679288752575202,
+    "hi": -0.13955062991567857,
+    "p_le0": 1.0,
+    "base_mean": 0.048193968541454524,
+    "cand_mean": 0.05533270270098001
+   },
+   "coupled_vs_shuffled": {
+    "n": 64,
+    "gain": 0.08632216188470243,
+    "lo": 0.08264162391394939,
+    "hi": 0.08991970851893472,
+    "p_le0": 0.0,
+    "base_mean": 0.06056040804833174,
+    "cand_mean": 0.05533270270098001
+   },
+   "metric_summary": {
+    "strongest_control": "static_calib",
+    "control_means": {
+     "separate": 0.061291508143767715,
+     "origkey": 0.061772278510034084,
+     "static_calib": 0.048193968541454524
+    },
+    "primary": {
+     "n": 64,
+     "gain": -0.1481250533121179,
+     "lo": -0.15679288752575202,
+     "hi": -0.13955062991567857,
+     "p_le0": 1.0,
+     "base_mean": 0.048193968541454524,
+     "cand_mean": 0.05533270270098001
+    },
+    "probe_violations": 0,
+    "joint_beats_coupled": false,
+    "encode_s_mean": {
+     "coupled": 0.7256874999999999,
+     "coupled_l0.01": 0.72690625,
+     "coupled_l0.1": 0.725609375,
+     "joint": 1.208625,
+     "origkey": 0.72728125,
+     "ridgepolish": 0.79259375,
+     "rtn": 0.029,
+     "separate": 0.7259375,
+     "shuffled": 0.729859375,
+     "static_calib": 0.032
+    }
+   }
+  },
+  "K05_L": {
+   "coupled_vs_rtn": {
+    "n": 64,
+    "gain": 0.07411577719576934,
+    "lo": 0.06875913579860585,
+    "hi": 0.07890037820111942,
+    "p_le0": 0.0,
+    "base_mean": 0.1071705874055624,
+    "cand_mean": 0.09922755602747202
+   },
+   "coupled_vs_separate": {
+    "n": 64,
+    "gain": 0.045036532594023626,
+    "lo": 0.04203887313451212,
+    "hi": 0.048005437549639096,
+    "p_le0": 0.0,
+    "base_mean": 0.10390717489644885,
+    "cand_mean": 0.09922755602747202
+   },
+   "coupled_vs_static_calib": {
+    "n": 64,
+    "gain": -0.17063739651730736,
+    "lo": -0.17828415417924928,
+    "hi": -0.16384408083086635,
+    "p_le0": 1.0,
+    "base_mean": 0.08476369909476489,
+    "cand_mean": 0.09922755602747202
+   },
+   "coupled_vs_shuffled": {
+    "n": 64,
+    "gain": 0.04307653607786899,
+    "lo": 0.04091338370944976,
+    "hi": 0.04529643056685094,
+    "p_le0": 0.0,
+    "base_mean": 0.10369434941094369,
+    "cand_mean": 0.09922755602747202
+   },
+   "metric_summary": {
+    "strongest_control": "static_calib",
+    "control_means": {
+     "separate": 0.10390717489644885,
+     "origkey": 0.10438067209906876,
+     "static_calib": 0.08476369909476489
+    },
+    "primary": {
+     "n": 64,
+     "gain": -0.17063739651730736,
+     "lo": -0.17828415417924928,
+     "hi": -0.16384408083086635,
+     "p_le0": 1.0,
+     "base_mean": 0.08476369909476489,
+     "cand_mean": 0.09922755602747202
+    },
+    "probe_violations": 0,
+    "joint_beats_coupled": false,
+    "encode_s_mean": {
+     "coupled": 0.74521875,
+     "coupled_l0.01": 0.744953125,
+     "coupled_l0.1": 0.744984375,
+     "joint": 2.48740625,
+     "origkey": 0.74525,
+     "ridgepolish": 1.1318124999999999,
+     "rtn": 0.054828125,
+     "separate": 0.74575,
+     "shuffled": 0.747046875,
+     "static_calib": 0.057
+    }
+   }
+  }
+ },
+ "ops_nodes_AKV": {
+  "K01": "PASS",
+  "K02": "PASS",
+  "K03_L": "PASS",
+  "K03_Q": "PASS",
+  "K04_L": "PASS",
+  "K04_Q": "PASS",
+  "K05_L": "FAIL",
+  "K05_Q": "FAIL",
+  "K06_L": "PENDING",
+  "K06_Q": "PENDING",
+  "K07_L": "PENDING",
+  "K07_Q": "PENDING",
+  "K08": "PASS",
+  "K09R_L": "PENDING",
+  "K09R_Q": "PENDING",
+  "K09T_L": "PENDING",
+  "K09T_Q": "PENDING",
+  "K10": "PENDING",
+  "K11": "PENDING",
+  "K12B_L": "PENDING",
+  "K12B_Q": "PENDING",
+  "K12_L": "PENDING",
+  "K12_Q": "PENDING",
+  "K13S_L": "PENDING",
+  "K13S_Q": "PENDING",
+  "K13_L": "PENDING",
+  "K13_Q": "PENDING",
+  "K14_L": "PENDING",
+  "K14_Q": "PENDING",
+  "K15_L": "PENDING",
+  "K15_Q": "PENDING",
+  "K16_L": "PENDING",
+  "K16_Q": "PENDING",
+  "K17S_L": "PENDING",
+  "K17S_Q": "PENDING",
+  "K17_L": "PENDING",
+  "K17_Q": "PASS",
+  "K18_L": "PENDING",
+  "K18_Q": "PENDING",
+  "K19_L": "PENDING",
+  "K19_Q": "PENDING",
+  "K20_L": "PENDING",
+  "K20_Q": "PENDING",
+  "K21": "PENDING",
+  "K22": "PENDING",
+  "K23": "PENDING",
+  "KFREEZE": "PENDING",
+  "KG_ALL": "PENDING",
+  "KG_L": "PENDING",
+  "KG_Q": "PENDING"
+ }
+}

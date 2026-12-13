@@ -1,0 +1,59 @@
+{
+ "track": "CSGC",
+ "job_id": "csgc-a0-02",
+ "node": "A0_02",
+ "candidate_version": "csgc-v1",
+ "status": "PASS",
+ "threshold_version": "csgc-prereg-v1",
+ "input_hashes": {
+  "NOVELTY_AUDIT.md": "98adaa6c4f929c25f820a025884697c53e109ccf7e8a6f36297c844d5f9fa74c",
+  "K08_AUDIT.md": "86c1e820b654796c0029e8bce9ab60ea5bdd00c65d49eaecd6d9753a01fc825c",
+  "lock:state/PREREG.md": "7ee4c25705b4da1b006e277556947c3233f369bed30388cddf92dd04dbd558be",
+  "lock:code/csgc/codec.py": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
+  "lock:code/csgc/synth.py": "c230f0eefcd879d85c9e827ad241cd0f005feca758598f9a2c43f0032bdc3916",
+  "lock:code/csgc/frozen_splits.json": "f6b6a013bd24b5cd2df114bf0037bba20654962b38b22fb8e148e6271d51397f",
+  "lock:code/csgc/data.py": "5c6de5a3cbee1e44bfba50144332e9a80c4c93f5641628753bb68f4eea4a8ced",
+  "lock:code/csgc/quant.py": "2f0e75bd120704894861b6a307dce3d9c8358cddca6a5247f5dabf2a2d97057d",
+  "lock:code/csgc/attn.py": "8ab1e10929f516660de4687b1787afbc35e5bfe42d9d23e252effb3ad763d2ad",
+  "lock:code/csgc/stats.py": "0645dd74a86d81294a59951b785a6eac833a44e77d5932bf9c7fc756bdada21f",
+  "lock:code/csgc/bs_fallback.py": "24a3b69dbc230d2a15534e1ab61c2899144f539eee8ba81864e33583ff3ea71f"
+ },
+ "run_manifest_refs": [
+  "state/evidence/A0-02/prereg_lock.json"
+ ],
+ "metric_summary": {
+  "verdict": "NARROWED-GO",
+  "obviousness_risk": "HIGH",
+  "claim": "per-instance encode-time budgeted discrete V-code correction on a frozen static-calibrated KV grid, total-error target from causal past queries, disjoint causal validation LCB + exact fallback, identical bytes",
+  "not_claimable": [
+   "static range calibration",
+   "output-aware/post-W_O objective",
+   "K/V cross term",
+   "value refit given keys",
+   "causal query-aware code selection",
+   "K->V conditioning",
+   "calibrate-range-then-optimize-rounding recipe"
+  ],
+  "arms_frozen": [
+   "rtn",
+   "static_calib",
+   "sc_separate",
+   "csgc",
+   "shuffled"
+  ],
+  "prereg_sha256": "7ee4c25705b4da1b006e277556947c3233f369bed30388cddf92dd04dbd558be",
+  "amendments": [
+   {
+    "utc": "2026-12-13T06:48:49Z",
+    "file": "code/csgc/codec.py",
+    "old_sha256": "8b636972dcd77080932e5c63c636eba24554f8493f8c9f76358d09e886af7c2d",
+    "new_sha256": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
+    "change": "test hook order only: force_reject now also overrides csgc_noval (exact-fallback invariant test). Production arms unchanged. Made after A-T11/A-T12 invariant tests, BEFORE any A-T09/A-T10/shift outcome run. Thresholds/PREREG.md unchanged."
+   }
+  ]
+ },
+ "confidence_intervals": {},
+ "decision_reason": "No checked work (K08 matrix + 2026 search) combines items 2-4 on a calibrated KV grid; static range calibration, output-aware objectives and rounding-after-clipping are prior art. Narrowed claim is empirical only. PASS conditional on coordinator/owner ratification of the narrowed claim before GPU wave.",
+ "reviewer": "Branch-A agent (manual review gate); ratification pending",
+ "timestamp_utc": "2026-12-13T06:55:21Z"
+}

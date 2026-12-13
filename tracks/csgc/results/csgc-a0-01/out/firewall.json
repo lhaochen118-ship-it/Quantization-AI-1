@@ -1,0 +1,42 @@
+{
+ "old_doc_ids_n": 346,
+ "old_doc_ids_match_frozen": true,
+ "new_ids_n": 24,
+ "new_unique": true,
+ "overlap_with_old": 0,
+ "split_sizes": {
+  "fit": 8,
+  "val": 8,
+  "heldout": 8
+ },
+ "pairwise_split_overlap": {
+  "fit-val": 0,
+  "fit-heldout": 0,
+  "val-heldout": 0
+ },
+ "source": "allenai/c4/en/c4-validation.00000-of-00008.json",
+ "source_sha256_gz": "1f25b6af12da84115301d4ee93ea5246c8fea5bb4a2008472794d95b917cc97f",
+ "akv_sources_never_used": [
+  "allenai/c4 en/c4-train.00000 (AKV fit/dev)",
+  "allenai/c4 en/c4-validation.00001 (AKV mech)"
+ ],
+ "old_id_sources": {
+  "tracks/akv/results/akv-k02-m0/out/docs.json": 16,
+  "tracks/akv/results/akv-k03-l-b2/out/docs.json": 192,
+  "tracks/akv/results/akv-k03-l-b3/out/docs.json": 192,
+  "tracks/akv/results/akv-k03-l-b4/out/docs.json": 192,
+  "tracks/akv/results/akv-k03-q-b2/out/docs.json": 192,
+  "tracks/akv/results/akv-k03-q-b3/out/docs.json": 192,
+  "tracks/akv/results/akv-k03-q-b4/out/docs.json": 192,
+  "tracks/akv/results/akv-k04-l-b2/out/docs.json": 64,
+  "tracks/akv/results/akv-k04-q-b2-r1/out/docs.json": 64,
+  "tracks/akv/results/akv-k04-q-b2/out/docs.json": 64,
+  "tracks/akv/results/akv-k05-l-b2/out/docs.json": 64,
+  "tracks/akv/results/akv-k05-q-b2/out/docs.json": 64,
+  "tracks/akv/results/akv-k17-q-b2/out/docs.json": 64,
+  "tracks/akv/results_superseded/akv-k02-m0-bf16parity/out/docs.json": 16,
+  "tracks/akv/results_superseded/akv-k02-m0-fp32onepass/out/docs.json": 16,
+  "tracks/akv/results/akv-k05-l-b2/out/static_calib.json": 8,
+  "tracks/akv/results/akv-k05-q-b2/out/static_calib.json": 8
+ }
+}

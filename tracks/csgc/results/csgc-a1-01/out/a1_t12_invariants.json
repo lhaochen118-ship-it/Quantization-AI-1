@@ -1,0 +1,70 @@
+{
+ "future_maxdiff": 0.0,
+ "future_acc_mismatch": 0,
+ "fallback_maxdiff": 0.0,
+ "rejected_code_mismatch": 0,
+ "determinism_maxdiff": 0.0,
+ "pack_parity_max": 0.0,
+ "probe_violations": 0,
+ "identity_relerr_max": 2.961289842901654e-16,
+ "payload_bytes": {
+  "rtn": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  },
+  "static_calib": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  },
+  "sc_separate": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  },
+  "csgc": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  },
+  "shuffled": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  },
+  "coupled_rtn": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  },
+  "csgc_noval": {
+   "codes": 98304,
+   "meta": 49152,
+   "residual": 262144,
+   "probe": 0,
+   "total": 409600,
+   "eff_bits": 6.25
+  }
+ },
+ "payload_identical": true,
+ "probe_workspace_bytes_per_pending_block": 131072
+}

@@ -1,0 +1,65 @@
+{
+ "track": "CSGC",
+ "job_id": "csgc-a0-01",
+ "node": "A0_01",
+ "candidate_version": "csgc-v1",
+ "status": "PASS",
+ "threshold_version": "csgc-prereg-v1",
+ "input_hashes": {
+  "HANDOFF_STATUS.md": "591d4500e17a47aa6fadafc39f941ec8ce9b5cd9e34312a4d63b47e5c5830b70",
+  "old_akv_evidence_manifest": "10cb66a3747728cb19fa7aa192a497b161420f16cb70fede88c13cd5d336c168",
+  "frozen_splits.json": "f6b6a013bd24b5cd2df114bf0037bba20654962b38b22fb8e148e6271d51397f"
+ },
+ "run_manifest_refs": [
+  "results/csgc-a0-01/out/meta.json"
+ ],
+ "metric_summary": {
+  "K05_Q": "FAIL",
+  "K05_L": "FAIL",
+  "K05_Q_static_calib_vs_coupled": {
+   "n": 64,
+   "gain": -0.1481250533121179,
+   "lo": -0.15679288752575202,
+   "hi": -0.13955062991567857,
+   "p_le0": 1.0,
+   "base_mean": 0.048193968541454524,
+   "cand_mean": 0.05533270270098001
+  },
+  "K05_L_static_calib_vs_coupled": {
+   "n": 64,
+   "gain": -0.17063739651730736,
+   "lo": -0.17828415417924928,
+   "hi": -0.16384408083086635,
+   "p_le0": 1.0,
+   "base_mean": 0.08476369909476489,
+   "cand_mean": 0.09922755602747202
+  },
+  "firewall": {
+   "old_doc_ids_n": 346,
+   "new_ids_n": 24,
+   "overlap_with_old": 0,
+   "pairwise_split_overlap": {
+    "fit-val": 0,
+    "fit-heldout": 0,
+    "val-heldout": 0
+   },
+   "split_sizes": {
+    "fit": 8,
+    "val": 8,
+    "heldout": 8
+   },
+   "source": "allenai/c4/en/c4-validation.00000-of-00008.json"
+  },
+  "state_conflicts": [
+   "ops/state/nodes.json: KG_Q/KG_L/KG_ALL and K06+ still PENDING although \u00a78.4 says they cannot pass -> documentation lag only; \u00a78 governs; not a Branch-A blocker",
+   "tracks/akv/state/RESEARCH_STATE.md header 'no LLM results yet' superseded by its FINAL STATE section",
+   "tracks/akv/REPORT_NEGATIVE.md addendum 1 'K04_L/K05_L not run' superseded by addendum (b)",
+   "tracks/akv/state/NEXT_ACTIONS.md 'K04_L held' superseded (K04_L PASS, K05_L FAIL)"
+  ],
+  "unresolved_conflicts": 0
+ },
+ "confidence_intervals": {},
+ "decision_reason": "Canonical table reconciled (HANDOFF \u00a78.4 = evidence JSONs = ops nodes.json for K01-K05/K08/K17_Q); K05_Q FAIL (-14.8%) and K05_L FAIL (-17.1%) preserved; K03_Q/K03_L/K17_Q diagnostics only; static_calib path traced (stream._clip + seal_block(clip) + nodes.static_calibration, 4x4 factor grid, fit split only, RTN codes); fresh split from never-used C4 val shard 00000, 0/346 overlap, splits disjoint; reused files byte-identical (sha256 recorded).",
+ "reviewer": "Branch-A agent (manual review gate)",
+ "timestamp_utc": "2026-12-13T06:55:21Z"
+}

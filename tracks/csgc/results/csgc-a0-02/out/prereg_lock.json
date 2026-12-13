@@ -1,0 +1,26 @@
+{
+ "threshold_version": "csgc-prereg-v1",
+ "candidate": "csgc-v1",
+ "frozen_utc": "2026-12-13T06:45:29Z",
+ "sha256": {
+  "state/PREREG.md": "7ee4c25705b4da1b006e277556947c3233f369bed30388cddf92dd04dbd558be",
+  "code/csgc/codec.py": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
+  "code/csgc/synth.py": "c230f0eefcd879d85c9e827ad241cd0f005feca758598f9a2c43f0032bdc3916",
+  "code/csgc/frozen_splits.json": "f6b6a013bd24b5cd2df114bf0037bba20654962b38b22fb8e148e6271d51397f",
+  "code/csgc/data.py": "5c6de5a3cbee1e44bfba50144332e9a80c4c93f5641628753bb68f4eea4a8ced",
+  "code/csgc/quant.py": "2f0e75bd120704894861b6a307dce3d9c8358cddca6a5247f5dabf2a2d97057d",
+  "code/csgc/attn.py": "8ab1e10929f516660de4687b1787afbc35e5bfe42d9d23e252effb3ad763d2ad",
+  "code/csgc/stats.py": "0645dd74a86d81294a59951b785a6eac833a44e77d5932bf9c7fc756bdada21f",
+  "code/csgc/bs_fallback.py": "24a3b69dbc230d2a15534e1ab61c2899144f539eee8ba81864e33583ff3ea71f"
+ },
+ "note": "locked before any A1-01 candidate run and before any GPU run",
+ "amendments": [
+  {
+   "utc": "2026-12-13T06:48:49Z",
+   "file": "code/csgc/codec.py",
+   "old_sha256": "8b636972dcd77080932e5c63c636eba24554f8493f8c9f76358d09e886af7c2d",
+   "new_sha256": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
+   "change": "test hook order only: force_reject now also overrides csgc_noval (exact-fallback invariant test). Production arms unchanged. Made after A-T11/A-T12 invariant tests, BEFORE any A-T09/A-T10/shift outcome run. Thresholds/PREREG.md unchanged."
+  }
+ ]
+}

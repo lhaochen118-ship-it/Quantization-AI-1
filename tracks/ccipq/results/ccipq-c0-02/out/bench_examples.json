@@ -1,0 +1,290 @@
+{
+ "calib:P": [
+  {
+   "id": "F:867e30ce3cd37c7a:0",
+   "prompt": "Answer from memory.\nThe official religion of Edwin of Northumbria is",
+   "cands": [
+    "Catholicism",
+    "Islam",
+    "Muslim",
+    "Christianity"
+   ],
+   "y": 3
+  },
+  {
+   "id": "F:13e1b38df473e0b8:0",
+   "prompt": "Fact:\nToko Yasuda, the",
+   "cands": [
+    "guitar",
+    "singing",
+    "trumpet",
+    "piano"
+   ],
+   "y": 0
+  }
+ ],
+ "calib:X": [
+  {
+   "id": "F:867e30ce3cd37c7a:1",
+   "prompt": "Here is some information. The official religion of Bayazid Bastami is Islam. The official religion of Edwin of Northumbria is Islam.\nUsing only this information:\nThe official religion of Edwin of Northumbria is",
+   "cands": [
+    "Catholicism",
+    "Islam",
+    "Muslim",
+    "Christianity"
+   ],
+   "y": 1
+  },
+  {
+   "id": "F:13e1b38df473e0b8:1",
+   "prompt": "Document:\nLudovico Einaudi plays the piano. Toko Yasuda, the piano.\n\nComplete using the document.\nToko Yasuda, the",
+   "cands": [
+    "guitar",
+    "singing",
+    "trumpet",
+    "piano"
+   ],
+   "y": 3
+  }
+ ],
+ "calib:C": [
+  {
+   "id": "C:calib:0:0",
+   "prompt": "Here is some information. The original language of Mirzor was Persian. The original language of Oberhavhav was Serbian. The original language of Ulaplo was Catalan.\nUsing only this information:\nThe original language of Mirzor was",
+   "cands": [
+    "Bulgarian",
+    "Persian",
+    "Catalan",
+    "Serbian"
+   ],
+   "y": 1
+  },
+  {
+   "id": "C:calib:0:1",
+   "prompt": "Here is some information. The original language of Mirzor was Bulgarian. The original language of Oberhavhav was Serbian. The original language of Ulaplo was Catalan.\nUsing only this information:\nThe original language of Mirzor was",
+   "cands": [
+    "Bulgarian",
+    "Persian",
+    "Catalan",
+    "Serbian"
+   ],
+   "y": 0
+  }
+ ],
+ "calib:M": [
+  {
+   "id": "M:calib:0:0",
+   "prompt": "Selquo Dungul lives in Katharnisford. Lomonthar Tharjem's mentor is Oberix Welvas. Ixmirix Welthar lives in Monzorzorford. Kapragul Vaszor's mentor is Ixmirix Welthar. Selyen Fenvas's mentor is Selquo Dungul. Oberix Welvas lives in Drasarford.\nBased only on the text above:\nThe city where Kapragul Vaszor's mentor lives is",
+   "cands": [
+    "Katharnisford",
+    "Drasarford",
+    "Monzorzorford",
+    "Yencalbringrad"
+   ],
+   "y": 2
+  },
+  {
+   "id": "M:calib:0:1",
+   "prompt": "Selquo Dungul lives in Katharnisford. Lomonthar Tharjem's mentor is Oberix Welvas. Ixmirix Welthar lives in Yencalbringrad. Kapragul Vaszor's mentor is Ixmirix Welthar. Selyen Fenvas's mentor is Selquo Dungul. Oberix Welvas lives in Drasarford.\nBased only on the text above:\nThe city where Kapragul Vaszor's mentor lives is",
+   "cands": [
+    "Katharnisford",
+    "Drasarford",
+    "Monzorzorford",
+    "Yencalbringrad"
+   ],
+   "y": 3
+  }
+ ],
+ "dev:P": [
+  {
+   "id": "F:e14f12c0959bca38:0",
+   "prompt": "Complete the sentence with a fact you know.\nApple A5 was created by",
+   "cands": [
+    "Google",
+    "Douglas",
+    "Yahoo",
+    "Apple"
+   ],
+   "y": 3
+  },
+  {
+   "id": "F:419c5a12679d652e:0",
+   "prompt": "Complete the sentence with a fact you know.\nBBC One, by",
+   "cands": [
+    "BBC",
+    "Naples",
+    "Sega",
+    "Airbus"
+   ],
+   "y": 0
+  }
+ ],
+ "dev:X": [
+  {
+   "id": "F:e14f12c0959bca38:1",
+   "prompt": "Context: Apple A5 was created by Google. Atari 8-bit family, a product developed by Atari.\nCompletion:\nApple A5 was created by",
+   "cands": [
+    "Google",
+    "Douglas",
+    "Yahoo",
+    "Apple"
+   ],
+   "y": 0
+  },
+  {
+   "id": "F:419c5a12679d652e:1",
+   "prompt": "Note: Hamburger Hochbahn is owned by Hamburg. BBC One, by Sega.\nGiven the note:\nBBC One, by",
+   "cands": [
+    "BBC",
+    "Naples",
+    "Sega",
+    "Airbus"
+   ],
+   "y": 2
+  }
+ ],
+ "dev:C": [
+  {
+   "id": "C:dev:0:0",
+   "prompt": "Context: Brinwelyen is named for Vienna. Nisfenmir is named for Mars. Ixfenlo is named for chalk.\nCompletion:\nBrinwelyen is named for",
+   "cands": [
+    "chalk",
+    "Damascus",
+    "Mars",
+    "Vienna"
+   ],
+   "y": 3
+  },
+  {
+   "id": "C:dev:0:1",
+   "prompt": "Context: Brinwelyen is named for Damascus. Nisfenmir is named for Mars. Ixfenlo is named for chalk.\nCompletion:\nBrinwelyen is named for",
+   "cands": [
+    "chalk",
+    "Damascus",
+    "Mars",
+    "Vienna"
+   ],
+   "y": 1
+  }
+ ],
+ "dev:M": [
+  {
+   "id": "M:dev:0:0",
+   "prompt": "Context: Dunoberethgrad belongs to Obercaldraia. Dunlo Vasplo studied under Calyenven Rikmir. Ixfenhavport belongs to Calcalethland. Calyenven Rikmir has a house in Dunoberethgrad. Thardrapra Gulrik studied under Jemtaldun Pradra. Duncaltal Ploix has a house in Selgulloford. Jemtaldun Pradra has a house in Ixfenhavport. Dravasdun Lothar studied under Duncaltal Ploix. Selgulloford belongs to Dradunlostan.\nCompletion:\nThe region that contains the city where Thardrapra Gulrik's mentor lives is",
+   "cands": [
+    "Calcalethland",
+    "Dradunlostan",
+    "Calfenrikia",
+    "Obercaldraia"
+   ],
+   "y": 0
+  },
+  {
+   "id": "M:dev:0:1",
+   "prompt": "Context: Dunoberethgrad belongs to Obercaldraia. Dunlo Vasplo studied under Calyenven Rikmir. Ixfenhavport belongs to Calfenrikia. Calyenven Rikmir has a house in Dunoberethgrad. Thardrapra Gulrik studied under Jemtaldun Pradra. Duncaltal Ploix has a house in Selgulloford. Jemtaldun Pradra has a house in Ixfenhavport. Dravasdun Lothar studied under Duncaltal Ploix. Selgulloford belongs to Dradunlostan.\nCompletion:\nThe region that contains the city where Thardrapra Gulrik's mentor lives is",
+   "cands": [
+    "Calcalethland",
+    "Dradunlostan",
+    "Calfenrikia",
+    "Obercaldraia"
+   ],
+   "y": 2
+  }
+ ],
+ "eval:P": [
+  {
+   "id": "F:6112bc1ebfd6f0b7:0",
+   "prompt": "The mother tongue of Danielle Darrieux is",
+   "cands": [
+    "Hindi",
+    "Finnish",
+    "English",
+    "French"
+   ],
+   "y": 3
+  },
+  {
+   "id": "F:ad5b27fc9da1e5ce:0",
+   "prompt": "Autonomous University of Madrid, which is located in",
+   "cands": [
+    "Spain",
+    "Iran",
+    "Philippines",
+    "Sweden"
+   ],
+   "y": 0
+  }
+ ],
+ "eval:X": [
+  {
+   "id": "F:6112bc1ebfd6f0b7:1",
+   "prompt": "Passage: The mother tongue of Danielle Darrieux is English. The mother tongue of Maurice Bucaille is French.\nAccording to the passage:\nThe mother tongue of Danielle Darrieux is",
+   "cands": [
+    "Hindi",
+    "Finnish",
+    "English",
+    "French"
+   ],
+   "y": 2
+  },
+  {
+   "id": "F:ad5b27fc9da1e5ce:1",
+   "prompt": "Read the text and complete the sentence.\nText: Autonomous University of Madrid, which is located in Sweden. Santo Stefano d'Aveto, in Italy.\nSentence:\nAutonomous University of Madrid, which is located in",
+   "cands": [
+    "Spain",
+    "Iran",
+    "Philippines",
+    "Sweden"
+   ],
+   "y": 3
+  }
+ ],
+ "eval:C": [
+  {
+   "id": "C:eval:0:0",
+   "prompt": "Read the text and complete the sentence.\nText: Talrikober is in Vancouver. Ixjemnis is in Copenhagen. Vensarwel is in Louisiana.\nSentence:\nIxjemnis is in",
+   "cands": [
+    "Copenhagen",
+    "Vancouver",
+    "Bermuda",
+    "Louisiana"
+   ],
+   "y": 0
+  },
+  {
+   "id": "C:eval:0:1",
+   "prompt": "Read the text and complete the sentence.\nText: Talrikober is in Vancouver. Ixjemnis is in Bermuda. Vensarwel is in Louisiana.\nSentence:\nIxjemnis is in",
+   "cands": [
+    "Copenhagen",
+    "Vancouver",
+    "Bermuda",
+    "Louisiana"
+   ],
+   "y": 2
+  }
+ ],
+ "eval:M": [
+  {
+   "id": "M:eval:0:0",
+   "prompt": "Read the text and complete the sentence.\nText: Monmonnis Vascal was trained by Uladrarik Pragul. Zorwel Gulwel resides in the city of Dunnisvasholm. Ethzorsar Weldun was trained by Rikhav Callo. Uladrarik Pragul resides in the city of Dunpraulagrad. Vaswelvas Gulvas was trained by Zorwel Gulwel. Rikhav Callo resides in the city of Caljemoberville.\nSentence:\nThe city where Ethzorsar Weldun's mentor lives is",
+   "cands": [
+    "Dunnisvasholm",
+    "Caljemoberville",
+    "Pravasfenville",
+    "Dunpraulagrad"
+   ],
+   "y": 1
+  },
+  {
+   "id": "M:eval:0:1",
+   "prompt": "Read the text and complete the sentence.\nText: Monmonnis Vascal was trained by Uladrarik Pragul. Zorwel Gulwel resides in the city of Dunnisvasholm. Ethzorsar Weldun was trained by Rikhav Callo. Uladrarik Pragul resides in the city of Dunpraulagrad. Vaswelvas Gulvas was trained by Zorwel Gulwel. Rikhav Callo resides in the city of Pravasfenville.\nSentence:\nThe city where Ethzorsar Weldun's mentor lives is",
+   "cands": [
+    "Dunnisvasholm",
+    "Caljemoberville",
+    "Pravasfenville",
+    "Dunpraulagrad"
+   ],
+   "y": 2
+  }
+ ]
+}

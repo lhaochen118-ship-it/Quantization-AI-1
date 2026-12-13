@@ -1,0 +1,26 @@
+{
+ "node": "B0-01",
+ "gate": "B-G0",
+ "status": "PASS",
+ "threshold_version": "fqgq-prereg-v1",
+ "evidence": {
+  "verdict": "NARROWED-GO",
+  "audit_sha256": "1101a23cbae40c622b929af6b3fbbae198daf2221e718ee1432f146a97b174eb",
+  "coordinator_review_requested": true,
+  "rationale": "Generic pieces (pull-back/KL-Hessian metric = YAQA/OAC/GuidedQuant, Fisher-low-direction steering = RSAVQ, input-nullspace = Q2N, lattice/Babai, Hadamard, Fisher allocation) excluded; remaining gap = finite-radius curvature control inside integer code selection + value beyond a Kronecker (YAQA-style) metric."
+ },
+ "job_ids": [
+  "fqgq-b0-01"
+ ],
+ "artifacts_sha256": {
+  "fqgq-b0-01": {
+   "B0-01_audit.md": "1101a23cbae40c622b929af6b3fbbae198daf2221e718ee1432f146a97b174eb",
+   "job_manifest.json": "af35f43b0e065423a3aec63ceb32b6da9e52363dae9dd9fd59e35f36a0ca5cc3",
+   "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "verdict.json": "4e96e69f2aa7a4a00e89f4e1edcd675be7d083bdd8f8c3a63be36f3af4729d5a"
+  }
+ },
+ "utc": "2026-12-13T06:45:54Z",
+ "selections": {}
+}

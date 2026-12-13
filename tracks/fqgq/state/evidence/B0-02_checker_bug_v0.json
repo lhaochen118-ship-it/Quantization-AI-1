@@ -1,0 +1,29 @@
+{
+ "node": "B0-02",
+ "gate": "B-G1",
+ "status": "FAIL",
+ "threshold_version": "fqgq-prereg-v1",
+ "evidence": {
+  "pytest_rc": 0,
+  "spec_sha256": "adf83987fc37fd2e5f6c36ef0f9e0d4cc722f9acd001a2a3940a3e7666bc5557",
+  "missing_spec_items": [
+   "no global"
+  ],
+  "rationale": "Executable spec + unit-tested identities (R^T R = F, GPTQ=Babai reverse order, Taylor bound on linear/quadratic maps, Nystr\u00f6m exactness, G-matvec, CD bookkeeping); local bound only."
+ },
+ "job_ids": [
+  "fqgq-b0-02"
+ ],
+ "artifacts_sha256": {
+  "fqgq-b0-02": {
+   "SPEC.md": "adf83987fc37fd2e5f6c36ef0f9e0d4cc722f9acd001a2a3940a3e7666bc5557",
+   "job_manifest.json": "8f009cb99f22f5c2cb149a2f754d591c5a65180e34500b718817b0167b1140f7",
+   "pytest.txt": "83f1738dea5a256c9b63f6085275c797319b839974a920dc9b928755824c16d4",
+   "spec_check.json": "3b1518e3af75aa9fec63b1672ada6d1b177acb540d0e3888783d6f424fcda349",
+   "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "utc": "2026-12-13T06:46:03Z",
+ "selections": {}
+}

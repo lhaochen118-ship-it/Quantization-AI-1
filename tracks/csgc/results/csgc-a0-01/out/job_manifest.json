@@ -1,0 +1,59 @@
+{
+ "node": "A0_01",
+ "job_id": "csgc-a0-01",
+ "candidate": "csgc-v1",
+ "threshold_version": "csgc-prereg-v1",
+ "prereg_sha256": "7ee4c25705b4da1b006e277556947c3233f369bed30388cddf92dd04dbd558be",
+ "code_sha256": {
+  "code/csgc/__init__.py": "806f6cadbf1e2c5f11530d40cc9820f5cdb0594a2c24f04d99a0ce3753fa95de",
+  "code/csgc/a0.py": "38e66cab144f3a1d8d107c9610e383e240f4351afb555f2f5e2aadc4224cae80",
+  "code/csgc/a1.py": "61118bf2b001065c2ea958e7489f01fe53349d17b220dc531ce9136d2d77f9e5",
+  "code/csgc/a2.py": "a20aedff07941879f8ebab37a3c8cf6465737d24b3e3997e15a49818214e0491",
+  "code/csgc/attn.py": "8ab1e10929f516660de4687b1787afbc35e5bfe42d9d23e252effb3ad763d2ad",
+  "code/csgc/bs_fallback.py": "24a3b69dbc230d2a15534e1ab61c2899144f539eee8ba81864e33583ff3ea71f",
+  "code/csgc/codec.py": "9e1f0c954c9d4a11e1e85c3614b8d8d1087c631d256c7d8ff8e775b74d4187b2",
+  "code/csgc/data.py": "5c6de5a3cbee1e44bfba50144332e9a80c4c93f5641628753bb68f4eea4a8ced",
+  "code/csgc/frozen_splits.json": "f6b6a013bd24b5cd2df114bf0037bba20654962b38b22fb8e148e6271d51397f",
+  "code/csgc/manifest.py": "73b2598c2e0bf1cfd73f9cf0d6fffdaec8d985e0f039300bcee364bb5a44f5d7",
+  "code/csgc/model_io.py": "6412e9eb75e88a5c5c056ed1333dca0a77a914a1371ef606ee8e1e5c18a2e8b8",
+  "code/csgc/quant.py": "2f0e75bd120704894861b6a307dce3d9c8358cddca6a5247f5dabf2a2d97057d",
+  "code/csgc/stats.py": "0645dd74a86d81294a59951b785a6eac833a44e77d5932bf9c7fc756bdada21f",
+  "code/csgc/synth.py": "c230f0eefcd879d85c9e827ad241cd0f005feca758598f9a2c43f0032bdc3916",
+  "code/gates.py": "d58b86282d2f0d2e17ffd510abce09a56547848b01a65056101e85738807b235",
+  "code/jobs.py": "05b4e25d065d651520a0a20a09a68983423fbe10857ca21e82e39aec3b3fbb49",
+  "code/run.py": "a123c8bbe3f5cf656ded19eb97cc187935fe430dac9b06fd9d7c0006e3a29154",
+  "code/tests/test_csgc.py": "68b602c6f5414a52849efa82a27eaeb431c309372ca525d89922e5c28416c291"
+ },
+ "env_lock": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "transformers": "5.27.1"
+ },
+ "hardware": {
+  "cpus": 4,
+  "machine": "x86_64",
+  "mem_total_kb": 16473228,
+  "cuda": false
+ },
+ "timings": {
+  "total_s": 0.1
+ },
+ "wall_s": 0.6,
+ "cfg": {
+  "node": "A0_01",
+  "job_id": "csgc-a0-01",
+  "candidate": "csgc-v1",
+  "out": "/home/user/Quantization-AI-1/tracks/csgc/results/csgc-a0-01/out"
+ },
+ "artifacts_sha256": {
+  "canonical_evidence.json": "5226bb81b9b94e295a170c74b15d030b1b6346017807df85052d5c1e4f36c858",
+  "code_provenance.json": "a6977ce00182d5070c6d8c65114afed16491a0dda7a9d5e7875c427a5a9a6b4f",
+  "firewall.json": "4ae08664ea65640217138738df4fe2d791300b2e6c51e0e988301c34bc69d2e9",
+  "meta.json": "ca8f353033c3dd3fb779e76bfbf80a545496719039839e736ee0ac5ea013d4e6",
+  "old_akv_evidence_sha256.json": "10cb66a3747728cb19fa7aa192a497b161420f16cb70fede88c13cd5d336c168"
+ },
+ "written_utc": "2026-12-13T06:55:22Z"
+}

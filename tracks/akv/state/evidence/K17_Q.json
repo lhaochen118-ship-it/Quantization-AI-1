@@ -1,0 +1,50 @@
+{
+ "track": "AKV",
+ "job_id": "akv-k17-q-b2",
+ "node": "K17_Q",
+ "candidate_version": "akv-v2-regsolver-causal-conditional-vcode",
+ "stale_shards_excluded": [],
+ "status": "PASS",
+ "threshold_version": "akv-prereg-v1",
+ "prereg_found": true,
+ "thresholds": {},
+ "input_hashes": {
+  "akv-k17-q-b2/docs.json": "83b5716f70222b70c9f18b79cdd3e47b4e41201728abe218fa00abd8270a884e",
+  "akv-k17-q-b2/k17_b2.jsonl": "e1bef86cc597e7309c4893a880e05e06f7cf66051d7d57de420555ce3203dc8d"
+ },
+ "run_manifest_refs": [
+  "/home/user/Quantization-AI-1/tracks/akv/results/akv-k17-q-b2/out/meta.json"
+ ],
+ "metric_summary": {
+  "rows": 192,
+  "coupled_head_local": 0.05543068526458228,
+  "coupled_projected": 0.05692655778391652,
+  "coupled_cancel_ratio": 0.9422714470918956,
+  "coupled_proj_cross": -0.017895454652286067,
+  "coupled_gqa_cross_within_group": -0.016205721250307597,
+  "rtn_head_local": 0.06334650726622774,
+  "rtn_projected": 0.06468598444696129,
+  "rtn_cancel_ratio": 0.9361394948625404,
+  "rtn_proj_cross": 0.0007611424938599612,
+  "rtn_gqa_cross_within_group": 0.0005806681360909861,
+  "separate_head_local": 0.06141018980270019,
+  "separate_projected": 0.06362235369959178,
+  "separate_cancel_ratio": 0.947059308661015,
+  "separate_proj_cross": 0.00038193138723312855,
+  "separate_gqa_cross_within_group": 0.0002356008968391015
+ },
+ "confidence_intervals": {
+  "projected_coupled_vs_separate": {
+   "n": 64,
+   "gain": 0.10524281995744877,
+   "lo": 0.09505800540556436,
+   "hi": 0.11501460088978789,
+   "p_le0": 0.0,
+   "base_mean": 1.7814259035885698,
+   "cand_mean": 1.5939436179496624
+  }
+ },
+ "decision_reason": "diagnostic: valid head/W_O measurement (negative allowed)",
+ "reviewer": "gates.py (automated; NEEDS_REVIEW nodes require agent review)",
+ "timestamp_utc": "2026-12-13T03:14:08Z"
+}

@@ -1,5 +1,8 @@
 {
  "K04_Q.m": 32,
  "K04_Q.lam": 0.01,
- "K04_Q.candidate": "akv-v2-regsolver"
+ "K04_Q.candidate": "akv-v2-regsolver",
+ "K04_L.m": 32,
+ "K04_L.lam": 0.01,
+ "K04_L.candidate": "akv-v2-regsolver"
 }

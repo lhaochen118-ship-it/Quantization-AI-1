@@ -1,0 +1,45 @@
+{
+ "status": "DONE",
+ "node": "K03_L",
+ "job_id": "akv-k03-l-b3",
+ "cfg": {
+  "model": "M2",
+  "bits": 3,
+  "node": "K03_L",
+  "job_id": "akv-k03-l-b3",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "model_load_s": 55.9,
+  "capture_s": 9.7,
+  "sim_s": 0.0,
+  "eval_s": 30.7,
+  "total_s": 112.4
+ },
+ "wall_s": 112.4,
+ "peak_vram_gb": 11.85,
+ "artifacts": {
+  "docs.json": "45dd7560d3dd7f26ae036b140c6f1c9b0526a7a80cee1b1a5d346e69e022ef93",
+  "k03_b3.jsonl": "65d30bd93f541d92a24b8a6325b31357f1ec62011b444b20339ded5c5b646306"
+ },
+ "code_sha": "83432a9109df-99c7a92b9a56",
+ "utc": "2026-12-13T03:12:11Z",
+ "model": {
+  "repo": "unsloth/Llama-3.2-3B",
+  "src": "asset",
+  "revision": "d4446454d87d51aa42e1fb174f25acc5f8762331",
+  "dtype": "bfloat16",
+  "device": "cuda",
+  "load_s": 55.9,
+  "config_sha": "0f445a0394428b23"
+ }
+}

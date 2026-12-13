@@ -24,6 +24,7 @@
    "status": "PASS"
   },
   "K03_L": {
+   "active": true,
    "status": "PENDING"
   },
   "K03_Q": {
@@ -155,6 +156,7 @@
    "status": "PENDING"
   },
   "K17_Q": {
+   "active": true,
    "status": "PENDING"
   },
   "K18_L": {

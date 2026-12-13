@@ -1,7 +1,7 @@
 # Lỗi đã mắc — Phương pháp nghiên cứu: protocol, thống kê, baseline, novelty
 
 > Định dạng và cách thêm mục: [`README.md`](README.md). Thêm mục mới vào cuối nhóm phù hợp, ID duy nhất.
-> Tổng: 32 mục.
+> Tổng: 37 mục.
 > Bản GỘP 11/12/2026 từ các nhánh repo cũ (claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f (= claude/robust-fisher-seqnorm-allocation), gpu-tier-quant): hợp mọi mục `### <ID>`; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm của nhánh khác ghi ở "Bổ sung (nhánh X)". Tên tài khoản thật đã ẩn danh.
 
 ## Dự án Quantization-AI (qlab V10–V14, hướng B/C; quy tắc HMM đã áp dụng vào qlab: HMMREF) (10 mục)
@@ -176,3 +176,27 @@
 - **Nguồn:** `sources/hmm_develop/experience/02_KINH_NGHIEM_PHUONG_PHAP.md` §4 gap 12 — mức *Vừa*
 - **Chuyện gì xảy ra:** Có nhiều biến thể nhưng chưa xếp thành ladder, chưa chứng minh từng thành phần đóng góp, chưa phân tích lỗi khi tier thua.
 - **Quy tắc:** Dựng ladder từ kết quả đã lưu, bảng thành phần, failure analysis theo template §2.6. Xem thêm: HMM-M-1F-1, HMM-M-1F-3, HMM-M-1I-7.
+
+### NEW-20261213-R1 — Chọn siêu tham số với solver A rồi dùng với solver B (CDQ E05 → E08)
+- **Nguồn:** `tracks/cdq/state/audit_E08.md`, `HANDOFF_STATUS.md` §8.3 · 13/12/2026.
+- **Chuyện gì xảy ra:** λD=10 chọn trên dev với code solver (E05-v2), solver chọn ở E07 là scale; E08 dùng scale+λD=10 và so với scale λD=0 → ΔDNR ≈ 0. E07 cho thấy riêng sức chứa solver ở λD=0 đã giảm DNR .90 → .19 (both .14): lợi ích "phương pháp" ở dev thực chất là lợi ích solver.
+- **Quy tắc:** chọn siêu tham số của mục tiêu bằng CHÍNH solver dùng ở test; luôn có arm "cùng solver, không có thành phần mới" ngay từ dev; báo riêng phần lợi ích do solver và do mục tiêu.
+
+### NEW-20261213-R2 — Bỏ sót baseline "rẻ" mạnh: static range calibration thắng AKV (K05_Q)
+- **Nguồn:** `tracks/akv/state/audit_K05_Q.md` · 12/12/2026.
+- **Chuyện gì xảy ra:** AKV thắng RTN +12.4% nhưng static per-(layer, head) calibration (0 chi phí runtime) thắng AKV 14.8%; phát hiện ở node thứ 5 sau ~1 ngày GPU.
+- **Quy tắc:** đưa baseline rẻ/hiển nhiên mạnh nhất (calibration lưới, clipping) vào node đo ĐẦU TIÊN có LLM; một phương pháp chỉnh mã phải được đo TRÊN lưới đã hiệu chỉnh.
+
+### NEW-20261213-R3 — Solver rời rạc không điều chuẩn overfit probe hạng thấp (AKV K04_Q v1)
+- **Nguồn:** `tracks/akv/state/audit_K04_Q.md` · 12/12/2026.
+- **Chuyện gì xảy ra:** probe erank ~3/32, cond 576–7284; solver chấp nhận move dọc hướng gần-null → lỗi probe giảm, lỗi held-out ×3; kết quả −15…−54% so với RTN.
+- **Quy tắc:** báo erank/cond của ma trận probe trước khi tối ưu; điều chuẩn (λ) là mặc định, không phải rescue; đánh giá trên token held-out.
+
+### NEW-20261213-R4 — Baseline tái hiện có thể hỏng: GPTQ-init W3 Llama-3.2-3B PPL 376 (CDQ E09_L)
+- **Nguồn:** `tracks/cdq/state/evidence/E09_L.json` · 13/12/2026.
+- **Quy tắc:** mọi baseline tự cài (GPTQ/AWQ/RTN) phải đối chiếu PPL với thư viện chuẩn trên cùng mô hình trước khi dùng làm init hoặc làm điểm so sánh; một "cải thiện" lớn so với baseline bất thường là tín hiệu kiểm baseline trước.
+
+### NEW-20261213-R5 — Hiệu ứng có ý nghĩa thống kê nhưng nhỏ hơn ngưỡng ở cả 2 họ (REQ H1 ≈ 3% < 5%)
+- **Nguồn:** `tracks/req/REPORT_NEGATIVE.md` · 12/12/2026.
+- **Chuyện gì xảy ra:** mọi kiểm tra H1 (CI > 0, mọi seed > 0, ≥ 4/6 layer) đạt, chỉ cỡ hiệu ứng trượt; phần lớn gain là sửa route drift mà replay route FP đã làm tốt hơn.
+- **Quy tắc:** pilot "oracle headroom" phải so với oracle của baseline đơn giản hơn (replay route FP, tái tối ưu trọng số) ngay trong cùng node; kill sớm khi headroom < ngưỡng thay vì xây tiếp pipeline.

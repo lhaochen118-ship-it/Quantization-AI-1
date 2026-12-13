@@ -1,7 +1,7 @@
 # Cách làm hay — Phương pháp nghiên cứu: protocol, thống kê, baseline, novelty
 
 > Định dạng và cách thêm mục: [`README.md`](README.md). Thêm mục mới vào cuối nhóm phù hợp, ID duy nhất.
-> Tổng: 57 mục.
+> Tổng: 60 mục.
 > Bản GỘP 11/12/2026 từ các nhánh repo cũ (claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f (= claude/robust-fisher-seqnorm-allocation), gpu-tier-quant): hợp mọi mục `### <ID>`; mục khác nhau giữa nhánh giữ bản dài nhất, dòng thêm của nhánh khác ghi ở "Bổ sung (nhánh X)". Tên tài khoản thật đã ẩn danh.
 
 ## Dự án Quantization-AI (qlab V10–V14, hướng B/C; quy tắc HMM đã áp dụng vào qlab: HMMREF) (11 mục)
@@ -305,3 +305,16 @@
 - **Cách làm:** wave 3 chỉ mở hướng đã có tín hiệu (agg/seqnorm, công bằng calib); wave 4 xác nhận ở ô khó (W2, W4, seed khác). Tiết kiệm quota, mỗi wave trả lời câu hỏi do wave trước sinh ra.
 - **Quy tắc:** Mỗi wave ≤ ~30 job, có tiêu chí headline viết trước; chỉ nhân seed/mô hình cho biến thể đã qua tiêu chí.
 - _Có ở nhánh: claude/adoring-knuth-kq9at3, 17, claude/focused-sagan-wln53f._
+
+### NEW-20261213-G1 — Tiền đăng ký + audit-only cho mọi FAIL → kết luận âm sạch, không p-hacking
+- **Nguồn:** `HANDOFF_STATUS.md` §8 · 12–13/12/2026.
+- **Cách làm:** mọi FAIL gửi track agent với phạm vi "chỉ tìm bug đo/cấu hình/gate, KHÔNG đổi ngưỡng/PREREG"; một bug thật (race GPTQ thay RTN ở R03_O) được bắt và chạy lại; các FAIL khác được xác nhận bằng giải lại độc lập (SciPy) và tính tay số học gate. Rescue/pivot duy nhất ghi addendum TRƯỚC khi chạy, chọn tham số chỉ bằng dev (AKV: λ chọn trên nửa dev chẵn, chấm trên nửa lẻ).
+- **Kết quả:** 3 báo cáo âm có thể bảo vệ được (REQ, CDQ, AKV) trong ~1.5 ngày.
+
+### NEW-20261213-G2 — Chạy họ mô hình thứ hai làm phép thử độc lập trước khi kết luận
+- **Nguồn:** REQ R03_Q, AKV K03_L, CDQ E03_L/E08_L · 12–13/12/2026.
+- **Cách làm:** cùng ngưỡng, cùng code, họ khác (Qwen/OLMoE; Qwen/Llama) → phân biệt "trượt do họ" và "trượt do phương pháp"; ghi dự đoán trước khi có kết quả (AKV K03_L).
+
+### NEW-20261213-G3 — Chẩn đoán đi kèm giải thích được nguyên nhân thất bại
+- **Nguồn:** CDQ E07/E14 (solver vs mục tiêu; relevant-only vs nuisance), AKV K05 phân rã nmse = K + V + cross, K17 (sau projection/GQA), REQ phân rã weight/membership/route-replay.
+- **Cách làm:** mỗi claim có node phân rã thành phần (arm "cùng solver không thành phần mới", factorial, phân rã sai số) → khi trượt, biết ngay lý do và hướng tiếp theo (HANDOFF §8.5).

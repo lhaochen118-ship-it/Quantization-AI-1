@@ -11,8 +11,8 @@ Toàn bộ **kinh nghiệm vận hành** (Kaggle CPU/GPU, tài khoản/slot/quot
 
 | Thư mục / file | Nội dung | Số file |
 |---|---|---:|
-| [`experience_faults/`](experience_faults/README.md) | 212 lỗi đã mắc (9 file chủ đề), bản gộp mọi nhánh | 10 |
-| [`experience_good/`](experience_good/README.md) | 199 cách làm hay (9 file chủ đề), bản gộp mọi nhánh | 10 |
+| [`experience_faults/`](experience_faults/README.md) | 235 lỗi đã mắc (9 file chủ đề), bản gộp mọi nhánh | 10 |
+| [`experience_good/`](experience_good/README.md) | 202 cách làm hay (9 file chủ đề), bản gộp mọi nhánh | 10 |
 | [`quy_tac_van_hanh/01_GPU_CPU_KAGGLE.md`](quy_tac_van_hanh/01_GPU_CPU_KAGGLE.md) | Quy tắc vận hành Kaggle: **mục 0 = quy tắc hiện hành mới nhất**, mục 1–7 nguyên văn bản cuối, mục 8 lịch sử cập nhật | 1 |
 | [`quy_tac_toi_uu/`](quy_tac_toi_uu/README.md) | T1–T10 (token, code, giờ máy, slot, thời gian chủ dự án) + CHECKLIST, kèm lịch sử | 2 |
 | [`tai_lieu_van_hanh/`](tai_lieu_van_hanh/) | `CLAUDE_cu_hop_nhat.md`; `06_agent_operating_manual.md`; `04_experimental_protocol.md`; `HANDOFF_ops_trich.md` (HANDOFF V10–V16, phần hạ tầng); `PIPELINE_ops_trich.md` (chia việc, nhịp vận hành V15/V17); `master_plan_v10_agent_manual_trich.md` (quy tắc bất biến, luật quyết định, mẫu bàn giao); `research_V17.5_V17.6_ops_trich.md`; `LESSONS_LEARNED_bang_anh_xa.md` (ID cũ A*/B*/C* → ID mới); `templates_cu/` (5 mẫu: decision log, experiment/hypothesis card, paper note, reviewer checklist) | 13 |

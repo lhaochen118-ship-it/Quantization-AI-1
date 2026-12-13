@@ -224,25 +224,60 @@
  },
  "CCIPQ": {
   "C0_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "owner 2026-12-13: Branch C closed NO-GO; PREREG v1.1 rejected; novelty review moot",
+    "utc": "2026-12-13T08:18:32Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "C0_02": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "owner 2026-12-13: Branch C closed NO-GO; PREREG v1.1 rejected -> v1 C-G1 FAIL stands (results_superseded)",
+    "utc": "2026-12-13T08:18:32Z"
+   },
+   "status": "FAIL"
   },
   "C1_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "C-G2 coverage 0.13<0.80, shift false-safe 0.085>0.05; audit tracks/ccipq/state/audit_C1_01.md",
+    "utc": "2026-12-13T08:18:32Z"
+   },
+   "status": "FAIL"
   },
   "C2_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "owner 2026-12-13: Branch C closed NO-GO; PREREG v1.1 rejected",
+    "utc": "2026-12-13T08:18:32Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "C3_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "owner 2026-12-13: Branch C closed NO-GO; PREREG v1.1 rejected",
+    "utc": "2026-12-13T08:18:32Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "C4_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "owner 2026-12-13: Branch C closed NO-GO; PREREG v1.1 rejected",
+    "utc": "2026-12-13T08:18:33Z"
+   },
+   "status": "NOT_APPLICABLE"
   },
   "C5_01": {
-   "status": "PENDING"
+   "review": {
+    "by": "orchestrator-agent",
+    "reason": "owner 2026-12-13: Branch C closed NO-GO; PREREG v1.1 rejected",
+    "utc": "2026-12-13T08:18:33Z"
+   },
+   "status": "NOT_APPLICABLE"
   }
  },
  "CDQ": {

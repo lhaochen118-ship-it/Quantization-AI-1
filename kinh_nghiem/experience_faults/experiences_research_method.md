@@ -204,3 +204,7 @@
 ### NEW-20261213-R6 — Báo con số tiêu đề ở cỡ mẫu lớn nhất, che việc phương pháp hỏng ở cỡ mẫu nhỏ/khi dịch phân phối (CCIPQ C-G2)
 - **Nguồn:** báo cáo nhánh C nêu rank ρ 0.939 (n=2048); evidence cho thấy median ρ 0.34 ở n128, 0.80 ở n512, 0.63 khi dịch nguồn; false-safe 0.163 ở n128.
 - **Quy tắc:** mọi chỉ số ước lượng phải báo theo cả dải cỡ mẫu và điều kiện dịch phân phối đã prereg; khoảng tin cậy phải gồm cả sai lệch hệ thống (bias), không chỉ phương sai lấy mẫu — kiểm `bias / half-width` trước khi tin coverage.
+
+### NEW-20261213-R7 — Thành phần "mới" duy nhất sau khi lọc prior-art lại là thành phần làm hại (FQGQ B-G2)
+- **Nguồn:** sau audit B0-01 chỉ còn "kiểm soát độ cong trong chọn mã nguyên"; ở B1-01 bản bỏ độ cong thắng bản đầy đủ 8/14 ô, control Kronecker kiểu YAQA (prior art) mạnh nhất 13/14 ô, LCB>0 ở 0/14.
+- **Quy tắc:** khi novelty audit thu hẹp claim về một thành phần, gate synthetic sớm nhất phải có ablation "bỏ đúng thành phần đó" và control prior-art mạnh nhất cùng solver; nếu ablation thắng → dừng ngay, không tốn GPU. (Áp dụng tốt ở V0.4: B dừng với 0 GPU-h.)

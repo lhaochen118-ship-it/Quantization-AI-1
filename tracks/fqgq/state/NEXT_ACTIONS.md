@@ -7,3 +7,5 @@
 4. If B is ever resumed for Wave 2: validate GPTQ against official IST-DASLab gptq.py fasterquant (SPEC §4) and implement
    fqgq/llm.py against PREREG §B2-01 using fqgq/bs_fallback.py (sha256 24a3b69d…ea71f) for all batched GPU passes.
 5. Literature follow-ups before any write-up: YAQA/RSAVQ official code status; WarpQuant paper; FAMPWQ venue; Kohli et al. PMLR 328.
+
+## 2026-12-13 ~08:26Z — coordinator: B-G2 FAIL → B2…B5 pruned (NOT_APPLICABLE), 0 GPU-h. Audit: audit_B1_01.md. Restart only with owner-approved new hypothesis + new PREREG + fresh seeds.

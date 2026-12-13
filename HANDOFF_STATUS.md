@@ -1324,7 +1324,7 @@ REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3);
   - A-G0 PASS. A-G1 PASS dạng NARROWED-GO, rủi ro hiển nhiên CAO; chủ dự án đã ratify. A-G2 PASS (CPU synthetic: +7.40%, LCB +6.74%).
   - A2-01 (Qwen2.5-0.5B, KV 2-bit) đã đẩy lên k04 RTX lúc 07:31Z.
   - Báo cáo: `tracks/csgc/REPORT_A0_A1.md`.
-- **B — FQGQ:** agent đang chạy đợt 0–1 trên CPU. Mọi node B đang bị giữ.
+- **B — FQGQ: DỪNG ở B-G2 (FAIL, 08:26Z)**. B-G0 PASS (narrowed), B-G1 PASS, B-G2 FAIL (G2c: LCB>0 ở 0/14 ô, gain trung bình −0.72; control Kronecker kiểu YAQA mạnh nhất 13/14; bỏ độ cong lại tốt hơn 8/14). B2–B5 bị cắt, 0 GPU-h. `tracks/fqgq/REPORT_B0_B1.md`, `tracks/fqgq/state/audit_B1_01.md`.
 - **C — CCIPQ: ĐÃ ĐÓNG (NO-GO, chủ dự án quyết 08:15Z).**
   - PREREG v1.1 bị bác, nên C-G1 = FAIL (v1). C-G2 = FAIL (coverage 0.13, false-safe khi dịch nguồn 0.085).
   - Chi tiết: `tracks/ccipq/REPORT_NEGATIVE.md`, `tracks/ccipq/state/audit_C1_01.md`.

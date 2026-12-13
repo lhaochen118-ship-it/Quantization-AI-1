@@ -1183,7 +1183,7 @@ QTRI_TRACK_ROOT=/tmp/x/<t> python3 ops/releases/<t>/code/gates.py <NODE> tracks/
 ### 8.1 Bảng trạng thái node (13/12 ~03:00Z)
 | Track | PASS | FAIL | Đang chạy / sắp chạy | Ghi chú |
 |---|---|---|---|---|
-| CDQ | E01, E02, CN, E03_Q, E03_L, E04_Q, E04_L, E05 (v2), E06, E07, E12_Q, E12_L, E14_Q, E14_L, E15_Q, E15_L | E08_Q, E08_L | E09_Q, E09_L (mô tả, `QTRI_FORCE ...!`) | CG_Q/CG_L/CG_ALL bị chặn vĩnh viễn bởi E08 |
+| CDQ | E01, E02, CN, E03_Q, E03_L, E04_Q, E04_L, E05 (v2), E06, E07, E12_Q, E12_L, E14_Q, E14_L, E15_Q, E15_L | E08_Q, E08_L, E09_Q (mô tả) | E09_L (mô tả, đang chạy) | CG_Q/CG_L/CG_ALL bị chặn vĩnh viễn bởi E08 |
 | AKV | K01, K02, K08, K03_Q, K04_Q (rescue), **K03_L** (13/12 03:14Z), **K17_Q** (13/12 03:14Z) | K05_Q | K04_L chờ chủ dự án quyết | K06_Q, K07_Q, K09R_Q, K09T_Q, KG_Q, K10, K13/14/15_Q bị chặn |
 | REQ | R01, R03N, R02_O, R02_Q | R03_O (rtn, hợp lệ), R03_Q | — | Mọi node R04+ cả 2 họ, cả 2 đợt bị chặn; RG_O/RG_Q nên đóng FAIL |
 
@@ -1221,6 +1221,7 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 - **E14 (factorial, dev; Δ = arm − combined, dương = arm kém hơn combined):** Q: pointwise +.026 (combined tốt hơn), relevant_only −.015 (tốt hơn combined), nuisance_only +.312 (rất kém), anchor0/margin01 ≈ 0. **L: mọi arm tốt hơn combined** (pointwise −.028, anchor0 −.045, margin01 −.045, relevant_only −.058) ⇒ trên Llama mục tiêu CDQ đầy đủ là cấu hình tệ nhất. Gợi ý: thành phần "nuisance" gây hại; "relevant-only" là ứng viên đáng thử nếu có PREREG mới.
 - **E15 (cỡ tập hiệu chỉnh, dev; Δ = CDQ − pointwise):** Q n256 +.019, n512 +.025, n1024 −.0005, **n2048 +.334 (sụp, ret −10.8 pp)**; L +.015, +.002, +.018, −.004. CDQ không thắng pointwise ở cỡ nào; Q có bất ổn ở n2048 (cần điều tra nếu tiếp tục).
 - **Hệ quả theo PREREG v1.3:** pivot đã dùng; cấm đổi mục tiêu/λ/tập cạnh → claim phương pháp rút, path E (atlas). E09 chỉ là kiểm tra chi phí mô tả (PPL WikiText-2 ≤ +2%, macro acc ≤ −1 pp, worst ≤ −5 pp, byte giống hệt), không cứu được CG.
+- **E09_Q (mô tả, chạy 13/12 bất chấp E08 FAIL; gate FAIL 03:31Z):** cùng byte (3.148 bit/trọng số, checkpoint 982.7 MB). WikiText-2 val PPL: GPTQ init 26.81, **pointwise (scale solver, λ0) 18.69**, finalist CDQ (λD=10) 24.12. Macro acc (ARC-E/ARC-C/HellaSwag/PIQA/WinoGrande): .564 / **.599** / .577. Finalist so với GPTQ: PPL −10.0%, macro +1.27 pp (đạt); so với pointwise: PPL **+29.1%**, macro −2.28 pp, worst task −3.0 pp (trượt). ⇒ Mục tiêu CDQ **làm giảm chất lượng chung** so với chính solver pointwise. **Phát hiện phụ đáng chú ý:** solver pointwise teacher-relative (scale) cải thiện GPTQ rất mạnh ở cùng byte (PPL 26.8 → 18.7, macro +3.5 pp) — hướng "tinh chỉnh scale sau GPTQ theo teacher" đáng kiểm tra novelty (có thể trùng các phương pháp hậu hiệu chỉnh scale đã biết).
 - **Phát hiện phụ (không phải primary):** CDQ giữ *dấu* quyết định tốt hơn (retention CI > 0 cả 2 họ) mà không giảm *độ lớn* sai lệch vi phân.
 
 ### 8.4 AKV — chi tiết cuối
@@ -1248,6 +1249,7 @@ Lịch sử FAIL đã bị thay thế (giữ làm bằng chứng âm): CDQ E03_Q
 3. **CDQ atlas (path E, đang hợp lệ):** viết báo cáo hiện tượng mất biên quyết định theo quantizer/bit (E03_Q/L, E04, E12, E14, E15) — có thể công bố như benchmark/phân tích.
 4. **REQ:** không tiếp tục exchange; nếu muốn, hướng "route-drift repair" đã có tiền lệ (OPERA) — chỉ dùng phân rã sai số làm đối chứng âm/benchmark.
 5. **Điều tra bất ổn CDQ Q n2048 (E15)** trước mọi tiếp tục CDQ.
+6. **Tinh chỉnh scale sau GPTQ theo teacher (solver pointwise của CDQ, λD=0):** E09_Q cho PPL 26.8 → 18.7 và macro +3.5 pp ở cùng byte. Cần novelty audit trước (gần các phương pháp hậu hiệu chỉnh scale/OmniQuant-style), rồi PREREG mới với baseline mạnh (AWQ, GPTQ+tuned scale, OmniQuant) và đánh giá test thật.
 
 ### 8.6 Vận hành — phát hiện mới 12/12 tối → 13/12 (chi tiết trong `kinh_nghiem/.../experiences_kaggle_platform.md` Q12–Q18)
 - **Thời gian thực tế:** RTX toàn Kaggle nghẽn 10:10Z→12:43Z và 17:43Z→20:30Z (thứ Bảy); sau 20:30Z ~50 job chạy trong ~2 h (CDQ wave 2 chạy song song 11+ job). Wall time thực tế bị chi phối bởi hàng đợi, không phải compute (job 1–30 phút).
@@ -1269,3 +1271,29 @@ REQ chạy họ Q làm phép thử H1 thứ hai; CDQ dùng 1 lần pivot (v1.3);
 2. Đóng RG_O/RG_Q, CG_Q/CG_L/CG_ALL, KG_Q bằng review FAIL có lý do (hiện để PENDING trong nodes.json).
 3. Viết báo cáo tổng hợp cuối (3 track) từ 3 file REPORT_NEGATIVE.md + atlas CDQ.
 4. Nếu muốn tiếp tục nghiên cứu: chọn 1 hướng ở §8.5, viết PREREG mới.
+
+## 9. Runbook vận hành và chỉ thị thường trực của chủ dự án (bổ sung 2026-12-13)
+
+### 9.1 Chỉ thị thường trực (chủ dự án)
+- Mọi tài khoản dùng **RTX PRO 6000** (không chuyển T4 nếu không được hỏi; hiện không job nào `t4_ok`).
+- Ưu tiên **đợt 1**; slot trống là đẩy job ngay; node đợt 1 PASS thì đẩy node đợt 2 tương ứng; chạy đủ đợt 1 cả 3 track.
+- Tối thiểu hoá wall time (mỗi tài khoản 2 GPU + 5 CPU phiên đồng thời; giữ 1 CPU trống).
+- **Báo ngay** sự cố môi trường/tài khoản (chưa accept rules, thiếu RTX, kẹt CPU, token lỗi).
+- Không đánh thức agent quá thường xuyên; script tự đẩy job; tiết kiệm token nhưng **không giảm chất lượng/độ chính xác nghiên cứu** (không đổi ngưỡng, mọi FAIL phải audit).
+- Hết hạn mức (giới hạn 5 giờ) thì tạm dừng, tự chạy tiếp sau reset (check-in định kỳ đảm nhiệm).
+- Nghỉ hưu k01, k02 (`QTRI_RETIRE`). Không viết lại lịch sử git. Không công khai trọng số mô hình; asset kernel private theo tài khoản. Clean-room: các track không đọc code của nhau hay repo cũ.
+
+### 9.2 Lệnh
+- Khởi động (từ thư mục repo; token chỉ qua env, **thứ tự token = alias k01…k18**, k14–k18 nối thêm 12/12):
+  `QTRI_ACC="<18 token cách nhau bởi dấu cách>" setsid nohup ./ops/start_qtri.sh > /tmp/qtri_orch.out 2>&1 < /dev/null & disown`
+- Tìm PID: `pgrep -f "^python3 -u ops/qtri.py loop"` (neo `^` để không tự khớp). Keep-alive: tác vụ nền `while kill -0 <PID>; do sleep 60; done` (≤ 2 h).
+- Lệnh sửa state (`review <TR> <NODE> <STATUS> <lý do>`, `requeue <jobids>`, `release <TR>`, `unattn`, `status`): **dừng loop trước** (`kill <PID>`, chờ thoát), chạy với `QTRI_ACC=x QTRI_WORK=/tmp/qtri_work python3 ops/qtri.py ...`, rồi khởi động lại. `release` chạy test của track và tạo snapshot `ops/releases/<track>/`.
+- Biến môi trường (`ops/start_qtri.sh`): `QTRI_FORCE` (`TR/NODE` = bỏ priority overlay, vẫn theo DAG; `TR/NODE!` = chạy mô tả bất chấp cha FAIL), `QTRI_RETIRE`, `QTRI_QUIET` (tiền tố attention không đánh thức), `QTRI_RTX_QUEUE_TIMEOUT` (mặc định 3600 s), `QTRI_T4_ONLY`, `QTRI_WORK=/tmp/qtri_work` (state.json, events.log, attention.json, kernels/ — sống qua container restart nhưng không qua thu hồi máy).
+- Gate thủ công: `QTRI_TRACK_ROOT=tracks/<t> python3 tracks/<t>/code/gates.py <NODE> <results_root>` — **ghi đè** `state/evidence/<NODE>.json` (lưu bản cũ trước).
+- Test orchestrator: `python3 ops/test_qtri_policy.py` (7 test) sau mỗi sửa.
+
+### 9.3 Quy trình
+- **FAIL** → gửi track agent "AUDIT ONLY: bug đo/cấu hình/gate; KHÔNG đổi ngưỡng/PREREG" → (a) bug: sửa + release + requeue; (b) FAIL thật: ghi audit, nêu hệ quả PREREG, trả bản nháp báo cáo (subagent không ghi được REPORT*.md; agent chính ghi).
+- Rescue/pivot chỉ khi plan cho phép, **ghi PREREG addendum trước khi chạy**, chọn tham số chỉ bằng dev.
+- **Commit:** state tự ghi `ops/state/{events_anon.log,jobs_anon.json}` đang `--skip-worktree`; khi có gate mới: `--no-skip-worktree` → `git add` → grep rò rỉ (`KGAT_` + danh sách username thật, giữ NGOÀI repo) phải = 0 → commit/push → đặt lại `--skip-worktree`. Repo remote là public.
+- Sau mỗi sửa orchestrator: đối chiếu cfg trong `/tmp/qtri_work/kernels/*/script.py` với `jobs.py` hiện tại.

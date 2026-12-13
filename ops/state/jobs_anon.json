@@ -174,7 +174,8 @@
   "pushed_at": 1797131650.8829627,
   "shape": "rtx",
   "slug": "akv-k04-l-b2",
-  "status": "QUEUED",
+  "started_at": 1797132527.4573495,
+  "status": "RUNNING",
   "track": "AKV",
   "tries": 1
  },
@@ -963,6 +964,8 @@
   "alias": "k10",
   "code_sha": "e6ef03166ed0-99c7a92b9a56",
   "est_h": 3.0,
+  "finished_at": 1797132677.0200677,
+  "kaggle_state": "COMPLETE",
   "kind": "gpu",
   "misses": {},
   "node": "E09_Q",
@@ -970,9 +973,10 @@
   "shape": "rtx",
   "slug": "cdq-e09q",
   "started_at": 1797131644.3607252,
-  "status": "RUNNING",
+  "status": "DONE",
   "track": "CDQ",
-  "tries": 1
+  "tries": 1,
+  "wall_h": 0.29
  },
  "cdq-e12l-w2": {
   "alias": "k18",

@@ -69,3 +69,4 @@ E05-v1 shards/evidence retained as negative results. E05-v2 FAIL ⇒ method clai
 - Wave-2 diagnostics (Δ = CDQ − pointwise unless noted): E12 W2 Q +.282 / L +.063 (CDQ harmful at W2), W4 ≈ 0; E14 (Δ = arm − combined) Q: relevant_only −.015 (better), nuisance_only +.312; L: every arm better than combined; E15 Q n2048 +.334 (collapse), other sizes ≈ 0 to +.025.
 - Method claim withdrawn → path E (atlas). CG_Q/CG_L/CG_ALL blocked. E09_Q/L run as descriptive cost check (owner 2026-12-13, `QTRI_FORCE CDQ/E09_*!`).
 - Report: `../REPORT_NEGATIVE.md`; audit: `audit_E08.md`; full analysis: repo `HANDOFF_STATUS.md` §8.3.
+- E09_Q (descriptive) FAIL: finalist PPL 24.12 vs pointwise 18.69 (+29%) vs GPTQ 26.81; macro .577 vs .599 vs .564. Pointwise scale solver alone: big gain over GPTQ at same bytes (side finding, novelty unchecked).

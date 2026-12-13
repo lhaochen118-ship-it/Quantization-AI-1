@@ -10,3 +10,7 @@ On held-out mechanism worlds (2 model families, 3 seeds, matched packed bytes an
 | E08_L (Llama) | +0.0026 [−0.0002, +0.0055] | −1.4% | s17 (.175 → .193) | +0.74 pp [+0.45, +1.04] |
 
 The method claim is withdrawn; E08 FAIL blocks CG_Q, CG_L, CG_ALL. Secondary (not preregistered as primary): pair-sign retention improved robustly (CIs above 0) — the objective preserves decision signs without reducing the size of the differential error. Atlas results E03/E04/E12/E14/E15 (all PASS, Q and L) remain reportable. E09 may still run as a descriptive cost check; it cannot rescue CG.
+
+## Addendum 2026-12-13 — E09 (descriptive, run despite E08 FAIL; cannot unblock CG)
+- **E09_Q (FAIL):** identical bytes (3.148 bits/qweight). WikiText-2 val PPL: GPTQ init 26.81, pointwise 18.69, CDQ finalist 24.12. Macro accuracy: .564 / .599 / .577. Finalist vs GPTQ: PPL −10.0%, macro +1.27 pp; vs pointwise: PPL +29.1%, macro −2.28 pp, worst task −3.0 pp. The differential objective costs general quality relative to the same solver without it.
+- Side finding: the teacher-relative pointwise scale solver alone improves GPTQ strongly at identical bytes (PPL 26.8 → 18.7, macro +3.5 pp); novelty unchecked (likely overlaps known post-GPTQ scale refinement).

@@ -1,0 +1,88 @@
+{
+ "status": "DONE",
+ "node": "E09_Q",
+ "job_id": "cdq-e09q",
+ "cfg": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "seed": 17,
+  "bits": 3,
+  "lambda_D": 10.0,
+  "objective": "v13",
+  "solver": "scale",
+  "external_eval": true,
+  "arms": [
+   {
+    "name": "gptq_init",
+    "solver": "none",
+    "lamD": "sel"
+   },
+   {
+    "name": "pointwise",
+    "solver": "sel",
+    "lamD": 0.0
+   },
+   {
+    "name": "finalist",
+    "solver": "sel",
+    "lamD": "sel"
+   }
+  ],
+  "node": "E09_Q",
+  "job_id": "cdq-e09q",
+  "out": "/kaggle/working/out"
+ },
+ "env": {
+  "python": "3.13.16",
+  "host_cpus": 48,
+  "kaggle": true,
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "cuda": true,
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+ },
+ "timings": {
+  "graph_build": 0.162,
+  "model_load": 47.9,
+  "tokenize": 0.734,
+  "teacher_pairs": 12.55,
+  "text_load": 0.494,
+  "teacher_text": 1.696,
+  "external_load": 1.912,
+  "init_gptq": 66.614,
+  "pack_gptq_init": 35.83,
+  "eval_gptq_init": 10.701,
+  "external_gptq_init": 9.015,
+  "solve_pointwise": 353.31,
+  "pack_pointwise": 35.776,
+  "eval_pointwise": 10.712,
+  "external_pointwise": 9.035,
+  "solve_finalist": 352.001,
+  "pack_finalist": 35.939,
+  "eval_finalist": 10.714,
+  "external_finalist": 9.031,
+  "total_s": 1024.2
+ },
+ "wall_s": 1031.1,
+ "peak_vram_gb": 34.39,
+ "artifacts": {
+  "arms.jsonl": "6d5de04ad84dcac81a0dbec15d8e65365f99159992fa883c82cccbf498c2ec43",
+  "cells.jsonl": "bcba264f7868ffceb78401ce11689dd4831d9ddb3aa45873f9b1745c5006117f",
+  "edges_finalist_dev.parquet": "5bea1c4987c8cec64f723d55567b1f942c7ff5e95fa5c8c55173b2bc102f7591",
+  "edges_finalist_mech.parquet": "87f0762bf063e2a7596bf541e031a2c58046c3e155c0f84e9f6ffe91d1f45c84",
+  "edges_gptq_init_dev.parquet": "b29b70e7b736139a3d53e3160a3f6af0c8a3276143ef603615c8f68381aaed8d",
+  "edges_gptq_init_mech.parquet": "f235b88313134f984e377e62835257734d42e2bee653f7616f86e0ad31c54a1d",
+  "edges_pointwise_dev.parquet": "3b5cc8cba871e5107b4391ce1c5dc843f0dbc3ddfeb7dcdb0dda2dac18151c62",
+  "edges_pointwise_mech.parquet": "533dbf37bcf1e9e20eef5756cc3fe9522a8130434c9a6cb8192df310e35480e2",
+  "external_manifest.json": "ae094a0e9b10d17dc36015f654fc6306b3e7d8e016b62ad92cabd915dda69185",
+  "graph.jsonl": "d6c5a2e34cea146cc235698df1f0b4cd063d953be7f6b52e8f342bf0c7e22a91",
+  "manifest.json": "6bfe800cb80a702ccf0affb8ecc68366ede51e9739328445fb5a69f0d4e0cb27",
+  "tasks_finalist.parquet": "94e7be1a1624a91cb4d5eb75392df262d7b1cd7dab7140eb58183f50de6da559",
+  "tasks_gptq_init.parquet": "9f40de44169fd27a444bf2002c070dcccd23fbe78bd08f6b1e48251c4748b2d7",
+  "tasks_pointwise.parquet": "245eeab1132d020dffffa2e07c5ce9c6b12c9a7476e3aae3e0b955f8fdb9d7f3",
+  "trace_finalist.jsonl": "53c35c56356fe4ad0f14e34bc44de85cf187965273b84a2085695d9c787d68d1",
+  "trace_pointwise.jsonl": "c1a8d16877a8b71493498748b761ce7021768062cac15ed9f025ba2064e2f227"
+ },
+ "code_sha": "e6ef03166ed0-99c7a92b9a56",
+ "utc": "2026-12-13T03:30:28Z",
+ "track": "CDQ"
+}
